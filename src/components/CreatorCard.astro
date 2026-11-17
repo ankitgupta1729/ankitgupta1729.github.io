@@ -1,0 +1,424 @@
+---
+// "Meet the creator": who built Polymath, with every public profile one click away.
+import { CREATOR } from "../consts";
+import BrandIcon from "./BrandIcon.astro";
+
+interface Props {
+  /** Heading level/size: "home" is a section on the homepage, "about" the top of /about. */
+  variant?: "home" | "about";
+  id?: string;
+}
+const { variant = "home", id = "creator" } = Astro.props;
+const Heading = variant === "about" ? "h1" : "h2";
+
+const TONES: Record<string, string> = {
+  linkedin: "#0a66c2",
+  github: "#6e5494",
+  gateoverflow: "#e8590c",
+  huggingface: "#f59e0b",
+  email: "#ea4335",
+};
+---
+
+<section id={id} class="creator scroll-mt-24" aria-labelledby={`${id}-heading`} data-reveal>
+  <div class="creator__frame">
+    <div class="creator__inner">
+      <div class="creator__glow" aria-hidden="true"></div>
+
+      <div class="creator__top">
+        <div class="creator__avatar-wrap">
+          <img
+            class="creator__avatar"
+            src={CREATOR.avatar}
+            alt={`Portrait of ${CREATOR.name}`}
+            width="160"
+            height="160"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="creator__avatar-badge" title={CREATOR.alma}>
+            <BrandIcon name="graduation" size={14} /> {CREATOR.almaShort}
+          </span>
+        </div>
+
+        <div class="creator__intro">
+          <p class="creator__eyebrow">Meet the creator</p>
+          <Heading id={`${id}-heading`} class="creator__name font-serif">{CREATOR.name}</Heading>
+          <a class="creator__alma" href={CREATOR.almaUrl} target="_blank" rel="noopener noreferrer">
+            <span class="creator__alma-icon"><BrandIcon name="graduation" size={16} /></span>
+            <span>
+              <span class="creator__alma-label">Alumnus</span>
+              <span class="creator__alma-name">{CREATOR.alma}</span>
+            </span>
+          </a>
+          <p class="creator__bio">{CREATOR.bio}</p>
+
+          <div class="creator__actions">
+            <a class="creator__btn creator__btn--primary" href={CREATOR.links[0].href} target="_blank" rel="noopener noreferrer">
+              <BrandIcon name="linkedin" size={16} /> Connect on LinkedIn
+            </a>
+            <button type="button" class="creator__btn creator__btn--ghost" data-copy-email={CREATOR.email}>
+              <BrandIcon name="email" size={16} /> <span data-copy-label>Copy email</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="creator__links" role="list">
+        {CREATOR.links.map((link) => (
+          <li>
+            <a
+              class="creator__link"
+              href={link.href}
+              target={link.key === "email" ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              style={`--tone:${TONES[link.key] ?? "#6366f1"}`}
+            >
+              <span class="creator__link-icon"><BrandIcon name={link.key} size={20} /></span>
+              <span class="creator__link-text">
+                <span class="creator__link-label">{link.label}</span>
+                <span class="creator__link-handle" title={link.handle}>{link.handle}</span>
+                <span class="creator__link-note">{link.note}</span>
+              </span>
+              <span class="creator__link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", function () {
+        var email = btn.getAttribute("data-copy-email");
+        var label = btn.querySelector("[data-copy-label]");
+        var done = function (text) {
+          if (!label) return;
+          label.textContent = text;
+          setTimeout(function () { label.textContent = "Copy email"; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () { done("Copied!"); }, function () { location.href = "mailto:" + email; });
+        } else {
+          location.href = "mailto:" + email;
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .creator__frame {
+    position: relative;
+    border-radius: 28px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgb(99 102 241 / 0.75), rgb(236 72 153 / 0.6) 45%, rgb(245 158 11 / 0.55));
+    box-shadow: 0 30px 70px -30px rgb(79 70 229 / 0.35);
+  }
+  .creator__inner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26.5px;
+    padding: clamp(1.4rem, 3.5vw, 2.75rem);
+    background: rgb(255 255 255 / 0.96);
+  }
+  :global(.dark) .creator__inner {
+    background: rgb(12 14 24 / 0.94);
+  }
+  .creator__glow {
+    position: absolute;
+    inset: -40% -10% auto auto;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(129 140 248 / 0.22), transparent 62%);
+    pointer-events: none;
+  }
+  .creator__top {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.25rem, 4vw, 2.75rem);
+    align-items: center;
+  }
+  .creator__avatar-wrap {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from 210deg, #6366f1, #ec4899, #f59e0b, #6366f1);
+  }
+  .creator__avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    background: #eef2ff;
+  }
+  :global(.dark) .creator__avatar {
+    border-color: rgb(12 14 24);
+  }
+  .creator__avatar-badge {
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: white;
+    background: linear-gradient(135deg, #4f46e5, #db2777);
+    box-shadow: 0 8px 20px -6px rgb(79 70 229 / 0.6);
+  }
+  .creator__eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .creator__name {
+    margin-top: 0.35rem;
+    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: rgb(17 24 39);
+  }
+  :global(.dark) .creator__name {
+    color: white;
+  }
+  .creator__alma {
+    margin-top: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 1rem 0.55rem 0.55rem;
+    border-radius: 16px;
+    border: 1px solid rgb(99 102 241 / 0.25);
+    background: linear-gradient(135deg, rgb(238 242 255), rgb(253 242 248));
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .creator__alma:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -14px rgb(79 70 229 / 0.6);
+  }
+  :global(.dark) .creator__alma {
+    background: linear-gradient(135deg, rgb(49 46 129 / 0.45), rgb(131 24 67 / 0.3));
+    border-color: rgb(129 140 248 / 0.3);
+  }
+  .creator__alma-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(135deg, #4f46e5, #db2777);
+  }
+  .creator__alma-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6366f1;
+  }
+  :global(.dark) .creator__alma-label {
+    color: #a5b4fc;
+  }
+  .creator__alma-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: rgb(17 24 39);
+  }
+  :global(.dark) .creator__alma-name {
+    color: white;
+  }
+  .creator__bio {
+    margin-top: 1rem;
+    max-width: 62ch;
+    font-size: 1.04rem;
+    line-height: 1.7;
+    color: rgb(75 85 99);
+  }
+  :global(.dark) .creator__bio {
+    color: rgb(209 213 219);
+  }
+  .creator__actions {
+    margin-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .creator__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .creator__btn--primary {
+    color: white;
+    background: linear-gradient(135deg, #0a66c2, #4f46e5);
+    box-shadow: 0 10px 24px -12px rgb(10 102 194 / 0.8);
+  }
+  .creator__btn--primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px -12px rgb(10 102 194 / 0.9);
+  }
+  .creator__btn--ghost {
+    color: rgb(55 65 81);
+    border: 1px solid rgb(209 213 219);
+    background: white;
+  }
+  .creator__btn--ghost:hover {
+    border-color: #a5b4fc;
+  }
+  :global(.dark) .creator__btn--ghost {
+    color: rgb(229 231 235);
+    border-color: rgb(255 255 255 / 0.15);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .creator__links {
+    position: relative;
+    margin-top: clamp(1.6rem, 3.5vw, 2.4rem);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .creator__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1rem;
+    border-radius: 18px;
+    border: 1px solid rgb(229 231 235);
+    background: rgb(255 255 255 / 0.7);
+    text-decoration: none;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .creator__link:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+    box-shadow: 0 16px 30px -18px color-mix(in srgb, var(--tone) 70%, transparent);
+  }
+  :global(.dark) .creator__link {
+    border-color: rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.03);
+  }
+  .creator__link-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+  }
+  .creator__link-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .creator__link-label {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: rgb(17 24 39);
+  }
+  :global(.dark) .creator__link-label {
+    color: white;
+  }
+  .creator__link-handle {
+    margin-top: 1px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    color: var(--tone);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .creator__link-note {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: rgb(107 114 128);
+  }
+  :global(.dark) .creator__link-note {
+    color: rgb(156 163 175);
+  }
+  .creator__link-arrow {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    font-size: 0.95rem;
+    color: rgb(156 163 175);
+    transition: transform 0.22s ease, color 0.22s ease;
+  }
+  .creator__link:hover .creator__link-arrow {
+    color: var(--tone);
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 1024px) {
+    .creator__links {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 680px) {
+    .creator__top {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+    .creator__avatar-wrap {
+      width: 132px;
+      height: 132px;
+    }
+    .creator__actions {
+      justify-content: center;
+    }
+    .creator__links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .creator__link-text {
+      text-align: left;
+    }
+  }
+  @media (max-width: 400px) {
+    .creator__links {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .creator__link,
+    .creator__btn,
+    .creator__alma {
+      transition: none;
+    }
+  }
+</style>

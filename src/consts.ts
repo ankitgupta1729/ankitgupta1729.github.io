@@ -45,13 +45,35 @@ export const AI = {
 
 export const SOCIAL = {
   github: "https://github.com/ankitgupta1729",
+  linkedin: "https://www.linkedin.com/in/ankit-gupta-05aa6b87",
+  gateoverflow: "https://gateoverflow.in/user/ankitgupta.1729",
   huggingface: "https://huggingface.co/ankitgupta1729",
-  // Update these to your real handles when ready — they render only if set.
-  twitter: "https://twitter.com/",
-  linkedin: "https://www.linkedin.com/",
+  email: "mailto:ankitgupta1729@gmail.com",
+  // Render only if set.
+  twitter: "",
   youtube: "",
   rss: "/rss.xml",
 };
+
+// The person behind the site — shown on the homepage ("Meet the creator"), /about, the hero and the footer.
+// Only facts stated by the author belong here.
+export const CREATOR = {
+  name: "Ankit Gupta",
+  avatar: "https://github.com/ankitgupta1729.png?size=320",
+  alma: "Indian Statistical Institute (ISI), Kolkata",
+  almaShort: "ISI Kolkata",
+  almaUrl: "https://www.isical.ac.in",
+  headline: "ISI Kolkata alumnus · builder of Polymath",
+  bio: "I'm Ankit Gupta, an alumnus of the Indian Statistical Institute (ISI), Kolkata. I built Polymath and the apps on this site — free, open learning resources and tools across AI, machine learning, data science, mathematics and exam preparation.",
+  email: "ankitgupta1729@gmail.com",
+  links: [
+    { key: "linkedin", label: "LinkedIn", handle: "ankit-gupta-05aa6b87", href: "https://www.linkedin.com/in/ankit-gupta-05aa6b87", note: "Professional profile" },
+    { key: "github", label: "GitHub", handle: "@ankitgupta1729", href: "https://github.com/ankitgupta1729", note: "Code, notebooks & learning repos" },
+    { key: "gateoverflow", label: "GATE Overflow", handle: "ankitgupta.1729", href: "https://gateoverflow.in/user/ankitgupta.1729", note: "GATE CSE answers & discussions" },
+    { key: "huggingface", label: "Hugging Face", handle: "ankitgupta1729", href: "https://huggingface.co/ankitgupta1729", note: "AI apps & Spaces" },
+    { key: "email", label: "Gmail", handle: "ankitgupta1729@gmail.com", href: "mailto:ankitgupta1729@gmail.com", note: "Say hello" },
+  ],
+} as const;
 
 // The knowledge domains the site covers. `slug` drives /categories/<slug>.
 export const CATEGORIES = [

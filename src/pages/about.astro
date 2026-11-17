@@ -1,7 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SocialLinks from "../components/SocialLinks.astro";
-import { SITE } from "../consts";
+import CreatorCard from "../components/CreatorCard.astro";
+import { SITE, CREATOR } from "../consts";
+
+// schema.org Person: lets search engines connect the site to its author and their profiles.
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: CREATOR.name,
+  url: SITE.url,
+  image: CREATOR.avatar,
+  email: `mailto:${CREATOR.email}`,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Indian Statistical Institute, Kolkata", url: CREATOR.almaUrl },
+  sameAs: CREATOR.links.filter((l) => l.key !== "email").map((l) => l.href),
+};
 
 const principles = [
   { icon: "🎓", title: "Learning first", text: "Every article is written to genuinely teach — clear, honest, and free of fluff. If it doesn't help you understand, it doesn't belong here." },
@@ -11,8 +23,13 @@ const principles = [
 ];
 ---
 
-<BaseLayout title="About" description="What Polymath is, why it exists, and how it works.">
-  <section class="aurora">
+<BaseLayout title="About" description={`What Polymath is, why it exists, and who built it — ${CREATOR.name}, ${CREATOR.alma} alumnus.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  <div class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+    <CreatorCard variant="home" id="creator" />
+  </div>
+
+  <section class="aurora mt-12">
     <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <h1 class="font-serif text-4xl font-bold text-gray-900 sm:text-5xl dark:text-white">About {SITE.name}</h1>
       <p class="mt-4 text-lg leading-relaxed text-gray-700 dark:text-gray-300">
@@ -53,12 +70,12 @@ const principles = [
     </div>
 
     <div class="mt-12 rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-white/[0.03]">
-      <h2 class="text-xl font-bold text-gray-900 dark:text-white">Curated by {SITE.author}</h2>
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white">Contribute</h2>
       <p class="mt-2 text-gray-600 dark:text-gray-400">
-        Built and maintained as an open project. Want to contribute an article, fix a typo, or suggest a topic?
-        Everything lives on GitHub — pull requests and ideas are warmly welcome.
+        Built and maintained as an open project by {CREATOR.name}. Want to contribute an article, fix a typo, or suggest a
+        topic? Everything lives on GitHub — pull requests and ideas are warmly welcome, or write to
+        <a class="font-semibold text-brand-600 hover:underline dark:text-brand-300" href={`mailto:${CREATOR.email}`}>{CREATOR.email}</a>.
       </p>
-      <div class="mt-5"><SocialLinks /></div>
     </div>
   </section>
 </BaseLayout>
