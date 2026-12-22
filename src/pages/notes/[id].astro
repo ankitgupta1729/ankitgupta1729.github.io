@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+export async function getStaticPaths() { return (await getCollection("notes")).map((n) => ({ params: { id: n.id }, props: { n } })); }
+const { n } = Astro.props;
+const { Content, headings } = await render(n);
+const t = n.data.title.split("—").map((s: string) => s.trim());
+---
+<BaseLayout title={`${t[0]}: ${t[1].toLowerCase()}`} description={`${t[0]} revision notes: ${headings.filter((h) => h.depth === 2).map((h) => h.text).join(", ")}.`}>
+  <section class="aurora"><div class="wrap py-12"><a class="hover:underline" href="/notes">Revision notes</a><h1 class="mt-3 font-serif text-4xl font-bold sm:text-[2.9rem]">{t[0]}: {t[1].toLowerCase()}</h1><div class="on-lapis mt-6 flex flex-wrap gap-3"><a href="/mock-tests?exam=gate" class="btn btn-coral">Test yourself</a><a href="/flashcards" class="btn btn-line">Flashcards</a></div></div></section>
+  <div class="wrap grid gap-12 py-10 lg:grid-cols-[15rem_minmax(0,46rem)]">
+    <nav aria-label="On this page"><ul class="lg:sticky lg:top-24">{headings.filter((h) => h.depth === 2).map((h) => <li><a class="block py-1.5 text-gray-600 hover:underline dark:text-gray-300" href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+    <div class="notes prose prose-lg max-w-none prose-headings:font-serif dark:prose-invert"><Content /></div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { GROUPS, TOOLS, toolsIn } from "../../data/tools";
+import { existsSync } from "node:fs";
+const shot = (s: string) => existsSync(`public/play/shots/${s}.webp`);
+---
+<BaseLayout title="AI playground" description={`${TOOLS.length} hands-on AI tools that run in your browser: object detection, image generation, GANs, autoencoders, language models, reinforcement learning and more.`}>
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">AI playground</h1><p class="mt-3 max-w-2xl text-lg">{TOOLS.length} working tools, from object detection to image generation. They run on your own device, so nothing you draw, type or upload is sent anywhere.</p>
+    <div class="mt-6 max-w-xl"><label for="tq" class="sr-only">Find a tool</label><input id="tq" type="search" class="field !min-h-12 !bg-white !text-gray-900" placeholder="Find a tool: GAN, sentiment, SQL…" autocomplete="off" /></div></div></section>
+  <section class="wrap py-10">
+    <nav class="mb-8 flex flex-wrap gap-2" aria-label="Kinds of tool">{GROUPS.map((g) => <a href={`#${g.id}`} class="filter-chip">{g.name}</a>)}</nav>
+    <p id="tn" role="status" class="mb-6 text-gray-600 empty:hidden dark:text-gray-300"></p>
+    {GROUPS.map((g) => (
+      <section id={g.id} data-g class="mb-14 scroll-mt-24">
+        <h2 class="font-serif text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white">{g.name}</h2><p class="mt-1 text-gray-600 dark:text-gray-300">{g.blurb}</p>
+        <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {toolsIn(g.id).map((t) => <li data-t={`${t.title} ${t.blurb} ${t.tags}`.toLowerCase()}><a href={`/playground/${t.slug}`} class="card card-lift flex h-full flex-col overflow-hidden">
+            {shot(t.slug) && <img src={`/play/shots/${t.slug}.webp`} alt="" width="480" height="270" loading="lazy" class="aspect-video w-full border-b border-gray-200 bg-[#f8f8fc] object-cover object-top dark:border-white/10" />}
+            <span class="flex flex-1 flex-col p-4"><span class="font-serif text-lg font-bold text-gray-900 dark:text-white">{t.title}</span><span class="mt-1 text-gray-600 dark:text-gray-300">{t.blurb}</span></span></a></li>)}
+        </ul>
+      </section>
+    ))}
+    <div class="panel flex flex-wrap items-center gap-6 p-7 sm:p-9"><div class="min-w-0 flex-1 basis-80"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Where these come from</h2><p class="mt-2">Most of the tools rebuild ideas from my public notebooks, so each page links to the matching folder. For simulations in physics, probability and finance, visit the simulation lab.</p></div><div class="flex flex-wrap gap-3"><a class="btn btn-primary" href="https://github.com/ankitgupta1729/AI-ML-DS" target="_blank" rel="noopener">AI-ML-DS notebooks <Icon name="external-link" size="1rem" /></a><a class="btn btn-line" href="/labs">Simulation lab</a></div></div>
+    <details class="mt-8 max-w-3xl"><summary class="min-h-11 cursor-pointer font-semibold text-gray-900 dark:text-white">Models and data used</summary><ul class="mt-3 list-disc space-y-2 pl-5"><li>The digit reader, autoencoder, GAN and diffusion generator were trained for this site on MNIST and Fashion-MNIST.</li><li>CenterNet, MoveNet and the selfie segmenter come from <a class="link" href="https://github.com/vladmandic/human-models" target="_blank" rel="noopener">human-models</a> (MIT) and run on TensorFlow.js (Apache 2.0).</li><li>Word vectors are GloVe (public domain), packaged by wink-nlp. The sentiment word list is VADER (MIT), with slurs and swear words removed.</li><li>Grammar uses compromise (MIT). SQL uses SQLite through sql.js (MIT).</li><li>Sample pictures ship with scikit-image. The motorcycle is from the Middlebury stereo dataset.</li></ul></details>
+  </section>
+  <script is:inline>
+    (function () {
+      const q = document.getElementById("tq"), n = document.getElementById("tn"), L = [...document.querySelectorAll("[data-t]")];
+      const f = () => { const w = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean); let c = 0; L.forEach((l) => { l.hidden = !w.every((x) => l.dataset.t.includes(x)); c += !l.hidden; }); document.querySelectorAll("[data-g]").forEach((g) => (g.hidden = !g.querySelector("[data-t]:not([hidden])"))); n.textContent = w.length ? (c ? c + (c === 1 ? " tool" : " tools") : "No tool matches “" + q.value.trim() + "”. Try a broader word, such as image or text.") : ""; };
+      q.addEventListener("input", f); if (q.value) f();
+    })();
+  </script>
+</BaseLayout>

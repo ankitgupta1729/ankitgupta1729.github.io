@@ -1,0 +1,61 @@
+---
+title: "RAG Explained: Giving a Language Model an Open Book"
+description: "Language models guess when they don't know. Retrieval-augmented generation hands them the right page first. How it works, where it breaks, and how the assistant on this site uses it."
+category: "ai"
+tags: ["llm", "retrieval", "nlp", "agents"]
+exams: ["gate"]
+author: "Ankit Gupta"
+pubDate: 2026-12-14
+heroEmoji: "🤖"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Ask a language model about your company's leave policy and it will answer fluently, politely and wrongly. It has never seen the document. It can only produce text that *sounds* like a leave policy.
+
+**Retrieval-augmented generation**, or RAG, changes the exam from closed book to open book. Before the model answers, you find the relevant pages and put them in front of it.
+
+## Four steps
+
+1. **Chunk.** Split your documents into passages, usually a few hundred words each.
+2. **Index.** Turn each passage into something searchable: keywords, or an *embedding*, a list of numbers that captures its meaning.
+3. **Retrieve.** When a question arrives, find the passages closest to it.
+4. **Generate.** Give the model the question and those passages, and tell it to answer from them.
+
+The model's weights never change. Update a document and the next answer reflects it, with no retraining.
+
+## Finding the right passage
+
+There are two broad ways to search.
+
+**Keyword search** scores passages by shared words, with rare words counting for more. The standard formula is BM25. It is fast and precise with names, codes and exact terms.
+
+**Semantic search** compares embeddings, usually by cosine similarity:
+
+$$\text{sim}(q, d) = \frac{q \cdot d}{\lVert q\rVert\,\lVert d\rVert}$$
+
+It can match "how do I get my money back?" to a passage titled "Refund policy" though they share no words. Serious systems use both and merge the rankings.
+
+<Callout type="info">
+Ask Vidya, the assistant on this site, is a RAG system. It ranks every section of every article with BM25 in your browser, then answers from the best matches and links to them.
+</Callout>
+
+## Where it goes wrong
+
+- **The right passage isn't found.** No model can answer from a page it wasn't given. When a RAG answer is bad, check the retrieved text first.
+- **Chunks are the wrong size.** Too small and they lose context; too large and the key sentence is buried.
+- **The model ignores the page.** It may blend in what it half remembers. Clear instructions and visible citations help.
+- **Nothing relevant exists.** A good system says so. A bad one invents an answer.
+
+RAG lowers the rate of hallucination. It doesn't remove it, which is why links to the sources matter.
+
+## RAG or fine-tuning?
+
+Use **RAG** to give a model *facts*, especially ones that change. Use **fine-tuning** to change its *behaviour*: tone, format, or skill at one narrow task. Many products use both.
+
+<Quiz questions={[
+  { q: "What changes when you update a document in a RAG system?", options: ["The model's weights", "The index", "The tokenizer", "Nothing until retraining"], answer: 1, explain: "Only the search index is rebuilt. The model itself is untouched." },
+  { q: "A RAG system gives a wrong answer. What should you check first?", options: ["The GPU", "The retrieved passages", "The learning rate", "The font"], answer: 1, explain: "If the right passage wasn't retrieved, the model never had a chance." },
+  { q: "Cosine similarity compares two vectors by their:", options: ["Length", "Angle", "Sum", "First element"], answer: 1, explain: "Dividing by the norms removes length and leaves only direction." }
+]} />

@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+interface Props { title: string; slug: string }
+const { title, slug } = Astro.props;
+const b = "btn btn-line !min-h-11 !px-3.5";
+---
+<div class="card my-10 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between" id="react" data-slug={slug} data-title={title} data-noprint>
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="mr-1 font-semibold">Was this useful?</span>
+    <button type="button" data-v="yes" aria-pressed="false" class:list={[b, "[&[aria-pressed=true]]:bg-brand-600 [&[aria-pressed=true]]:text-white"]}><Icon name="thumbs-up" /> Yes</button>
+    <button type="button" data-v="no" aria-pressed="false" class:list={[b, "[&[aria-pressed=true]]:bg-brand-600 [&[aria-pressed=true]]:text-white"]}><Icon name="thumbs-down" /> No</button>
+    <a data-improve hidden class="link w-full text-sm" href="/feedback">Tell us what was missing</a>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" data-copy class={b}><Icon name="link" /> Copy link</button>
+    <a data-s="x" class={b} target="_blank" rel="noopener" href="https://x.com">X</a>
+    <a data-s="in" class={b} target="_blank" rel="noopener" href="https://www.linkedin.com">LinkedIn</a>
+    <a data-s="wa" class={b} target="_blank" rel="noopener" href="https://wa.me">WhatsApp</a>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    const r = document.getElementById("react"), K = "useful:" + r.dataset.slug, t = encodeURIComponent(r.dataset.title), raw = (document.querySelector('link[rel="canonical"]') || location).href, u = encodeURIComponent(raw);
+    const paint = (v) => { r.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v)); r.querySelector("[data-improve]").hidden = v !== "no"; };
+    paint(Poly.store.get(K, ""));
+    r.querySelectorAll("[data-v]").forEach((b) => b.addEventListener("click", () => { Poly.store.set(K, b.dataset.v); paint(b.dataset.v); Poly.toast("Thanks, noted."); }));
+    const S = { x: "https://twitter.com/intent/tweet?text=" + t + "&url=" + u, in: "https://www.linkedin.com/sharing/share-offsite/?url=" + u, wa: "https://wa.me/?text=" + t + "%20" + u };
+    r.querySelectorAll("[data-s]").forEach((a) => (a.href = S[a.dataset.s]));
+    r.querySelector("[data-copy]").addEventListener("click", () => Poly.copy(raw, "Link copied"));
+  })();
+</script>

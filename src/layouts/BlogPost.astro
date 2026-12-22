@@ -1,0 +1,102 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import ReactionBar from "../components/ReactionBar.astro";
+import CommentBox from "../components/CommentBox.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import BookmarkButton from "../components/BookmarkButton.astro";
+import LikeButton from "../components/LikeButton.astro";
+import { formatDate, categoryBySlug, readingTime } from "../lib/utils";
+import type { CollectionEntry } from "astro:content";
+import Icon from "../components/Icon.astro";
+import Cover from "../components/Cover.astro";
+import Avatar from "../components/Avatar.astro";
+import { SITE, CREATOR } from "../consts";
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  minutes: number;
+  related: CollectionEntry<"blog">[];
+  headings: MarkdownHeading[];
+  prev?: CollectionEntry<"blog">;
+  next?: CollectionEntry<"blog">;
+}
+
+const { post, minutes, related, headings, prev, next } = Astro.props;
+const { title, description, category, tags, author, pubDate, updatedDate, heroEmoji, heroImage } =
+  post.data;
+const cat = categoryBySlug(category);
+const url = `${SITE.url}/blog/${post.id}/`;
+const jsonld = { "@context": "https://schema.org", "@type": "Article", headline: title, description, author: { "@type": "Person", name: author, url: CREATOR.links[0].href }, datePublished: pubDate.toISOString(), dateModified: (updatedDate ?? pubDate).toISOString(), mainEntityOfPage: url, image: `${SITE.url}/og/${post.id}.png`, articleSection: cat?.name, keywords: tags.join(", ") };
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<BaseLayout title={title} description={description} article={true} image={`/og/${post.id}.png`} jsonld={jsonld}>
+  <article id="article">
+    <header class="aurora"><div class="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.25fr_1fr] lg:py-14">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-[#dbe0ff]"><a class="hover:underline" href="/blog">Articles</a> <span aria-hidden="true">/</span> <a class="hover:underline" href={`/categories/${category}`}>{cat?.name ?? category}</a></nav>
+        <h1 class="mt-4 font-serif text-[2.2rem] font-bold leading-[1.1] sm:text-[2.9rem]">{title}</h1>
+        <p class="mt-4 max-w-xl text-lg">{description}</p>
+        <div class="mt-6 flex items-center gap-3"><Avatar size={42} /><p class="!text-white"><b>{author}</b><br /><span class="text-[#dbe0ff]"><time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>{updatedDate && `, updated ${formatDate(updatedDate)}`} · {minutes} min read</span></p></div>
+      </div>
+      <div class="aspect-video overflow-hidden rounded-2xl shadow-2xl shadow-black/25"><Cover category={category} seed={post.id} /></div>
+    </div></header>
+
+    <div class="wrap grid gap-x-12 pt-10 lg:grid-cols-[14.5rem_minmax(0,1fr)] xl:grid-cols-[15.5rem_minmax(0,44rem)_1fr]">
+      <aside class="hidden lg:block" data-noprint>
+        <nav aria-label="On this page" class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-6">
+          <p class="font-semibold text-gray-900 dark:text-white">On this page</p>
+          <ul id="toc" class="mt-3 border-l-2 border-gray-200 dark:border-white/15">{toc.map((h) => <li><a href={`#${h.slug}`} class="-ml-0.5 block border-l-2 border-transparent py-1.5 pl-4 text-[0.95rem] leading-snug text-gray-600 hover:text-gray-900 aria-[current]:border-[#ff6f52] aria-[current]:font-semibold aria-[current]:text-gray-900 dark:text-gray-300 dark:hover:text-white dark:aria-[current]:text-white">{h.text}</a></li>)}</ul>
+          <button type="button" class="link mt-6 inline-flex min-h-11 items-center gap-2" data-ask-article={title}><Icon name="sparkles" />Ask Vidya about this</button>
+        </nav>
+      </aside>
+      <div class="min-w-0">
+        <div class="mb-8 flex flex-wrap gap-2" data-noprint>
+          <LikeButton slug={post.id} /><BookmarkButton id={post.id} title={title} category={category} emoji={heroEmoji} description={description} />
+          <button type="button" id="listen" class="btn btn-line" hidden><Icon name="headphones" /> <span>Listen</span></button>
+          <div class="flex overflow-hidden rounded-[0.625rem] border-[1.5px] border-gray-300 dark:border-white/30" role="group" aria-label="Text size"><button type="button" data-fs="-1" class="min-h-10 px-4 font-semibold hover:bg-gray-100 dark:hover:bg-white/10"><span class="sr-only">Smaller text, </span>A−</button><button type="button" data-fs="1" class="min-h-10 border-l-[1.5px] border-gray-300 px-4 text-lg font-semibold hover:bg-gray-100 dark:border-white/30 dark:hover:bg-white/10"><span class="sr-only">Larger text, </span>A+</button></div>
+        </div>
+        <details class="card mb-8 p-4 lg:hidden"><summary class="min-h-8 font-semibold">On this page</summary><ul class="mt-2">{toc.map((h) => <li><a class="block py-1.5" href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>
+        <div id="prose" class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:scroll-mt-24 prose-a:font-semibold prose-a:text-brand-600 prose-pre:rounded-xl prose-img:rounded-xl dark:prose-invert dark:prose-a:text-brand-300"><slot /></div>
+        {tags.length > 0 && <ul class="mt-10 flex flex-wrap gap-2" aria-label="Tags">{tags.map((t) => <li><a href={`/tags/${t}`} class="filter-chip !min-h-9 !text-sm">{t.replace(/-/g, " ")}</a></li>)}</ul>}
+        <ReactionBar title={title} slug={post.id} />
+        <nav class="grid gap-4 sm:grid-cols-2" aria-label="More articles">
+          {prev && <a class="card card-lift p-5" href={`/blog/${prev.id}`}><span class="text-sm text-gray-500">Previous</span><b class="mt-1 block font-serif text-lg leading-snug text-gray-900 dark:text-white">{prev.data.title}</b></a>}
+          {next && <a class="card card-lift p-5 sm:col-start-2 sm:text-right" href={`/blog/${next.id}`}><span class="text-sm text-gray-500">Next</span><b class="mt-1 block font-serif text-lg leading-snug text-gray-900 dark:text-white">{next.data.title}</b></a>}
+        </nav>
+        <CommentBox slug={post.id} />
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && <section class="wrap pt-20"><h2 class="mb-6 font-serif text-3xl font-bold text-gray-900 dark:text-white">Related reading</h2><div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((r) => <ArticleCard url={`/blog/${r.id}`} title={r.data.title} description={r.data.description} category={r.data.category} pubDate={r.data.pubDate} minutes={readingTime(r.body ?? "")} />)}</div></section>}
+
+  <script is:inline define:vars={{ lastRead: { id: post.id, title, category } }}>
+    (function () {
+      Poly.store.set("lastRead", lastRead);
+      const seen = Poly.store.get("readLog", {}); let done = false;
+      const prose = document.getElementById("prose"), links = [...document.querySelectorAll("#toc a")], heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+      function spy() {
+        let i = -1; heads.forEach((h, k) => { if (h && h.getBoundingClientRect().top < 140) i = k; });
+        links.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+        if (!done && prose.getBoundingClientRect().bottom < innerHeight + 80) { done = true; seen[lastRead.id] = Date.now(); Poly.store.set("readLog", seen); }
+      }
+      addEventListener("scroll", spy, { passive: true }); spy();
+      let fs = Poly.store.get("fontStep", 0); const size = () => (prose.style.fontSize = 1.125 + fs * 0.09 + "rem"); if (fs) size();
+      document.querySelectorAll("[data-fs]").forEach((b) => b.addEventListener("click", () => { fs = Math.max(-2, Math.min(4, fs + +b.dataset.fs)); Poly.store.set("fontStep", fs); size(); }));
+      const L = document.getElementById("listen");
+      if ("speechSynthesis" in window) {
+        L.hidden = false; let on = false; const lab = L.querySelector("span");
+        const stop = () => { on = false; speechSynthesis.cancel(); lab.textContent = "Listen"; };
+        L.addEventListener("click", () => {
+          if (on) return stop();
+          const parts = [...prose.querySelectorAll("h2,h3,p,li")].filter((x) => !x.closest(".not-prose") && !(x.tagName === "P" && x.closest("li"))).map((x) => { const c = x.cloneNode(true); c.querySelectorAll(".katex-html,.heading-anchor,annotation").forEach((n) => n.remove()); return c.textContent.trim(); }).filter(Boolean);
+          on = true; lab.textContent = "Stop"; speechSynthesis.cancel(); let i = 0;
+          (function say() { if (!on) return; if (i >= parts.length) return stop(); const u = new SpeechSynthesisUtterance(parts[i++]); u.lang = "en-IN"; u.onend = say; u.onerror = (e) => { if (on && e.error !== "canceled" && e.error !== "interrupted") { stop(); Poly.toast("Read-aloud isn't available in this browser."); } }; speechSynthesis.speak(u); })();
+        });
+        addEventListener("pagehide", stop);
+      }
+      document.querySelectorAll("[data-ask-article]").forEach((b) => b.addEventListener("click", () => PolyChat.open("Summarise the article “" + b.dataset.askArticle + "”")));
+    })();
+  </script>
+</BaseLayout>

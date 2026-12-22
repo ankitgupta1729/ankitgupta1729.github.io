@@ -1,0 +1,25 @@
+---
+import { SITE, MENU, NAV_LINKS, PROJECTS, CREATOR } from "../consts";
+import SocialLinks from "./SocialLinks.astro";
+import Logo from "./Logo.astro";
+import Avatar from "./Avatar.astro";
+const a = "inline-flex min-h-9 items-center text-[#dbe0ff] hover:text-white hover:underline underline-offset-4";
+---
+<footer class="on-lapis mt-24 bg-[#161f66] text-[#dbe0ff] dark:bg-[#090c24]">
+  <div class="wrap grid gap-x-8 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr_1.3fr]">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <p class="flex items-center gap-2.5 font-serif text-2xl font-bold text-white"><Logo />{SITE.name}</p>
+      <p class="mt-4 max-w-sm">Free explainers, exam practice and interactive models for people who'd rather understand than memorise.</p>
+      <a href="/about#creator" class="mt-6 inline-flex items-center gap-3 text-white hover:underline"><Avatar size={44} /><span><b class="block">{CREATOR.name}</b><span class="text-[#dbe0ff]">{CREATOR.almaShort} alumnus</span></span></a>
+      <div class="mt-6"><SocialLinks /></div>
+      <button id="install-app" type="button" class="btn btn-line mt-6 hidden">Install as an app</button>
+    </div>
+    {MENU.map((m) => <nav aria-label={m.name}><h2 class="font-semibold text-white">{m.name}</h2><ul class="mt-2">{m.items.map((x) => <li><a class={a} href={x.href}>{x.name}</a></li>)}</ul></nav>)}
+    <nav aria-label="Apps and site"><h2 class="font-semibold text-white">Live apps</h2>
+      <ul class="mt-2">{PROJECTS.filter((p) => !p.self).map((p) => <li><a class={a} href={p.liveUrl} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
+      <h2 class="mt-6 font-semibold text-white">Site</h2>
+      <ul class="mt-2">{NAV_LINKS.map((n) => <li><a class={a} href={n.href}>{n.name}</a></li>)}<li><a class={a} href="/assistant">Ask Vidya</a></li><li><a class={a} href="/progress">My progress</a></li><li><a class={a} href="/reading-list">Reading list</a></li><li><a class={a} href="/contact">Contact</a></li><li><a class={a} href="/privacy">Privacy</a></li></ul>
+    </nav>
+  </div>
+  <div class="border-t border-white/15"><p class="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-6 text-sm"><span>© {new Date().getFullYear()} {SITE.author}. Articles are <a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, code is MIT.</span><span>No ads. No trackers. <a class="underline" href="/rss.xml">RSS feed</a></span></p></div>
+</footer>

@@ -1,0 +1,12 @@
+{
+  "name": "Vidyorbit", "short_name": "Vidyorbit",
+  "description": "Free explainers, simulations and exam practice.",
+  "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#ffffff", "theme_color": "#2333bd", "categories": ["education"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [ { "name": "Mock tests", "url": "./mock-tests/" }, { "name": "Flashcards", "url": "./flashcards/" }, { "name": "Ask Vidya", "url": "./assistant/" } ]
+}

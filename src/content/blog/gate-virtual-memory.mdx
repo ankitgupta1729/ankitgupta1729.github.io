@@ -1,0 +1,79 @@
+---
+title: "Virtual Memory: How Your Computer Pretends to Have More RAM"
+description: "Paging, page tables, the TLB and page faults, built up from one simple trick. With the access-time calculation GATE asks almost every year."
+category: "technology"
+tags: ["operating-systems", "memory", "gate", "exam-prep"]
+exams: ["gate"]
+author: "Ankit Gupta"
+pubDate: 2026-12-20
+heroEmoji: "🖥️"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Open forty browser tabs and your laptop will happily promise them far more memory than it has. It isn't lying, quite. It is using **virtual memory**: every program gets its own large, private address space, and the operating system works out where each piece really lives.
+
+## The trick: cut memory into pages
+
+Divide each program's address space into fixed blocks called **pages**, commonly 4 KB. Divide physical memory into **frames** of the same size. Any page can sit in any frame, so a program that looks contiguous can be scattered all over RAM.
+
+A **page table** records which frame holds each page. To translate an address, split it in two:
+
+- the **page number**, which you look up in the table
+- the **offset** inside the page, which you keep unchanged
+
+With 4 KB pages the offset needs $\log_2 4096 = 12$ bits. A 32-bit address therefore leaves $32 - 12 = 20$ bits for the page number, or about a million entries.
+
+<Callout type="key">
+Paging removes **external** fragmentation, because any free frame will do. It still wastes space **inside** the last page of a program, on average half a page.
+</Callout>
+
+## The problem: every access now costs two
+
+The page table lives in memory. So reading one byte takes one access for the table and another for the data. That would halve the speed of everything.
+
+The fix is a small, very fast cache of recent translations called the **TLB**. Programs tend to reuse the same few pages, so the TLB has the answer most of the time.
+
+## Effective access time, worked
+
+Let the hit ratio be $h$, the TLB lookup take $t$, and a memory access take $m$. A hit costs $t + m$. A miss costs $t + 2m$, one extra access to read the page table.
+
+$$\text{EAT} = h(t+m) + (1-h)(t+2m)$$
+
+Take $h = 0.9$, $t = 10$ ns and $m = 100$ ns:
+
+$$0.9 \times 110 + 0.1 \times 210 = 99 + 21 = 120 \text{ ns}$$
+
+Without the TLB every access would cost 200 ns. A tiny cache buys back most of the loss.
+
+<Callout type="warning">
+Read the question for the number of page-table levels. With a two-level table, a TLB miss costs $t + 3m$, because the hardware walks two tables before it reaches the data.
+</Callout>
+
+## When the page isn't there
+
+Sometimes the page table says a page isn't in memory at all. That is a **page fault**, and the OS steps in:
+
+1. Pause the program and find the page on disk.
+2. Choose a frame, evicting another page if none is free.
+3. If the evicted page was changed, write it back first.
+4. Load the page, update the table and restart the instruction.
+
+Disk is thousands of times slower than RAM, so even one fault in ten thousand accesses is painful. If a system spends more time swapping than working, it is **thrashing**.
+
+## Which page should go?
+
+| Policy | Evicts | Worth knowing |
+|---|---|---|
+| FIFO | the oldest page | can get worse with more frames (Belady's anomaly) |
+| LRU | the page unused for longest | good in practice, costly to track exactly |
+| Optimal | the page needed furthest in the future | unbeatable, but needs to see the future |
+
+LRU and Optimal are **stack algorithms**: the pages held with $n$ frames are always a subset of those held with $n+1$. That is why they can't show Belady's anomaly.
+
+<Quiz questions={[
+  { q: "A 32-bit system uses 8 KB pages. How many bits is the page number?", options: ["12", "13", "19", "20"], answer: 2, explain: "8 KB = 2¹³, so 13 bits of offset leave 32 − 13 = 19 bits." },
+  { q: "TLB hit ratio 80%, TLB time 20 ns, memory 100 ns, one-level page table. The effective access time is:", options: ["120 ns", "140 ns", "160 ns", "220 ns"], answer: 1, explain: "0.8 × 120 + 0.2 × 220 = 96 + 44 = 140 ns." },
+  { q: "Which policy can suffer from Belady's anomaly?", options: ["LRU", "Optimal", "FIFO", "None of these"], answer: 2, explain: "FIFO isn't a stack algorithm, so extra frames can increase faults." }
+]} />

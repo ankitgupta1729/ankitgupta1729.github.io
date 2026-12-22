@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CommentBox from "../components/CommentBox.astro";
+import Icon from "../components/Icon.astro";
+const rooms = [
+  { id: "general", icon: "messages-square", name: "Community wall", desc: "Introductions and anything else" },
+  { id: "room:ai-ml", icon: "brain-circuit", name: "AI and machine learning", desc: "Models, papers and agents" },
+  { id: "room:maths", icon: "sigma", name: "Maths and proofs", desc: "Puzzles and elegant arguments" },
+  { id: "room:finance", icon: "trending-up", name: "Finance and markets", desc: "Quant ideas and economics" },
+  { id: "room:science", icon: "atom", name: "Science and physics", desc: "From quanta to cells" },
+  { id: "room:history", icon: "landmark", name: "History and society", desc: "The past and the present" },
+  { id: "room:show", icon: "presentation", name: "Show and tell", desc: "Share a project, get feedback" },
+];
+---
+<BaseLayout title="Forum" description="Discussion rooms for AI, maths, finance, science, history and reader projects.">
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Forum</h1><p class="mt-3 max-w-2xl text-lg">Ask, share what you're learning, and argue about ideas with respect. Exam questions do best in <a class="underline" href="/doubts">Doubts</a>.</p></div></section>
+  <section class="wrap grid gap-8 py-10 lg:grid-cols-[19rem_minmax(0,1fr)]">
+    <nav aria-label="Rooms" class="min-w-0"><ul id="rooms" class="flex gap-2 overflow-x-auto pb-2 lg:grid lg:overflow-visible">
+      {rooms.map((r, i) => <li class="shrink-0"><button type="button" data-room={r.id} data-name={r.name} aria-pressed={i === 0 ? "true" : "false"} class="flex w-full items-center gap-3 rounded-xl p-3 text-left hover:bg-gray-100 aria-pressed:bg-brand-50 dark:hover:bg-white/10 dark:aria-pressed:bg-white/15"><Icon name={r.icon} size="1.4rem" class="text-brand-600 dark:text-brand-300" /><span><b class="block text-gray-900 dark:text-white">{r.name}</b><span class="hidden text-sm text-gray-600 lg:block dark:text-gray-300">{r.desc}</span></span></button></li>)}
+    </ul></nav>
+    <div class="min-w-0 [&>section]:mt-0"><CommentBox slug="general" heading="Community wall" /></div>
+  </section>
+  <script is:inline>
+    (function () {
+      const box = document.querySelector("[data-comments]"), bs = [...document.querySelectorAll("[data-room]")];
+      const go = (b) => { bs.forEach((x) => x.setAttribute("aria-pressed", x === b)); box.poly.room(b.dataset.room, b.dataset.name); };
+      bs.forEach((b) => b.addEventListener("click", () => { go(b); try { history.replaceState(null, "", "#" + b.dataset.room.replace("room:", "")); } catch (e) {} }));
+      const h = location.hash.slice(1); const b = h && bs.find((x) => x.dataset.room === "room:" + h); if (b) go(b);
+    })();
+  </script>
+</BaseLayout>

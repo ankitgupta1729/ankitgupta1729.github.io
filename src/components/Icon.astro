@@ -1,0 +1,22 @@
+---
+// One consistent line-icon set (Lucide, ISC licence). Accepts either a Lucide
+// name, or an emoji key coming from content data, so articles stay easy to edit.
+import { readFileSync, existsSync } from "node:fs";
+interface Props { e?: string; name?: string; class?: string; size?: number | string }
+const { e, name, class: cls = "", size = "1.1em" } = Astro.props;
+const MAP: Record<string, string> = {
+  "🤖": "brain-circuit", "📈": "chart-spline", "🔬": "chart-scatter", "∑": "sigma", "⚛️": "atom", "🔐": "key-round", "💹": "trending-up", "🧪": "flask-conical", "💡": "lightbulb", "🏛️": "landmark",
+  "🧮": "calculator", "🧬": "dna", "⚙️": "cog", "📐": "triangle-right", "📊": "chart-column", "🧭": "compass", "🎯": "target", "🧾": "receipt-text", "💰": "wallet", "📉": "chart-line", "🦀": "plug-zap", "🧠": "brain",
+  "📝": "clipboard-check", "💬": "message-circle", "🚀": "rocket", "✍️": "pen-line", "✨": "sparkles", "🔔": "bell", "📚": "library", "📖": "book-open", "⏳": "hourglass", "✅": "circle-check", "🔒": "lock", "🎉": "party-popper",
+  "⭐": "star", "🎓": "graduation-cap", "🚪": "door-open", "⚠️": "triangle-alert", "✉️": "mail", "🔖": "bookmark", "🔗": "link", "🌀": "orbit", "🏅": "medal", "🎲": "dices", "🗓️": "calendar-days", "🐛": "bug", "🎮": "gamepad-2",
+  "🏆": "trophy", "🔥": "flame", "🔓": "lock-open", "🦠": "microscope", "🌟": "sparkle", "🗣️": "messages-square", "🔑": "key", "🤔": "circle-help", "📑": "list", "📲": "download", "🌐": "globe", "👤": "user", "📍": "map-pin",
+  "📄": "file-text", "🗂️": "folder", "➗": "divide", "🦋": "infinity", "⛰️": "mountain", "💥": "zap", "🔢": "hash", "🎰": "dice-5", "🪙": "coins", "🧩": "puzzle", "🔭": "telescope", "⚡": "zap", "🪐": "earth", "🔍": "search",
+  "🧘": "heart-pulse", "⏱️": "timer", "❝": "quote", "🖼️": "image", "💻": "monitor", "🎬": "clapperboard", "📣": "megaphone", "💳": "credit-card", "🖥️": "monitor", "🍀": "clover", "💪": "dumbbell", "🆓": "badge-check", "🌍": "globe",
+  "🤗": "box", "❤️": "heart", "🤍": "heart", "👍": "thumbs-up", "👎": "thumbs-down", "📤": "share-2", "✉": "mail", "👋": "hand", "👇": "arrow-down", "🦉": "sparkles", "⬆️": "upload", "⏸": "pause", "▶": "play", "🥇": "medal",
+};
+const n = name ?? MAP[(e ?? "").trim()] ?? MAP[(e ?? "").trim().replace("\ufe0f", "")] ?? "circle-dot";
+const file = `node_modules/lucide-static/icons/${n}.svg`;
+if (!existsSync(file)) throw new Error(`Icon not found: ${n} (${e})`);
+const inner = readFileSync(file, "utf8").replace(/^[\s\S]*?<svg[\s\S]*?>/, "").replace("</svg>", "").replace(/\s*\n\s*/g, "");
+---
+<svg class={`icon ${cls}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={inner} />

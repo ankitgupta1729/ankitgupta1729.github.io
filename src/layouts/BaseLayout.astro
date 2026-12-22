@@ -1,0 +1,213 @@
+---
+import "@fontsource-variable/literata/opsz.css";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import AIAssistant from "../components/AIAssistant.astro";
+import CommandPalette from "../components/CommandPalette.astro";
+import { SITE, SUPABASE } from "../consts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: boolean;
+  noindex?: boolean;
+  jsonld?: object;
+  search?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = "/og/site.png",
+  article = false,
+  noindex = false,
+  jsonld,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const canonical = SITE.url.replace(/\/$/, "") + Astro.url.pathname;
+const ogImage = SITE.url.replace(/\/$/, "") + image;
+---
+
+<!doctype html>
+<html lang={SITE.locale} >
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#2333bd" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Vidyorbit" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={SITE.name} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+
+    {article && <link rel="stylesheet" href="/vendor/katex.css" />}
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <script is:inline define:vars={{ db: { url: SUPABASE.url, key: SUPABASE.anonKey } }}>
+      window.__db = db;
+      (function () {
+        // Theme is applied before first paint. A viewer's own choice wins,
+        // then the host page's theme, then the system setting.
+        const el = document.documentElement;
+        el.classList.add("js");
+        const mq = matchMedia("(prefers-color-scheme: dark)");
+        function apply() {
+          let v = null; try { v = localStorage.getItem("theme"); } catch (e) {}
+          const host = el.dataset.theme;
+          el.classList.toggle("dark", v ? v === "dark" : host ? host === "dark" : mq.matches);
+        }
+        apply();
+        mq.addEventListener("change", apply);
+        new MutationObserver(apply).observe(el, { attributes: true, attributeFilter: ["data-theme"] });
+      })();
+    </script>
+    <script is:inline src="/site.js"></script>
+
+    <!-- JSON-LD -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: SITE.name,
+        url: SITE.url,
+        description: SITE.description,
+        author: { "@type": "Person", name: SITE.author },
+      })}
+    />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
+    <div
+      id="reading-progress"
+      class="fixed top-0 left-0 z-50 h-1 w-full bg-[#ff6f52]"
+    >
+    </div>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Back to top -->
+    <button
+      id="back-to-top"
+      aria-label="Back to top"
+      class="fixed bottom-24 right-5 z-30 grid h-11 w-11 translate-y-4 place-items-center rounded-full bg-brand-600 text-white opacity-0 shadow-lg transition hover:bg-brand-700 pointer-events-none"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"></path></svg>
+    </button>
+
+    <AIAssistant />
+    <CommandPalette />
+
+    <!-- Reading progress, back-to-top, copy-code, keyboard shortcut -->
+    <script is:inline>
+      (function () {
+        const bar = document.getElementById("reading-progress");
+        const toTop = document.getElementById("back-to-top");
+        function onScroll() {
+          const h = document.documentElement;
+          const max = h.scrollHeight - h.clientHeight;
+          const p = max > 0 ? h.scrollTop / max : 0;
+          if (bar) bar.style.transform = `scaleX(${p})`;
+          if (toTop) {
+            const show = h.scrollTop > 600;
+            toTop.style.opacity = show ? "1" : "0";
+            toTop.style.transform = show ? "none" : "translateY(1rem)";
+            toTop.style.visibility = show ? "visible" : "hidden";
+            toTop.style.pointerEvents = show ? "auto" : "none";
+          }
+        }
+        document.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        toTop?.addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" })
+        );
+
+        // Copy buttons on code blocks
+        document.querySelectorAll("article pre").forEach((pre) => {
+          pre.style.position = "relative";
+          const btn = document.createElement("button");
+          btn.textContent = "Copy";
+          btn.setAttribute("aria-label", "Copy code");
+          btn.style.cssText =
+            "position:absolute;top:.5rem;right:.5rem;font-size:.8rem;font-weight:600;padding:.25rem .5rem;border-radius:.4rem;background:rgba(127,127,127,.18);color:inherit;border:0;cursor:pointer";
+          btn.addEventListener("click", async () => {
+            const code = pre.querySelector("code");
+            Poly.copy(code ? code.innerText : pre.innerText, "Code copied");
+          });
+          pre.appendChild(btn);
+        });
+
+        // Hover anchor links on article headings (click to copy section URL)
+        document.querySelectorAll(".prose h2[id], .prose h3[id]").forEach((h) => {
+          const a = document.createElement("a");
+          a.href = "#" + h.id;
+          a.className = "heading-anchor";
+          a.setAttribute("aria-label", "Link to this section");
+          a.textContent = "#";
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            const url = location.origin + location.pathname + "#" + h.id;
+            history.replaceState(null, "", "#" + h.id);
+            h.scrollIntoView({ behavior: "smooth" });
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(url).then(() => {
+                a.textContent = "✓";
+                setTimeout(() => (a.textContent = "#"), 1000);
+              }).catch(() => {});
+            }
+          });
+          h.appendChild(a);
+        });
+      })();
+
+      // Register service worker (installable PWA + offline reading)
+      if ("serviceWorker" in navigator && location.protocol === "https:" && !window.__flat) {
+        window.addEventListener("load", () => { navigator.serviceWorker.register(polyUrl("sw.js")).catch(() => {}); });
+      }
+
+      // "Install app" button — shown only when the browser offers installation
+      (function () {
+        let deferred = null;
+        const btn = document.getElementById("install-app");
+        window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; if (btn) { btn.classList.remove("hidden"); btn.classList.add("inline-flex"); } });
+        btn?.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.classList.add("hidden"); });
+        window.addEventListener("appinstalled", () => btn && btn.classList.add("hidden"));
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from "astro:content";
+import BlogPost from "../../layouts/BlogPost.astro";
+import { readingTime } from "../../lib/utils";
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog")).filter((p) => !p.data.draft).sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+  return posts.map((post, i) => {
+    const score = (p: any) => (p.data.category === post.data.category ? 3 : 0) + p.data.tags.filter((t: string) => post.data.tags.includes(t)).length * 2;
+    const related = posts.filter((p) => p.id !== post.id && p.id !== posts[i - 1]?.id && p.id !== posts[i + 1]?.id).sort((a, b) => score(b) - score(a)).slice(0, 3);
+    return { params: { slug: post.id }, props: { post, related, prev: posts[i - 1], next: posts[i + 1] } };
+  });
+}
+const { post, related, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+---
+<BlogPost post={post} minutes={readingTime(post.body ?? "")} related={related} headings={headings} prev={prev} next={next}><Content /></BlogPost>

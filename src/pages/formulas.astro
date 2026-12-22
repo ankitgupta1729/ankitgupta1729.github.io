@@ -1,0 +1,39 @@
+---
+import katex from "katex";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { SHEETS, FORMULAS } from "../data/formulas";
+import { EXAMS } from "../consts";
+const tex = (t: string) => katex.renderToString(t, { displayMode: true, throwOnError: true });
+const exams = EXAMS.filter((e) => SHEETS.some((s) => s.exams.includes(e.slug)));
+---
+<BaseLayout title="Formula sheets" description={`${FORMULAS.length} formulas for JEE, NEET, GATE, ISI, CAT and UPSC, with every symbol explained. Search, copy the LaTeX or print.`} article>
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Formula sheets</h1><p class="mt-3 max-w-2xl text-lg">{FORMULAS.length} formulas with every symbol explained. Star the ones you keep forgetting and drill them as <a class="underline" href="/flashcards">flashcards</a>.</p>
+    <label class="sr-only" for="fq">Find a formula</label><input id="fq" type="search" class="mt-6 min-h-13 w-full max-w-xl rounded-xl bg-white px-5 text-lg text-[#14173a]" placeholder="Find a formula, like “lens” or “variance”" autocomplete="off" /></div></section>
+  <section class="wrap py-10">
+    <div id="ff" class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by exam" data-noprint><button type="button" class="filter-chip active" data-e="" aria-pressed="true">All</button>{exams.map((e) => <button type="button" class="filter-chip" data-e={e.slug} aria-pressed="false">{e.name}</button>)}<button type="button" class="filter-chip" data-e="*" aria-pressed="false"><Icon name="star" /> Starred</button></div>
+    <p id="fe" hidden class="py-10 text-lg">Nothing here yet. Clear the search, or star a few formulas first.</p>
+    {SHEETS.map((s) => (
+      <section data-s={s.exams.join(" ")} class="mb-12"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">{s.subject}: {s.topic.toLowerCase()}</h2>
+        <ul class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">{FORMULAS.filter((f) => f.topic === s.topic).map((f) => (
+          <li id={f.id} data-f={`${f.name} ${f.note} ${f.topic} ${f.subject}`.toLowerCase()} class="card flex min-w-0 scroll-mt-24 flex-col p-5 target:border-[#ff6f52] target:ring-2 target:ring-[#ff6f52]">
+            <h3 class="font-semibold text-gray-900 dark:text-white">{f.name}</h3>
+            <div class="my-auto overflow-x-auto py-2 text-gray-900 dark:text-white" tabindex="0" role="group" aria-label={`${f.name}, formula`} set:html={tex(f.tex)} />
+            <p class="text-[0.95rem] text-gray-600 dark:text-gray-300">{f.note}</p>
+            <div class="mt-3 flex gap-2" data-noprint><button type="button" data-star={f.id} aria-pressed="false" aria-label={`Star ${f.name}`} class="grid h-11 w-11 place-items-center rounded-lg border border-gray-300 aria-pressed:bg-[#ff6f52] aria-pressed:text-[#14173a] aria-pressed:[&_svg]:fill-current dark:border-white/25"><Icon name="star" /></button><button type="button" data-tex={f.tex} class="btn btn-line">Copy LaTeX</button></div>
+          </li>
+        ))}</ul></section>
+    ))}
+  </section>
+  <script is:inline>
+    (function () {
+      let e = "", v = "", st = new Set(Poly.store.get("formulaStars", [])); const q = document.getElementById("fq"), bs = [...document.querySelectorAll("#ff button")];
+      const paint = () => { let n = 0; document.querySelectorAll("[data-s]").forEach((s) => { const okS = !e || e === "*" || s.dataset.s.split(" ").includes(e); let k = 0; s.querySelectorAll("[data-f]").forEach((f) => { const ok = okS && f.dataset.f.includes(v) && (e !== "*" || st.has(f.id)); f.hidden = !ok; k += ok; }); s.hidden = !k; n += k; }); document.getElementById("fe").hidden = !!n; };
+      const stars = () => document.querySelectorAll("[data-star]").forEach((b) => b.setAttribute("aria-pressed", st.has(b.dataset.star)));
+      q.addEventListener("input", () => { v = q.value.trim().toLowerCase(); paint(); });
+      bs.forEach((b) => b.addEventListener("click", () => { e = b.dataset.e; bs.forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); paint(); }));
+      document.addEventListener("click", (ev) => { const s = ev.target.closest("[data-star]"), t = ev.target.closest("[data-tex]"); if (s) { const id = s.dataset.star; st.has(id) ? st.delete(id) : st.add(id); Poly.store.set("formulaStars", [...st]); stars(); if (e === "*") paint(); } if (t) Poly.copy(t.dataset.tex, "LaTeX copied"); });
+      stars();
+    })();
+  </script>
+</BaseLayout>

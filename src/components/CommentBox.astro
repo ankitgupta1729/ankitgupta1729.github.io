@@ -1,0 +1,9 @@
+---
+interface Props { slug: string; heading?: string }
+const { slug, heading = "Discussion" } = Astro.props;
+---
+<section class="mt-14" data-comments={slug} data-heading={heading}></section>
+<script is:inline src="/comments.js"></script>
+<script is:inline>
+  document.querySelectorAll("[data-comments]:not([data-on])").forEach((el) => { el.dataset.on = "1"; el.poly = PolyComments(el, el.dataset.comments, { heading: el.dataset.heading }); });
+</script>

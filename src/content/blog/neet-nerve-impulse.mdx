@@ -1,0 +1,61 @@
+---
+title: "How a Nerve Fires: The Action Potential, Step by Step"
+description: "A nerve signal is a wave of doors opening and closing. Follow the sodium and potassium, and this NEET favourite stops being something to memorise."
+category: "science"
+tags: ["biology", "neuroscience", "neet", "exam-prep"]
+exams: ["neet"]
+author: "Ankit Gupta"
+pubDate: 2026-12-18
+heroEmoji: "🧬"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Touch something hot and your hand moves before you've had time to think. The message that did it was not electricity flowing down a wire. It was a wave of tiny doors opening and closing along a nerve fibre, one patch after the next.
+
+## At rest: a loaded spring
+
+A resting neuron is more negative inside than outside, by about 70 millivolts. This **resting potential** of −70 mV comes from two things:
+
+- The **sodium–potassium pump** pushes 3 Na⁺ out for every 2 K⁺ it brings in, spending ATP to do it.
+- The membrane leaks potassium far more easily than sodium, so some K⁺ slips out and leaves the inside negative.
+
+The result is plenty of Na⁺ outside, plenty of K⁺ inside, and both ready to move the moment a door opens.
+
+<Callout type="key">
+Remember it as a **salty banana**: sodium (salt) on the outside, potassium (banana) on the inside.
+</Callout>
+
+## The four phases
+
+1. **Threshold.** A stimulus nudges the membrane from −70 to about −55 mV. Below that, nothing happens.
+2. **Depolarisation.** Voltage-gated sodium channels snap open. Na⁺ rushes in, which opens more channels, and the voltage shoots up to around +30 mV.
+3. **Repolarisation.** Sodium channels inactivate. Slower potassium channels are now open, so K⁺ flows out and the voltage falls.
+4. **Hyperpolarisation.** Potassium channels are slow to close, so the voltage dips below −70 mV for a moment before it settles.
+
+The whole event takes a couple of milliseconds.
+
+## All or nothing
+
+A stronger stimulus does not make a bigger spike. Once threshold is crossed, every action potential has the same size. The nervous system signals strength by **how often** a neuron fires and **how many** neurons fire together.
+
+## Why it only travels one way
+
+The patch that has just fired can't fire again at once, because its sodium channels are inactivated. This **refractory period** acts like a valve: the wave can move forward, never back.
+
+## Myelin: jumping instead of walking
+
+Many axons are wrapped in **myelin**, a fatty insulation with small gaps called **nodes of Ranvier**. Ions can only cross at the gaps, so the signal leaps from node to node. This **saltatory conduction** is much faster, up to roughly 100 metres a second, and it costs less energy.
+
+In multiple sclerosis the immune system strips myelin away, and signals slow down or fail.
+
+## Across the gap
+
+At the end of the axon the spike opens **calcium** channels. Ca²⁺ flows in and makes vesicles release **neurotransmitter** into the synaptic cleft. It binds to receptors on the next cell, and the story starts again.
+
+<Quiz questions={[
+  { q: "The rising phase of the action potential is caused by:", options: ["K⁺ leaving", "Na⁺ entering", "Cl⁻ entering", "Ca²⁺ leaving"], answer: 1, explain: "Voltage-gated sodium channels open and Na⁺ floods in." },
+  { q: "For each ATP, the Na⁺/K⁺ pump moves:", options: ["2 Na⁺ out, 3 K⁺ in", "3 Na⁺ out, 2 K⁺ in", "3 Na⁺ in, 2 K⁺ out", "2 Na⁺ in, 2 K⁺ out"], answer: 1, explain: "Three sodium out, two potassium in, for a net loss of positive charge inside." },
+  { q: "Conduction is fastest in:", options: ["Thin unmyelinated fibres", "Thick unmyelinated fibres", "Thin myelinated fibres", "Thick myelinated fibres"], answer: 3, explain: "Myelin allows saltatory conduction, and a wider axon has less internal resistance." }
+]} />

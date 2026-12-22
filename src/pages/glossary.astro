@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { GLOSSARY } from "../data/glossary";
+import { categoryBySlug } from "../lib/utils";
+const titles = Object.fromEntries((await getCollection("blog")).map((p) => [p.id, p.data.title]));
+const letters = [...new Set(GLOSSARY.map((g) => g.term[0].toUpperCase()))].sort();
+const jsonld = { "@context": "https://schema.org", "@type": "DefinedTermSet", name: "Vidyorbit glossary", hasDefinedTerm: GLOSSARY.map((g) => ({ "@type": "DefinedTerm", name: g.term, description: g.def })) };
+---
+<BaseLayout title="Glossary" description={`${GLOSSARY.length} terms from AI, maths, physics, computing and finance, each explained in a sentence or two.`} jsonld={jsonld}>
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Glossary</h1><p class="mt-3 max-w-2xl text-lg">{GLOSSARY.length} terms in plain words, linked to the articles that explain them.</p>
+    <label class="sr-only" for="gq">Find a term</label><input id="gq" type="search" class="mt-6 h-13 min-h-13 w-full max-w-xl rounded-xl bg-white px-5 text-lg text-[#14173a]" placeholder="Find a term" autocomplete="off" /></div></section>
+  <section class="wrap py-10">
+    <nav id="gl" aria-label="Letters" class="mb-8 flex flex-wrap gap-1">{letters.map((l) => <a href={`#letter-${l}`} class="grid h-11 w-11 place-items-center rounded-lg font-serif text-lg font-bold text-brand-600 hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-white/10">{l}</a>)}</nav>
+    <p id="ge" hidden class="py-10 text-lg">No term matches that. <a class="link" href="/search">Search the whole site</a>.</p>
+    {letters.map((l) => (
+      <section data-l class="grid gap-x-10 border-t border-gray-200 py-6 md:grid-cols-[5rem_1fr] dark:border-white/15"><h2 id={`letter-${l}`} class="font-serif text-4xl font-bold text-brand-600 dark:text-brand-300">{l}</h2>
+        <dl class="grid gap-x-10 gap-y-6 lg:grid-cols-2">{GLOSSARY.filter((g) => g.term[0].toUpperCase() === l).map((g) => (
+          <div data-g={`${g.term} ${g.def}`.toLowerCase()} id={g.id} class="scroll-mt-24 rounded-lg target:bg-[#fff0eb] target:ring-8 target:ring-[#fff0eb] dark:target:bg-white/10 dark:target:ring-transparent"><dt class="flex flex-wrap items-baseline gap-x-3"><b class="font-serif text-lg text-gray-900 dark:text-white">{g.term}</b><span class="rounded-full px-2 text-sm font-semibold" style={`--c:${categoryBySlug(g.cat)?.color}`}>{categoryBySlug(g.cat)?.name}</span></dt><dd class="mt-1">{g.def}{g.see && titles[g.see] && <><br /><a class="link" href={`/blog/${g.see}`}>{titles[g.see]}</a></>}</dd></div>
+        ))}</dl></section>
+    ))}
+  </section>
+  <script is:inline>
+    (function () { const q = document.getElementById("gq"), it = [...document.querySelectorAll("[data-g]")], secs = [...document.querySelectorAll("[data-l]")];
+      q.addEventListener("input", () => { const v = q.value.trim().toLowerCase(); let n = 0; it.forEach((x) => { const ok = x.dataset.g.includes(v); x.hidden = !ok; n += ok; }); secs.forEach((s) => (s.hidden = !s.querySelector("[data-g]:not([hidden])"))); document.getElementById("ge").hidden = !!n; document.getElementById("gl").hidden = !!v; }); })();
+  </script>
+</BaseLayout>

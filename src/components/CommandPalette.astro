@@ -1,0 +1,45 @@
+---
+import { MENU, NAV_LINKS, PROJECTS } from "../consts";
+import Icon from "./Icon.astro";
+const quick = [...MENU.flatMap((m) => m.items.slice(0, 3)).map((i) => [i.name, i.href.slice(1) + "/", m0(i.desc)]), ...NAV_LINKS.map((n) => [n.name, n.href.slice(1) + "/", ""]), ["Ask Vidya", "assistant/", "The site's AI assistant"], ["My progress", "progress/", "Scores and streaks"]];
+function m0(s: string) { return s; }
+const apps = PROJECTS.filter((p) => !p.self).map((p) => [p.name, p.liveUrl, "Live app"]);
+---
+<dialog id="cmdk" aria-label="Search the site" class="m-0 mx-auto mt-[10vh] w-[min(40rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-gray-200 bg-white p-0 text-gray-900 shadow-2xl dark:border-white/20 dark:bg-[#171c4c] dark:text-white" data-quick={JSON.stringify([...quick, ...apps])}>
+  <div class="flex items-center gap-3 border-b border-gray-200 px-4 dark:border-white/15"><Icon name="search" size="1.2rem" class="text-gray-500" />
+    <input id="cmdk-in" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Search" placeholder="Search everything" autocomplete="off" class="h-14 w-full bg-transparent text-lg outline-none" />
+    <button type="button" id="cmdk-x" class="grid h-11 w-11 place-items-center rounded-lg" aria-label="Close search"><Icon name="x" size="1.2rem" /></button></div>
+  <ul id="cmdk-list" role="listbox" aria-label="Results" class="max-h-[56vh] overflow-y-auto p-2"></ul>
+</dialog>
+<script is:inline>
+  (function () {
+    const d = document.getElementById("cmdk"), inp = document.getElementById("cmdk-in"), ul = document.getElementById("cmdk-list"), quick = JSON.parse(d.dataset.quick);
+    let items = [], act = 0, n = 0;
+    const href = (u) => (/^https?:/.test(u) ? u : polyUrl(u));
+    function draw() {
+      ul.innerHTML = items.length ? items.map((x, i) => '<li role="option" id="ck' + i + '" aria-selected="' + (i === act) + '"><a tabindex="-1" href="' + href(x[1]) + '"' + (/^https?:/.test(x[1]) ? ' target="_blank" rel="noopener noreferrer"' : "") + ' class="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 ' + (i === act ? "bg-brand-50 dark:bg-white/15" : "") + '"><span class="min-w-0 flex-1 truncate font-semibold">' + Poly.esc(x[0]) + '</span><span class="shrink-0 text-sm text-gray-500 dark:text-gray-300">' + Poly.esc(x[2]) + "</span></a></li>").join("") : '<li class="p-6 text-center text-gray-600 dark:text-gray-300">Nothing found. Press Enter to ask Poly instead.</li>';
+      inp.setAttribute("aria-activedescendant", items.length ? "ck" + act : ""); const el = document.getElementById("ck" + act); if (el) el.scrollIntoView({ block: "nearest" });
+    }
+    async function find() {
+      const v = inp.value.trim(), me = ++n; act = 0;
+      if (!v) { items = quick.slice(0, 12); return draw(); }
+      const lv = v.toLowerCase(), local = quick.filter((x) => x[0].toLowerCase().includes(lv));
+      items = local; draw();
+      try { await Poly.script("../search.js").then(() => 0); const r = await PolySearch.query(v, { prefix: true, limit: 24 }); if (me !== n) return;
+        const seen = new Set(local.map((x) => x[0])); items = local.concat(r.filter((x) => !seen.has(x.d.title) && seen.add(x.d.title)).map((x) => [x.d.title, x.d.url, x.d.kind])).slice(0, 12); draw(); } catch (e) {}
+    }
+    const open = () => { if (d.open) return; d.showModal(); inp.value = ""; find(); inp.focus(); };
+    window.PolyPalette = { open };
+    inp.addEventListener("input", find);
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (items.length) { act = (act + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; draw(); } }
+      else if (e.key === "Enter") { e.preventDefault(); const a = document.querySelector("#ck" + act + " a"); if (a) { a.click(); d.close(); } else if (inp.value.trim()) location.href = polyUrl("assistant/?q=" + encodeURIComponent(inp.value.trim())); }
+    });
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("a")) d.close(); });
+    document.getElementById("cmdk-x").addEventListener("click", () => d.close());
+    document.addEventListener("keydown", (e) => {
+      const t = e.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+      if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey)) { e.preventDefault(); open(); }
+    });
+  })();
+</script>

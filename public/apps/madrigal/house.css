@@ -1,0 +1,6 @@
+/* The site's fonts under the names this build asks for, and clearer secondary text. */
+@font-face { font-family: "Inter"; src: url(../shared/fonts/hanken.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url(../shared/fonts/literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root { --muted: #565b68; --faint: #666b78; }
+[data-theme="dark"] { --muted: #a9aeba; --faint: #969ba8; }
+:where(button, a, input, select, summary):focus-visible { outline: 3px solid #ff6f52; outline-offset: 2px; }

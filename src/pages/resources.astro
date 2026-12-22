@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { RESOURCES, PLATFORMS } from "../lib/resources";
+import { examBySlug } from "../consts";
+---
+<BaseLayout title="Books and lectures" description="Standard textbooks and free lecture series for JEE, NEET, GATE, ISI, CAT and UPSC, with a line on what each is good for.">
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Books and lectures</h1><p class="mt-3 max-w-2xl text-lg">The standard texts for each exam and free courses that go with them. Pick one per subject and finish it.</p>
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to exam">{RESOURCES.map((r) => <a class="btn btn-line" href={`#${r.slug}`}>{examBySlug(r.slug)?.name}</a>)}</nav></div></section>
+  <div class="wrap py-10">
+    {RESOURCES.map((r) => { const e = examBySlug(r.slug)!; return (
+      <section id={r.slug} class="scroll-mt-24 border-b border-gray-200 py-10 first:pt-0 dark:border-white/15"><h2 class="flex items-center gap-3 font-serif text-3xl font-bold text-gray-900 dark:text-white"><Icon e={e.icon} class="text-brand-600 dark:text-brand-300" />{e.name}</h2>
+        <div class="mt-5 grid gap-10 lg:grid-cols-[1.6fr_1fr]"><div><h3 class="text-lg font-semibold text-gray-900 dark:text-white">Books</h3><ul class="mt-2 divide-y divide-gray-200 dark:divide-white/15">{r.books.map((b) => <li class="py-3"><p><cite class="font-semibold text-gray-900 dark:text-white">{b.title}</cite>, {b.author}</p>{b.note && <p class="text-gray-600 dark:text-gray-300">{b.note}</p>}</li>)}</ul></div>
+          <div><h3 class="text-lg font-semibold text-gray-900 dark:text-white">Free lectures</h3><ul class="mt-3 grid gap-3">{r.lectures.map((l) => <li><a class="card card-lift flex items-center gap-3 p-4" href={l.url} target="_blank" rel="noopener"><span class="min-w-0 flex-1"><b class="block text-gray-900 dark:text-white">{l.source}</b>{l.title}</span><Icon name="external-link" /></a></li>)}</ul><p class="mt-4 flex flex-wrap gap-x-5"><a class="link" href={`/practice?exam=${r.slug}`}>Practise {e.name}</a><a class="link" href={`/exams/${r.slug}`}>{e.name} guides</a></p></div></div></section>); })}
+    <section class="panel mt-12 p-7"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Good for everything</h2><ul class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{PLATFORMS.map((l) => <li><a class="link" href={l.url} target="_blank" rel="noopener">{l.source}</a><span class="block">{l.title}</span></li>)}</ul></section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import { CREATOR } from "../consts";
+import Avatar from "./Avatar.astro";
+import BrandIcon from "./BrandIcon.astro";
+import Icon from "./Icon.astro";
+---
+<section id="creator" class="aurora on-lapis scroll-mt-20">
+  <div class="wrap grid items-center gap-x-12 gap-y-8 py-14 md:grid-cols-[auto_1fr]">
+    <Avatar size={190} class="ring-4 ring-white/30" />
+    <div>
+      <h1 class="font-serif text-[2.6rem] font-bold leading-tight sm:text-[3.25rem]">{CREATOR.name}</h1>
+      <p class="mt-1 text-lg">Alumnus, <a class="underline underline-offset-4" href={CREATOR.almaUrl} target="_blank" rel="noopener">{CREATOR.alma}</a></p>
+      <p class="mt-4 max-w-2xl text-lg">{CREATOR.bio.replace("I'm Ankit Gupta, an alumnus of the Indian Statistical Institute (ISI), Kolkata. ", "")}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn btn-coral" href={CREATOR.links[0].href} target="_blank" rel="noopener"><BrandIcon name="linkedin" /> Connect on LinkedIn</a>
+        <button type="button" class="btn btn-line" id="copy-mail" data-m={CREATOR.email}><Icon name="mail" /> Copy email</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap py-10"><ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+  {CREATOR.links.map((l) => <li><a class="card card-lift flex h-full flex-col p-5" href={l.href} target={l.key === "email" ? undefined : "_blank"} rel="noopener"><span class="text-brand-600 dark:text-brand-300"><BrandIcon name={l.key} size={26} /></span><b class="mt-3 text-gray-900 dark:text-white">{l.key === "email" ? "Email" : l.label}</b><span class="text-sm text-gray-600 dark:text-gray-300">{l.key === "email" ? l.handle.replace("@", "@\u200b") : l.note}</span></a></li>)}
+</ul></section>
+<script is:inline>document.getElementById("copy-mail").addEventListener("click", (e) => Poly.copy(e.currentTarget.dataset.m, "Email address copied"));</script>

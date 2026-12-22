@@ -1,0 +1,24 @@
+---
+import type { Project } from "../consts";
+import Icon from "./Icon.astro";
+import BrandIcon from "./BrandIcon.astro";
+interface Props { project: Project; compact?: boolean }
+const { project: p, compact = false } = Astro.props;
+const STATUS = { live: ["Live", "status-live"], sleeping: ["Sleeping, wakes on open", "status-sleeping"], building: ["Starting up", "status-building"], paused: ["Paused", "status-sleeping"], error: ["Temporarily down", "status-error"] } as const;
+const [label, cls] = STATUS[p.status];
+---
+<article data-kind={p.kind} data-project={p.slug} class="project-card card card-lift flex h-full flex-col overflow-hidden" style={`--g1:${p.gradient[0]};--g2:${p.gradient[1]}`}>
+  <div class="project-band relative flex h-24 items-center justify-between px-5 text-white"><Icon e={p.icon} size="2.6rem" /><span class:list={["status-pill", cls]} data-hf-space={p.local ? undefined : p.hfSpace}><span class="status-dot" aria-hidden="true"></span><span class="status-text">{label}</span></span></div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-serif text-xl font-bold leading-snug text-gray-900 dark:text-white">{p.self ? p.name : <a class="hover:underline" href={`/projects/${p.slug}`}>{p.name}</a>}</h3>
+    <p class="mt-2 text-gray-600 dark:text-gray-300">{compact ? p.tagline : p.description}</p>
+    <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">{p.tech.slice(0, 4).join(" · ")}</p>
+    {p.note && <p class="mt-3 rounded-lg bg-[#fff0eb] px-3 py-2 text-[0.95rem] text-[#343859] dark:bg-white/10 dark:text-gray-200">{p.note}</p>}
+    <p class:list={["error-note mt-3 rounded-lg bg-[#fff0eb] px-3 py-2 text-[0.95rem] text-[#343859] dark:bg-white/10 dark:text-gray-200", p.status !== "error" && "hidden"]}>This app isn't starting right now. Its Hugging Face page has the logs.</p>
+    <div class="mt-auto flex flex-wrap gap-2 pt-5">
+      {p.self ? <span class="btn bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-200">You're here</span> : <a class="btn btn-primary" href={`/projects/${p.slug}#run`}>Run<span class="sr-only"> {p.name}</span> <Icon name="play" /></a>}
+      {!p.self && <a class="btn btn-line" href={`/projects/${p.slug}`}>Details<span class="sr-only"> of {p.name}</span></a>}
+      {p.repoUrl && !p.sourceNote && <a class="btn btn-line !px-3" href={p.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source code of ${p.name} on GitHub`}><BrandIcon name="github" /></a>}
+    </div>
+  </div>
+</article>

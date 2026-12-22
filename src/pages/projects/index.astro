@@ -1,0 +1,125 @@
+---
+import Icon from "../../components/Icon.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BrandIcon from "../../components/BrandIcon.astro";
+import ProjectGrid from "../../components/ProjectGrid.astro";
+import { PROJECTS, PROFILES, SITE } from "../../consts";
+
+const apps = PROJECTS.filter((p) => !p.self);
+
+// Every public code location, one row per project.
+const repos = PROJECTS.flatMap((p) => {
+  const rows: { project: string; icon: string; label: string; href: string; kind: string }[] = [];
+  if (p.repoUrl)
+    rows.push({ project: p.name, icon: p.icon, label: p.repoUrl.replace("https://", ""), href: p.repoUrl, kind: p.repoLabel ?? "Source code" });
+  if (p.spaceUrl)
+    rows.push({ project: p.name, icon: p.icon, label: p.spaceUrl.replace("https://", ""), href: p.spaceUrl, kind: "Space repository" });
+  return rows;
+});
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: `Live apps & projects by ${SITE.author}`,
+  itemListElement: PROJECTS.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "SoftwareApplication",
+      name: p.name,
+      description: p.description,
+      url: p.liveUrl,
+      applicationCategory: p.kind === "ai" ? "AI application" : "Web application",
+      operatingSystem: "Web browser",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@type": "Person", name: SITE.author, url: "https://github.com/ankitgupta1729" },
+      ...(p.repoUrl ? { codeRepository: p.repoUrl } : {}),
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Projects & live apps"
+  description={`Live web and AI applications by ${SITE.author} — physician-influence analytics, an AI GATE tutor, income-tax systems and MCP tools — with links to every app and its source.`}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Projects and live apps</h1><p class="mt-3 max-w-2xl text-lg">{apps.length} apps, {apps.filter((p) => p.kind === "ai").length} of them AI. Each one runs in your browser, and the source is linked wherever it's public.</p></div></section>
+
+  <!-- Apps -->
+  <section class="wrap py-12" aria-labelledby="apps-heading">
+    <h2 id="apps-heading" class="mb-2 font-serif text-3xl font-bold text-gray-900 dark:text-white">Applications</h2>
+    <p class="mb-6 text-gray-600 dark:text-gray-400">
+      All six run right here in your browser, with no sign-up. Their original versions stay online too.
+    </p>
+    <ProjectGrid projects={PROJECTS} filters id="all-projects" />
+  </section>
+
+  <!-- Profiles -->
+  <section class="wrap py-8" aria-labelledby="profiles-heading">
+    <h2 id="profiles-heading" class="mb-6 font-serif text-3xl font-bold text-gray-900 dark:text-white">Find me on</h2>
+    <div class="grid gap-5 sm:grid-cols-2">
+      {
+        PROFILES.map((pr) => (
+          <a
+            href={pr.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card-lift group flex items-center gap-5 rounded-3xl border border-gray-200 bg-white p-6 hover:border-brand-300 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-brand-500/50"
+          >
+            <span class="text-brand-600 dark:text-brand-300"><BrandIcon name={pr.name === "GitHub" ? "github" : "huggingface"} size={40} /></span>
+            <div class="min-w-0">
+              <p class="text-[13px] font-semibold text-gray-500 dark:text-gray-400">{pr.name}</p>
+              <p class="truncate text-lg font-bold text-gray-900 dark:text-white">{pr.handle}</p>
+              <p class="mt-0.5 text-sm text-gray-600 dark:text-gray-400">{pr.blurb}</p>
+            </div>
+            <span class="ml-auto hidden shrink-0 font-semibold text-brand-600 transition group-hover:translate-x-0.5 sm:block dark:text-brand-300">{pr.cta} ↗</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Learning repository -->
+  <section class="wrap py-8" aria-labelledby="learn-repo"><div class="on-lapis grid gap-8 rounded-2xl bg-brand-800 p-7 text-white sm:p-10 lg:grid-cols-[1.2fr_1fr]"><div><h2 id="learn-repo" class="font-serif text-3xl font-bold text-white">AI-ML-DS, the notebook repository</h2><p class="mt-3 text-lg">Notes, notebooks and working projects from Python and SQL through to LLM agents and model deployment. Each numbered folder stands on its own, so start anywhere.</p><a class="btn mt-6 bg-white !text-[#14173a] hover:bg-[#fff0eb]" href="https://github.com/ankitgupta1729/AI-ML-DS" target="_blank" rel="noopener">Browse the repository <Icon name="external-link" /></a></div>
+    <ul class="grid gap-x-6 sm:grid-cols-2">{([["Python and data structures", "01.Python"], ["PySpark", "02.PySpark"], ["SQL", "03.SQL"], ["ML and GenAI theory", "04.Theory"], ["Interview preparation", "06.Interview-Preparation"], ["LangChain", "23.LangChain"], ["LangGraph agents", "26.LangGraph"], ["LLM fine-tuning", "22.LLM_Fine_Tuning"], ["MLflow", "39.mlflow"], ["Utility scripts", "18.Utilities"]] as const).map(([n, d]) => <li><a class="flex min-h-11 items-center justify-between gap-3 border-b border-white/25 font-semibold hover:underline" href={`https://github.com/ankitgupta1729/AI-ML-DS/tree/main/${d}`} target="_blank" rel="noopener">{n}<Icon name="arrow-up-right" /></a></li>)}</ul></div></section>
+
+  <!-- Repositories -->
+  <section class="wrap py-12" aria-labelledby="repos-heading">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="repos-heading" class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Repositories</h2>
+        <p class="mt-2 text-gray-600 dark:text-gray-400">Where the code for each app lives.</p>
+      </div>
+      <a href="https://github.com/ankitgupta1729?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300">All repositories</a>
+    </div>
+    <div class="overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10">
+      <ul class="divide-y divide-gray-200 dark:divide-white/10">
+        {
+          repos.map((r) => (
+            <li>
+              <a
+                href={r.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex flex-col gap-1 bg-white px-5 py-4 transition hover:bg-brand-50/60 sm:flex-row sm:items-center sm:gap-4 dark:bg-white/[0.02] dark:hover:bg-white/5"
+              >
+                <span class="flex items-center gap-3 font-semibold text-gray-900 sm:w-72 sm:shrink-0 dark:text-white">
+                  <span aria-hidden="true"><Icon e={r.icon} /></span>{r.project}
+                </span>
+                <span class="min-w-0 flex-1 truncate font-mono text-sm text-brand-700 dark:text-brand-300">{r.label}</span>
+                <span class="shrink-0 rounded-md bg-gray-100 px-2 py-0.5 text-[13px] font-medium text-gray-600 dark:bg-white/10 dark:text-gray-300">{r.kind}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <p class="mt-4 flex items-start gap-2 text-sm text-gray-500 dark:text-gray-400">
+      <span aria-hidden="true"><Icon e="🔒" /></span>
+      Madrigal Influence Intelligence is client work: its source stays private, and its public repository holds only the
+      compiled demo built from synthetic data. The same demo runs here.
+    </p>
+  </section>
+</BaseLayout>

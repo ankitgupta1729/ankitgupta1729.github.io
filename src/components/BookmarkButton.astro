@@ -1,0 +1,57 @@
+---
+import Icon from "./Icon.astro";
+// Save-for-later button. Stores article metadata in localStorage so the
+// /reading-list page can render saved items. No backend required.
+interface Props {
+  id: string;
+  title: string;
+  category: string;
+  emoji: string;
+  description: string;
+}
+const { id, title, category, emoji, description } = Astro.props;
+const meta = JSON.stringify({ id, title, category, emoji, description });
+---
+
+<button type="button" id="bookmark-btn" data-meta={meta} aria-pressed="false" class="btn btn-line [&[aria-pressed=true]_svg]:fill-current"><Icon name="bookmark" /> <span id="bookmark-label">Save</span></button>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById("bookmark-btn");
+    if (!btn) return;
+    var KEY = "reading-list";
+    var meta = JSON.parse(btn.getAttribute("data-meta"));
+
+    function read() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+    }
+    function saved() {
+      return read().some(function (x) { return x.id === meta.id; });
+    }
+    function render() {
+      var is = saved();
+      document.getElementById("bookmark-label").textContent = is ? "Saved" : "Save";
+      btn.setAttribute("aria-pressed", is);
+    }
+    async function syncRemote(add) {
+      try {
+        var u = window.PolyAuth && window.PolyAuth.user;
+        if (!u || !u.id || !window.polyDB) return;
+        var sb = await window.polyDB();
+        if (!sb) return;
+        if (add) await sb.from("bookmarks").upsert({ user_id: u.id, slug: meta.id, title: meta.title, category: meta.category, emoji: meta.emoji, description: meta.description }, { onConflict: "user_id,slug" });
+        else await sb.from("bookmarks").delete().eq("user_id", u.id).eq("slug", meta.id);
+      } catch (e) {}
+    }
+    btn.addEventListener("click", function () {
+      var list = read();
+      var adding = !saved();
+      if (adding) list.unshift(meta);
+      else list = list.filter(function (x) { return x.id !== meta.id; });
+      localStorage.setItem(KEY, JSON.stringify(list));
+      render();
+      syncRemote(adding);
+    });
+    render();
+  })();
+</script>

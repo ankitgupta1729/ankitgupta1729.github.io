@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { EXAM_ALERTS } from "../lib/examAlerts";
+const syll: Record<string, string[]> = {
+  gate: ["Engineering maths", "Discrete maths", "Data structures and algorithms", "Theory of computation", "Compiler design", "Operating systems", "Databases", "Computer networks", "Digital logic", "Computer organisation", "Aptitude"],
+  "iit-jee": ["Mechanics", "Electricity and magnetism", "Waves and optics", "Modern physics and heat", "Physical chemistry", "Organic chemistry", "Inorganic chemistry", "Algebra", "Calculus", "Coordinate geometry", "Trigonometry and vectors"],
+  neet: ["Cell biology", "Genetics and evolution", "Human physiology", "Plant physiology", "Ecology", "Mechanics", "Electricity and optics", "Physical chemistry", "Organic chemistry", "Inorganic chemistry"],
+  "isi-cmi": ["Number theory", "Combinatorics", "Algebra and inequalities", "Calculus", "Geometry", "Probability"],
+  cat: ["Arithmetic", "Algebra", "Geometry and numbers", "Data interpretation", "Logical reasoning", "Reading comprehension", "Verbal ability"],
+  upsc: ["Polity", "Modern history", "Ancient and medieval history", "Geography", "Economy", "Environment", "Science and technology", "Current affairs", "CSAT"],
+};
+const opts = [["gate", "GATE CS"], ["iit-jee", "JEE Main and Advanced"], ["neet", "NEET"], ["isi-cmi", "ISI and CMI"], ["cat", "CAT"], ["upsc", "UPSC Prelims"], ["custom", "Something else"]];
+const dates = Object.fromEntries(Object.keys(syll).map((k) => { const e = EXAM_ALERTS.filter((x) => x.hub === k && x.examDate > new Date().toISOString().slice(0, 10)).sort((a, b) => a.examDate.localeCompare(b.examDate))[0]; return [k, e?.examDate ?? ""]; }));
+---
+<BaseLayout title="Study planner" description="Turn your exam date, hours and weak topics into a weekly schedule, with a focus timer. Saved in your browser.">
+  <section class="aurora"><div class="wrap py-10"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Study planner</h1><p class="mt-2 max-w-2xl text-lg">Tell it when the exam is and what you find hard. It gives weak topics more time, and keeps the last stretch for mocks and revision.</p></div></section>
+  <div class="wrap grid items-start gap-8 py-10 lg:grid-cols-[21rem_minmax(0,1fr)]">
+    <div class="grid gap-6">
+      <form id="pf" class="card grid gap-4 p-5">
+        <label class="font-semibold">Exam<select id="px" class="field mt-1 font-normal">{opts.map(([k, n]) => <option value={k}>{n}</option>)}</select></label>
+        <label class="font-semibold">Exam date<input id="pd" type="date" class="field mt-1 font-normal" required /></label>
+        <label class="font-semibold">Hours a week: <output id="pho">20</output><input id="ph" type="range" min="4" max="70" value="20" class="mt-2 w-full accent-[#2a3bd1]" /></label>
+        <fieldset><legend class="font-semibold">How strong are you?</legend><p class="text-sm text-gray-600 dark:text-gray-300">Weak topics get twice the time of strong ones.</p><ul id="pt" class="mt-2 grid gap-1"></ul>
+          <div class="mt-2 flex gap-2"><label class="sr-only" for="pn">Add a topic</label><input id="pn" class="field" placeholder="Add a topic" maxlength="50" /><button type="button" id="pa" class="btn btn-line">Add</button></div></fieldset>
+        <button class="btn btn-primary">Make my plan</button>
+      </form>
+      <section class="on-lapis rounded-2xl bg-[#161f66] p-6 text-center text-white" aria-label="Focus timer"><h2 class="font-serif text-xl font-bold">Focus timer</h2><p id="tm" class="my-2 font-serif text-6xl font-bold tabular-nums">25:00</p><p id="ts" class="text-[#dbe0ff]">Focus, then a 5-minute break</p>
+        <div class="mt-4 flex justify-center gap-2"><button type="button" id="tg" class="btn btn-coral min-w-28">Start</button><button type="button" id="tr" class="btn btn-line">Reset</button></div><p class="mt-4 text-[#dbe0ff]"><b id="tn" class="text-white">0</b> sessions today</p></section>
+    </div>
+    <section aria-live="polite"><div id="out"></div></section>
+  </div>
+  <script is:inline define:vars={{ syll, dates }}>
+    (function () {
+      const $ = (i) => document.getElementById(i), D = 864e5, iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), at = (s) => new Date(s + "T00:00:00"), nice = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      let P = Poly.store.get("plan", null) || { exam: "gate", date: "", hours: 20, topics: null, done: {} };
+      const def = (x) => { const d = dates[x]; return d && at(d) > new Date() ? d : iso(new Date(Date.now() + 90 * D)); };
+      if (!P.topics) P.topics = (syll[P.exam] || []).map((n) => ({ n, w: 2 })); if (!P.date) P.date = def(P.exam); P.done = P.done || {};
+      const save = () => Poly.store.set("plan", P);
+      function form() {
+        $("px").value = P.exam; $("pd").value = P.date; $("pd").min = iso(new Date(Date.now() + D)); $("ph").value = P.hours; $("pho").textContent = P.hours;
+        $("pt").innerHTML = P.topics.map((t, i) => '<li class="flex items-center gap-2"><span class="min-w-0 flex-1 break-words">' + Poly.esc(t.n) + '</span><select data-w="' + i + '" aria-label="Your level in ' + Poly.esc(t.n) + '" class="field !min-h-10 !w-28 !py-1"><option value="3">Weak</option><option value="2">OK</option><option value="1.5">Strong</option></select><button type="button" data-rm="' + i + '" aria-label="Remove ' + Poly.esc(t.n) + '" class="grid h-10 w-8 place-items-center rounded-lg text-xl hover:bg-gray-100 dark:hover:bg-white/10">×</button></li>').join("");
+        document.querySelectorAll("[data-w]").forEach((s) => (s.value = String(P.topics[s.dataset.w].w)));
+      }
+      function build() {
+        const start = new Date(); start.setHours(0, 0, 0, 0); const end = at(P.date), days = Math.round((end - start) / D);
+        if (!(days > 0)) return { err: "Pick an exam date in the future." }; if (!P.topics.length) return { err: "Add at least one topic." };
+        const weeks = Math.max(1, Math.ceil(days / 7)), rev = weeks <= 2 ? 1 : Math.max(1, Math.round(weeks * 0.22)), learn = Math.max(1, weeks - rev), W = P.topics.reduce((s, t) => s + t.w, 0), total = P.hours * 0.8 * learn;
+        const need = P.topics.map((t) => ({ n: t.n, w: t.w, h: (total * t.w) / W })).sort((a, b) => b.w - a.w), out = []; let k = 0;
+        for (let i = 0; i < weeks; i++) {
+          const a = new Date(+start + i * 7 * D), b = new Date(Math.min(+a + 6 * D, +end - D)), it = [];
+          if (weeks > rev ? i < learn : weeks === 1 ? true : i < learn) { let left = P.hours * 0.8; while (left > 0.05 && k < need.length) { const t = Math.min(left, need[k].h); if (t >= 0.05) it.push([need[k].n, t]); left -= t; need[k].h -= t; if (need[k].h < 0.05) k++; } it.push([i ? "Revise last week, then flashcards" : "Set up notes and flashcards", P.hours * 0.2]); }
+          else { it.push(["Full mock tests, timed", P.hours * 0.45], ["Go through every mistake", P.hours * 0.3], ["Weak topics: " + need.slice(0, 2).map((x) => x.n).join(", "), P.hours * 0.25]); }
+          out.push({ a, b, it, rev: i >= learn });
+        }
+        return { days, weeks, out, need, W };
+      }
+      const hrs = (h) => { const x = Math.round(h * 2) / 2; return (x < 0.5 ? 0.5 : x) + " h"; };
+      function show() {
+        const r = build(); if (r.err) { $("out").innerHTML = '<p class="card p-8 text-lg">' + r.err + "</p>"; return; }
+        const n = r.out.reduce((s, w) => s + w.it.length, 0), dn = r.out.reduce((s, w) => s + w.it.filter((x) => P.done[iso(w.a) + x[0]]).length, 0), pc = Math.round((dn / n) * 100);
+        $("out").innerHTML = '<div class="flex flex-wrap items-end justify-between gap-4"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">' + r.days + (r.days === 1 ? " day" : " days") + " to go, about " + Math.round((P.hours * r.days) / 7) + ' hours</h2><button type="button" id="cp" class="btn btn-line" data-noprint>Copy plan</button></div><div class="mt-4 h-3 overflow-hidden rounded-full bg-gray-200 dark:bg-white/15" role="progressbar" aria-label="Plan completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><div class="h-full bg-[#ff6f52]" style="width:' + pc + '%"></div></div><p class="mt-2">' + dn + " of " + n + " blocks done</p>" +
+          '<ol class="mt-6 grid gap-4 xl:grid-cols-2">' + r.out.map((w, i) => '<li class="' + (w.rev ? "panel" : "card") + ' p-5"><h3 class="flex justify-between gap-3 font-serif text-xl font-bold text-gray-900 dark:text-white"><span>Week ' + (i + 1) + (w.rev ? ": mocks" : "") + '</span><span class="font-sans text-base font-normal">' + nice(w.a) + (w.b > w.a ? " to " + nice(w.b) : "") + '</span></h3><ul class="mt-2">' + w.it.map((x) => { const key = iso(w.a) + x[0]; return '<li><label class="flex min-h-11 items-center gap-3"><input type="checkbox" class="h-5 w-5 shrink-0 accent-[#2a3bd1]" data-k="' + Poly.esc(key) + '"' + (P.done[key] ? " checked" : "") + '><span class="flex-1 ' + (P.done[key] ? "line-through opacity-70" : "") + '">' + Poly.esc(x[0]) + '</span><span class="tabular-nums">' + hrs(x[1]) + "</span></label></li>"; }).join("") + "</ul></li>").join("") + "</ol>";
+        $("cp").addEventListener("click", () => Poly.copy(r.out.map((w, i) => "Week " + (i + 1) + " (" + nice(w.a) + " to " + nice(w.b) + ")\n" + w.it.map((x) => "- [" + (P.done[iso(w.a) + x[0]] ? "x" : " ") + "] " + x[0] + ", " + hrs(x[1])).join("\n")).join("\n\n"), "Plan copied"));
+      }
+      $("px").addEventListener("change", () => { P.exam = $("px").value; P.topics = (syll[P.exam] || []).map((n) => ({ n, w: 2 })); P.date = P.exam === "custom" ? P.date : def(P.exam); form(); });
+      $("ph").addEventListener("input", () => ($("pho").textContent = $("ph").value));
+      $("pt").addEventListener("change", (e) => { if (e.target.dataset.w) P.topics[e.target.dataset.w].w = +e.target.value; });
+      $("pt").addEventListener("click", (e) => { if (e.target.dataset.rm) { P.topics.splice(+e.target.dataset.rm, 1); keep(); form(); } });
+      const keep = () => { P.date = $("pd").value || P.date; P.hours = +$("ph").value; };
+      const add = () => { const v = $("pn").value.trim(); if (!v) return; if (P.topics.some((t) => t.n.toLowerCase() === v.toLowerCase())) return Poly.toast("That topic is already there."); keep(); P.topics.push({ n: v, w: 2 }); $("pn").value = ""; form(); };
+      $("pa").addEventListener("click", add); $("pn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+      $("pf").addEventListener("submit", (e) => { e.preventDefault(); keep(); save(); show(); Poly.toast("Plan saved on this device"); if (innerWidth < 1024) $("out").scrollIntoView(); });
+      $("out").addEventListener("change", (e) => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) P.done[k] = 1; else delete P.done[k]; save(); show(); const x = [...document.querySelectorAll("[data-k]")].find((y) => y.dataset.k === k); if (x) x.focus(); });
+      form(); show();
+      let left = 1500, on = 0, brk = false, endAt = 0; const day = new Date().toDateString(), tn = () => { const t = Poly.store.get("pomo", {}); return t.d === day ? t.n : 0; };
+      const pt = () => { $("tm").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); $("ts").textContent = brk ? "Break. Stand up, look away" : on ? "Focus on one thing" : "Focus, then a 5-minute break"; $("tg").textContent = on ? "Pause" : "Start"; $("tn").textContent = tn(); };
+      function beep() { try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 660; g.gain.setValueAtTime(0.15, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.9); o.start(); o.stop(c.currentTime + 0.9); } catch (e) {} }
+      const tick = () => { left = Math.max(0, Math.round((endAt - Date.now()) / 1000)); if (!left) { if (!brk) Poly.store.set("pomo", { d: day, n: tn() + 1 }); brk = !brk; left = brk ? 300 : 1500; endAt = Date.now() + left * 1000; beep(); Poly.toast(brk ? "Session done. Take five." : "Break over. Back to it."); } pt(); };
+      $("tg").addEventListener("click", () => { if (on) { clearInterval(on); on = 0; } else { endAt = Date.now() + left * 1000; on = setInterval(tick, 500); } pt(); });
+      $("tr").addEventListener("click", () => { clearInterval(on); on = 0; brk = false; left = 1500; pt(); }); pt();
+    })();
+  </script>
+</BaseLayout>

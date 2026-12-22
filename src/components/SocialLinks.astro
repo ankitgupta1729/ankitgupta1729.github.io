@@ -1,0 +1,32 @@
+---
+import { SOCIAL } from "../consts";
+import BrandIcon from "./BrandIcon.astro";
+
+const links = [
+  { key: "github", href: SOCIAL.github, label: "GitHub" },
+  { key: "linkedin", href: SOCIAL.linkedin, label: "LinkedIn" },
+  { key: "gateoverflow", href: SOCIAL.gateoverflow, label: "GATE Overflow" },
+  { key: "huggingface", href: SOCIAL.huggingface, label: "Hugging Face" },
+  { key: "email", href: SOCIAL.email, label: "Email" },
+  { key: "twitter", href: SOCIAL.twitter, label: "X / Twitter" },
+  { key: "youtube", href: SOCIAL.youtube, label: "YouTube" },
+  { key: "rss", href: SOCIAL.rss, label: "RSS" },
+].filter((l) => l.href);
+---
+
+<div class="flex flex-wrap items-center gap-2">
+  {
+    links.map((l) => (
+      <a
+        href={l.href}
+        target={l.key === "rss" || l.key === "email" ? undefined : "_blank"}
+        rel="noopener noreferrer"
+        aria-label={l.label}
+        title={l.label}
+        class="grid h-11 w-11 place-items-center rounded-lg border border-current opacity-90 hover:opacity-100"
+      >
+        <BrandIcon name={l.key} />
+      </a>
+    ))
+  }
+</div>

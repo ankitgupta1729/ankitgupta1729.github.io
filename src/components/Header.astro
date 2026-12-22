@@ -1,0 +1,77 @@
+---
+import { SITE, MENU, NAV_LINKS } from "../consts";
+import ThemeToggle from "./ThemeToggle.astro";
+import AuthWidget from "./AuthWidget.astro";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const on = (h: string) => path === h || path.startsWith(h + "/");
+---
+<header class="site-head sticky top-0 z-40 border-b border-gray-200 bg-white dark:border-white/10 dark:bg-ink">
+  <nav class="wrap flex h-[4.25rem] items-center gap-2" aria-label="Main">
+    <a href="/" class="mr-3 flex items-center gap-2.5 text-gray-900 dark:text-white" aria-label={`${SITE.name} home`}>
+      <Logo /><span class="font-serif text-[1.35rem] font-bold tracking-tight">{SITE.name}</span>
+    </a>
+    <ul class="hidden items-center lg:flex">
+      {MENU.map((m, i) => (
+        <li class="group relative" data-menu>
+          <button type="button" aria-expanded="false" aria-controls={`m${i}`} class:list={["flex min-h-11 items-center gap-1 rounded-lg px-3 font-semibold hover:bg-gray-100 dark:hover:bg-white/10", m.items.some((x) => on(x.href)) ? "text-brand-600 dark:text-white" : "text-gray-700 dark:text-gray-200"]}>{m.name}<Icon name="chevron-down" size="0.95em" /></button>
+          <div id={`m${i}`} class="menu absolute left-0 top-full hidden w-[35rem] rounded-2xl border border-gray-200 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[#171c4c]">
+            <ul class="grid grid-cols-2 gap-1">
+              {m.items.map((x) => (
+                <li><a href={x.href} aria-current={path === x.href ? "page" : undefined} class="flex gap-3 rounded-xl p-3 hover:bg-brand-50 aria-[current]:bg-brand-50 dark:hover:bg-white/10 dark:aria-[current]:bg-white/10">
+                  <Icon name={x.icon} size="1.35rem" class="mt-0.5 text-brand-600 dark:text-brand-300" />
+                  <span><span class="block font-semibold text-gray-900 dark:text-white">{x.name}</span><span class="block text-sm leading-snug text-gray-600 dark:text-gray-300">{x.desc}</span></span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+      {NAV_LINKS.map((n) => <li><a href={n.href} aria-current={on(n.href) ? "page" : undefined} class="flex min-h-11 items-center rounded-lg px-3 font-semibold text-gray-700 hover:bg-gray-100 aria-[current]:text-brand-600 dark:text-gray-200 dark:hover:bg-white/10 dark:aria-[current]:text-white">{n.name}</a></li>)}
+    </ul>
+    <div class="ml-auto flex items-center gap-1.5">
+      <button id="palette-trigger" type="button" class="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10 xl:border xl:border-gray-300 xl:px-3 dark:xl:border-white/25"><Icon name="search" size="1.2rem" /><span class="sr-only xl:not-sr-only">Search</span><kbd class="hidden font-sans text-sm text-gray-500 xl:inline" aria-hidden="true">/</kbd></button>
+      <ThemeToggle />
+      <AuthWidget />
+      <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" class="grid h-11 w-11 place-items-center rounded-lg text-gray-700 hover:bg-gray-100 lg:hidden dark:text-gray-200 dark:hover:bg-white/10"><Icon name="menu" size="1.5rem" /></button>
+    </div>
+  </nav>
+  <div id="mobile-menu" hidden class="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-gray-200 bg-white px-4 pb-8 lg:hidden dark:border-white/10 dark:bg-ink">
+    {MENU.map((m) => (
+      <div class="pt-5"><p class="font-serif text-lg font-bold text-gray-900 dark:text-white">{m.name}</p>
+        <ul class="mt-1 grid gap-x-4 sm:grid-cols-2">{m.items.map((x) => <li><a href={x.href} class="flex min-h-11 items-center gap-3 rounded-lg text-gray-700 dark:text-gray-200"><Icon name={x.icon} size="1.2rem" class="text-brand-600 dark:text-brand-300" />{x.name}</a></li>)}</ul></div>
+    ))}
+    <ul class="mt-5 grid border-t border-gray-200 pt-3 dark:border-white/10">{NAV_LINKS.map((n) => <li><a href={n.href} class="flex min-h-11 items-center font-semibold text-gray-900 dark:text-white">{n.name}</a></li>)}</ul>
+    <button type="button" id="mm-sign" class="btn btn-primary mt-4 w-full sm:hidden">Sign in</button>
+  </div>
+</header>
+<style is:global>[data-menu][data-open] .menu { display: block; }</style>
+<script is:inline>
+  (function () {
+    const menus = [...document.querySelectorAll("[data-menu]")];
+    const set = (m, v) => { m.toggleAttribute("data-open", v); m.querySelector("button").setAttribute("aria-expanded", v); };
+    const shut = (x) => menus.forEach((m) => m !== x && set(m, false));
+    menus.forEach((m) => {
+      const b = m.querySelector("button"); let t, hovered = false;
+      b.addEventListener("click", () => { const v = hovered || !m.hasAttribute("data-open"); hovered = false; shut(m); set(m, v); });
+      m.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse") return; clearTimeout(t); hovered = !m.hasAttribute("data-open"); shut(m); set(m, true); });
+      m.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") t = setTimeout(() => set(m, false), 160); });
+      m.addEventListener("focusout", (e) => { if (!m.contains(e.relatedTarget)) set(m, false); });
+      m.addEventListener("keydown", (e) => {
+        const links = [...m.querySelectorAll(".menu a")], i = links.indexOf(document.activeElement);
+        if (e.key === "Escape") { set(m, false); b.focus(); }
+        else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); set(m, true); links[(i + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length].focus(); }
+      });
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest("[data-menu]")) shut(); });
+    const mb = document.getElementById("mobile-menu-btn"), mm = document.getElementById("mobile-menu");
+    const tog = (v) => { mm.hidden = !v; mb.setAttribute("aria-expanded", v); document.body.style.overflow = v ? "hidden" : ""; };
+    mb.addEventListener("click", () => tog(mm.hidden));
+    mm.addEventListener("click", (e) => { if (e.target.closest("a")) tog(false); });
+    const ms = document.getElementById("mm-sign"); ms.addEventListener("click", () => { tog(false); PolyAuth.openModal(); }); PolyAuth.onChange((u) => (ms.style.display = u ? "none" : ""));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mm.hidden) { tog(false); mb.focus(); } });
+    matchMedia("(min-width:1024px)").addEventListener("change", () => tog(false));
+    document.getElementById("palette-trigger").addEventListener("click", () => window.PolyPalette && PolyPalette.open());
+  })();
+</script>

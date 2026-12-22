@@ -1,0 +1,64 @@
+---
+title: "Expected Value and the Coin That Takes Six Flips"
+description: "How long until you see two heads in a row? The answer isn't four. Learn the first-step method that cracks this and most ISI and GATE expectation problems."
+category: "mathematics"
+tags: ["probability", "expectation", "isi", "exam-prep"]
+exams: ["isi-cmi", "gate"]
+author: "Ankit Gupta"
+pubDate: 2026-12-11
+heroEmoji: "∑"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+import CoinFlip from "../../components/widgets/CoinFlip.astro";
+
+Flip a fair coin until two heads come up in a row. How many flips will it take on average? Two heads have probability $\tfrac14$, so four is a tempting guess. The real answer is **six**, and the way to see it is worth more than the answer.
+
+## Expected value in one line
+
+The expected value of a random quantity is each outcome times its probability, added up:
+
+$$E[X] = \sum_x x\,P(X = x)$$
+
+For a die that is $(1+2+3+4+5+6)/6 = 3.5$. You'll never roll a 3.5. It is the *long-run average*, not a prediction for one roll.
+
+<CoinFlip />
+
+## Linearity, the rule that feels like cheating
+
+For any random variables, dependent or not:
+
+$$E[X + Y] = E[X] + E[Y]$$
+
+**Example.** Ten people throw their hats in a box, and each takes one at random. How many get their own hat back, on average? The full distribution is messy. But each person has a $\tfrac{1}{10}$ chance, so the expected number is $10 \times \tfrac{1}{10} = 1$. With a thousand people it is still 1.
+
+## The first-step method
+
+To find an expected waiting time, look only at what the *next* step does.
+
+**One head.** Let $E$ be the expected flips to see a head. You always spend one flip. Half the time you're done; half the time you're back where you began:
+
+$$E = 1 + \tfrac12 \cdot 0 + \tfrac12 E \quad\Rightarrow\quad E = 2$$
+
+**Two heads in a row.** Now track how far along you are. Let $E$ be the expected flips from scratch, and $A$ the expected flips when the last one was a head.
+
+$$E = 1 + \tfrac12 A + \tfrac12 E \qquad\qquad A = 1 + \tfrac12 \cdot 0 + \tfrac12 E$$
+
+The first gives $E = 2 + A$. Put that into the second: $A = 1 + \tfrac12(2 + A)$, so $A = 4$ and $E = 6$.
+
+<Callout type="key">
+A tail doesn't just fail to help. It wipes out your progress. That is why the answer is more than four.
+</Callout>
+
+## The surprise: not every pair is equal
+
+Waiting for **HT** instead takes only four flips on average. Once you have an H, another H does no harm, because you're still one flip away. With HH a wrong flip sends you to the start. Two patterns with the same probability can have different waiting times.
+
+In general, a run of $n$ heads takes $2^{n+1} - 2$ flips. Try to prove it with the same method.
+
+<Quiz questions={[
+  { q: "How many rolls of a fair die does it take on average to see a six?", options: ["3.5", "5", "6", "12"], answer: 2, explain: "E = 1 + (5/6)E gives E = 6. In general it is 1/p." },
+  { q: "The expected number of flips to see three heads in a row is:", options: ["8", "10", "12", "14"], answer: 3, explain: "2⁴ − 2 = 14." },
+  { q: "E[X + Y] = E[X] + E[Y] holds:", options: ["Only if X and Y are independent", "Only if they are identical", "Always, when both expectations exist", "Never exactly"], answer: 2, explain: "Linearity needs no independence. That is what makes it so useful." }
+]} />

@@ -1,0 +1,61 @@
+---
+import Icon from "../components/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CreatorCard from "../components/CreatorCard.astro";
+import { SITE, CREATOR } from "../consts";
+
+// schema.org Person: lets search engines connect the site to its author and their profiles.
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: CREATOR.name,
+  url: SITE.url,
+  image: CREATOR.avatar,
+  email: `mailto:${CREATOR.email}`,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Indian Statistical Institute, Kolkata", url: CREATOR.almaUrl },
+  sameAs: CREATOR.links.filter((l) => l.key !== "email").map((l) => l.href),
+};
+
+const principles = [
+  { icon: "🎓", title: "Learning first", text: "Every article is written to genuinely teach — clear, honest, and free of fluff. If it doesn't help you understand, it doesn't belong here." },
+  { icon: "🆓", title: "Free forever", text: "No paywalls, no ads, no trackers. Built on free, open infrastructure so it can last for decades at zero cost." },
+  { icon: "🗣️", title: "Open discussion", text: "Disagreement is welcome — done with respect. Reactions, comments and a forum turn reading into conversation." },
+  { icon: "🌍", title: "For everyone", text: "Knowledge should be accessible. Fast on any device, readable in light or dark, and friendly to screen readers." },
+];
+---
+
+<BaseLayout title="About" description={`What Vidyorbit is, why it exists, and who built it — ${CREATOR.name}, ${CREATOR.alma} alumnus.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  <CreatorCard />
+
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div class="prose prose-lg max-w-none dark:prose-invert">
+      <h2>About {SITE.name}</h2>
+      <p><em>Vidya</em> is the Sanskrit word for knowledge, and an <em>orbit</em> is a path that keeps coming back round. The name is the plan: one calm place for ideas across AI, mathematics, physics, finance, history and everything between them.</p>
+      <p>The best explanations online are scattered over dozens of sites, half of them behind paywalls or buried under ads. {SITE.name} collects deep, readable explainers, lets you play with the ideas, and lets readers answer back.</p>
+      <h2>How it works</h2>
+      <p>This is a static site built with <a href="https://astro.build">Astro</a>, so pages load fast and cost nothing to serve. Search runs in your browser. Comments, likes and accounts use a free Supabase database, and fall back to your own browser when it can't be reached. The assistant answers from the site's own content, and can load an open-weight chat model that runs entirely on your device.</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      {
+        principles.map((p) => (
+          <div data-reveal class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-white/[0.03]">
+            <div class="text-3xl"><Icon e={p.icon} /></div>
+            <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">{p.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{p.text}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-white/[0.03]">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white">Contribute</h2>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">
+        Built and maintained as an open project by {CREATOR.name}. Want to contribute an article, fix a typo, or suggest a
+        topic? Everything lives on GitHub — pull requests and ideas are warmly welcome, or write to
+        <a class="font-semibold text-brand-600 hover:underline dark:text-brand-300" href={`mailto:${CREATOR.email}`}>{CREATOR.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

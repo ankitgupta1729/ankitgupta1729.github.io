@@ -1,0 +1,18 @@
+---
+import Cover from "./Cover.astro";
+import { formatDate, categoryBySlug } from "../lib/utils";
+interface Props { url: string; title: string; description: string; category: string; pubDate: Date; heroEmoji?: string; tags?: string[]; minutes?: number; featured?: boolean; level?: "h2" | "h3" }
+const { url, title, description, category, pubDate, minutes, featured = false, level = "h3" } = Astro.props;
+const cat = categoryBySlug(category);
+const H = level;
+const seed = url.split("/").filter(Boolean).pop()!;
+---
+<article class:list={["card card-lift group relative flex h-full flex-col overflow-hidden", featured && "md:grid md:grid-cols-[1.15fr_1fr]"]}>
+  <div class:list={[featured ? "aspect-video md:aspect-auto md:min-h-80" : "aspect-[16/9]"]}><Cover category={category} seed={seed} /></div>
+  <div class:list={["flex flex-1 flex-col p-5", featured && "md:p-9"]}>
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"><span class="rounded-full px-2.5 py-0.5 font-semibold" style={`--c:${cat?.color}`}>{cat?.name ?? category}</span>{minutes && <span class="text-gray-500">{minutes} min read</span>}</p>
+    <H class:list={["mt-3 font-serif font-bold text-gray-900 dark:text-white", featured ? "text-2xl leading-tight md:text-[2rem]" : "text-xl leading-snug"]}><a href={url} class="after:absolute after:inset-0 group-hover:underline underline-offset-4 decoration-2 decoration-[#ff6f52]">{title}</a></H>
+    <p class:list={["mt-2 flex-1 text-gray-600 dark:text-gray-300", !featured && "line-clamp-3"]}>{description}</p>
+    <time class="mt-4 block text-sm text-gray-500" datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+  </div>
+</article>

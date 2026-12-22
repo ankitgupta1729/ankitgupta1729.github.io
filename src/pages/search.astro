@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Search" description="Search every article, note, term, formula, app and mock test on Vidyorbit.">
+  <section class="aurora"><div class="wrap max-w-4xl py-12">
+    <h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Search</h1>
+    <label for="sq" class="mt-2 block text-[#dbe0ff]">Articles, notes, terms, formulas, apps and tests. It runs in your browser.</label>
+    <input id="sq" type="search" class="mt-5 h-14 w-full rounded-xl border-0 bg-white px-5 text-lg text-[#14173a]" placeholder="Try “eigenvalue” or “deadlock”" autocomplete="off" />
+  </div></section>
+  <section class="wrap max-w-4xl py-10">
+    <div id="sf" class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter results" hidden></div>
+    <p id="sc" class="mb-4 text-gray-600 dark:text-gray-300" role="status"></p>
+    <ul id="sr" class="divide-y divide-gray-200 dark:divide-white/15"></ul>
+    <noscript>Search needs JavaScript. You can still <a class="link" href="/blog">browse the articles</a>.</noscript>
+  </section>
+</BaseLayout>
+<style is:global>mark { background: #ffd9cf; color: inherit; border-radius: 3px; padding: 0 1px; } .dark mark { background: #8a3a29; color: #fff; }</style>
+<script is:inline src="/search.js"></script>
+<script is:inline>
+  (function () {
+    const q = document.getElementById("sq"), sr = document.getElementById("sr"), sc = document.getElementById("sc"), sf = document.getElementById("sf");
+    let kind = "", t; q.value = new URLSearchParams(location.search).get("q") || "";
+    async function run() {
+      const v = q.value.trim(); if (!v) { sr.innerHTML = ""; sf.hidden = true; sc.textContent = "Type to search."; return; }
+      let r; try { r = await PolySearch.query(v, { prefix: true, limit: 60 }); } catch (e) { sc.textContent = "The search index didn't load. Check your connection and try again."; return; }
+      if (q.value.trim() !== v) return;
+      const kinds = [...new Set(r.map((x) => x.d.kind))]; if (!kinds.includes(kind)) kind = "";
+      sf.hidden = !r.length; sf.innerHTML = ["", ...kinds].map((k) => '<button type="button" class="filter-chip ' + (k === kind ? "active" : "") + '" aria-pressed="' + (k === kind) + '" data-k="' + k + '">' + (k || "All") + "</button>").join("");
+      const seen = {}, rows = r.filter((x) => (!kind || x.d.kind === kind) && (seen[x.d.title] = (seen[x.d.title] || 0) + 1) <= 3).slice(0, 25);
+      sc.textContent = rows.length ? rows.length + (rows.length === 25 ? "+" : "") + " result" + (rows.length > 1 ? "s" : "") : "Nothing matches “" + v + "”. Try a shorter or more general word.";
+      sr.innerHTML = rows.map((x) => '<li><a href="' + polyUrl(x.d.url) + '" class="group block py-5"><span class="text-sm text-gray-500">' + x.d.kind + '</span><span class="block font-serif text-xl font-bold text-gray-900 group-hover:underline dark:text-white">' + Poly.esc(x.d.title) + (x.d.head ? '<span class="font-normal text-gray-600 dark:text-gray-300"> · ' + Poly.esc(x.d.head) + "</span>" : "") + '</span><span class="mt-1 block text-gray-600 dark:text-gray-300">' + PolySearch.snippet(x.d.text.replace(/\$/g, ""), v) + "</span></a></li>").join("");
+    }
+    q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { run(); try { history.replaceState(null, "", "?q=" + encodeURIComponent(q.value)); } catch (e) {} }, 140); });
+    sf.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { kind = b.dataset.k; run(); } });
+    run(); q.focus();
+  })();
+</script>

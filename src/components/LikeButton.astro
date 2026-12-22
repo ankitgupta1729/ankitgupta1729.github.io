@@ -1,0 +1,22 @@
+---
+import Icon from "./Icon.astro";
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<button type="button" id="like-btn" data-slug={slug} aria-pressed="false" class="btn btn-line [&[aria-pressed=true]_svg]:fill-[#ff6f52] [&[aria-pressed=true]_svg]:text-[#ff6f52]">
+  <Icon name="heart" /> <span data-label>Like</span> <span data-count class="tabular-nums"></span>
+</button>
+<script is:inline>
+  (function () {
+    const b = document.getElementById("like-btn"), slug = b.dataset.slug, K = "liked:" + slug;
+    let mine = false, n = 0, sb = null; try { mine = localStorage.getItem(K) === "1"; } catch (e) {}
+    const paint = () => { const t = sb ? n : mine ? 1 : 0; b.setAttribute("aria-pressed", mine); b.querySelector("[data-label]").textContent = mine ? "Liked" : "Like"; b.querySelector("[data-count]").textContent = t ? t : ""; };
+    paint();
+    polyDB().then(async (d) => { if (!d) return; const r = await d.from("article_likes").select("likes").eq("slug", slug).maybeSingle(); if (r.error) return; sb = d; n = (r.data && r.data.likes) || 0; paint(); });
+    b.addEventListener("click", async () => {
+      mine = !mine; try { localStorage.setItem(K, mine ? "1" : "0"); } catch (e) {}
+      n = Math.max(0, n + (mine ? 1 : -1)); paint();
+      if (sb) { const r = await sb.rpc("toggle_like", { article_slug: slug, delta: mine ? 1 : -1 }); if (!r.error && typeof r.data === "number") { n = r.data; paint(); } }
+    });
+  })();
+</script>
