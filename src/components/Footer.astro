@@ -16,7 +16,7 @@ const a = "inline-flex min-h-9 items-center text-[#dbe0ff] hover:text-white hove
     </div>
     {MENU.map((m) => <nav aria-label={m.name}><h2 class="font-semibold text-white">{m.name}</h2><ul class="mt-2">{m.items.map((x) => <li><a class={a} href={x.href}>{x.name}</a></li>)}</ul></nav>)}
     <nav aria-label="Apps and site"><h2 class="font-semibold text-white">Live apps</h2>
-      <ul class="mt-2">{PROJECTS.filter((p) => !p.self).map((p) => <li><a class={a} href={p.liveUrl} target="_blank" rel="noopener noreferrer">{p.name}<span class="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
+      <ul class="mt-2">{PROJECTS.filter((p) => !p.self).map((p) => <li><a class={a} href={`/projects/${p.slug}#run`}>{p.name}</a></li>)}</ul>
       <h2 class="mt-6 font-semibold text-white">Site</h2>
       <ul class="mt-2">{NAV_LINKS.map((n) => <li><a class={a} href={n.href}>{n.name}</a></li>)}<li><a class={a} href="/assistant">Ask Vidya</a></li><li><a class={a} href="/progress">My progress</a></li><li><a class={a} href="/reading-list">Reading list</a></li><li><a class={a} href="/contact">Contact</a></li><li><a class={a} href="/privacy">Privacy</a></li></ul>
     </nav>

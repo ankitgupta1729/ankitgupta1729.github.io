@@ -9,14 +9,14 @@ const on = (h: string) => path === h || path.startsWith(h + "/");
 ---
 <header class="site-head sticky top-0 z-40 border-b border-gray-200 bg-white dark:border-white/10 dark:bg-ink">
   <nav class="wrap flex h-[4.25rem] items-center gap-2" aria-label="Main">
-    <a href="/" class="mr-3 flex items-center gap-2.5 text-gray-900 dark:text-white" aria-label={`${SITE.name} home`}>
+    <a href="/" class="mr-1 xl:mr-3 flex items-center gap-2.5 text-gray-900 dark:text-white" aria-label={`${SITE.name} home`}>
       <Logo /><span class="font-serif text-[1.35rem] font-bold tracking-tight">{SITE.name}</span>
     </a>
-    <ul class="hidden items-center lg:flex">
+    <ul class="hidden items-center whitespace-nowrap text-[0.95rem] lg:flex xl:text-base">
       {MENU.map((m, i) => (
         <li class="group relative" data-menu>
-          <button type="button" aria-expanded="false" aria-controls={`m${i}`} class:list={["flex min-h-11 items-center gap-1 rounded-lg px-3 font-semibold hover:bg-gray-100 dark:hover:bg-white/10", m.items.some((x) => on(x.href)) ? "text-brand-600 dark:text-white" : "text-gray-700 dark:text-gray-200"]}>{m.name}<Icon name="chevron-down" size="0.95em" /></button>
-          <div id={`m${i}`} class="menu absolute left-0 top-full hidden w-[35rem] rounded-2xl border border-gray-200 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[#171c4c]">
+          <button type="button" aria-expanded="false" aria-controls={`m${i}`} class:list={["flex min-h-11 items-center gap-1 rounded-lg px-2 font-semibold xl:px-3 hover:bg-gray-100 dark:hover:bg-white/10", m.items.some((x) => on(x.href)) ? "text-brand-600 dark:text-white" : "text-gray-700 dark:text-gray-200"]}>{m.name}<Icon name="chevron-down" size="0.95em" /></button>
+          <div id={`m${i}`} class="menu absolute left-0 top-full hidden w-[35rem] whitespace-normal rounded-2xl border border-gray-200 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[#171c4c]">
             <ul class="grid grid-cols-2 gap-1">
               {m.items.map((x) => (
                 <li><a href={x.href} aria-current={path === x.href ? "page" : undefined} class="flex gap-3 rounded-xl p-3 hover:bg-brand-50 aria-[current]:bg-brand-50 dark:hover:bg-white/10 dark:aria-[current]:bg-white/10">
@@ -28,7 +28,7 @@ const on = (h: string) => path === h || path.startsWith(h + "/");
           </div>
         </li>
       ))}
-      {NAV_LINKS.map((n) => <li><a href={n.href} aria-current={on(n.href) ? "page" : undefined} class="flex min-h-11 items-center rounded-lg px-3 font-semibold text-gray-700 hover:bg-gray-100 aria-[current]:text-brand-600 dark:text-gray-200 dark:hover:bg-white/10 dark:aria-[current]:text-white">{n.name}</a></li>)}
+      {NAV_LINKS.map((n) => <li><a href={n.href} aria-current={on(n.href) ? "page" : undefined} class="flex min-h-11 items-center rounded-lg px-2 font-semibold xl:px-3 text-gray-700 hover:bg-gray-100 aria-[current]:text-brand-600 dark:text-gray-200 dark:hover:bg-white/10 dark:aria-[current]:text-white">{n.name}</a></li>)}
     </ul>
     <div class="ml-auto flex items-center gap-1.5">
       <button id="palette-trigger" type="button" class="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10 xl:border xl:border-gray-300 xl:px-3 dark:xl:border-white/25"><Icon name="search" size="1.2rem" /><span class="sr-only xl:not-sr-only">Search</span><kbd class="hidden font-sans text-sm text-gray-500 xl:inline" aria-hidden="true">/</kbd></button>

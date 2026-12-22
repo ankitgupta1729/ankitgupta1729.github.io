@@ -639,9 +639,9 @@ table.data { font-size: 1rem; } table.data th { text-transform: none; letter-spa
         <p>Client records &middot; Return filing &middot; Firm accounts &middot; Reports</p>
       </div>
       <form class="login-body" id="loginForm" autocomplete="off">
-        <div class="field"><label>User ID <span class="req">*</span></label>
+        <div class="field"><label for="u">User ID <span class="req">*</span></label>
           <input id="u" autocomplete="username" required></div>
-        <div class="field"><label>Password <span class="req">*</span></label>
+        <div class="field"><label for="p">Password <span class="req">*</span></label>
           <input id="p" type="password" autocomplete="current-password" required></div>
         <div class="err-text" id="loginErr"></div>
         <button class="btn btn-primary" style="width:100%" type="submit">Sign in</button>
@@ -762,7 +762,7 @@ table.data { font-size: 1rem; } table.data th { text-transform: none; letter-spa
             </div></div>`).join("") || `<p class="muted">No returns yet.</p>`}
           </div></div></div>
         <div class="card"><div class="card-head"><h3>Recent Returns</h3><a class="btn btn-sm btn-ghost no-print" href="#/returns">All &rarr;</a></div>
-          <div class="card-body" style="padding:0"><div class="table-wrap"><table class="data"><thead><tr>
+          <div class="card-body" style="padding:0"><div class="table-wrap" tabindex="0"><table class="data"><thead><tr>
           <th>Client</th><th>AY</th><th>Type</th><th class="num">Total Income</th></tr></thead><tbody>
           ${returns.slice().reverse().slice(0,6).map(r => { const c = DB.findClient(r.PAN);
             return `<tr><td>${esc(c?c.CLIENT_NAME:r.PAN)}</td><td>${esc(fyLabel(r))}</td>
@@ -802,7 +802,7 @@ table.data { font-size: 1rem; } table.data th { text-transform: none; letter-spa
         <a class="btn btn-primary no-print" href="#/clients/new">+ Insert Client Record</a></div>
       <div class="toolbar no-print"><div class="search"><span class="mag">${UI.ic("search")}</span>
         <input id="cSearch" placeholder="Search by name, PAN or address..."></div></div>
-      <div class="card"><div class="table-wrap"><table class="data"><thead><tr>
+      <div class="card"><div class="table-wrap" tabindex="0"><table class="data"><thead><tr>
         <th>PAN</th><th>Name / Father</th><th>Category</th><th>Date of Birth</th><th>Ward/Circle</th><th class="no-print">Actions</th>
         </tr></thead><tbody id="clientBody"></tbody></table></div></div>`;
     render("");
@@ -914,7 +914,7 @@ table.data { font-size: 1rem; } table.data th { text-transform: none; letter-spa
         <a class="btn btn-primary no-print" href="#/returns/new">+ File New Return</a></div>
       <div class="toolbar no-print"><div class="search"><span class="mag">${UI.ic("search")}</span>
         <input id="rSearch" placeholder="Search by client, PAN or assessment year..."></div></div>
-      <div class="card"><div class="table-wrap"><table class="data"><thead><tr>
+      <div class="card"><div class="table-wrap" tabindex="0"><table class="data"><thead><tr>
         <th>PAN</th><th>Client</th><th>AY</th><th>Type</th><th class="num">Total Income</th>
         <th class="num">Net Tax</th><th class="num">Balance</th><th class="no-print">Actions</th>
         </tr></thead><tbody id="rBody"></tbody></table></div></div>`;
@@ -1072,7 +1072,7 @@ table.data { font-size: 1rem; } table.data th { text-transform: none; letter-spa
       <div class="page-head"><div><h2>${esc(cfg.title)}</h2>
         <p class="muted">${kind==="balance"?"Maintain assets, liabilities & capital for firm clients.":"Record the "+esc(cfg.title.toLowerCase())+" for firm clients; both sides are auto-totalled."}</p></div>
         <button class="btn btn-primary no-print" id="newL" ${firms.length?"":"disabled title='Add a firm client first'"}>+ New ${esc(cfg.title)}</button></div>
-      <div class="card"><div class="table-wrap"><table class="data"><thead><tr>
+      <div class="card"><div class="table-wrap" tabindex="0"><table class="data"><thead><tr>
         <th>PAN</th><th>Firm</th><th>AY</th><th class="num">${esc(cfg.leftHead)}</th><th class="num">${esc(cfg.rightHead)}</th><th>Status</th><th class="no-print">Actions</th>
         </tr></thead><tbody id="lBody"></tbody></table></div></div>
       ${firms.length?"":`<p class="muted" style="margin-top:1rem">Only <b>Firm</b> category clients can have ${esc(cfg.title.toLowerCase())} records. Create a firm client first.</p>`}`;
@@ -1310,6 +1310,10 @@ table.data { font-size: 1rem; } table.data th { text-transform: none; letter-spa
   global.TaxSystem = { reset: () => { DB.resetDemo(); location.reload(); } };
 })(window);
 
+</script>
+<script>
+/* Ties every form label to the field beside it, for screen readers and larger click targets. */
+(function () { let n = 0; const tie = () => document.querySelectorAll(".field > label:not([for])").forEach((l) => { const f = l.parentElement.querySelector("input, select, textarea"); if (f && !l.contains(f)) { if (!f.id) f.id = "f" + ++n; l.htmlFor = f.id; } }); tie(); new MutationObserver(tie).observe(document.body, { childList: true, subtree: true }); })();
 </script>
 </body>
 </html>

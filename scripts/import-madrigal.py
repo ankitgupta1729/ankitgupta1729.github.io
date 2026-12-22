@@ -31,6 +31,10 @@ boot.write_text(s)
 @font-face { font-family: "Playfair Display"; src: url(../shared/fonts/literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
 :root { --muted: #565b68; --faint: #666b78; }
 [data-theme="dark"] { --muted: #a9aeba; --faint: #969ba8; }
+.badge--new { background: #0b7269; }
+[data-theme="dark"] .eyebrow { color: #ff8f78; }
+.pathway__handoff--slow { background: #b93a27; }
+a[href*="openstreetmap.org/copyright"] { text-decoration: underline; }
 :where(button, a, input, select, summary):focus-visible { outline: 3px solid #ff6f52; outline-offset: 2px; }
 """)
 # Tidy the data: same values, no spare whitespace.

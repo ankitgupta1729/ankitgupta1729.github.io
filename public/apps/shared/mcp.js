@@ -13,15 +13,27 @@ window.MCP = (function () {
       return er(m.id, -32601, "Method not found: " + m.method);
     } };
   }
+  const why = (e) => (e.name === "AbortError" ? new Error("The server took too long. A sleeping Space needs a minute to wake, so try again.") : e instanceof TypeError ? new Error("The server can't be reached from this page. It may be asleep, or not allow requests from other sites.") : e);
   /* Streamable HTTP: each message is a POST, and the answer is JSON or an event stream. */
-  function remote(url) {
+  function streamable(url) {
     let session = null;
-    return { name: url, url, local: false, async handle(raw) {
-      const m = typeof raw === "string" ? JSON.parse(raw) : raw, h = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" }; if (session) h["Mcp-Session-Id"] = session; if (m.method !== "initialize") h["MCP-Protocol-Version"] = VER; const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 60000);
-      try { const r = await fetch(url, { method: "POST", headers: h, body: JSON.stringify(m), signal: ctl.signal, credentials: "omit" }); session = r.headers.get("Mcp-Session-Id") || session; if (m.id === undefined) return null; if (!r.ok) throw new Error("The server answered " + r.status); if (!/event-stream/.test(r.headers.get("Content-Type") || "")) return await r.json();
+    return async (m) => {
+      const h = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" }; if (session) h["Mcp-Session-Id"] = session; if (m.method !== "initialize") h["MCP-Protocol-Version"] = VER; const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 60000);
+      try { const r = await fetch(url, { method: "POST", headers: h, body: JSON.stringify(m), signal: ctl.signal, credentials: "omit" }); session = r.headers.get("Mcp-Session-Id") || session; if (m.id === undefined) return null; if (!r.ok) throw Object.assign(new Error("The server answered " + r.status), { status: r.status }); if (!/event-stream/.test(r.headers.get("Content-Type") || "")) return await r.json();
         const rd = r.body.getReader(), dc = new TextDecoder(); let b = ""; for (;;) { const { value, done } = await rd.read(); b = (b + dc.decode(value || new Uint8Array(), { stream: !done })).replace(/\r\n/g, "\n"); let i; while ((i = b.indexOf("\n\n")) >= 0) { const d = b.slice(0, i).split("\n").filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join("\n"); b = b.slice(i + 2); if (d) { const j = JSON.parse(d); if (j.id === m.id) { rd.cancel().catch(() => {}); return j; } } } if (done) throw new Error("The server closed the connection without an answer"); }
-      } catch (e) { if (e.name === "AbortError") throw new Error("The server took too long. A sleeping Space needs a minute to wake, so try again."); if (e instanceof TypeError) throw new Error("The server can't be reached from this page. It may be asleep, or not allow requests from other sites."); throw e; } finally { clearTimeout(t); }
-    } };
+      } catch (e) { throw why(e); } finally { clearTimeout(t); }
+    };
+  }
+  /* The older transport: one long event stream brings the answers, and messages are posted to an address it names. */
+  function sse(url) {
+    let es = null, post = null; const wait = new Map();
+    const open = () => new Promise((ok, no) => { const t = setTimeout(() => { es.close(); es = null; no(new Error("The server took too long. A sleeping Space needs a minute to wake, so try again.")); }, 60000); es = new EventSource(url); es.addEventListener("endpoint", (e) => { clearTimeout(t); post = new URL(e.data, url); if (post.origin !== new URL(url).origin) { es.close(); return no(new Error("The server named an address on another site, so I stopped")); } ok(); }); es.addEventListener("message", (e) => { try { const j = JSON.parse(e.data), w = wait.get(j.id); if (w) { wait.delete(j.id); w.ok(j); } } catch (x) {} }); es.onerror = () => { clearTimeout(t); es.close(); es = post = null; const e = new Error("The server can't be reached from this page. It may be asleep, or not allow requests from other sites."); wait.forEach((w) => w.no(e)); wait.clear(); no(e); }; });
+    const f = async (m) => { if (!post) await open(); const p = m.id === undefined ? null : new Promise((ok, no) => { const t = setTimeout(() => { wait.delete(m.id); no(new Error("The server took too long to answer")); }, 60000); wait.set(m.id, { ok: (j) => { clearTimeout(t); ok(j); }, no: (e) => { clearTimeout(t); no(e); } }); }); if (p) p.catch(() => {}); try { const r = await fetch(post, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(m), credentials: "omit" }); if (!r.ok) throw new Error("The server answered " + r.status); } catch (e) { wait.delete(m.id); throw why(e); } return p; };
+    f.close = () => { if (es) es.close(); es = post = null; }; return f;
+  }
+  function remote(url) {
+    let send = /\/sse\/?$/.test(url) ? sse(url) : streamable(url);
+    return { name: url, url, local: false, close: () => send.close && send.close(), async handle(raw) { const m = typeof raw === "string" ? JSON.parse(raw) : raw; try { return await send(m); } catch (e) { if (m.method === "initialize" && (e.status === 404 || e.status === 405)) { send = sse(url.replace(/\/?$/, "/sse")); return await send(m); } throw e; } } };
   }
   class Client {
     constructor(srv, log) { this.srv = srv; this.n = 0; this.log = log || (() => {}); this.tools = []; }
