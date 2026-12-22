@@ -53,6 +53,8 @@ Links are made relative after each build by `scripts/relativize.mjs`, so the sit
 
 Comments, likes, doubts and forum posts use the same Supabase project as the original site. To keep them separate, create a new free Supabase project and change `SUPABASE` in `src/consts.ts`. Without a database, everything is kept in the visitor's own browser.
 
+**Free Supabase projects pause after about a week without use.** `.github/workflows/keep-awake.yml` reads a few rows twice a day to prevent that. If the project is already paused, open the Supabase dashboard and press **Resume project**. GitHub switches off scheduled jobs in a public repository after 60 days without a commit.
+
 ## The assistant
 
 Ask Vidya answers at once from the site's own content. Visitors can also switch on an open-weight chat model (Qwen3, Llama 3.2, Qwen2.5 or SmolLM2 from Hugging Face). It downloads once and runs on their device, so there is no key, server or bill.

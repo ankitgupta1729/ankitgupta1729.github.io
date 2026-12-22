@@ -5,6 +5,7 @@
 //   FLAT=1 node scripts/relativize.mjs   -> explicit files (../blog/index.html)
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { createHash } from "node:crypto";
 const dist = process.env.DIST || "dist", flat = process.env.FLAT === "1";
 const base = (process.env.SITE_URL ? new URL(process.env.SITE_URL).pathname : "/vidyorbit/").replace(/\/?$/, "/");
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
@@ -32,6 +33,11 @@ for (const f of files.filter((f) => f.endsWith(".html"))) {
 for (const f of files.filter((f) => f.endsWith(".css"))) {
   const up = "../".repeat(relative(dist, f).split("/").length - 1) || "./";
   writeFileSync(f, readFileSync(f, "utf8").replace(/url\((["']?)\/(?!\/)/g, `url($1${up}`));
+}
+// Stamp each bundled app's scripts and styles with a content hash, so an update never mixes old and new files.
+for (const f of walk(join(dist, "apps")).filter((f) => f.endsWith(".html") && !f.includes("/madrigal/"))) {
+  const t = readFileSync(f, "utf8").replace(/(src|href)="([^":?]+\.(?:js|css))"/g, (m, a, p) => { const x = join(f, "..", p); return existsSync(x) ? `${a}="${p}?v=${createHash("sha1").update(readFileSync(x)).digest("hex").slice(0, 8)}"` : m; });
+  writeFileSync(f, t);
 }
 console.log(`relativize: ${n} links in ${files.length} files${flat ? " (flat)" : ""}`);
 if (missing.size) console.log("left as is:", [...missing].slice(0, 20).map(([a, b]) => `/${a} (${relative(dist, b)})`).join("  "));
