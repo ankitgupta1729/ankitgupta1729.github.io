@@ -22,7 +22,7 @@ window.LLM = (function () {
   });
   async function load(id) {
     if (S.state === "loading") return false; const o = await options(), first = o.find((m) => m.id === id) || o[0]; if (!first) return false; if (S.state === "ready" && S.model.id === first.id) return true; if (w) { w.terminate(); w = null; }
-    tell({ state: "loading", pct: 0, text: "Starting", error: "" });
+    tell({ state: "loading", model: first, pct: 0, text: "Starting", error: "" });
     for (const m of [first, ...o.filter((m) => m.device === "wasm" && m !== first)]) { tell({ model: m }); try { w = await start(m); tell({ state: "ready" }); return true; } catch (e) { S.error = e.message; if (e.message === "cancelled") break; } }
     tell({ state: S.error === "cancelled" ? "off" : "failed" }); return false;
   }
