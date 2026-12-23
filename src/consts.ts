@@ -2,9 +2,9 @@
 
 export const SITE = {
   name: "Polymath",
-  tagline: "Knowledge, beautifully organized.",
+  tagline: "Understand how things work, from atoms to algorithms.",
   description:
-    "Polymath is a free home for curious people: clear explainers across 22 subjects, from medicine and politics to physics and AI, with daily news, interactive labs, exam practice and an assistant that runs on your own device.",
+    "Polymath is a free home for curious people: clear explainers across 22 subjects, from mathematics and physics to AI and medicine, with daily news, interactive labs, exam practice and an assistant that runs on your own device.",
   // Set SITE_URL / BASE at build time when you deploy somewhere else.
   url: (process.env.SITE_URL as string) || "https://ankitgupta1729.github.io",
   author: "Ankit Gupta",
@@ -123,6 +123,7 @@ export function unsplash(id: string, w = 1200): string {
 export const MENU = [
   { name: "Learn", items: [
     { name: "Articles", href: "/blog", icon: "book-open", desc: "Explainers across 22 subjects" },
+    { name: "How to use this site", href: "/guide", icon: "map", desc: "Every section, and where to begin" },
     { name: "Learning paths", href: "/start-here", icon: "route", desc: "Articles in the right order" },
     { name: "Topics", href: "/categories", icon: "shapes", desc: "Browse by subject" },
     { name: "Glossary", href: "/glossary", icon: "book-a", desc: "Key terms in plain words" },
@@ -140,14 +141,14 @@ export const MENU = [
     { name: "Newsletter", href: "/newsletter", icon: "mail", desc: "A free daily email" },
   ] },
   { name: "Exam prep", items: [
-    { name: "Exam hub", href: "/exams", icon: "graduation-cap", desc: "JEE, NEET, GATE, ISI, CAT, UPSC" },
-    { name: "Practice questions", href: "/practice", icon: "pencil-ruler", desc: "105 with worked solutions" },
+    { name: "Exam hub", href: "/exams", icon: "graduation-cap", desc: "GATE, ISI, CMI, TIFR, JEE, NEET and more" },
+    { name: "Practice questions", href: "/practice", icon: "pencil-ruler", desc: "Each with a worked solution" },
     { name: "Mock tests", href: "/mock-tests", icon: "clipboard-check", desc: "Timed, scored and explained" },
     { name: "Formula sheets", href: "/formulas", icon: "sigma", desc: "Searchable, with symbols defined" },
     { name: "Flashcards", href: "/flashcards", icon: "layers", desc: "Spaced repetition" },
     { name: "Study planner", href: "/planner", icon: "calendar-days", desc: "A schedule to your exam date" },
     { name: "Exam dates", href: "/exam-alerts", icon: "bell", desc: "Deadlines and countdowns" },
-    { name: "Revision notes", href: "/notes", icon: "notebook-text", desc: "GATE CS and DA, condensed" },
+    { name: "Revision notes", href: "/notes", icon: "notebook-text", desc: "GATE, maths, physics and theoretical CS" },
     { name: "Books and lectures", href: "/resources", icon: "library", desc: "Standard texts, free courses" },
     { name: "How to prepare", href: "/prep", icon: "list-checks", desc: "Technique and strategy" },
   ] },
@@ -183,7 +184,13 @@ export const EXAMS = [
   { slug: "iit-jee", name: "IIT-JEE", icon: "🧮", color: "#2a3bd1", blurb: "Physics, Chemistry & Mathematics for JEE Main & Advanced.", subjects: ["Physics", "Chemistry", "Mathematics"] },
   { slug: "neet", name: "NEET", icon: "🧬", color: "#2b7d37", blurb: "Biology, Physics & Chemistry for medical entrance.", subjects: ["Biology", "Physics", "Chemistry"] },
   { slug: "gate", name: "GATE", icon: "⚙️", color: "#0b74b8", blurb: "Engineering, CS & maths for GATE.", subjects: ["Computer Science", "Mathematics", "ECE", "Mechanical"] },
-  { slug: "isi-cmi", name: "ISI / CMI", icon: "📐", color: "#7440c4", blurb: "Statistics & mathematics olympiad-style entrance.", subjects: ["Mathematics", "Statistics"] },
+  { slug: "isi-cmi", name: "ISI", icon: "📐", color: "#7440c4", blurb: "Statistics and mathematics at the Indian Statistical Institute.", subjects: ["Mathematics", "Statistics"] }, // the slug keeps old links and saved progress working
+  { slug: "cmi", name: "CMI", icon: "infinity", color: "#0b74b8", blurb: "B.S., M.Sc. and Ph.D. at Chennai Mathematical Institute.", subjects: ["Mathematics", "Computer Science", "Data Science"] },
+  { slug: "tifr", name: "TIFR GS", icon: "🔬", color: "#cc3a2a", blurb: "Ph.D. and Integrated Ph.D. at the Tata Institute of Fundamental Research.", subjects: ["Mathematics", "Physics", "Computer Science"] },
+  { slug: "imsc", name: "IMSc and NBHM", icon: "∑", color: "#08807c", blurb: "Doctoral places in Chennai, through the NBHM test and JEST.", subjects: ["Mathematics", "Physics", "Theoretical Computer Science"] },
+  { slug: "jest", name: "JEST", icon: "⚛️", color: "#3b3f9c", blurb: "One test for physics and theoretical computer science at many institutes.", subjects: ["Physics", "Theoretical Computer Science"] },
+  { slug: "iit-jam", name: "IIT JAM", icon: "🧪", color: "#a35f00", blurb: "M.Sc. at the IITs and other institutes.", subjects: ["Mathematics", "Physics", "Statistics"] },
+  { slug: "iiser-nest", name: "IISER and NEST", icon: "sprout", color: "#2f7a3a", blurb: "A science degree after Class 12, at the IISERs, NISER and CEBS.", subjects: ["Physics", "Chemistry", "Mathematics", "Biology"] },
   { slug: "cat", name: "CAT", icon: "📊", color: "#bd2f73", blurb: "Quant, DILR & verbal for MBA admissions.", subjects: ["Quant", "DILR", "VARC"] },
   { slug: "upsc", name: "UPSC", icon: "🏛️", color: "#85571d", blurb: "Foundations for civil-services aspirants.", subjects: ["Polity", "History", "Economy", "Science & Tech"] },
 ];

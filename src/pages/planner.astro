@@ -7,10 +7,16 @@ const syll: Record<string, string[]> = {
   "iit-jee": ["Mechanics", "Electricity and magnetism", "Waves and optics", "Modern physics and heat", "Physical chemistry", "Organic chemistry", "Inorganic chemistry", "Algebra", "Calculus", "Coordinate geometry", "Trigonometry and vectors"],
   neet: ["Cell biology", "Genetics and evolution", "Human physiology", "Plant physiology", "Ecology", "Mechanics", "Electricity and optics", "Physical chemistry", "Organic chemistry", "Inorganic chemistry"],
   "isi-cmi": ["Number theory", "Combinatorics", "Algebra and inequalities", "Calculus", "Geometry", "Probability"],
+  cmi: ["Number theory and algebra", "Combinatorics", "Calculus and real analysis", "Complex analysis", "Linear algebra", "Probability", "Graphs and logic", "Algorithms", "Automata", "Writing full proofs"],
+  tifr: ["Groups, rings and fields", "Linear algebra", "Real analysis", "Topology", "Classical mechanics", "Quantum mechanics", "Electromagnetism", "Statistical physics", "Algorithms and automata", "Past papers"],
+  imsc: ["Groups", "Rings and fields", "Linear algebra", "Real analysis", "Complex analysis", "Topology", "Differential equations", "Functional analysis and measure"],
+  jest: ["Mathematical methods", "Classical mechanics", "Electromagnetism and optics", "Quantum mechanics", "Statistical physics", "Electronics", "Modern physics"],
+  "iit-jam": ["Sequences and series", "Calculus", "Linear algebra", "Groups", "Differential equations", "Real analysis", "Probability and statistics"],
+  "iiser-nest": ["Mechanics", "Electricity and optics", "Physical chemistry", "Organic chemistry", "Inorganic chemistry", "Algebra and calculus", "Cell biology and genetics", "Physiology and ecology"],
   cat: ["Arithmetic", "Algebra", "Geometry and numbers", "Data interpretation", "Logical reasoning", "Reading comprehension", "Verbal ability"],
   upsc: ["Polity", "Modern history", "Ancient and medieval history", "Geography", "Economy", "Environment", "Science and technology", "Current affairs", "CSAT"],
 };
-const opts = [["gate", "GATE CS"], ["iit-jee", "JEE Main and Advanced"], ["neet", "NEET"], ["isi-cmi", "ISI and CMI"], ["cat", "CAT"], ["upsc", "UPSC Prelims"], ["custom", "Something else"]];
+const opts = [["gate", "GATE CS"], ["iit-jee", "JEE Main and Advanced"], ["neet", "NEET"], ["isi-cmi", "ISI"], ["cmi", "CMI"], ["tifr", "TIFR GS"], ["imsc", "IMSc and NBHM"], ["jest", "JEST"], ["iit-jam", "IIT JAM"], ["iiser-nest", "IISER and NEST"], ["cat", "CAT"], ["upsc", "UPSC Prelims"], ["custom", "Something else"]];
 const dates = Object.fromEntries(Object.keys(syll).map((k) => { const e = EXAM_ALERTS.filter((x) => x.hub === k && x.examDate > new Date().toISOString().slice(0, 10)).sort((a, b) => a.examDate.localeCompare(b.examDate))[0]; return [k, e?.examDate ?? ""]; }));
 ---
 <BaseLayout title="Study planner" description="Turn your exam date, hours and weak topics into a weekly schedule, with a focus timer. Saved in your browser.">
@@ -33,7 +39,7 @@ const dates = Object.fromEntries(Object.keys(syll).map((k) => { const e = EXAM_A
   <script is:inline define:vars={{ syll, dates }}>
     (function () {
       const $ = (i) => document.getElementById(i), D = 864e5, iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), at = (s) => new Date(s + "T00:00:00"), nice = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-      let P = Poly.store.get("plan", null) || { exam: "gate", date: "", hours: 20, topics: null, done: {} };
+      let P = Poly.store.get("plan", null) || { exam: syll[new URLSearchParams(location.search).get("exam")] ? new URLSearchParams(location.search).get("exam") : "gate", date: "", hours: 20, topics: null, done: {} };
       const def = (x) => { const d = dates[x]; return d && at(d) > new Date() ? d : iso(new Date(Date.now() + 90 * D)); };
       if (!P.topics) P.topics = (syll[P.exam] || []).map((n) => ({ n, w: 2 })); if (!P.date) P.date = def(P.exam); P.done = P.done || {};
       const save = () => Poly.store.set("plan", P);

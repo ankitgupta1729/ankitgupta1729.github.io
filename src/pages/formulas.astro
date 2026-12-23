@@ -7,7 +7,7 @@ import { EXAMS } from "../consts";
 const tex = (t: string) => katex.renderToString(t, { displayMode: true, throwOnError: true });
 const exams = EXAMS.filter((e) => SHEETS.some((s) => s.exams.includes(e.slug)));
 ---
-<BaseLayout title="Formula sheets" description={`${FORMULAS.length} formulas for JEE, NEET, GATE, ISI, CAT and UPSC, with every symbol explained. Search, copy the LaTeX or print.`} article>
+<BaseLayout title="Formula sheets" description={`${FORMULAS.length} formulas for JEE, NEET, GATE, ISI, CMI, TIFR, JEST, JAM, CAT and UPSC, with every symbol explained. Search, copy the LaTeX or print.`} article>
   <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Formula sheets</h1><p class="mt-3 max-w-2xl text-lg">{FORMULAS.length} formulas with every symbol explained. Star the ones you keep forgetting and drill them as <a class="underline" href="/flashcards">flashcards</a>.</p>
     <label class="sr-only" for="fq">Find a formula</label><input id="fq" type="search" class="mt-6 min-h-13 w-full max-w-xl rounded-xl bg-white px-5 text-lg text-[#14173a]" placeholder="Find a formula, like “lens” or “variance”" autocomplete="off" /></div></section>
   <section class="wrap py-10">
@@ -33,7 +33,7 @@ const exams = EXAMS.filter((e) => SHEETS.some((s) => s.exams.includes(e.slug)));
       q.addEventListener("input", () => { v = q.value.trim().toLowerCase(); paint(); });
       bs.forEach((b) => b.addEventListener("click", () => { e = b.dataset.e; bs.forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); paint(); }));
       document.addEventListener("click", (ev) => { const s = ev.target.closest("[data-star]"), t = ev.target.closest("[data-tex]"); if (s) { const id = s.dataset.star; st.has(id) ? st.delete(id) : st.add(id); Poly.store.set("formulaStars", [...st]); stars(); if (e === "*") paint(); } if (t) Poly.copy(t.dataset.tex, "LaTeX copied"); });
-      stars();
+      stars(); const want = bs.find((b) => b.dataset.e === new URLSearchParams(location.search).get("exam")); if (want) want.click();
     })();
   </script>
 </BaseLayout>

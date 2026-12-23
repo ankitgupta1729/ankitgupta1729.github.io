@@ -1,0 +1,63 @@
+---
+title: "Solve It Without Solving It: Units, Limits and Symmetry"
+description: "Many physics entrance questions fall to three quick checks. Learn to rule out wrong answers before you write a single equation."
+category: "physics"
+tags: ["problem-solving", "exam-prep", "tifr", "jest", "jam"]
+exams: ["tifr", "jest", "iit-jam", "iit-jee", "iiser-nest"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "🎯"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+A physicist handed a new formula doesn't start by deriving it. She asks what happens when a mass goes to zero, or when a slope becomes flat. If the formula says something silly, it is wrong, however long the derivation was.
+
+You can use the same habit in an exam. It often leaves one option standing.
+
+## Check 1: units
+
+Both sides of an equation must measure the same kind of thing. Say the options for the speed of deep-water waves of wavelength $\lambda$ are $\sqrt{g\lambda/2\pi}$, $\sqrt{g/2\pi\lambda}$ and $g\lambda/2\pi$. Only the first has units of m/s.
+
+Units can even find the formula. The period of a pendulum can depend only on its length $\ell$, the mass $m$ and gravity $g$. No other quantity contains kilograms, so $m$ can't appear. The only time you can build is $\sqrt{\ell/g}$. Units can't give you the $2\pi$, but you now know that four times the length means twice the period.
+
+## Check 2: limits
+
+Two masses hang over a light pulley. The acceleration is one of
+
+$$\frac{m_1-m_2}{m_1+m_2}g,\qquad\frac{m_1+m_2}{m_1-m_2}g,\qquad\frac{m_1m_2}{(m_1+m_2)^2}g.$$
+
+Make the masses equal: nothing should move, so the second and third fail. Now set $m_2=0$: the first gives $g$, which is free fall. You are finished in ten seconds.
+
+<Callout type="key">
+Good limits to try: equal masses, zero mass, infinite mass, angle $0^\circ$ or $90^\circ$, very low or high temperature, speed much less than light, and no friction.
+</Callout>
+
+## Check 3: symmetry
+
+If two things are alike, swapping them can't change the physics. The combined resistance of $R_1$ and $R_2$ must stay the same when you swap them, so $\dfrac{R_1^2}{R_1+R_2}$ can't be right, even though its units are fine.
+
+Symmetry also kills terms before you integrate. In the middle of a uniformly charged ring the field is zero, because no direction is special.
+
+## All three at once
+
+A bead sits on a hoop of radius $R$ that spins about its vertical diameter at angular speed $\omega$. At what angle from the bottom can it rest?
+
+- **Units:** the only pure number you can build is $g/\omega^2R$.
+- **Limit of fast spin:** the bead should be thrown out towards $90^\circ$. That suggests $\cos\theta=g/\omega^2R$, which tends to $0$.
+- **Limit of slow spin:** when $\omega^2<g/R$ the formula asks for a cosine above $1$. There is no such angle, so the bead stays at the bottom.
+
+The full calculation gives exactly this result. The checks didn't prove it, but they told you what to expect.
+
+<Callout type="warning">
+These checks can show that an answer is wrong. They can't prove one is right. If two options survive, you still have to calculate.
+</Callout>
+
+<Quiz questions={[
+  { q: "A block slides down a frictionless slope of angle θ. Which acceleration passes the limits at 0° and 90°?", options: ["g cos θ", "g sin θ", "g tan θ", "g/sin θ"], answer: 1, explain: "It must be 0 on the flat and g on a vertical drop. Only sin θ does both." },
+  { q: "The speed of sound in a gas depends on pressure P and density ρ. Units give:", options: ["Pρ", "√(P/ρ)", "P/ρ", "√(ρ/P)"], answer: 1, explain: "P/ρ has units m²/s², so its square root is a speed." },
+  { q: "Which can't be the reduced mass of two bodies, by symmetry?", options: ["m₁m₂/(m₁ + m₂)", "m₁²/(m₁ + m₂)", "(m₁ + m₂)/4", "√(m₁m₂)/2"], answer: 1, explain: "Swapping the bodies changes it. The others are symmetric, though only the first is right." }
+]} />
+
+**Read further:** Sanjoy Mahajan, *Street-Fighting Mathematics*, [free from MIT OpenCourseWare](https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/).

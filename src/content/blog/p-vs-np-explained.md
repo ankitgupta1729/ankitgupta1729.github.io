@@ -6,6 +6,7 @@ tags: ["computer-science", "complexity", "algorithms", "p-vs-np"]
 author: "Ankit Gupta"
 pubDate: 2026-05-24
 heroEmoji: "❓"
+exams: ["tifr", "jest", "cmi"]
 ---
 
 There's a question in computer science so important that solving it earns a million-dollar prize — and so deep that it touches cryptography, mathematics, and the nature of problem-solving. It's called **P vs NP**, and despite sounding abstract, it's really about a feeling everyone has had: *checking an answer is easy, but finding it is hard.*

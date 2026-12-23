@@ -7,6 +7,7 @@ author: "Ankit Gupta"
 pubDate: 2026-06-04
 heroEmoji: "∑"
 featured: false
+exams: ["iit-jam", "iiser-nest"]
 ---
 
 The number **e ≈ 2.71828** feels arbitrary at first, like π's less famous cousin. But e isn't a quirk of geometry — it's the natural language of *anything that grows in proportion to its current size*. Once you see that, it stops being mysterious.

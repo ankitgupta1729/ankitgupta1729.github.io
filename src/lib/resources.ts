@@ -69,6 +69,98 @@ export const RESOURCES: ExamResources[] = [
     ],
   },
   {
+    slug: "cmi",
+    books: [
+      { title: "Challenge and Thrill of Pre-College Mathematics", author: "V. Krishnamurthy et al.", note: "The best start for the B.S. paper." },
+      { title: "Problem-Solving Strategies", author: "Arthur Engel", note: "Teaches how to find a proof, not only how to read one." },
+      { title: "Contemporary Abstract Algebra", author: "Joseph Gallian", note: "For the M.Sc. Mathematics paper. Full of examples." },
+      { title: "Principles of Mathematical Analysis", author: "Walter Rudin", note: "Short and demanding. Do the exercises in the first seven chapters." },
+      { title: "Algorithms", author: "Dasgupta, Papadimitriou, Vazirani", note: "Close in style to the Computer Science paper." },
+      { title: "Introduction to the Theory of Computation", author: "Michael Sipser", note: "Automata and computability, very clearly written." },
+    ],
+    lectures: [
+      { title: "Mathematics and computer science courses", source: "NPTEL", url: "https://nptel.ac.in" },
+      { title: "Linear algebra, analysis and algorithms", source: "MIT OpenCourseWare", url: "https://ocw.mit.edu" },
+      { title: "Past papers with solutions", source: "CMI", url: "https://www.cmi.ac.in/admissions/syllabus.php" },
+    ],
+  },
+  {
+    slug: "tifr",
+    books: [
+      { title: "Topics in Algebra", author: "I. N. Herstein", note: "The problems have the TIFR flavour." },
+      { title: "Counterexamples in Analysis", author: "Gelbaum and Olmsted", note: "Made for true-or-false questions." },
+      { title: "Topology", author: "James Munkres", note: "The first four chapters are enough." },
+      { title: "Introduction to Quantum Mechanics", author: "David J. Griffiths", note: "For the physics paper, with his Electrodynamics." },
+      { title: "Classical Mechanics", author: "Goldstein, Poole, Safko", note: "Lagrangians, central forces, small oscillations." },
+      { title: "Introduction to Algorithms", author: "Cormen, Leiserson, Rivest, Stein", note: "For the computer science paper." },
+    ],
+    lectures: [
+      { title: "Advanced mathematics, physics and computer science", source: "NPTEL", url: "https://nptel.ac.in" },
+      { title: "Lectures from a TIFR centre", source: "ICTS", url: "https://www.youtube.com/@ICTStalks" },
+      { title: "Every past paper since 2010", source: "TIFR", url: "https://www.tifr.res.in/academics/past_question_papers.php" },
+    ],
+  },
+  {
+    slug: "imsc",
+    books: [
+      { title: "Algebra", author: "Michael Artin", note: "Groups, linear algebra and rings, joined up well." },
+      { title: "Abstract Algebra", author: "Dummit and Foote", note: "The reference, with problems at every level." },
+      { title: "Principles of Mathematical Analysis", author: "Walter Rudin", note: "The standard for real analysis." },
+      { title: "Functions of One Complex Variable", author: "John B. Conway", note: "Complex analysis with full proofs." },
+      { title: "Introduction to Topology and Modern Analysis", author: "G. F. Simmons", note: "Friendly route to topology and functional analysis." },
+      { title: "Linear Algebra", author: "Hoffman and Kunze", note: "For canonical forms and inner product spaces." },
+    ],
+    lectures: [
+      { title: "Algebra, analysis and topology courses", source: "NPTEL", url: "https://nptel.ac.in" },
+      { title: "Research talks and courses", source: "IMSc (matsciencechannel)", url: "https://www.youtube.com/user/matsciencechannel/" },
+      { title: "Papers and answer keys since 2005", source: "NBHM", url: "https://www.imsc.res.in/~nbhm/qp/" },
+    ],
+  },
+  {
+    slug: "jest",
+    books: [
+      { title: "Mathematical Methods in the Physical Sciences", author: "Mary L. Boas", note: "Covers the methods section by itself." },
+      { title: "Introduction to Electrodynamics", author: "David J. Griffiths", note: "Read it slowly and do the examples." },
+      { title: "Principles of Quantum Mechanics", author: "R. Shankar", note: "Go here after Griffiths." },
+      { title: "Statistical Mechanics", author: "R. K. Pathria and Paul D. Beale", note: "The first eight chapters." },
+      { title: "Introduction to the Theory of Computation", author: "Michael Sipser", note: "For the Theoretical Computer Science paper." },
+    ],
+    lectures: [
+      { title: "Physics courses at master's level", source: "NPTEL", url: "https://nptel.ac.in" },
+      { title: "The Theoretical Minimum, by Leonard Susskind", source: "Stanford", url: "https://theoreticalminimum.com/" },
+      { title: "Sample papers and syllabus", source: "JEST", url: "https://www.jest.org.in/" },
+    ],
+  },
+  {
+    slug: "iit-jam",
+    books: [
+      { title: "Introduction to Real Analysis", author: "Bartle and Sherbert", note: "Gentle and complete for the Mathematics paper." },
+      { title: "Ordinary Differential Equations", author: "M. D. Raisinghania", note: "Plenty of practice in standard types." },
+      { title: "Introduction to Mathematical Statistics", author: "Hogg, McKean, Craig", note: "The core text for the Statistics paper." },
+      { title: "A First Course in Probability", author: "Sheldon Ross", note: "Hundreds of good problems." },
+      { title: "Concepts of Physics (Vol. 1 and 2)", author: "H. C. Verma", note: "Rebuild the basics before the B.Sc. topics." },
+    ],
+    lectures: [
+      { title: "B.Sc. and M.Sc. level courses", source: "NPTEL", url: "https://nptel.ac.in" },
+      { title: "Calculus and differential equations", source: "MIT OpenCourseWare", url: "https://ocw.mit.edu" },
+      { title: "Syllabus and notices", source: "IIT JAM 2027", url: "https://jam.iitkgp.ac.in/" },
+    ],
+  },
+  {
+    slug: "iiser-nest",
+    books: [
+      { title: "Science and Mathematics textbooks (Class XI–XII)", author: "NCERT", note: "The syllabus follows these. Finish them first." },
+      { title: "Concepts of Physics (Vol. 1 and 2)", author: "H. C. Verma", note: "For problems beyond NCERT." },
+      { title: "Campbell Biology", author: "Urry, Cain, Wasserman, Minorsky, Orr", note: "For the reasoning behind the facts." },
+      { title: "Organic Chemistry", author: "Clayden, Greeves, Warren", note: "Dip in to understand mechanisms." },
+    ],
+    lectures: [
+      { title: "School science and maths from the start", source: "Khan Academy", url: "https://www.khanacademy.org" },
+      { title: "Free NCERT textbooks", source: "NCERT", url: "https://ncert.nic.in" },
+      { title: "Syllabus and question archive", source: "NEST", url: "https://www.nestexam.in/" },
+    ],
+  },
+  {
     slug: "cat",
     books: [
       { title: "How to Prepare for Quantitative Aptitude", author: "Arun Sharma", note: "Standard for QA, level-graded (LOD 1–3)." },

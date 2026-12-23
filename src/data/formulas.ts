@@ -1,7 +1,7 @@
 // Formula sheets. `tex` is KaTeX source; `note` says what the symbols mean or when it applies.
 type F = [name: string, tex: string, note: string];
 const sheets: { subject: string; topic: string; exams: string[]; items: F[] }[] = [
-  { subject: "Mathematics", topic: "Algebra and series", exams: ["iit-jee", "isi-cmi", "cat"], items: [
+  { subject: "Mathematics", topic: "Algebra and series", exams: ["iit-jee", "isi-cmi", "cat", "cmi", "iiser-nest"], items: [
     ["Quadratic formula", "x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}", "Roots of ax² + bx + c = 0, with a ≠ 0."],
     ["Sum of an arithmetic series", "S_n=\\frac{n}{2}\\,\\bigl(2a+(n-1)d\\bigr)", "First term a, common difference d."],
     ["Sum of a geometric series", "S_n=a\\,\\frac{1-r^n}{1-r}", "Common ratio r ≠ 1. As n grows with |r| < 1, it tends to a/(1−r)."],
@@ -9,7 +9,7 @@ const sheets: { subject: string; topic: string; exams: string[]; items: F[] }[] 
     ["Binomial theorem", "(x+y)^n=\\sum_{k=0}^{n}\\binom{n}{k}x^{n-k}y^k", "n is a non-negative integer."],
     ["AM–GM inequality", "\\frac{a_1+\\dots+a_n}{n}\\ge\\sqrt[n]{a_1\\cdots a_n}", "For non-negative numbers. Equality only when all are equal."],
   ] },
-  { subject: "Mathematics", topic: "Calculus", exams: ["iit-jee", "gate", "isi-cmi"], items: [
+  { subject: "Mathematics", topic: "Calculus", exams: ["iit-jee", "gate", "isi-cmi", "cmi", "iit-jam", "iiser-nest"], items: [
     ["Definition of the derivative", "f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}", "Slope of the tangent at x."],
     ["Product rule", "(uv)'=u'v+uv'", "u and v are functions of x."],
     ["Quotient rule", "\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}", "Where v ≠ 0."],
@@ -18,14 +18,14 @@ const sheets: { subject: string; topic: string; exams: string[]; items: F[] }[] 
     ["Taylor series", "f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^n", "Expansion about a, where it converges to f."],
     ["Gaussian integral", "\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt{\\pi}", "The reason √π appears in the normal distribution."],
   ] },
-  { subject: "Mathematics", topic: "Trigonometry and geometry", exams: ["iit-jee", "cat"], items: [
+  { subject: "Mathematics", topic: "Trigonometry and geometry", exams: ["iit-jee", "cat", "cmi", "iiser-nest"], items: [
     ["Sine of a sum", "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B", "Put B = A to get sin 2A = 2 sin A cos A."],
     ["Cosine of a sum", "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B", "Put B = A to get cos 2A = 1 − 2 sin²A."],
     ["Law of cosines", "c^2=a^2+b^2-2ab\\cos C", "C is the angle opposite side c."],
     ["Heron's formula", "A=\\sqrt{s(s-a)(s-b)(s-c)}", "s is half the perimeter of the triangle."],
     ["Euler's formula", "e^{i\\theta}=\\cos\\theta+i\\sin\\theta", "At θ = π it gives e^{iπ} + 1 = 0."],
   ] },
-  { subject: "Statistics", topic: "Probability", exams: ["gate", "isi-cmi", "iit-jee"], items: [
+  { subject: "Statistics", topic: "Probability", exams: ["gate", "isi-cmi", "iit-jee", "cmi", "iit-jam", "iiser-nest"], items: [
     ["Bayes' theorem", "P(A\\mid B)=\\frac{P(B\\mid A)\\,P(A)}{P(B)}", "Posterior = likelihood × prior ÷ evidence."],
     ["Combinations", "\\binom{n}{r}=\\frac{n!}{r!\\,(n-r)!}", "Ways to choose r of n when order doesn't matter."],
     ["Binomial distribution", "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}", "Mean np, variance np(1−p)."],
@@ -34,7 +34,7 @@ const sheets: { subject: string; topic: string; exams: string[]; items: F[] }[] 
     ["Variance", "\\operatorname{Var}(X)=E[X^2]-(E[X])^2", "Often quicker than working from the definition."],
     ["Standard error of the mean", "\\mathrm{SE}=\\frac{\\sigma}{\\sqrt{n}}", "Four times the data halves the uncertainty."],
   ] },
-  { subject: "Physics", topic: "Mechanics", exams: ["iit-jee", "neet"], items: [
+  { subject: "Physics", topic: "Mechanics", exams: ["iit-jee", "neet", "iiser-nest", "iit-jam"], items: [
     ["Motion with constant acceleration", "s=ut+\\tfrac12at^2,\\qquad v^2=u^2+2as", "u initial velocity, v final velocity."],
     ["Newton's second law", "\\vec F=m\\vec a", "F is the net force."],
     ["Work and kinetic energy", "W_{\\text{net}}=\\tfrac12mv^2-\\tfrac12mu^2", "Net work equals the change in kinetic energy."],
@@ -43,7 +43,7 @@ const sheets: { subject: string; topic: string; exams: string[]; items: F[] }[] 
     ["Torque", "\\tau=I\\alpha=rF\\sin\\theta", "Rotational version of F = ma."],
     ["Newton's law of gravitation", "F=\\frac{Gm_1m_2}{r^2}", "Escape velocity follows as √(2GM/R)."],
   ] },
-  { subject: "Physics", topic: "Electricity, waves and modern physics", exams: ["iit-jee", "neet"], items: [
+  { subject: "Physics", topic: "Electricity, waves and modern physics", exams: ["iit-jee", "neet", "iiser-nest", "iit-jam"], items: [
     ["Coulomb's law", "F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1q_2}{r^2}", "Force between two point charges in vacuum."],
     ["Ohm's law and power", "V=IR,\\qquad P=VI=I^2R=\\frac{V^2}{R}", "For an ohmic conductor."],
     ["Capacitor energy", "U=\\tfrac12CV^2=\\frac{Q^2}{2C}", "Energy stored in the electric field."],
@@ -54,7 +54,7 @@ const sheets: { subject: string; topic: string; exams: string[]; items: F[] }[] 
     ["Mass–energy equivalence", "E=mc^2", "Energy of a mass at rest."],
     ["Lorentz factor", "\\gamma=\\frac{1}{\\sqrt{1-v^2/c^2}}", "Time stretches and length shrinks by this factor."],
   ] },
-  { subject: "Chemistry", topic: "Physical chemistry", exams: ["iit-jee", "neet"], items: [
+  { subject: "Chemistry", topic: "Physical chemistry", exams: ["iit-jee", "neet", "iiser-nest"], items: [
     ["Moles", "n=\\frac{m}{M}=\\frac{N}{N_A}", "Mass m, molar mass M, N_A = 6.022 × 10²³ per mole."],
     ["Molarity", "C=\\frac{n_{\\text{solute}}}{V_{\\text{solution in L}}}", "For dilution, C₁V₁ = C₂V₂."],
     ["Ideal gas law", "PV=nRT", "R = 8.314 J per mole per kelvin; T in kelvin."],
@@ -64,7 +64,7 @@ const sheets: { subject: string; topic: string; exams: string[]; items: F[] }[] 
     ["pH", "\\mathrm{pH}=-\\log_{10}[\\mathrm{H^+}]", "At 25 °C, pH + pOH = 14."],
     ["First-order half-life", "t_{1/2}=\\frac{\\ln2}{k}", "It doesn't depend on the starting amount."],
   ] },
-  { subject: "Computer science", topic: "Algorithms and systems", exams: ["gate"], items: [
+  { subject: "Computer science", topic: "Algorithms and systems", exams: ["gate", "cmi", "tifr", "jest"], items: [
     ["Master theorem (balanced case)", "T(n)=aT(n/b)+\\Theta(n^{\\log_ba})\\;\\Rightarrow\\;T(n)=\\Theta(n^{\\log_ba}\\log n)", "Merge sort: a = b = 2 gives Θ(n log n)."],
     ["Average memory access time", "\\mathrm{AMAT}=t_{\\text{hit}}+r_{\\text{miss}}\\times t_{\\text{penalty}}", "Apply it once per cache level."],
     ["Effective access time with a TLB", "\\mathrm{EAT}=h(t+m)+(1-h)(t+2m)", "Hit ratio h, TLB time t, memory time m, single-level page table, no page faults."],
@@ -91,6 +91,75 @@ const sheets: { subject: string; topic: string; exams: string[]; items: F[] }[] 
     ["Work done together", "T=\\frac{ab}{a+b}", "Two people who take a and b days alone."],
     ["Rule of 72", "t\\approx\\frac{72}{r}", "Years for money to double at r percent a year."],
     ["Alligation", "\\frac{q_1}{q_2}=\\frac{c_2-m}{m-c_1}", "Quantities to mix costs c₁ and c₂ to reach mean cost m."],
+  ] },
+  { subject: "Mathematics", topic: "Linear algebra", exams: ["tifr", "cmi", "imsc", "iit-jam", "isi-cmi", "gate"], items: [
+    ["Rank and nullity", "\\operatorname{rank}A+\\operatorname{nullity}A=n", "A has n columns. It holds over any field."],
+    ["Trace and determinant from eigenvalues", "\\operatorname{tr}A=\\sum_i\\lambda_i,\\qquad\\det A=\\prod_i\\lambda_i", "Count each eigenvalue with its multiplicity, over the complex numbers."],
+    ["Cayley–Hamilton theorem", "p_A(A)=0,\\quad p_A(x)=\\det(xI-A)", "Every square matrix satisfies its own characteristic polynomial."],
+    ["Spectral theorem", "A=A^\\top\\;\\Rightarrow\\;A=Q\\Lambda Q^\\top", "Q is orthogonal and Λ is real and diagonal, for a real symmetric A."],
+    ["Trace of a product", "\\operatorname{tr}(AB)=\\operatorname{tr}(BA)", "So AB − BA always has trace 0 for finite matrices."],
+    ["Dimension of a sum", "\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)", "U and W are subspaces of one finite-dimensional space."],
+  ] },
+  { subject: "Mathematics", topic: "Groups, rings and fields", exams: ["tifr", "imsc", "cmi", "iit-jam"], items: [
+    ["Lagrange's theorem", "|G|=[G:H]\\,|H|", "The order of a subgroup H divides the order of a finite group G."],
+    ["Orbit–stabiliser theorem", "|G|=|\\mathrm{Orb}(x)|\\,|\\mathrm{Stab}(x)|", "For a finite group G acting on a set that contains x."],
+    ["Class equation", "|G|=|Z(G)|+\\sum_i[G:C(g_i)]", "One gᵢ from each conjugacy class with more than one element."],
+    ["Number of Sylow subgroups", "n_p\\equiv1\\pmod p,\\qquad n_p\\mid m", "|G| = pᵏm with p not dividing m."],
+    ["Order of the general linear group", "|GL_n(\\mathbb F_q)|=\\prod_{i=0}^{n-1}(q^n-q^i)", "Choose the rows one at a time, each outside the span of the earlier ones."],
+    ["Homomorphisms between cyclic groups", "|\\mathrm{Hom}(\\mathbb Z_m,\\mathbb Z_n)|=\\gcd(m,n)", "Send 1 to any element whose order divides m."],
+    ["Tower law", "[L:F]=[L:K]\\,[K:F]", "For fields F ⊂ K ⊂ L."],
+    ["Euler's totient", "\\varphi(n)=n\\prod_{p\\mid n}\\left(1-\\frac1p\\right)", "The number of units modulo n, and of generators of a cyclic group of order n."],
+  ] },
+  { subject: "Mathematics", topic: "Real and complex analysis", exams: ["tifr", "imsc", "cmi", "iit-jam"], items: [
+    ["Radius of convergence", "\\frac1R=\\limsup_{n\\to\\infty}|a_n|^{1/n}", "For the power series Σ aₙxⁿ."],
+    ["Mean value theorem", "f(b)-f(a)=f'(c)(b-a)", "For some c between a and b, with f continuous on [a, b] and differentiable inside."],
+    ["Riemann sum", "\\lim_{n\\to\\infty}\\frac1n\\sum_{k=1}^nf\\!\\left(\\frac kn\\right)=\\int_0^1f(x)\\,dx", "For f continuous on [0, 1]. Many limits of sums hide one of these."],
+    ["Weierstrass M-test", "|f_n|\\le M_n,\\;\\sum M_n<\\infty\\;\\Rightarrow\\;\\sum f_n\\text{ converges uniformly}", "The bounds Mₙ must hold on the whole set."],
+    ["Cauchy's integral formula", "f^{(n)}(a)=\\frac{n!}{2\\pi i}\\oint\\frac{f(z)}{(z-a)^{n+1}}\\,dz", "f is analytic on and inside a closed curve that goes once round a, anticlockwise."],
+    ["Residue theorem", "\\oint f\\,dz=2\\pi i\\sum_k\\operatorname{Res}(f,z_k)", "Add the residues at the poles inside the curve."],
+    ["Residue at a simple pole", "\\operatorname{Res}\\!\\left(\\frac gh,a\\right)=\\frac{g(a)}{h'(a)}", "When h(a) = 0, h′(a) ≠ 0 and g is analytic at a."],
+    ["Rouché's theorem", "|f-g|<|f|\\text{ on }C\\;\\Rightarrow\\;N_f=N_g", "f and g then have equally many zeros inside C."],
+  ] },
+  { subject: "Physics", topic: "Quantum mechanics", exams: ["tifr", "jest", "iit-jam"], items: [
+    ["Schrödinger equation (steady state)", "-\\frac{\\hbar^2}{2m}\\psi''+V\\psi=E\\psi", "One dimension, energy E, potential V(x)."],
+    ["Levels of an infinite well", "E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}", "Width L, n = 1, 2, 3, …"],
+    ["Levels of a harmonic oscillator", "E_n=\\left(n+\\tfrac12\\right)\\hbar\\omega", "n = 0, 1, 2, … In three dimensions, add 3/2 and the degeneracy is (n+1)(n+2)/2."],
+    ["Uncertainty relation", "\\Delta A\\,\\Delta B\\ge\\tfrac12|\\langle[A,B]\\rangle|", "For position and momentum the right side is ħ/2."],
+    ["Angular momentum", "[L_x,L_y]=i\\hbar L_z,\\qquad L^2=\\ell(\\ell+1)\\hbar^2", "Cycle x, y, z for the other two commutators."],
+    ["First-order energy shift", "E_n^{(1)}=\\langle n|H'|n\\rangle", "For a small extra term H′ and a level that isn't degenerate."],
+    ["Hydrogen levels", "E_n=-\\frac{13.6\\ \\text{eV}}{n^2}", "Multiply by Z² for a one-electron ion."],
+  ] },
+  { subject: "Physics", topic: "Advanced mechanics and fields", exams: ["tifr", "jest", "iit-jam"], items: [
+    ["Euler–Lagrange equation", "\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot q}=\\frac{\\partial L}{\\partial q}", "L = T − V. If q is missing from L, its momentum is conserved."],
+    ["Hamilton's equations", "\\dot q=\\frac{\\partial H}{\\partial p},\\qquad\\dot p=-\\frac{\\partial H}{\\partial q}", "H is the total energy when L has no explicit time and T is quadratic in the speeds."],
+    ["Period of a physical pendulum", "T=2\\pi\\sqrt{\\frac{I}{mgd}}", "I about the pivot, d from pivot to centre of mass, small swings."],
+    ["Gauss's law", "\\oint\\vec E\\cdot d\\vec A=\\frac{Q_{\\text{in}}}{\\varepsilon_0}", "Quick only when symmetry makes E constant on the surface."],
+    ["Ampère–Maxwell law", "\\oint\\vec B\\cdot d\\vec\\ell=\\mu_0I+\\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}", "The last term is Maxwell's displacement current."],
+    ["Poynting vector", "\\vec S=\\frac1{\\mu_0}\\,\\vec E\\times\\vec B", "Power carried by the fields per unit area."],
+  ] },
+  { subject: "Physics", topic: "Thermal and statistical physics", exams: ["tifr", "jest", "iit-jam"], items: [
+    ["Partition function and mean energy", "Z=\\sum_ie^{-\\beta E_i},\\qquad\\langle E\\rangle=-\\frac{\\partial\\ln Z}{\\partial\\beta}", "β = 1/(k_BT)."],
+    ["Free energy and entropy", "F=-k_BT\\ln Z,\\qquad S=-\\frac{\\partial F}{\\partial T}", "Volume and particle number are held fixed."],
+    ["Fermi–Dirac and Bose–Einstein occupation", "\\bar n=\\frac{1}{e^{\\beta(E-\\mu)}\\pm1}", "Plus for fermions, minus for bosons."],
+    ["Equipartition", "\\langle E\\rangle=\\tfrac12k_BT\\text{ per quadratic term}", "A classical result. It fails when level gaps are larger than k_BT."],
+    ["Stefan–Boltzmann law", "P=\\sigma AT^4", "Power from a black surface of area A."],
+    ["Carnot efficiency", "\\eta=1-\\frac{T_c}{T_h}", "Absolute temperatures. No engine between these two does better."],
+  ] },
+  { subject: "Statistics", topic: "Bounds and estimation", exams: ["isi-cmi", "cmi", "iit-jam", "jest", "gate"], items: [
+    ["Markov's inequality", "P(X\\ge a)\\le\\frac{E[X]}a", "X ≥ 0 and a > 0."],
+    ["Chebyshev's inequality", "P(|X-\\mu|\\ge k\\sigma)\\le\\frac1{k^2}", "True for any distribution with finite variance."],
+    ["Law of total expectation", "E[X]=E\\bigl[E[X\\mid Y]\\bigr]", "Condition on the first step, then average."],
+    ["Variance of a sum", "\\operatorname{Var}(X+Y)=\\operatorname{Var}X+\\operatorname{Var}Y+2\\operatorname{Cov}(X,Y)", "The last term is 0 for independent variables."],
+    ["Largest of n uniforms", "E[\\max(U_1,\\dots,U_n)]=\\frac n{n+1}", "Independent, uniform on (0, 1)."],
+    ["Union bound", "P\\Bigl(\\bigcup_iA_i\\Bigr)\\le\\sum_iP(A_i)", "No independence needed."],
+  ] },
+  { subject: "Mathematics", topic: "Counting and graphs", exams: ["cmi", "tifr", "jest", "isi-cmi", "gate"], items: [
+    ["Stars and bars", "\\binom{n+k-1}{k-1}", "Ways to share n identical things among k people, some possibly getting none."],
+    ["Inclusion–exclusion for two sets", "|A\\cup B|=|A|+|B|-|A\\cap B|", "For more sets, keep alternating signs."],
+    ["Number of onto functions", "\\sum_{j=0}^{k}(-1)^j\\binom kj(k-j)^n", "From a set of n elements to a set of k."],
+    ["Catalan numbers", "C_n=\\frac1{n+1}\\binom{2n}n", "Matched brackets, binary trees and triangulations: 1, 1, 2, 5, 14, 42."],
+    ["Cayley's formula for trees", "n^{n-2}", "Labelled trees on n vertices."],
+    ["Euler's formula for planar graphs", "V-E+F=2", "For a connected graph drawn without crossings, counting the outer face."],
   ] },
 ];
 export const SHEETS = sheets;

@@ -2,11 +2,11 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
-const order = ["gate-cs", "gate-da", "gate-strategy"];
-const icon: Record<string, string> = { "gate-cs": "binary", "gate-da": "chart-scatter", "gate-strategy": "flag" };
+const order = ["gate-cs", "gate-da", "gate-strategy", "research-maths", "research-physics", "research-tcs"];
+const icon: Record<string, string> = { "gate-cs": "binary", "gate-da": "chart-scatter", "gate-strategy": "flag", "research-maths": "sigma", "research-physics": "atom", "research-tcs": "network" };
 const notes = (await getCollection("notes")).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 ---
-<BaseLayout title="Revision notes" description="Condensed GATE CS and GATE DA revision notes: key results, complexity bounds and exam strategy.">
+<BaseLayout title="Revision notes" description="Condensed revision notes for GATE CS and DA, and for the maths, physics and computer science papers of TIFR, CMI, IMSc, JEST and JAM.">
   <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Revision notes</h1><p class="mt-3 max-w-2xl text-lg">Whole syllabuses condensed to what you need in the last week. They also power Ask Poly's answers.</p></div></section>
   <section class="wrap grid gap-6 py-12 md:grid-cols-3">{notes.map((n) => { const t = n.data.title.split("—").map((s) => s.trim()); const hs = [...n.body!.matchAll(/^## (.+)/gm)].map((m) => m[1]); return (
     <a href={`/notes/${n.id}`} class="card card-lift flex flex-col p-6"><Icon name={icon[n.id]} size="2rem" class="text-brand-600 dark:text-brand-300" /><b class="mt-4 font-serif text-2xl leading-tight text-gray-900 dark:text-white">{t[0]}: {t[1].toLowerCase()}</b><span class="mt-3 text-gray-600 dark:text-gray-300">{hs.slice(0, 8).join(" · ")}</span></a>); })}</section>

@@ -14,10 +14,12 @@ export interface Quiz {
   subject: string;
   difficulty: "Easy" | "Medium" | "Hard";
   minutes: number;
+  penalty?: number; // share of a mark lost for a wrong answer when negative marking is on; a third if not set
   questions: QQ[];
 }
 
-export const QUIZZES: Quiz[] = [
+import { RESEARCH_QUIZZES } from "./quizzes-research";
+const CORE: Quiz[] = [
   {
     slug: "jee-mechanics-1",
     title: "JEE Mechanics — Set 1",
@@ -293,6 +295,8 @@ export const QUIZZES: Quiz[] = [
     ],
   },
 ];
+
+export const QUIZZES: Quiz[] = [...CORE, ...RESEARCH_QUIZZES];
 
 export function quizBySlug(slug: string) {
   return QUIZZES.find((q) => q.slug === slug);

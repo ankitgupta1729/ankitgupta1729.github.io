@@ -6,6 +6,7 @@ tags: ["quantum", "entanglement", "foundations"]
 author: "Ankit Gupta"
 pubDate: 2026-06-02
 heroEmoji: "⚛️"
+exams: ["jest", "tifr"]
 ---
 
 Few ideas are as misused as quantum entanglement. It's invoked to sell wellness products and justify telepathy. The real physics is stranger *and* more disciplined than the hype. Let's separate them.

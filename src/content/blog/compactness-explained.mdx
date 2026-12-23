@@ -1,0 +1,63 @@
+---
+title: "Compactness: Finite in Disguise"
+description: "Compact is the word that scares students most in analysis. It means one simple thing: an infinite set that behaves as if it were finite."
+category: "mathematics"
+tags: ["analysis", "topology", "exam-prep", "tifr", "nbhm"]
+exams: ["tifr", "imsc", "cmi", "iit-jam"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "🧩"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Any function on a finite set has a largest value. On an infinite set it may not: $f(x)=x$ on the open interval $(0,1)$ gets close to $1$ and never arrives. Yet on the closed interval $[0,1]$, every continuous function does reach a largest value. What does $[0,1]$ have that $(0,1)$ lacks?
+
+The answer is compactness. It is the property that lets infinite sets borrow the good manners of finite ones.
+
+## The definition, in plain words
+
+Cover a set with open sets, as many as you like, even infinitely many. The set is **compact** if a finite number of them always still covers it.
+
+Take $(0,1)$ and cover it with the intervals $\left(\frac1n,1\right)$ for $n=2,3,4,\dots$. Together they cover everything. But any finite number of them misses the points near $0$. So $(0,1)$ is not compact. Points can slip away through the missing edge.
+
+## Three ways to say it
+
+In a metric space these all mean the same:
+
+1. Every open cover has a finite subcover.
+2. Every sequence has a subsequence that converges to a point of the set.
+3. The set is complete and totally bounded: for every $\varepsilon>0$, finitely many balls of radius $\varepsilon$ cover it.
+
+In $\mathbb R^n$ there is a fourth, the one you will use most: the set is **closed and bounded**. This is the Heine–Borel theorem.
+
+<Callout type="warning">
+"Closed and bounded" is a fact about $\mathbb R^n$, not the definition. The closed unit ball in an infinite-dimensional normed space is closed and bounded, but it isn't compact.
+</Callout>
+
+## Why anyone cares
+
+Compactness turns "near every point" into "everywhere at once". If $f$ is continuous on a compact set $K$, then
+
+- $f$ is bounded, and it reaches its largest and smallest values;
+- $f$ is **uniformly** continuous;
+- $f(K)$ is compact.
+
+And if $f$ is also one-to-one into a Hausdorff space, its inverse is continuous too.
+
+## How it is used in entrance exams
+
+**Can $[0,1]$ be mapped continuously onto $\mathbb R$?** No. The image must be compact, and $\mathbb R$ isn't bounded.
+
+**Can $(0,1)$ be mapped continuously onto $[0,1]$?** Yes, for example by $\sin^2(2\pi x)$. A set that isn't compact can have a compact image. The rule runs in one direction only.
+
+**Is the set of $n\times n$ orthogonal matrices compact?** Yes. The equation $A^\top A=I$ makes it closed, and it forces every entry to lie between $-1$ and $1$. The invertible matrices, by contrast, are neither closed nor bounded.
+
+<Quiz questions={[
+  { q: "Which of these sets is compact?", options: ["{1/n : n = 1, 2, 3, …}", "{0} ∪ {1/n : n = 1, 2, 3, …}", "The integers", "The rationals in [0, 1]"], answer: 1, explain: "Adding the limit point 0 makes it closed, and it is bounded." },
+  { q: "f is continuous on ℝ and tends to 0 at both ends. Then f:", options: ["must be uniformly continuous", "must be constant", "must reach a largest value", "need not be bounded"], answer: 0, explain: "Outside a large closed interval f is nearly 0, and inside it compactness takes over. The largest value need not be reached: think of −e^(−x²)." },
+  { q: "The set of 2×2 real matrices with determinant 1 is:", options: ["compact", "closed but not bounded", "bounded but not closed", "finite"], answer: 1, explain: "The determinant is continuous, so the set is closed. But the diagonal matrices with entries t and 1/t are in it for every t > 0." }
+]} />
+
+**Read further:** Walter Rudin, *Principles of Mathematical Analysis*, chapter 2. For free lectures, see [MIT OpenCourseWare 18.100A, Real Analysis](https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/).

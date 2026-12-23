@@ -1,7 +1,8 @@
 // Practice questions with worked solutions. Topics follow each exam's syllabus;
 // these are practice items, not transcripts of official papers.
 export interface PQ { id: string; exam: string; subject: string; topic: string; title: string; q: string; a: string }
-export const PRACTICE: PQ[] = [
+import { RESEARCH_PRACTICE } from "./practice-research";
+const CORE: PQ[] = [
  {
   "id": "p1",
   "exam": "gate",
@@ -948,3 +949,4 @@ export const PRACTICE: PQ[] = [
   "a": "The **Godavari**, at about 1,465 km. The Ganga is longer, but its lower course runs through Bangladesh, so it doesn't lie entirely within India."
  }
 ];
+export const PRACTICE: PQ[] = [...CORE, ...RESEARCH_PRACTICE];

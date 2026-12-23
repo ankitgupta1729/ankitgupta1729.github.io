@@ -6,6 +6,7 @@ tags: ["thermodynamics", "entropy", "time", "physics"]
 author: "Ankit Gupta"
 pubDate: 2026-05-27
 heroEmoji: "⏳"
+exams: ["jest", "tifr"]
 ---
 
 Drop a glass and it shatters. You never see the shards leap back together. Yet almost every fundamental law of physics works the same forwards and backwards in time — so why does the world have such an obvious *direction*? The answer is one of the most profound ideas in science: **entropy**.

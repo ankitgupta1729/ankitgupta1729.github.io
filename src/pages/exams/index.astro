@@ -1,14 +1,13 @@
 ---
 import Icon from "../../components/Icon.astro";
-import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { EXAMS } from "../../consts";
+import { QUIZZES } from "../../lib/quizzes";
 
-const posts = (await getCollection("blog")).filter((p) => !p.data.draft);
-const countFor = (slug: string) => posts.filter((p) => (p.data.exams || []).includes(slug)).length;
+const testsFor = (slug: string) => { const n = QUIZZES.filter((q) => q.exam === slug).length; return n + (n === 1 ? " test" : " tests"); };
 ---
 
-<BaseLayout title="Exam prep" description="Concept explainers, doubt-solving and mock tests for IIT-JEE, GATE, ISI/CMI, NEET, CAT and UPSC.">
+<BaseLayout title="Exam prep" description="Concept explainers, doubt-solving and mock tests for IIT-JEE, NEET, GATE, ISI, CMI, TIFR, IMSc, JEST, IIT JAM, IISER, CAT and UPSC.">
   <section class="aurora">
     <div class="wrap py-12">
       <h1 class="font-serif text-4xl font-bold text-gray-900 sm:text-[2.9rem] sm:leading-[1.08] dark:text-white">Crack your exam</h1>
@@ -25,14 +24,15 @@ const countFor = (slug: string) => posts.filter((p) => (p.data.exams || []).incl
   </section>
 
   <section class="wrap py-12">
-    <h2 class="mb-6 font-serif text-2xl font-bold text-gray-900 dark:text-white">Choose your exam</h2>
+    <h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Choose your exam</h2>
+    <p class="mb-6 mt-2">Aiming for a science institute and not sure which test to take? <a class="link" href="/blog/which-science-entrance-exam">Compare TIFR, CMI, IMSc, ISI, JEST, JAM and IISER</a>.</p>
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
         EXAMS.map((e) => (
           <a href={`/exams/${e.slug}`} data-reveal class="card-lift group overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 hover:border-brand-300 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-brand-500/50">
             <div class="flex items-center justify-between">
               <div class="grid h-14 w-14 place-items-center rounded-2xl text-3xl" style={`--c:${e.color}`}><Icon e={e.icon} /></div>
-              <span class="rounded-full bg-gray-100 px-3 py-1 text-[13px] font-semibold text-gray-600 dark:bg-white/5 dark:text-gray-300">{countFor(e.slug)} guides</span>
+              <span class="rounded-full bg-gray-100 px-3 py-1 text-[13px] font-semibold text-gray-600 dark:bg-white/5 dark:text-gray-300">{testsFor(e.slug)}</span>
             </div>
             <h3 class="mt-4 text-xl font-bold text-gray-900 dark:text-white">{e.name}</h3>
             <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{e.blurb}</p>

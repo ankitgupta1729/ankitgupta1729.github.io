@@ -11,9 +11,9 @@ const md = (s: string) => {
   const t = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => hold(katex.renderToString(x, { displayMode: true, throwOnError: true }))).replace(/\$([^$\n]+?)\$/g, (_, x) => hold(katex.renderToString(x, { throwOnError: true, strict: false })));
   return (marked.parse(t) as string).replace(/@@(\d+)@@/g, (_, i) => keep[+i]);
 };
-const archives = [["JEE Main", "https://jeemain.nta.nic.in/"], ["JEE Advanced", "https://jeeadv.ac.in/"], ["NEET", "https://neet.nta.nic.in/"], ["GATE 2027", "https://gate2027.iitm.ac.in/"], ["CAT", "https://iimcat.ac.in/"], ["ISI", "https://www.isical.ac.in/"], ["CMI", "https://www.cmi.ac.in/"], ["UPSC", "https://upsc.gov.in/"]];
+const archives = [["JEE Main", "https://jeemain.nta.nic.in/"], ["JEE Advanced", "https://jeeadv.ac.in/"], ["NEET", "https://neet.nta.nic.in/"], ["GATE 2027", "https://gate2027.iitm.ac.in/"], ["CAT", "https://iimcat.ac.in/"], ["ISI", "https://admission.isical.ac.in/"], ["CMI", "https://www.cmi.ac.in/admissions/syllabus.php"], ["TIFR", "https://www.tifr.res.in/academics/past_question_papers.php"], ["NBHM", "https://www.imsc.res.in/~nbhm/qp/"], ["JEST", "https://www.jest.org.in/"], ["IIT JAM", "https://jam.iitkgp.ac.in/"], ["NEST", "https://www.nestexam.in/"], ["UPSC", "https://upsc.gov.in/"]];
 ---
-<BaseLayout title="Practice questions" description={`${PRACTICE.length} practice questions with worked solutions for JEE, NEET, GATE, ISI, CAT and UPSC. Ones you miss come back on a schedule.`} article>
+<BaseLayout title="Practice questions" description={`${PRACTICE.length} practice questions with worked solutions for JEE, NEET, GATE, ISI, CMI, TIFR, IMSc, JEST, JAM, IISER, CAT and UPSC. Ones you miss come back on a schedule.`} article>
   <section class="aurora"><div class="wrap flex flex-wrap items-end justify-between gap-6 py-12"><div><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Practice questions</h1><p class="mt-3 max-w-xl text-lg">{PRACTICE.length} questions, each with a worked solution. Try it on paper first, then check. The ones you miss come back.</p></div>
     <dl class="flex gap-8 text-white"><div><dd id="pd" class="font-serif text-4xl font-bold">0</dd><dt>to revise</dt></div><div><dd id="pg" class="font-serif text-4xl font-bold">0</dd><dt>solved</dt></div></dl></div></section>
   <section class="wrap py-10">

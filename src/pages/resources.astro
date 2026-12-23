@@ -4,7 +4,7 @@ import Icon from "../components/Icon.astro";
 import { RESOURCES, PLATFORMS } from "../lib/resources";
 import { examBySlug } from "../consts";
 ---
-<BaseLayout title="Books and lectures" description="Standard textbooks and free lecture series for JEE, NEET, GATE, ISI, CAT and UPSC, with a line on what each is good for.">
+<BaseLayout title="Books and lectures" description="Standard textbooks and free lecture series for JEE, NEET, GATE, ISI, CMI, TIFR, IMSc, JEST, JAM, IISER, CAT and UPSC, with a line on what each is good for.">
   <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Books and lectures</h1><p class="mt-3 max-w-2xl text-lg">The standard texts for each exam and free courses that go with them. Pick one per subject and finish it.</p>
     <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to exam">{RESOURCES.map((r) => <a class="btn btn-line" href={`#${r.slug}`}>{examBySlug(r.slug)?.name}</a>)}</nav></div></section>
   <div class="wrap py-10">

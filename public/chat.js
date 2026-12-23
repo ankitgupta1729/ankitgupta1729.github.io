@@ -83,7 +83,7 @@ window.PolyChat = (function () {
   function examAnswer(q, exams) {
     if (!/\b(when|date|dates|days|deadline|last date|countdown|next exam|how long|schedule|apply)\b/i.test(q)) return null;
     const lq = q.toLowerCase(), now = new Date().setHours(0, 0, 0, 0);
-    const key = [["gate", /\bgate\b/], ["jee advanced", /advanced/], ["jee main", /\bjee\b|\bmains?\b/], ["neet", /\bneet\b/], ["upsc", /\bupsc\b|civil serv|\bcse\b/], ["isi", /\bisi\b/], ["jam", /\bjam\b/], ["csir", /csir|\bnet\b/], ["cmat", /cmat/], ["bitsat", /bitsat/], ["jest", /\bjest\b/], ["cat", /\bcat\b/], ["gre", /\bgre\b/]].find(([, r]) => r.test(lq));
+    const key = [["gate", /\bgate\b/], ["jee advanced", /advanced/], ["jee main", /\bjee\b|\bmains?\b/], ["neet", /\bneet\b/], ["upsc", /\bupsc\b|civil serv|\bcse\b/], ["isi", /\bisi\b/], ["tifr", /\btifr\b/], ["cmi", /\bcmi\b/], ["nbhm", /\bnbhm\b|\bimsc\b/], ["iiser", /\biiser\b|\biat\b/], ["nest", /\bnest\b/], ["jam", /\bjam\b/], ["csir", /csir|\bnet\b/], ["cmat", /cmat/], ["bitsat", /bitsat/], ["jest", /\bjest\b/], ["cat", /\bcat\b/], ["gre", /\bgre\b/]].find(([, r]) => r.test(lq));
     let rows = exams.filter((e) => e.date && day(e.date) >= now - 0);
     if (key) { rows = exams.filter((e) => e.name.toLowerCase().replace(/[()]/g, "").split(/\s+/).join(" ").includes(key[0])); if (key[0] === "jee main" && /\bjee\b/.test(lq) && !/main/.test(lq)) rows = exams.filter((e) => /jee/i.test(e.name)); } else if (!/exam/.test(lq)) return null; else rows = rows.filter((e) => e.firm).slice(0, 4);
     if (!rows.length) return null;

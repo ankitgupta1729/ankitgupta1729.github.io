@@ -1,6 +1,6 @@
 # Polymath
 
-A free home for curious people. Clear explainers across 22 subjects, from medicine and politics to physics and AI, with daily news, a world atlas, interactive models, exam practice and an assistant that runs on your own device. Built by [Ankit Gupta](https://github.com/ankitgupta1729).
+A free home for curious people. Clear explainers across 22 subjects, from mathematics and physics to AI and medicine, with daily news, a world atlas, interactive models, exam practice and an assistant that runs on your own device. Built by [Ankit Gupta](https://github.com/ankitgupta1729).
 
 **Live site: https://ankitgupta1729.github.io/**
 
@@ -8,7 +8,7 @@ A free home for curious people. Clear explainers across 22 subjects, from medici
 
 | Part | Where | Notes |
 |---|---|---|
-| 85 articles in 22 subjects | [/blog](https://ankitgupta1729.github.io/blog/) | Each new one ends with a short quiz and a source to read further |
+| 89 articles in 22 subjects | [/blog](https://ankitgupta1729.github.io/blog/) | Each new one ends with a short quiz and a source to read further |
 | News | [/news](https://ankitgupta1729.github.io/news/) | 20 sections, from the AI labs' own announcements to maths, physics and biology, refreshed every two hours |
 | Daily digest and newsletter | [/today](https://ankitgupta1729.github.io/today/), [/newsletter](https://ankitgupta1729.github.io/newsletter/) | By web, RSS or free email |
 | World atlas | [/atlas](https://ankitgupta1729.github.io/atlas/) | 200 country pages, 12 measures, three quizzes |
@@ -17,7 +17,8 @@ A free home for curious people. Clear explainers across 22 subjects, from medici
 | 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
 | Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 191 lessons, 415 questions with answers, 382 quiz questions, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
 | Code editor | [/code](https://ankitgupta1729.github.io/code/) | Python, SQL, MATLAB syntax, Octave, Go, C, C++, Java, R, JavaScript, TypeScript and Prolog, compiled and run in the browser |
-| Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CAT and UPSC |
+| Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
+| Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
 | Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
 
 ## The apps
