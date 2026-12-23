@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { SUNDAYS, weekly } from "../../../lib/email";
+import { longDate } from "../../../lib/news";
+export const getStaticPaths = () => SUNDAYS.map((s) => ({ params: { date: s } }));
+const s = Astro.params.date!, i = weekly(s)!;
+---
+<BaseLayout title={i.subject} description={i.preview}>
+  <section class="aurora"><div class="wrap py-12"><a href="/newsletter" class="link">Newsletters</a><h1 class="mt-2 font-serif text-4xl font-bold sm:text-[2.9rem]">{i.subject}</h1><p class="mt-3 text-lg">Polymath Weekly, {longDate(s)}</p></div></section>
+  <div class="wrap py-10"><div class="max-w-[42rem] rounded-2xl bg-white p-5 sm:p-8" set:html={i.html} /></div>
+</BaseLayout>

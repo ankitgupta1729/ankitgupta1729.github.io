@@ -1,0 +1,2 @@
+import rss from "@astrojs/rss"; import { SUNDAYS, weekly, welcome, feedItem } from "../lib/email";
+export const GET = (c) => rss({ title: "Polymath Weekly", description: "One email each Sunday: the week's stories by subject, ideas to recall, a problem to solve and exam dates.", site: c.site, customData: "<language>en</language><ttl>720</ttl>", items: [...SUNDAYS.map((s) => feedItem(weekly(s))), feedItem(welcome())] });

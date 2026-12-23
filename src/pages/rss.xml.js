@@ -1,23 +1,2 @@
-import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
-import { SITE } from "../consts";
-
-export async function GET(context) {
-  const posts = (await getCollection("blog"))
-    .filter((p) => !p.data.draft)
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-  return rss({
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
-    site: context.site,
-    items: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.description,
-      pubDate: post.data.pubDate,
-      categories: [post.data.category, ...post.data.tags],
-      link: `/blog/${post.id}/`,
-    })),
-    customData: `<language>en-us</language>`,
-  });
-}
+import rss from "@astrojs/rss"; import { SITE } from "../consts"; import { ARTICLES, article, feedItem } from "../lib/email";
+export const GET = (c) => rss({ title: `${SITE.name}: new articles`, description: SITE.description, site: c.site, customData: "<language>en</language>", items: ARTICLES.map((q, i) => ({ ...(i < 20 ? feedItem(article(q)) : { title: q.data.title, description: q.data.description, pubDate: q.data.pubDate, link: `/blog/${q.id}/` }), categories: [q.data.category, ...q.data.tags] })) });
