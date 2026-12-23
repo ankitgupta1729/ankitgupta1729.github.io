@@ -54,9 +54,9 @@ writeFileSync(DIR + "/news/latest.json", JSON.stringify(out, null, 0));
 // Which feeds answered, for whoever looks after the list in feeds.mjs.
 writeFileSync(DIR + "/news/status.json", JSON.stringify(report.sort(), null, 1));
 
-// One digest a day, dated in Indian time. Later runs on the same day leave it alone.
+// One digest a day, dated in Indian time and made after 5 in the morning. Later runs on the same day leave it alone.
 const today = new Date(now + 5.5 * 36e5).toISOString().slice(0, 10), file = `${DIR}/daily/${today}.json`;
-if (!existsSync(file) || process.env.FORCE) {
+if ((!existsSync(file) && new Date(now + 5.5 * 36e5).getUTCHours() >= 5) || process.env.FORCE) {
   const [y, m, dd] = today.split("-"); let w = {};
   try { w = await get(`https://en.wikipedia.org/api/rest_v1/feed/featured/${y}/${m}/${dd}`, true); } catch (e) { console.log("wiki", e.message); }
   let otd = arr(w.onthisday); if (!otd.length) try { otd = arr((await get(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/${m}/${dd}`, true)).selected); } catch (e) { console.log("onthisday", e.message); }

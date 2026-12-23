@@ -9,7 +9,7 @@ A free home for curious people. Clear explainers across 22 subjects, from medici
 | Part | Where | Notes |
 |---|---|---|
 | 85 articles in 22 subjects | [/blog](https://ankitgupta1729.github.io/blog/) | Each new one ends with a short quiz and a source to read further |
-| News | [/news](https://ankitgupta1729.github.io/news/) | 20 sections, from the AI labs' own announcements to maths, physics and biology, refreshed every four hours |
+| News | [/news](https://ankitgupta1729.github.io/news/) | 20 sections, from the AI labs' own announcements to maths, physics and biology, refreshed every two hours |
 | Daily digest and newsletter | [/today](https://ankitgupta1729.github.io/today/), [/newsletter](https://ankitgupta1729.github.io/newsletter/) | By web, RSS or free email |
 | World atlas | [/atlas](https://ankitgupta1729.github.io/atlas/) | 200 country pages, 12 measures, three quizzes |
 | Periodic table, timeline, look it up | [/elements](https://ankitgupta1729.github.io/elements/), [/timeline](https://ankitgupta1729.github.io/timeline/), [/explore](https://ankitgupta1729.github.io/explore/) | The last searches Wikipedia in 12 languages |
@@ -44,7 +44,8 @@ The site as it was before December 2026 is kept in the `old-site` branch (source
 
 | Workflow | When | What it does |
 |---|---|---|
-| `deploy.yml` | Every push, and every four hours | Fetches headlines, makes the day's digest, builds and publishes |
+| `deploy.yml` | Every push, and every two hours | Fetches headlines, makes the day's digest, builds and publishes |
+| `freshness.yml` | Six times a day | Checks the live site; restarts the update if the news is over 5 hours old, and opens an issue if it stays old for a day |
 | `keep-awake.yml` | Twice a day | Reads the free database so it isn't paused |
 | `links.yml` | Weekly | Reports outside links that have died |
 | `mirror.yml` | Daily, in `polymath` only | Copies the code and data across |

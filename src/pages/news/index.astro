@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 import Newsletter from "../../components/Newsletter.astro";
+import LiveNews from "../../components/LiveNews.astro";
 import { NEWS, DIGESTS, SECTION_ICONS, longDate } from "../../lib/news";
 const S = Object.entries(NEWS.sections).filter(([, s]) => s.items.length);
 const total = S.reduce((n, [, s]) => n + s.items.length, 0), sources = [...new Set(S.flatMap(([, s]) => s.items.map((i) => i.s)))].sort();
@@ -41,4 +42,5 @@ const total = S.reduce((n, [, s]) => n + s.items.length, 0), sources = [...new S
       $("nq").addEventListener("input", () => { mark(null); follow = ""; run(); }); fs.forEach((b) => b.addEventListener("click", () => { const on = follow !== b.dataset.f; follow = on ? b.dataset.f : ""; mark(on ? b : null); $("nq").value = ""; choose(""); }));
     })();
   </script>
+  <LiveNews />
 </BaseLayout>

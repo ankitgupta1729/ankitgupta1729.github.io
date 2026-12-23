@@ -1,0 +1,15 @@
+---
+import { NEWS } from "../lib/news";
+// Keeps an open page current: it looks for newer headlines every 15 minutes and whenever the tab is opened again.
+// The page reloads by itself only if nobody is using it; otherwise a button appears.
+---
+<button type="button" id="fresh" hidden class="btn btn-coral fixed left-1/2 top-20 z-40 -translate-x-1/2 shadow-lg">Show newer headlines</button>
+<script is:inline define:vars={{ built: NEWS.updated }}>
+  (function () {
+    const b = document.getElementById("fresh"); let last = Date.now(), used = false, wasHidden = false;
+    ["input", "click", "keydown", "scroll"].forEach((e) => addEventListener(e, () => (used = true), { passive: true }));
+    async function look(back) { if (!navigator.onLine || Date.now() - last < 6e4) return; last = Date.now(); try { const r = await fetch(polyUrl("news/updated.json") + "?t=" + last, { cache: "no-store" }); const n = (await r.json()).updated; if (!(Date.parse(n) > Date.parse(built))) return; if (!used || (back && scrollY < 200 && !document.querySelector("input:focus, dialog[open]"))) location.reload(); else b.hidden = false; } catch (e) {} }
+    b.addEventListener("click", () => location.reload()); setInterval(() => document.hidden || look(false), 9e5);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) wasHidden = true; else if (wasHidden) look(true); });
+  })();
+</script>

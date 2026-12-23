@@ -1,10 +1,10 @@
-# Builds the site and publishes it to GitHub Pages: on every push, and every four hours with fresh headlines.
+# Builds the site and publishes it to GitHub Pages: on every push, and every two hours with fresh headlines.
 name: Publish the site
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "41 0,4,8,12,16,20 * * *" # 06:11 IST is the first run of the day and makes the daily digest
+    - cron: "41 */2 * * *" # GitHub may delay or skip a run; the next one, or freshness.yml, catches up
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
           cache: npm
       - id: pages
         uses: actions/configure-pages@v5
-      - run: npm ci
+      - run: npm ci || (sleep 30 && npm ci)
       - name: Fetch the news and make the digest
         run: |
           node scripts/update-news.mjs || echo "::warning::The news update failed, so the last headlines stay."
