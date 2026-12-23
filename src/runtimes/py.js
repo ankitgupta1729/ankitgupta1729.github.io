@@ -116,6 +116,8 @@ async def _run(code, repl=False):
     except SystemExit as e: return e.code if isinstance(e.code, int) else int(e.code is not None)
     except BaseException: print(_tb(), file=sys.stderr); return 1
     finally: sys.stdout.flush(); sys.stderr.flush()
+def _stale():
+    c = sys.modules.get("pandas.compat.pyarrow"); return bool(c and not c.HAS_PYARROW and importlib.util.find_spec("pyarrow"))
 def _complete(text):
     try:
         v = None
@@ -144,7 +146,9 @@ async function libs(code) {
 serve(async ({ code, stdin, opt = {} }) => {
   py ||= await load(); const files = opt.files || []; if (opt.complete != null) { let r = []; try { r = G("_complete", opt.complete); } catch (e) {} post("complete", { list: r }); return 0; }
   if (!opt.repl) G("_begin", py.toPy(files.map((f) => ({ n: f.n, b: f.b }))));
-  await libs([code, ...files.filter((f) => f.n.endsWith(".py")).map((f) => f.b)].join("\n")); const lines = (stdin || "").split("\n"); py.setStdin({ stdin: () => (lines.length ? lines.shift() : null) });
+  const src = [code, ...files.filter((f) => f.n.endsWith(".py")).map((f) => f.b)].join("\n"); await libs(src);
+  // pandas looks for pyarrow only once, when it starts. If pyarrow arrived later, a fresh interpreter puts that right.
+  if (!opt.repl && G("_stale")) { py = await load(); G("_begin", py.toPy(files.map((f) => ({ n: f.n, b: f.b })))); await libs("import pyarrow\n" + src); } const lines = (stdin || "").split("\n"); py.setStdin({ stdin: () => (lines.length ? lines.shift() : null) });
   status("Running…"); const f = py.globals.get("_run"); let c; try { c = await timed(() => f(code, !!opt.repl)); } finally { f.destroy(); }
   post("vars", { list: JSON.parse(G("_vars")) }); const made = []; for (const n of G("_made")) made.push({ n, b: py.FS.readFile("/home/pyodide/" + n) }); if (made.length) post("files", { files: made }); return c;
 });

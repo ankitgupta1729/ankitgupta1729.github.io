@@ -112,7 +112,7 @@ window.PolyChat = (function () {
   const sentences = (t) => (t.match(/(?:\$[^$]*\$|[^.!?$]|[.!?](?=[\w$]))+(?:[.!?]+|$)/g) || [t]).map((s) => s.trim()).filter((s) => s.length > 2);
   function followUp(q) { // "why?", "tell me more", "what about its cost" lean on the last topic
     const prev = [...chat.msgs].reverse().find((m) => m.r === "assistant" && m.about); if (!prev) return q;
-    const n = PolySearch.toks(q).length; if (n === 0 || (n <= 2 && /\b(it|its|that|this|they|them|more|why|how|example|continue|again)\b/i.test(q))) return prev.about + " " + q; return q;
+    const n = PolySearch.toks(q).length; if (n === 0 || (n <= 2 && /\b(it|its|that|this|they|them|more|example|continue|again)\b/i.test(q))) return prev.about + " " + q; return q;
   }
   async function retrieve(q) { return (await PolySearch.query(q, { limit: 20 })).map((h) => (h.d.kind === "Practice" ? { d: h.d, s: h.s * 0.7, cover: h.cover } : h)).sort((a, b) => b.s - a.s).filter((h) => h.d.text && h.d.kind !== "Page" && (h.d.kind !== "Mock test" || /\b(test|mock|quiz|practice)\b/i.test(q))); }
   async function instant(q0) {

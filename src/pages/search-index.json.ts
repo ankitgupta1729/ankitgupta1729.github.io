@@ -11,6 +11,7 @@ import { TOOLS } from "../data/tools";
 import { rawTracks } from "../lib/learn";
 import { COUNTRIES, MEASURES, value, fmt } from "../lib/atlas";
 import ELEMENTS from "../data/elements.json";
+import { HELP } from "../data/help";
 import LIBRARY from "../data/library.json";
 import TIMELINE from "../data/timeline.json";
 
@@ -33,6 +34,7 @@ export const GET: APIRoute = async () => {
     rows.push([p.data.title, "", `blog/${p.id}/`, "Article", p.data.description, `${categoryName(p.data.category)} ${p.data.tags.join(" ")}`]);
     sections(p.id, p.data.title, `blog/${p.id}/`, "Article", p.body ?? "");
   }
+  for (const [t, u, x, k] of HELP) rows.push([t, "", u, "Site help", x, k]);
   for (const x of LIBRARY as any[]) { rows.push([x.title + (x.vol ? `, ${x.vol}` : ""), "", `library/read/#${x.id}`, "PDF notes", x.sub, `pdf revision notes ${x.group}`]); if (x.open) for (const [, t, p] of x.toc || []) rows.push([t, x.title, `library/read/#${x.id}/${p}`, "PDF notes", `Page ${p}`]); }
   for (const n of await getCollection("notes")) sections(n.id, n.data.title, `notes/${n.id}/`, "Notes", n.body ?? "");
   for (const t of rawTracks()) for (const l of t.lessons) {
