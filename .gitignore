@@ -38,3 +38,6 @@ public/vendor/octave/
 public/vendor/webr/
 public/vendor/pg/
 public/vendor/prolog/
+public/vendor/fmt/
+public/vendor/pdf/
+public/vendor/plotly.js

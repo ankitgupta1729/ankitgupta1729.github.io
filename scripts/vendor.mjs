@@ -27,5 +27,12 @@ const copy = (from, to, keep = () => true) => cpSync(nm + from, `${out}/${to}`, 
 copy("@live-codes/clang-wasm/assets", "clang"); copy("@live-codes/java-wasm/dist", "java", (f) => !f.endsWith(".d.ts")); copy("@liudonghua123/octave-wasm/dist", "octave", (f) => !/index\.html|server3\.py/.test(f));
 for (const f of ["R.js", "R.wasm", "libRblas.so", "libRlapack.so", "webr-worker.js", "vfs"]) copy("webr/dist/" + f, "webr/" + f, (x) => !/help\.data|doc\.data|\/help\.js|\/doc\.js/.test(x));
 for (const f of ["pglite.wasm", "initdb.wasm", "pglite.data"]) copy("@electric-sql/pglite/dist/" + f, "pg/" + f);
-for (const f of ["core.js", "lists.js"]) copy("tau-prolog/modules/" + f, "prolog/" + f);
+for (const f of ["pg_trgm", "fuzzystrmatch", "hstore", "citext", "tablefunc", "unaccent", "uuid-ossp", "pgcrypto"]) copy(`@electric-sql/pglite/dist/${f}.tar.gz`, `pg/${f}.tar.gz`);
+// Formatters for the code editor, and the PDF reader of the revision library.
+mkdirSync(`${out}/fmt`); mkdirSync(`${out}/pdf`);
+copy("@astral-sh/ruff-wasm-web/ruff_wasm_bg.wasm", "fmt/ruff.wasm"); copy("@wasm-fmt/clang-format/clang-format.wasm", "fmt/clang-format.wasm"); copy("prettier/standalone.mjs", "fmt/standalone.mjs"); for (const f of ["babel", "estree", "typescript"]) copy(`prettier/plugins/${f}.mjs`, `fmt/${f}.mjs`);
+copy("plotly.js-cartesian-dist-min/plotly-cartesian.min.js", "plotly.js");
+for (const f of ["build/pdf.min.mjs", "build/pdf.worker.min.mjs", "build/pdf.renderer.min.mjs", "web/pdf_viewer.mjs", "web/pdf_viewer.css"]) copy("pdfjs-dist/" + f, "pdf/" + f.split("/")[1]);
+for (const f of ["wasm", "standard_fonts", "cmaps", "iccs"]) copy("pdfjs-dist/" + f, "pdf/" + f);
+for (const f of ["core", "lists", "random", "statistics", "format", "charsio", "os", "js"].map((x) => x + ".js")) copy("tau-prolog/modules/" + f, "prolog/" + f);
 await import("./runtimes.mjs");
