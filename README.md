@@ -9,13 +9,14 @@ A free home for curious people. Clear explainers across 22 subjects, from medici
 | Part | Where | Notes |
 |---|---|---|
 | 85 articles in 22 subjects | [/blog](https://ankitgupta1729.github.io/blog/) | Each new one ends with a short quiz and a source to read further |
-| News | [/news](https://ankitgupta1729.github.io/news/) | Headlines from about 28 publishers, refreshed every four hours |
+| News | [/news](https://ankitgupta1729.github.io/news/) | 20 sections, from the AI labs' own announcements to maths, physics and biology, refreshed every four hours |
 | Daily digest and newsletter | [/today](https://ankitgupta1729.github.io/today/), [/newsletter](https://ankitgupta1729.github.io/newsletter/) | By web, RSS or free email |
 | World atlas | [/atlas](https://ankitgupta1729.github.io/atlas/) | 200 country pages, 12 measures, three quizzes |
 | Periodic table, timeline, look it up | [/elements](https://ankitgupta1729.github.io/elements/), [/timeline](https://ankitgupta1729.github.io/timeline/), [/explore](https://ankitgupta1729.github.io/explore/) | The last searches Wikipedia in 12 languages |
 | 25 simulations | [/labs](https://ankitgupta1729.github.io/labs/) | Epidemics, elections, genetics, markets, music and more |
 | 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
 | Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 191 lessons, 415 questions with answers, 382 quiz questions, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
+| Code editor | [/code](https://ankitgupta1729.github.io/code/) | Python, SQL, MATLAB syntax, Octave, Go, C, C++, Java, R, JavaScript, TypeScript and Prolog, compiled and run in the browser |
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CAT and UPSC |
 | Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
 
@@ -71,6 +72,8 @@ node scripts/update-news.mjs   # fetch headlines now
 | Interview roles, coding problems, coverage map | `src/data/interview-roles.ts`, `interview-lab.ts`, `interview-coverage.ts` |
 | Interview diagrams and simulations | `src/lib/figs.ts`, `public/interview-sims.js` |
 | Mock tests and quizzes | `src/lib/quizzes.ts` |
+| News sources | `scripts/feeds.mjs`; `src/data/news/status.json` shows which feeds answered |
+| Code editor languages and examples | `src/data/code-examples.ts`, `src/runtimes/*.js` (bundled by `scripts/runtimes.mjs`) |
 | Exam dates | `src/lib/examAlerts.ts` |
 | AI tools | `src/data/tools.ts` (text), `public/play/*.js` (code) |
 | PrepPilot questions and topics | `public/apps/prep-pilot/bank.js`, `concepts.js` |
@@ -105,3 +108,5 @@ Comments, likes, doubts, forum posts and accounts use a free Supabase project, s
 ## Credits and licences
 
 Articles are CC BY 4.0. Code is MIT. Data: World Bank Open Data (CC BY 4.0), [countries](https://github.com/mledoze/countries) (ODbL), Natural Earth (public domain, in its edition for India), PubChem (public domain), Wikipedia (CC BY-SA 4.0). Flags: country-flag-icons (MIT). Icons: Lucide (ISC). AI models and datasets are credited on the playground page. The sentiment word list is from Pattern (PDDL) and the method from TextBlob (MIT). PDF reading uses pdf.js (Apache 2.0).
+
+The code editor redistributes GNU Octave 7.2 ([source](https://github.com/gnu-octave/octave), GPL-3.0; the function files in `public/octave` come from it unchanged except for removed comments and tests, and one quieter warning in `optimget`), webR ([source](https://github.com/r-wasm/webr), GPL), and the Go 1.27.5 compiler and linker in `public/go` (BSD licence, built with `GOOS=js GOARCH=wasm go build cmd/compile cmd/link cmd/gofmt`). Pyodide, sql.js, PGlite, numbl, Clang, TeaVM, Tau Prolog and CodeMirror are installed from npm under their own licences. MATLAB is a trademark of MathWorks, which isn't connected with this project.

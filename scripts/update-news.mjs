@@ -22,11 +22,11 @@ export function parse(src) {
 }
 /** For publishers without a feed: the dated links on their own news page. */
 export function parsePage(src, base, pattern) {
-  const out = new Map(), re = new RegExp(`<a\\b[^>]*href="((?:${new URL(base).origin.replace(/[.]/g, "\\.")})?${pattern})"[^>]*>([\\s\\S]*?)</a>`, "g"), date = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}, 20\d\d\b/;
+  const out = new Map(), re = new RegExp(`<a\\b[^>]*href="((?:${new URL(base).origin.replace(/[.]/g, "\\.")})?${pattern})"[^>]*>([\\s\\S]*?)</a>`, "g"), date = /\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}|\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*),? 20\d\d\b/;
   for (const m of src.matchAll(re)) {
     const u = new URL(m[1], base).href, near = m[2] + src.slice(m.index + m[0].length, m.index + m[0].length + 600).split("<a ")[0], bits = m[2].replace(/<(style|script|svg)[\s\S]*?<\/\1>/g, "").split(/<[^>]+>/).map(text).filter(Boolean);
     const h = /<h\d[^>]*>([\s\S]*?)<\/h\d>/.exec(m[2]), t = h ? text(h[1]) : bits.filter((b) => !date.test(b)).sort((a, b) => b.length - a.length)[0] || "", before = src.slice(Math.max(0, m.index - 500), m.index), d = date.exec(bits.join(" ")) || date.exec(text(near)) || date.exec(text(before.slice(before.lastIndexOf("</a>") + 1)));
-    const old = out.get(u); if (!d || t.length < 13 || t.length > 239) continue; if (!old || (h && !old.h)) out.set(u, { t, u, d: Date.parse(d[0].replace(".", "") + " 12:00 UTC"), h: !!h });
+    const old = out.get(u); if (!d || t.length < 13 || t.length > 239) continue; if (!old || (h && !old.h)) out.set(u, { t, u, d: Date.parse(d[0].replace(/[.,]/g, "") + " 12:00 UTC"), h: !!h });
   }
   return [...out.values()].map(({ t, u, d }) => ({ t, u, d }));
 }
@@ -38,9 +38,9 @@ async function get(url, json) {
 const key = (t) => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").split(" ").filter((w) => w.length > 3).sort().slice(0, 9).join(" ");
 const old = read(DIR + "/news/latest.json", { sections: {} }), out = { updated: new Date(now).toISOString(), sections: {} }, seen = new Set(), report = [];
 for (const [id, s] of Object.entries(SECTIONS)) {
-  const all = []; const got = await Promise.all(s.feeds.map(async ([name, url, , o = {}]) => { try { const raw = await get(url, false), it = (o.page ? parsePage(raw, url, o.page) : parse(raw)).filter((x) => x.d <= now + DAY / 2 && (!o.need || o.need.test(x.u)) && !(o.not && o.not.test(x.u))); if (!it.length) throw new Error("empty"); report.push(`ok   ${id} ${name} ${it.length}`); return [name, it]; } catch (e) { report.push(`FAIL ${id} ${name} ${e.message}`); return [name, (old.sections[id]?.items || []).filter((x) => x.s === name)]; } }));
+  const all = []; const got = await Promise.all(s.feeds.map(async ([name, url, , o = {}]) => { try { const raw = await get(url, false), it = (o.page ? parsePage(raw, url, o.page) : parse(raw)).filter((x) => x.d <= now + DAY / 2 && (!o.need || o.need.test(x.u)) && !(o.not && o.not.test(x.u)) && (!o.title || o.title.test(x.t)) && !/^((author|publisher) )?(correction|erratum|corrigendum|retraction)\b/i.test(x.t)); if (o.page && it.length < 4) { const at = [...raw.matchAll(new RegExp(`(?:href=|"slug":|"url":)\\W{1,3}(?:https://[\\w.]+)?${o.page}`, "g"))]; report.push(`page ${id} ${name} ${raw.length} ${at.length} ${it.length} :: ` + (at[Math.min(at.length - 1, 12)] ? raw.slice(Math.max(0, at[Math.min(at.length - 1, 12)].index - 700), at[Math.min(at.length - 1, 12)].index + 1300) : raw.slice(0, 600)).replace(/\s+/g, " ")); } if (!it.length) throw new Error("empty"); report.push(`ok   ${id} ${name} ${it.length}`); return [name, it]; } catch (e) { report.push(`FAIL ${id} ${name} ${e.message}`); return [name, (old.sections[id]?.items || []).filter((x) => x.s === name)]; } }));
   const own = new Set(s.feeds.filter((f) => f[2] === "official").map((f) => f[0])), days = s.days || 5;
-  for (const [name, items] of got) all.push(items.filter((x) => !x.d || now - x.d < days * DAY).sort((a, b) => b.d - a.d).slice(0, s.per || 10).map((x) => ({ t: x.t, u: x.u, s: name, d: x.d, ...(own.has(name) ? { o: 1 } : {}) })));
+  for (const [name, items] of got) all.push(items.filter((x) => !x.d || now - x.d < days * DAY).sort((a, b) => b.d - a.d).slice(0, (s.feeds.find((f) => f[0] === name)[3] || {}).max || s.per || 10).map((x) => ({ t: x.t, u: x.u, s: name, d: x.d, ...(own.has(name) ? { o: 1 } : {}) })));
   // Take turns between sources, so no single outlet fills a section.
   const list = []; for (let i = 0; i < 10 && list.length < 24; i++) for (const a of all) { const x = a[i]; if (!x) continue; const k = key(x.t); if (seen.has(k) || seen.has(x.u)) continue; seen.add(k); seen.add(x.u); list.push(x); }
   if (s.days) list.sort((a, b) => b.d - a.d); out.sections[id] = { name: s.name, items: list };
