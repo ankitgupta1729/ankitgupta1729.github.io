@@ -1,7 +1,4 @@
 [
- "FAIL ailabs Anthropic empty",
- "FAIL physics CERN HTTP 404",
- "FAIL science Nature empty",
  "ok   ai Ars Technica 15",
  "ok   ai Berkeley AI Research 10",
  "ok   ai IEEE Spectrum 30",
@@ -83,6 +80,7 @@
  "ok   politics NPR 10",
  "ok   politics The Conversation 25",
  "ok   politics The Hill 15",
+ "ok   science Nature 70",
  "ok   science Phys.org 30",
  "ok   science Science 10",
  "ok   science ScienceDaily 60",
@@ -119,6 +117,5 @@
  "ok   world DW 13",
  "ok   world NPR 10",
  "ok   world The Guardian 45",
- "ok   world UN News 30",
- "page ailabs Anthropic 349084 0 0 :: <!DOCTYPE html><html lang=\"en\" class=\"tEBbKW_variable uImRTq_variable SNqwhG_variable LUYO-a_variable\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/"
+ "ok   world UN News 30"
 ]
