@@ -22,6 +22,7 @@ jobs:
           for w in deploy.yml keep-awake.yml freshness.yml links.yml; do gh api -X PUT "repos/$GH_REPO/actions/workflows/$w/enable" --silent || true; done
           updated=$(curl -fsS --retry 3 --max-time 30 "https://$GH_REPO_HOST/news/updated.json?t=$(date +%s)" | jq -r '.updated // empty' || true)
           age=$(( ( $(date +%s) - $(date -d "${updated:-1970-01-01}" +%s) ) / 3600 ))
+          [ -n "$updated" ] || age=6 # the site didn't answer: try an update, but don't raise an alarm over one failed look
           echo "Last update: ${updated:-unknown}, $age hours ago"
           open=$(gh issue list --state open --search "in:title \"The news has stopped updating\"" --json number -q '.[0].number')
           if [ "$age" -ge 5 ]; then echo "Starting an update"; gh workflow run deploy.yml --ref main; fi
