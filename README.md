@@ -23,6 +23,7 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Code editor | [/code](https://ankitgupta1729.github.io/code/) | Python, SQL, MATLAB syntax, Octave, Go, C, C++, Java, R, JavaScript, TypeScript and Prolog, compiled and run in the browser, with 186 Python libraries, file tabs, a console, data files and formatting |
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
 | Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
+| How it is made | [/how-its-made](https://ankitgupta1729.github.io/how-its-made/) | Every language, tool and service, part by part |
 | Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
 
 ## The apps

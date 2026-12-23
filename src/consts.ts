@@ -176,6 +176,7 @@ export const MENU = [
     { name: "Ideas & feedback", href: "/feedback", icon: "lightbulb", desc: "Vote on what comes next" },
     { name: "Projects and apps", href: "/projects", icon: "app-window", desc: "PrepPilot, tax tools and more" },
     { name: "About", href: "/about", icon: "user", desc: "Who makes Polymath, and why" },
+    { name: "How it's made", href: "/how-its-made", icon: "blocks", desc: "Languages, tools and hosting" },
   ] },
 ] as const;
 export const NAV_LINKS = [

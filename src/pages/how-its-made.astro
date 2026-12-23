@@ -1,0 +1,63 @@
+---
+// How the whole site is built. Versions come from the installed packages and line counts from the source, so this page keeps itself up to date.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { CREATOR } from "../consts";
+const REPO = "https://github.com/ankitgupta1729/ankitgupta1729.github.io";
+const v = (p: string) => { try { const n = JSON.parse(readFileSync(join("node_modules", p, "package.json"), "utf8")).version.split("."); return " " + (n[0] === "0" ? n.slice(0, 2).join(".") : n[0]); } catch { return ""; } };
+const skip = /^public\/(vendor|go|octave|py|library|apps\/madrigal|play\/vendor)$/, files: string[] = [];
+const walk = (d: string) => { if (!existsSync(d) || skip.test(d.replace(/\\/g, "/"))) return; for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(p); } };
+["src", "scripts", "public"].forEach(walk);
+const kb = (re: RegExp) => Math.round(files.filter((f) => re.test(f)).reduce((s, f) => s + statSync(f).size, 0) / 1024);
+const langs = [
+  { name: "JavaScript", size: kb(/\.m?js$/), what: "Everything you can press, drag or run, and the scripts that fetch the news" },
+  { name: "Markdown and MDX", size: kb(/\.mdx?$/), what: "Articles, interview lessons and revision notes, with LaTeX for the maths" },
+  { name: "TypeScript", size: kb(/\.ts$/), what: "Page logic, plus question banks, formulas and exam data" },
+  { name: "Astro and HTML", size: kb(/\.(astro|html)$/), what: "Page templates and the apps' own pages" },
+  { name: "CSS", size: kb(/\.css$/), what: "The design: colour, type, spacing, dark mode" },
+  { name: "Python", size: kb(/\.py$/), what: "Preparing the PDF notes and Python libraries" },
+].sort((a, b) => b.size - a.size), most = langs[0].size;
+const flow = [
+  ["pen-line", "Write", "Articles and lessons are plain text files in a public GitHub repository."],
+  ["refresh-cw", "Collect", "Every two hours a script reads publishers' news feeds and keeps the headline, link and date."],
+  ["hammer", "Build", "Astro turns the files into finished web pages and draws the maths in advance."],
+  ["cloud-upload", "Publish", "GitHub Actions sends the pages to GitHub Pages, which serves them to everyone."],
+  ["monitor-smartphone", "Run", "Your browser does the rest: search, code, simulations and AI all work on your device."],
+];
+type Row = [string, string, string?];
+const parts: { id: string; icon: string; name: string; say: string; rows: Row[] }[] = [
+  { id: "pages", icon: "layout-template", name: "Pages and design", say: "Pages are made before you ask for them, so there is little to wait for.", rows: [
+    ["Astro" + v("astro"), "Builds every page as plain HTML", "https://astro.build"], ["Tailwind CSS" + v("tailwindcss"), "Styles, with a light and a dark theme", "https://tailwindcss.com"], ["KaTeX and Shiki", "Equations and coloured code", "https://katex.org"], ["Literata, Hanken Grotesk, JetBrains Mono", "The typefaces, served from this site", "https://fontsource.org"], ["Lucide", "The icons", "https://lucide.dev"], ["Service worker and web manifest", "Lets you install the site and reopen pages offline"]] },
+  { id: "code", icon: "terminal", name: "Code editor", say: "There is no server behind Run. Compilers were turned into WebAssembly, which a browser can execute.", rows: [
+    ["CodeMirror" + v("codemirror"), "The editor itself", "https://codemirror.net"], ["Pyodide", "Python, with NumPy, pandas, scikit-learn and more", "https://pyodide.org"], ["webR", "R", "https://docs.r-wasm.org/webr/latest/"], ["sql.js and PGlite", "SQLite and PostgreSQL", "https://pglite.dev"], ["Clang", "C and C++", "https://clang.llvm.org"], ["The Go compiler", "Go, compiled to WebAssembly for this site", "https://go.dev"], ["TeaVM", "Java", "https://teavm.org"], ["GNU Octave and numbl", "Octave and MATLAB syntax", "https://octave.org"], ["Tau Prolog and Sucrase", "Prolog and TypeScript", "http://tau-prolog.org"], ["Ruff, clang-format, Prettier, sql-formatter", "Tidy your code"]] },
+  { id: "ai", icon: "brain-circuit", name: "Assistant and AI tools", say: "Poly first searches the site for an answer. A chat model loads only if you choose one, and it runs on your device.", rows: [
+    ["A search index of the whole site", "Finds the passage that answers you"], ["Transformers.js", "Runs AI models in the browser", "https://huggingface.co/docs/transformers.js"], ["Qwen3, Llama 3.2 and Qwen2.5", "Small open-weight chat models, from Hugging Face", "https://huggingface.co/onnx-community"], ["TensorFlow.js", "Some of the playground's image tools", "https://www.tensorflow.org/js"], ["WebGPU and WebAssembly", "Let models use your graphics card or processor"], ["Model Context Protocol", "Connects the MCP apps to tools", "https://modelcontextprotocol.io"]] },
+  { id: "study", icon: "notebook-pen", name: "Study tools", say: "Notes, boards, bookmarks and progress stay in your browser. You can download them all as one file.", rows: [
+    ["pdf.js", "Reads the PDF notes", "https://mozilla.github.io/pdf.js/"], ["Canvas and SVG", "The whiteboard, simulations and diagrams"], ["SVG maps", "The atlas, drawn from Natural Earth shapes"], ["Plotly", "Charts from your code", "https://plotly.com/javascript/"], ["marked and DOMPurify", "Turn Markdown into safe HTML", "https://github.com/cure53/DOMPurify"], ["Local storage and IndexedDB", "Keep your work on your device"]] },
+  { id: "people", icon: "messages-square", name: "Accounts and community", say: "The only part with a database. Reading and practising never need an account.", rows: [
+    ["Supabase", "Accounts, comments, doubts, forum and likes", "https://supabase.com"], ["PostgreSQL row-level security", "Rules in the database decide who may change what"], ["GitHub and Google sign-in", "Or an email and password"], ["RSS and Blogtrottr", "Newsletters by email", "https://blogtrottr.com"]] },
+  { id: "hosting", icon: "server", name: "Hosting and automation", say: "All of it fits in free plans for public projects, which is why the site can stay free.", rows: [
+    ["Git and GitHub", "Every version of every file, in public", REPO], ["GitHub Actions", "Rebuilds the site every two hours and checks that the news is fresh", REPO + "/actions"], ["GitHub Pages", "Serves the pages", "https://pages.github.com"], ["Node.js 22 and npm", "Run the build and install the libraries", "https://nodejs.org"], ["esbuild", "Packs the code editor's parts", "https://esbuild.github.io"], ["sharp", "Draws the picture shown when you share a page", "https://sharp.pixelplumbing.com"]] },
+];
+const data: Row[] = [["World Bank Open Data", "Country figures", "https://data.worldbank.org"], ["Natural Earth and mledoze/countries", "Maps and country facts", "https://www.naturalearthdata.com"], ["PubChem", "The periodic table", "https://pubchem.ncbi.nlm.nih.gov/periodic-table/"], ["Wikipedia", "Look it up, and On this day", "https://www.wikipedia.org"], ["Publishers' own feeds", "News headlines", "/news"], ["Official exam websites", "Exam dates and patterns", "/exam-alerts"]];
+const checks = [["Playwright", "Opens the pages in a real browser at phone, tablet and desktop widths, and presses the buttons."], ["axe-core", "Looks for barriers to people who use a keyboard or a screen reader."], ["Our own scripts", "Follow internal links, run sample programs in each language and check the tools' answers."]];
+const facts = [[readdirSync("src/content/blog").length, "articles"], [13, "languages in the code editor"], [readdirSync("public/py").filter((f) => f.endsWith(".whl")).length, "Python packages stored here"], [12, "builds scheduled a day"]];
+---
+<BaseLayout title="How this site is made" description="The languages, tools and services behind Polymath, from the first line of text to the page on your screen, and why it costs nothing to run.">
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">How this site is made</h1><p class="mt-3 max-w-2xl text-lg">Polymath has no server of its own. It is a set of finished pages, and your browser does the work.</p>
+    <dl class="mt-7 flex flex-wrap gap-x-10 gap-y-4 text-white">{facts.map(([n, t]) => <div class="flex flex-col-reverse"><dt>{t}</dt><dd class="font-serif text-3xl font-bold">{n}</dd></div>)}</dl></div></section>
+  <section class="wrap py-12"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">From a text file to your screen</h2>
+    <ol class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">{flow.map(([icon, t, d], i) => <li class="flex flex-col border-t-4 border-brand-600 pt-4 dark:border-brand-300"><span class="flex items-center gap-2.5 text-xl font-bold text-gray-900 dark:text-white"><Icon name={icon} class="text-brand-600 dark:text-brand-300" />{i + 1}. {t}</span><span class="mt-2 leading-relaxed">{d}</span></li>)}</ol></section>
+  <section class="border-y border-gray-200 bg-gray-50 py-12 dark:border-white/10 dark:bg-white/[0.03]"><div class="wrap"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Languages it is written in</h2><p class="mt-2 max-w-2xl leading-relaxed">Sizes count the site's own files, not the libraries it uses.</p>
+    <dl class="mt-6 space-y-5">{langs.map((l) => <div class="grid gap-x-8 gap-y-1.5 md:grid-cols-[13rem_minmax(0,1fr)_minmax(0,1.3fr)] md:items-center"><dt class="font-bold text-gray-900 dark:text-white">{l.name}</dt><dd class="flex items-center gap-3"><span class="h-3 rounded-full bg-brand-600 dark:bg-brand-300" style={`width:${Math.max(1, (l.size / most) * 70)}%`} aria-hidden="true"></span><span class="whitespace-nowrap tabular-nums">{l.size >= 1024 ? (l.size / 1024).toFixed(1) + " MB" : l.size + " KB"}</span></dd><dd class="leading-relaxed">{l.what}</dd></div>)}</dl>
+    <p class="mt-6 max-w-2xl leading-relaxed">SQL sets up the database, and YAML describes the automatic jobs.</p></div></section>
+  <section class="wrap py-12"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Tools and services, part by part</h2>
+    <div class="mt-8 grid gap-x-14 gap-y-12 lg:grid-cols-2">{parts.map((p) => <section id={p.id} class="scroll-mt-24"><h3 class="flex items-center gap-2.5 font-serif text-2xl font-bold text-gray-900 dark:text-white"><Icon name={p.icon} class="text-brand-600 dark:text-brand-300" />{p.name}</h3><p class="mt-2 leading-relaxed">{p.say}</p>
+      <dl class="mt-4">{p.rows.map(([n, d, u]) => <div class="grid gap-x-6 border-t border-gray-200 py-2.5 sm:grid-cols-2 dark:border-white/15"><dt class="font-semibold text-gray-900 dark:text-white">{u ? <a class="link" href={u} target="_blank" rel="noopener">{n}</a> : n}</dt><dd>{d}</dd></div>)}</dl></section>)}</div></section>
+  <section class="wrap grid gap-x-14 gap-y-12 pb-12 lg:grid-cols-2"><div><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Where the facts come from</h2><dl class="mt-4">{data.map(([n, d, u]) => <div class="grid gap-x-6 border-t border-gray-200 py-2.5 sm:grid-cols-2 dark:border-white/15"><dt class="font-semibold"><a class="link" href={u} {...(u!.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>{n}</a></dt><dd>{d}</dd></div>)}</dl></div>
+    <div><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">How it is tested</h2><dl class="mt-4">{checks.map(([n, d]) => <div class="border-t border-gray-200 py-3 dark:border-white/15"><dt class="font-semibold text-gray-900 dark:text-white">{n}</dt><dd class="mt-0.5 leading-relaxed">{d}</dd></div>)}</dl></div></section>
+  <section class="wrap pb-16"><div class="card p-7 sm:p-9"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Who made it</h2><p class="mt-3 max-w-3xl text-lg leading-relaxed">{CREATOR.name} planned and directed the site. Much of its code and text was written with Claude, an AI assistant made by Anthropic. The code is open under the MIT licence, so you can read it, copy it or suggest a change.</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-primary" href={REPO} target="_blank" rel="noopener"><Icon name="git-branch" />See the source code</a><a class="btn btn-line" href="/contact">Report a mistake</a></div></div></section>
+</BaseLayout>
