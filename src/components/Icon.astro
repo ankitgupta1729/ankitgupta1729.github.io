@@ -14,7 +14,8 @@ const MAP: Record<string, string> = {
   "🧘": "heart-pulse", "⏱️": "timer", "❝": "quote", "🖼️": "image", "💻": "monitor", "🎬": "clapperboard", "📣": "megaphone", "💳": "credit-card", "🖥️": "monitor", "🍀": "clover", "💪": "dumbbell", "🆓": "badge-check", "🌍": "globe",
   "🤗": "box", "❤️": "heart", "🤍": "heart", "👍": "thumbs-up", "👎": "thumbs-down", "📤": "share-2", "✉": "mail", "👋": "hand", "👇": "arrow-down", "🦉": "sparkles", "⬆️": "upload", "⏸": "pause", "▶": "play", "🥇": "medal",
 };
-const n = name ?? MAP[(e ?? "").trim()] ?? MAP[(e ?? "").trim().replace("\ufe0f", "")] ?? "circle-dot";
+const key = (e ?? "").trim();
+const n = name ?? (/^[a-z][a-z0-9-]+$/.test(key) ? key : undefined) ?? MAP[(e ?? "").trim()] ?? MAP[(e ?? "").trim().replace("\ufe0f", "")] ?? "circle-dot";
 const file = `node_modules/lucide-static/icons/${n}.svg`;
 if (!existsSync(file)) throw new Error(`Icon not found: ${n} (${e})`);
 const inner = readFileSync(file, "utf8").replace(/^[\s\S]*?<svg[\s\S]*?>/, "").replace("</svg>", "").replace(/\s*\n\s*/g, "");

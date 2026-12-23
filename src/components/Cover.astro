@@ -41,6 +41,47 @@ if (category === "ai") {
   const ph = R(0, 3); range(24).forEach((i) => { const x = 22 + i * 15.5, a = Math.sin(i * .42 + ph), y1 = 112 + a * 62, y2 = 112 - a * 62; s += `<path d="M${x} ${f(y1)}V${f(y2)}" stroke="${P}" stroke-width="3"/><circle cx="${x}" cy="${f(y1)}" r="${f(6 + 2 * Math.cos(i * .42 + ph))}" fill="${W}"/><circle cx="${x}" cy="${f(y2)}" r="${f(6 - 2 * Math.cos(i * .42 + ph))}" fill="${i % 9 === 4 ? A : Q}"/>`; });
 } else if (category === "technology") {
   range(9).forEach((i) => { const y = 24 + i * 22, x1 = R(70, 170), x2 = x1 + R(40, 130), d = rnd() > .5 ? 22 : -22, on = i === 4; s += `<path d="M0 ${y}H${f(x1)}l${Math.abs(d)} ${d}H${f(x2 + 22)}" stroke="${on ? A : i % 3 ? Q : W}" stroke-width="3" stroke-linejoin="round"/><circle cx="${f(x2 + 28)}" cy="${y + d}" r="6" fill="${on ? A : W}"/>`; });
+} else if (category === "medicine") {
+  const p = (x: number) => { const k = ((x + sh) % 134) / 134; return k < .3 ? 0 : k < .36 ? -12 : k < .42 ? 0 : k < .46 ? 14 : k < .52 ? -78 : k < .58 ? 34 : k < .64 ? 0 : k < .74 ? -16 : 0; }, sh = R(0, 134);
+  for (let i = 0; i < 9; i++) s += `<path d="M${i * 50} 0V225M0 ${i * 32}H400" stroke="${W}" stroke-opacity=".12"/>`;
+  s += `<path d="M0 ${f(118 + p(0))}${range(100).map((i) => `L${i * 4 + 4} ${f(118 + p(i * 4 + 4))}`).join("")}" stroke="${W}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="352" cy="${f(118 + p(352))}" r="11" fill="${A}"/>`;
+} else if (category === "biology") {
+  const t = R(-12, 12), n = 7; s += `<g transform="rotate(${f(t)} 200 112)"><path d="M200 230V20" stroke="${W}" stroke-width="5" stroke-linecap="round"/>`;
+  range(n).forEach((i) => { const y = 200 - i * 26, L = 92 - i * 9 + R(-8, 8), d = i % 2 ? 1 : -1; [d, -d].forEach((q, k) => { const yy = y - k * 10; s += `<path d="M200 ${yy}Q${f(200 + q * L * .5)} ${f(yy - 46)} ${f(200 + q * L)} ${f(yy - 34)}Q${f(200 + q * L * .62)} ${f(yy + 6)} 200 ${yy}Z" fill="${W}" fill-opacity="${k ? .55 : .95}"/>`; }); });
+  s += `<circle cx="200" cy="18" r="11" fill="${A}"/></g>`;
+} else if (category === "psychology") {
+  const n = 9, o = R(0, 6.28); range(n).forEach((i) => { const r = 14 + i * 13; s += `<circle cx="${f(200 + 5 * Math.cos(o + i * .9))}" cy="${f(112 + 5 * Math.sin(o + i * .9))}" r="${r}" stroke="${W}" stroke-opacity="${f(1 - i * .09)}" stroke-width="5" stroke-dasharray="${f(r * R(1.2, 4.6))} ${f(r * R(.25, .8))}" stroke-linecap="round" transform="rotate(${f(R(0, 360))} 200 112)"/>`; });
+  s += `<circle cx="${f(200 + 5 * Math.cos(o))}" cy="${f(112 + 5 * Math.sin(o))}" r="9" fill="${A}"/>`;
+} else if (category === "chemistry") {
+  const hx = (x: number, y: number, r: number) => range(6).map((i) => [x + r * Math.sin((i * Math.PI) / 3), y - r * Math.cos((i * Math.PI) / 3)]), C = [[122, 90], [122 + 69.3, 90], [122 + 34.6, 150], [122 + 104, 150], [122 + 138.6, 90]].slice(0, 4 + (rnd() > .5 ? 1 : 0));
+  C.forEach((q) => { const v = hx(q[0], q[1], 40); s += `<path d="M${v.map((a) => a.map(f).join(" ")).join("L")}Z" stroke="${W}" stroke-width="4" stroke-linejoin="round"/><path d="M${hx(q[0], q[1], 31).slice(0, 2).map((a) => a.map(f).join(" ")).join("L")}" stroke="${Q}" stroke-width="3.5" stroke-linecap="round"/>`; });
+  const e = hx(C[C.length - 1][0], C[C.length - 1][1], 40)[1]; s += `<path d="M${f(e[0])} ${f(e[1])}l38-22" stroke="${W}" stroke-width="4"/><circle cx="${f(e[0] + 42)}" cy="${f(e[1] - 24)}" r="14" fill="${A}"/>`; hx(C[0][0], C[0][1], 40).slice(3, 6).forEach((a) => (s += `<circle cx="${f(a[0])}" cy="${f(a[1])}" r="8" fill="${W}"/>`));
+} else if (category === "astronomy") {
+  range(60).forEach(() => (s += `<circle cx="${f(R(0, 400))}" cy="${f(R(0, 225))}" r="${f(R(.7, 2.3))}" fill="${W}" fill-opacity="${f(R(.35, 1))}"/>`));
+  const x = R(150, 250), y = R(95, 125), t = R(-26, -10); s += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(t)})"><path d="M-112 0A112 26 0 0 1 112 0" stroke="${Q}" stroke-width="9"/><circle r="56" fill="${W}"/><path d="M-54-14h108M-55 12h110" stroke="${c}" stroke-opacity=".22" stroke-width="9"/><path d="M-112 0A112 26 0 0 0 112 0" stroke="${W}" stroke-width="9"/><path d="M-112 0A112 26 0 0 0 112 0" stroke="${c}" stroke-opacity=".35" stroke-width="2"/></g><circle cx="${f(x + 118)}" cy="${f(y - 62)}" r="10" fill="${A}"/>`;
+} else if (category === "environment") {
+  s += `<circle cx="${f(R(90, 310))}" cy="64" r="27" fill="${A}"/>`;
+  range(4).forEach((k) => { const b = 104 + k * 29, a = R(12, 24), w = R(48, 74), q = R(0, 6); s += `<path d="M0 ${f(b + a * Math.sin(q))}${range(40).map((i) => `L${i * 10 + 10} ${f(b + a * Math.sin(q + (i * 10 + 10) / w) + 5 * Math.sin((i * 10) / 17 + k))}`).join("")}V225H0Z" fill="${W}" fill-opacity="${[.28, .34, .5, .95][k]}"/>`; });
+} else if (category === "politics") {
+  const n = [9, 13, 17, 21], maj = R(.3, .62); n.forEach((m, r) => range(m).forEach((i) => { const u = i / (m - 1), th = Math.PI * (1 - u), rr = 74 + r * 27; s += `<circle cx="${f(200 + rr * 1.12 * Math.cos(th))}" cy="${f(190 - rr * Math.sin(th))}" r="8" fill="${u < maj ? W : u < maj + .16 ? A : Q}"/>`; }));
+  s += `<path d="M170 190a30 30 0 0 1 60 0z" fill="${W}"/>`;
+} else if (category === "economics") {
+  const d = R(-18, 18); s += `<path d="M62 24V196H350" stroke="${Q}" stroke-width="3" stroke-linecap="round"/><path d="M${f(84 + d)} 44Q${f(150 + d)} 150 ${f(330 + d)} 172" stroke="${W}" stroke-width="5" stroke-linecap="round"/><path d="M${f(84 - d)} 180Q${f(240 - d)} 150 ${f(322 - d)} 40" stroke="${W}" stroke-width="5" stroke-linecap="round"/><path d="M${f(84 + d + 34)} 36Q${f(184 + d)} 132 ${f(350 + d)} 148" stroke="${P}" stroke-width="4" stroke-dasharray="7 9" stroke-linecap="round"/>`;
+  let bx = 0, bd = 1e9; const qd = (t: number, a: number[], b: number[], e: number[]) => [0, 1].map((k) => (1 - t) ** 2 * a[k] + 2 * t * (1 - t) * b[k] + t * t * e[k]); let pt = [0, 0];
+  for (let i = 0; i <= 60; i++) for (let j = 0; j <= 60; j++) { const m = qd(i / 60, [84 + d, 44], [150 + d, 150], [330 + d, 172]), o = qd(j / 60, [84 - d, 180], [240 - d, 150], [322 - d, 40]), g = (m[0] - o[0]) ** 2 + (m[1] - o[1]) ** 2; if (g < bd) { bd = g; pt = m; } }
+  s += `<path d="M${f(pt[0])} ${f(pt[1])}V196M62 ${f(pt[1])}H${f(pt[0])}" stroke="${Q}" stroke-width="2.5" stroke-dasharray="4 7"/><circle cx="${f(pt[0])}" cy="${f(pt[1])}" r="11" fill="${A}"/>`;
+} else if (category === "law") {
+  const t = R(-9, 9), a = (t * Math.PI) / 180, e = [-1, 1].map((k) => [200 + k * 106 * Math.cos(a), 58 + k * 106 * Math.sin(a)]);
+  s += `<path d="M200 44V190M150 196h100" stroke="${W}" stroke-width="7" stroke-linecap="round"/><path d="M${e[0].map(f)}L${e[1].map(f)}" stroke="${W}" stroke-width="7" stroke-linecap="round"/><circle cx="200" cy="42" r="12" fill="${A}"/>`;
+  e.forEach((q) => (s += `<path d="M${f(q[0])} ${f(q[1])}l-36 66M${f(q[0])} ${f(q[1])}l36 66" stroke="${Q}" stroke-width="3"/><path d="M${f(q[0] - 44)} ${f(q[1] + 66)}h88a44 30 0 0 1-88 0z" fill="${W}"/>`));
+} else if (category === "philosophy") {
+  const n = 10, t = R(-14, 14); range(n).forEach((i) => { const k = 1 - i / n, w = 178 * k, h2 = 96 * k; s += `<rect x="${f(200 - w)}" y="${f(112 - h2)}" width="${f(w * 2)}" height="${f(h2 * 2)}" rx="${f(10 * k)}" stroke="${W}" stroke-opacity="${f(.35 + .6 * (i / n))}" stroke-width="3.5" transform="rotate(${f((t * i) / 3)} 200 112)"/>`; }); s += `<circle cx="200" cy="112" r="8" fill="${A}"/>`;
+} else if (category === "literature") {
+  const hot = Math.floor(R(1, 5)); s += `<path d="M200 48C160 24 100 26 52 40v146c48-14 108-14 148 8 40-22 100-22 148-8V40c-48-14-108-16-148 8z" fill="${W}"/><path d="M200 48v146" stroke="${c}" stroke-opacity=".4" stroke-width="3"/>`;
+  [0, 1].forEach((k) => range(6).forEach((i) => { const y = 66 + i * 18, L = R(70, 112), x = k ? 222 : 74, on = k && i === hot; s += `<path d="M${x} ${y + (k ? 0 : 0)}q${f(L / 2)} ${k ? -8 : -8} ${f(L)} ${k ? -6 : 0}" stroke="${on ? A : c}" stroke-opacity="${on ? 1 : .45}" stroke-width="${on ? 6 : 4}" stroke-linecap="round"/>`; }));
+} else if (category === "arts") {
+  range(5).forEach((i) => (s += `<path d="M0 ${64 + i * 24}Q100 ${44 + i * 24} 200 ${64 + i * 24}T400 ${64 + i * 24}" stroke="${Q}" stroke-width="2.5"/>`));
+  range(6).forEach((i) => { const x = 56 + i * 58, y = R(70, 158) - 14 * Math.sin((x / 200) * Math.PI), on = i === 3; s += `<ellipse cx="${x}" cy="${f(y)}" rx="16" ry="11.5" transform="rotate(-20 ${x} ${f(y)})" fill="${on ? A : W}"/><path d="M${x + 14} ${f(y - 4)}V${f(y - 58)}${i % 2 ? `q4 16 20 22` : ""}" stroke="${on ? A : W}" stroke-width="4.5" stroke-linecap="round"/>`; });
 } else {
   range(6).forEach((i) => { const x = 62 + i * 50; s += `<path d="M${x} 78h26v88h-26z" fill="${W}" fill-opacity="${i === Math.floor(R(1, 5)) ? .5 : 1}"/><path d="M${x + 17} 78h9v88h-9z" fill="${D}"/>`; });
   s += `<path d="M44 66L200 20l156 46v10H44z" fill="${W}"/><path d="M40 168h320v12H40zM26 182h348v14H26z" fill="${W}"/><circle cx="200" cy="50" r="9" fill="${A}"/>`;

@@ -1,0 +1,49 @@
+---
+title: "From DNA to Protein: How a Gene Becomes a Thing"
+description: "A four-letter code is copied, read three letters at a time and folded into the machinery of life."
+category: "biology"
+tags: ["dna", "genetics", "proteins", "molecular-biology"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "dna"
+---
+
+import Callout from "../../components/Callout.astro";
+import DnaTranslator from "../../components/widgets/DnaTranslator.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Almost every cell in your body carries about two metres of DNA, folded into a space far smaller than a pinhead. It is a set of instructions, mostly for building proteins. Proteins then do the work: they carry oxygen, digest food, contract muscles and copy the DNA itself.
+
+## The alphabet
+
+DNA is written in four letters, A, T, G and C, which are small molecules called bases. The two strands of the double helix pair up by a strict rule: A with T, and G with C. Know one strand and you know the other. That is how DNA can be copied.
+
+## Step one: transcription
+
+DNA stays in the nucleus, like a reference book that can't leave the library. So the cell makes a working copy of one gene in a similar molecule, **messenger RNA**. RNA uses the letter U where DNA has T.
+
+## Step two: translation
+
+The messenger RNA travels to a **ribosome**, which reads it three letters at a time. Each group of three is a **codon**, and each codon names one amino acid. AUG means "start, with methionine". UAA, UAG and UGA mean "stop".
+
+Four letters in groups of three give 4 × 4 × 4 = 64 codons, but there are only 20 standard amino acids. So most amino acids have several codons, and some copying errors change nothing at all.
+
+<Callout type="key" title="The code is nearly universal">
+A codon means the same thing in you, in a mushroom and in a bacterium, with a few rare exceptions. That is why bacteria can be given a human gene and will make human insulin. It is also strong evidence that all life shares an ancestor.
+</Callout>
+
+## Step three: folding
+
+The chain of amino acids folds into a precise three-dimensional shape, and the shape decides what the protein can do. One wrong letter can matter: in sickle cell disease, a single changed base swaps one amino acid in haemoglobin, and red blood cells can bend out of shape.
+
+## Same book, different pages
+
+A nerve cell and a skin cell hold the same DNA. They differ because they read different genes. Much of modern biology is about how cells decide which pages to open.
+
+Try it for yourself:
+
+<DnaTranslator />
+
+<Quiz questions={[{"q": "The DNA template reads TAC. What does the messenger RNA say?", "options": ["TAC", "AUG", "UAC", "ATG"], "answer": 1, "explain": "Pair each base and use U in place of T: T gives A, A gives U, C gives G."}, {"q": "Why do some mutations have no effect on the protein?", "options": ["DNA has spare strands", "Several codons can name the same amino acid", "Cells ignore errors", "Ribosomes fix them all"], "answer": 1, "explain": "Sixty-one codons share 20 amino acids, so a changed letter can still spell the same one."}]} />
+
+**Read further:** [National Human Genome Research Institute: genetics glossary](https://www.genome.gov/genetics-glossary)

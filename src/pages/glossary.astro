@@ -7,7 +7,7 @@ const titles = Object.fromEntries((await getCollection("blog")).map((p) => [p.id
 const letters = [...new Set(GLOSSARY.map((g) => g.term[0].toUpperCase()))].sort();
 const jsonld = { "@context": "https://schema.org", "@type": "DefinedTermSet", name: "Polymath glossary", hasDefinedTerm: GLOSSARY.map((g) => ({ "@type": "DefinedTerm", name: g.term, description: g.def })) };
 ---
-<BaseLayout title="Glossary" description={`${GLOSSARY.length} terms from AI, maths, physics, computing and finance, each explained in a sentence or two.`} jsonld={jsonld}>
+<BaseLayout title="Glossary" description={`${GLOSSARY.length} terms across 22 subjects, each explained in a sentence or two.`} jsonld={jsonld}>
   <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Glossary</h1><p class="mt-3 max-w-2xl text-lg">{GLOSSARY.length} terms in plain words, linked to the articles that explain them.</p>
     <label class="sr-only" for="gq">Find a term</label><input id="gq" type="search" class="mt-6 h-13 min-h-13 w-full max-w-xl rounded-xl bg-white px-5 text-lg text-[#14173a]" placeholder="Find a term" autocomplete="off" /></div></section>
   <section class="wrap py-10">

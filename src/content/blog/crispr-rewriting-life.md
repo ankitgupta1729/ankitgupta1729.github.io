@@ -1,7 +1,7 @@
 ---
 title: "CRISPR: How We Learned to Edit Life Itself"
 description: "A bacterial immune system became the most powerful gene-editing tool ever invented. Here's how CRISPR works, what it can already do, and the questions it forces us to ask."
-category: "science"
+category: "biology"
 tags: ["biology", "genetics", "crispr", "medicine"]
 author: "Ankit Gupta"
 pubDate: 2026-05-25

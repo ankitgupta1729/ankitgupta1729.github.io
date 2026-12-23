@@ -2,9 +2,9 @@
 import Icon from "../components/Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { QUIZZES } from "../lib/quizzes";
-import { EXAMS, examBySlug } from "../consts";
+import { EXAMS, GENERAL, examBySlug } from "../consts";
 
-const exams = EXAMS.filter((e) => QUIZZES.some((q) => q.exam === e.slug));
+const exams = [...EXAMS, GENERAL].filter((e) => QUIZZES.some((q) => q.exam === e.slug));
 const diffColor = { Easy: "#22c55e", Medium: "#f59e0b", Hard: "#ef4444" };
 ---
 
@@ -21,7 +21,7 @@ const diffColor = { Easy: "#22c55e", Medium: "#f59e0b", Hard: "#ef4444" };
 
   <section class="wrap py-10">
     <div id="mt-filter" class="mb-6 flex flex-wrap gap-2">
-      <button data-filter="all" class="filter-chip active">All exams</button>
+      <button data-filter="all" class="filter-chip active">All</button>
       {exams.map((e) => <button data-filter={e.slug} class="filter-chip"><Icon e={e.icon} /> {e.name}</button>)}
     </div>
 

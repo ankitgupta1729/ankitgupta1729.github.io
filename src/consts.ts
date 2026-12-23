@@ -4,7 +4,7 @@ export const SITE = {
   name: "Polymath",
   tagline: "Knowledge, beautifully organized.",
   description:
-    "Polymath is a free, open knowledge hub exploring AI, machine learning, data science, mathematics, physics, cryptography, finance, history, science and technology — with a community that discusses, questions and learns together.",
+    "Polymath is a free home for curious people: clear explainers across 22 subjects, from medicine and politics to physics and AI, with daily news, interactive labs, exam practice and an assistant that runs on your own device.",
   // Set SITE_URL / BASE at build time when you deploy somewhere else.
   url: (process.env.SITE_URL as string) || "https://ankitgupta1729.github.io",
   author: "Ankit Gupta",
@@ -66,7 +66,7 @@ export const CREATOR = {
   almaShort: "ISI Kolkata",
   almaUrl: "https://www.isical.ac.in",
   headline: "ISI Kolkata alumnus · builder of Polymath",
-  bio: "I'm Ankit Gupta, an alumnus of the Indian Statistical Institute (ISI), Kolkata. I built Polymath and the apps on this site — free, open learning resources and tools across AI, machine learning, data science, mathematics and exam preparation.",
+  bio: "I'm Ankit Gupta, an alumnus of the Indian Statistical Institute (ISI), Kolkata. I built Polymath and the apps on this site — free, open learning resources and tools from AI and mathematics to medicine, politics and exam preparation.",
   email: "ankitgupta1729@gmail.com",
   links: [
     { key: "linkedin", label: "LinkedIn", handle: "ankit-gupta-05aa6b87", href: "https://www.linkedin.com/in/ankit-gupta-05aa6b87", note: "Professional profile" },
@@ -79,17 +79,32 @@ export const CREATOR = {
 
 // The knowledge domains the site covers. `slug` drives /categories/<slug>.
 export const CATEGORIES = [
-  { slug: "ai", name: "Artificial Intelligence", icon: "🤖", color: "#2a3bd1", blurb: "From neural nets to agents and alignment." },
-  { slug: "machine-learning", name: "Machine Learning", icon: "📈", color: "#0b74b8", blurb: "Models, training, evaluation and intuition." },
-  { slug: "data-science", name: "Data Science", icon: "🔬", color: "#08807c", blurb: "Turning messy data into honest insight." },
-  { slug: "mathematics", name: "Mathematics", icon: "∑", color: "#7440c4", blurb: "The language that underpins everything." },
-  { slug: "physics", name: "Physics", icon: "⚛️", color: "#cc3a2a", blurb: "How the universe actually works." },
-  { slug: "cryptography", name: "Cryptography", icon: "🔐", color: "#a35f00", blurb: "Secrets, trust and the math of privacy." },
-  { slug: "finance", name: "Finance", icon: "💹", color: "#2b7d37", blurb: "Markets, money and quantitative thinking." },
-  { slug: "science", name: "Science", icon: "🧪", color: "#007b91", blurb: "Curiosity across biology, chemistry and beyond." },
-  { slug: "technology", name: "Technology", icon: "🖥️", color: "#bd2f73", blurb: "The tools reshaping how we live." },
-  { slug: "history", name: "History", icon: "🏛️", color: "#85571d", blurb: "How we got here, and why it matters." },
+  { slug: "ai", name: "Artificial Intelligence", group: "Computing and data", icon: "🤖", color: "#2a3bd1", blurb: "From neural nets to agents and alignment." },
+  { slug: "machine-learning", name: "Machine Learning", group: "Computing and data", icon: "📈", color: "#0b74b8", blurb: "Models, training, evaluation and intuition." },
+  { slug: "data-science", name: "Data Science", group: "Computing and data", icon: "🔬", color: "#08807c", blurb: "Turning messy data into honest insight." },
+  { slug: "mathematics", name: "Mathematics", group: "The physical world", icon: "∑", color: "#7440c4", blurb: "The language that underpins everything." },
+  { slug: "physics", name: "Physics", group: "The physical world", icon: "⚛️", color: "#cc3a2a", blurb: "How the universe actually works." },
+  { slug: "cryptography", name: "Cryptography", group: "Computing and data", icon: "🔐", color: "#a35f00", blurb: "Secrets, trust and the math of privacy." },
+  { slug: "finance", name: "Finance", group: "Society", icon: "💹", color: "#2b7d37", blurb: "Markets, money and quantitative thinking." },
+  { slug: "science", name: "Science", group: "The physical world", icon: "🧪", color: "#007b91", blurb: "How science finds things out, and checks itself." },
+  { slug: "technology", name: "Technology", group: "Computing and data", icon: "🖥️", color: "#bd2f73", blurb: "The tools reshaping how we live." },
+  { slug: "history", name: "History", group: "Society", icon: "🏛️", color: "#85571d", blurb: "How we got here, and why it matters." },
+  { slug: "medicine", name: "Medicine", group: "Life and mind", icon: "stethoscope", color: "#b92b49", blurb: "How the body works, and how treatments are tested." },
+  { slug: "biology", name: "Biology", group: "Life and mind", icon: "sprout", color: "#2f7a3a", blurb: "Life, from a single gene to a whole forest." },
+  { slug: "psychology", name: "Psychology", group: "Life and mind", icon: "brain", color: "#9436a0", blurb: "Memory, habits and the quirks of thought." },
+  { slug: "chemistry", name: "Chemistry", group: "The physical world", icon: "test-tubes", color: "#00766a", blurb: "What things are made of, and how they change." },
+  { slug: "astronomy", name: "Space", group: "The physical world", icon: "telescope", color: "#3b3f9c", blurb: "Stars, planets and the far edge of the known." },
+  { slug: "environment", name: "Earth and Climate", group: "The physical world", icon: "trees", color: "#46721d", blurb: "Weather, rocks, oceans and a warming world." },
+  { slug: "politics", name: "Politics", group: "Society", icon: "vote", color: "#2d62b3", blurb: "How power is shared, won and limited. Always neutral." },
+  { slug: "economics", name: "Economics", group: "Society", icon: "hand-coins", color: "#8a5c00", blurb: "Prices, trade and the choices behind them." },
+  { slug: "law", name: "Law", group: "Society", icon: "scale", color: "#6d4c41", blurb: "The rules we live by, in plain words." },
+  { slug: "philosophy", name: "Philosophy", group: "Arts and ideas", icon: "lightbulb", color: "#565a7c", blurb: "Old questions that refuse to go away." },
+  { slug: "literature", name: "Language and Literature", group: "Arts and ideas", icon: "feather", color: "#ad451b", blurb: "Stories, scripts and how languages change." },
+  { slug: "arts", name: "Art and Music", group: "Arts and ideas", icon: "palette", color: "#bb2a68", blurb: "Seeing, hearing and making." },
 ];
+
+// The order of the groups on the Topics page and in the article filter.
+export const GROUPS = ["Computing and data", "Life and mind", "The physical world", "Society", "Arts and ideas"];
 
 // Verified free Unsplash banner images for some categories (decorative,
 // shown behind a gradient overlay). Categories without an entry keep the
@@ -107,12 +122,22 @@ export function unsplash(id: string, w = 1200): string {
 // Primary navigation. Groups open as a menu on desktop and a list on mobile.
 export const MENU = [
   { name: "Learn", items: [
-    { name: "Articles", href: "/blog", icon: "book-open", desc: "Explainers across ten subjects" },
+    { name: "Articles", href: "/blog", icon: "book-open", desc: "Explainers across 22 subjects" },
     { name: "Learning paths", href: "/start-here", icon: "route", desc: "Articles in the right order" },
     { name: "Topics", href: "/categories", icon: "shapes", desc: "Browse by subject" },
-    { name: "Simulation lab", href: "/labs", icon: "flask-conical", desc: "Seventeen interactive models" },
     { name: "Glossary", href: "/glossary", icon: "book-a", desc: "Key terms in plain words" },
     { name: "Open frontiers", href: "/frontiers", icon: "telescope", desc: "Unsolved problems of science" },
+    { name: "Today", href: "/today", icon: "sunrise", desc: "News, history, one idea, one question" },
+  ] },
+  { name: "Explore", items: [
+    { name: "World atlas", href: "/atlas", icon: "globe", desc: "Every country, mapped and compared" },
+    { name: "Simulation lab", href: "/labs", icon: "flask-conical", desc: "Interactive models to poke at" },
+    { name: "Periodic table", href: "/elements", icon: "grid-3x3", desc: "All 118 elements" },
+    { name: "Timeline", href: "/timeline", icon: "hourglass", desc: "The big moments, in order" },
+    { name: "Look it up", href: "/explore", icon: "search", desc: "Wikipedia, in 12 languages" },
+    { name: "AI playground", href: "/playground", icon: "brain-circuit", desc: "Forty tools on your own device" },
+    { name: "Arcade", href: "/play", icon: "gamepad-2", desc: "Quick games for the mind" },
+    { name: "Newsletter", href: "/newsletter", icon: "mail", desc: "A free daily email" },
   ] },
   { name: "Exam prep", items: [
     { name: "Exam hub", href: "/exams", icon: "graduation-cap", desc: "JEE, NEET, GATE, ISI, CAT, UPSC" },
@@ -136,9 +161,8 @@ export const MENU = [
   ] },
 ] as const;
 export const NAV_LINKS = [
-  { name: "AI playground", href: "/playground" },
+  { name: "News", href: "/news" },
   { name: "Projects", href: "/projects" },
-  { name: "Arcade", href: "/play" },
   { name: "About", href: "/about" },
 ];
 export const NAV = [{ name: "Home", href: "/" }, ...MENU.flatMap((m) => m.items.map((i) => ({ name: i.name, href: i.href }))), ...NAV_LINKS];
@@ -153,8 +177,11 @@ export const EXAMS = [
   { slug: "upsc", name: "UPSC", icon: "🏛️", color: "#85571d", blurb: "Foundations for civil-services aspirants.", subjects: ["Polity", "History", "Economy", "Science & Tech"] },
 ];
 
+// Quizzes that belong to no exam.
+export const GENERAL = { slug: "general", name: "General knowledge", icon: "lightbulb", color: "#2a3bd1", blurb: "", subjects: [] as string[] };
+
 export function examBySlug(slug: string) {
-  return EXAMS.find((e) => e.slug === slug);
+  return EXAMS.find((e) => e.slug === slug) ?? (slug === GENERAL.slug ? GENERAL : undefined);
 }
 
 // Newsletter signup. The form works out-of-the-box with Buttondown's free

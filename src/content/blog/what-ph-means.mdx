@@ -1,0 +1,54 @@
+---
+title: "What pH Actually Means"
+description: "Lemon juice, blood and soap on one scale, where each step is ten times the last."
+category: "chemistry"
+tags: ["acids", "bases", "ph", "chemistry"]
+exams: ["jee", "neet"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "droplets"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Lemon juice has a pH of about 2 and pure water about 7. So lemon juice is five steps more acidic. It's natural to picture "a few times stronger". The real figure is a hundred thousand.
+
+## What is being counted
+
+Acids release hydrogen ions, H⁺, in water. The pH says how concentrated they are:
+
+$$\text{pH} = -\log_{10}[\text{H}^+]$$
+
+Because of the logarithm, each step of 1 is a factor of 10. Because of the minus sign, *more* acid means a *lower* number.
+
+| Substance | Typical pH |
+| --- | --- |
+| Stomach acid | 1.5 to 3.5 |
+| Lemon juice | about 2 |
+| Black coffee | about 5 |
+| Pure water at 25 °C | 7 |
+| Blood | 7.35 to 7.45 |
+| Household ammonia | about 11 to 12 |
+
+## Why 7 is neutral
+
+A tiny fraction of water molecules is always splitting into H⁺ and OH⁻. In pure water the two are equal, and at 25 °C there are 10⁻⁷ moles of each per litre. Hence 7. In hot water more of them split, so the neutral point falls below 7, though the water is no more acidic than before.
+
+<Callout type="key" title="Strong isn't the same as concentrated">
+A *strong* acid releases almost all its hydrogen ions. A *weak* one, like the acetic acid in vinegar, releases only some. You can have a very dilute strong acid and a very concentrated weak one.
+</Callout>
+
+## How living things hold steady
+
+Your blood is kept in a narrow band by **buffers**: mixtures that soak up extra acid or extra base. The main one uses carbonic acid and bicarbonate, and your breathing helps to control it, since carbon dioxide dissolves to make carbonic acid. The food you eat doesn't noticeably change the pH of your blood.
+
+## In the wider world
+
+The ocean absorbs much of the carbon dioxide we release. Its average surface pH has fallen from about 8.2 to 8.1 since the industrial revolution. That sounds small. On a logarithmic scale it means roughly 25 to 30% more hydrogen ions, which makes it harder for corals and shellfish to build their skeletons.
+
+One warning: never mix cleaning products. Bleach with an acid or with ammonia gives off poisonous gas.
+
+<Quiz questions={[{"q": "How much more acidic is pH 3 than pH 6?", "options": ["1,000 times", "30 times", "3 times", "300 times"], "answer": 0, "explain": "Three steps, each a factor of ten: 10 × 10 × 10."}, {"q": "A solution has 0.001 moles of H⁺ per litre. Its pH is:", "options": ["11", "7", "1", "3"], "answer": 3, "explain": "0.001 is ten to the power of minus three."}]} />
+
+**Read further:** [pH, Wikipedia](https://en.wikipedia.org/wiki/PH)

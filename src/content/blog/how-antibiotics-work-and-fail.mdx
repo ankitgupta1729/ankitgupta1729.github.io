@@ -1,0 +1,52 @@
+---
+title: "How Antibiotics Work, and Why They Are Failing"
+description: "Antibiotics kill bacteria by hitting machinery our own cells don't have. Evolution is quietly teaching bacteria to dodge them."
+category: "medicine"
+tags: ["antibiotics", "bacteria", "resistance", "public-health"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "pill"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+In 1928 Alexander Fleming came back from holiday to find a mould growing on one of his bacterial plates. Around the mould the bacteria had vanished. The mould was making penicillin. By the mid-1940s, after a team in Oxford learned to purify it and factories learned to mass-produce it, infections that used to kill could be cured in days.
+
+## Hitting what we don't have
+
+A good antibiotic is poison to bacteria and nearly harmless to us. That is possible because bacterial cells are built differently.
+
+- **The wall.** Bacteria are wrapped in a rigid mesh called peptidoglycan. Penicillin blocks the enzyme that knits it together, so a growing cell bursts. Human cells have no such wall.
+- **The protein factories.** Bacterial ribosomes differ in shape from ours. Tetracyclines and macrolides jam theirs and mostly spare our own.
+- **DNA copying.** Quinolones block enzymes that bacteria use to untangle their DNA.
+
+None of this touches a virus. A virus has no wall and no ribosomes; it borrows ours. That is why antibiotics do nothing for colds or flu.
+
+## How resistance appears
+
+Imagine a billion bacteria. Copying errors mean that a few carry an odd gene that happens to blunt the drug. Take the drug and the ordinary ones die. The few survivors now have all the space and food to themselves.
+
+Bacteria also share. Small rings of DNA called plasmids can pass from one cell to another, even between species, so one lucky gene can travel fast.
+
+<Callout type="key" title="The drug doesn't cause the mutation">
+Resistance usually arises by chance, before the drug arrives. The antibiotic simply removes the competition. It is natural selection, running at the speed of a bacterial generation.
+</Callout>
+
+## How big is the problem?
+
+A large study in The Lancet estimated that resistant bacterial infections directly caused about 1.27 million deaths in 2019. Operations, chemotherapy and premature birth all depend on antibiotics that work.
+
+## What helps
+
+Vaccination and clean water prevent infections in the first place. Quick tests help doctors tell bacteria from viruses. Using these drugs only when they are needed, in people and in farm animals, slows the selection. New drugs help too, although few reach the market, because a medicine that should be used rarely earns little.
+
+If you are prescribed antibiotics, follow the instructions you were given, and ask your doctor or pharmacist before changing anything.
+
+<Quiz questions={[{"q": "Why don't antibiotics cure the flu?", "options": ["The dose is too low", "Flu is too mild", "Flu bacteria are always resistant", "Flu is caused by a virus, which lacks the targets antibiotics hit"], "answer": 3, "explain": "Antibiotics attack bacterial walls, ribosomes and enzymes. A virus has none of these."}, {"q": "Where do most resistance genes come from?", "options": ["They arise by chance or are shared, then selection favours them", "The antibiotic creates them", "Our own cells pass them on", "Doctors add them"], "answer": 0, "explain": "The drug doesn't write the gene. It removes the bacteria that lack it."}]} />
+
+<Callout type="info" title="For learning, not for treatment">
+This page explains the science. It is not medical advice. For anything about your own health, please speak to a doctor or pharmacist.
+</Callout>
+
+**Read further:** [World Health Organization: antimicrobial resistance](https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance)

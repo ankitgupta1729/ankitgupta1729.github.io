@@ -1,0 +1,47 @@
+---
+title: "How We Know a Medicine Works"
+description: "Most promising treatments fail when tested fairly. Here is how randomised trials separate real effects from hope."
+category: "medicine"
+tags: ["clinical-trials", "evidence", "statistics", "placebo"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "clipboard-check"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+You had a cold, you drank ginger tea, and three days later you felt better. Did the tea work? You can't tell, because colds get better anyway. Medicine has the same difficulty with much higher stakes, and the clinical trial is its answer.
+
+## The problem of the missing twin
+
+To know what a drug did to you, we would need to see you twice: once with it and once without. That is impossible, so a trial does the next best thing. It compares two *groups* that are alike in every way except the treatment.
+
+## Four ideas that make it fair
+
+- **A control group** gets the standard treatment or a dummy. It shows what would have happened anyway.
+- **Randomisation** decides who goes where by chance. Age, wealth, genes and things nobody thought to measure get spread evenly.
+- **Blinding** hides who got what from patients and, ideally, from doctors too. Expectation alone can change how people report pain.
+- **A plan written in advance** says what will be measured and how. Without it, researchers can hunt through the results until something looks good.
+
+<Callout type="key" title="Why size matters">
+In a trial of ten people, one lucky recovery moves the result by ten percentage points. In a trial of ten thousand it hardly shows. Large trials are needed to detect small but useful effects.
+</Callout>
+
+## The usual path
+
+**Phase 1** gives the drug to a small group, mainly to check safety and dose. **Phase 2** looks for early signs that it works, usually in a few hundred patients. **Phase 3** compares it with the current best option in hundreds or thousands. After approval, **phase 4** keeps watch for rare side effects that only show up in very large numbers. Most drugs that enter phase 1 never reach the pharmacy.
+
+## Reading a headline
+
+Ask four questions. Was it tested in people, or in mice or cells? What was it compared with? Is the benefit given in absolute terms? "Halves the risk" could mean from 40 in 100 to 20 in 100, or from 2 in a million to 1 in a million. And has anyone repeated it?
+
+The best evidence of all is usually a systematic review, which gathers every good trial on a question and weighs them together.
+
+<Quiz questions={[{"q": "What is randomisation for?", "options": ["Spreading known and unknown differences evenly between groups", "Hiding the results", "Choosing the healthiest patients", "Making the trial faster"], "answer": 0, "explain": "Chance has no favourites, so the groups end up alike even in ways nobody measured."}, {"q": "A drug cuts risk from 2 in 1,000 to 1 in 1,000. Which statement is true?", "options": ["It halves absolute risk by 50 points", "Relative risk halves, absolute risk falls by 0.1 percentage points", "It cures half of patients", "It has no effect"], "answer": 1, "explain": "Both numbers are honest, but the absolute one tells you how much difference it makes."}]} />
+
+<Callout type="info" title="For learning, not for treatment">
+This page explains the science. It is not medical advice. For anything about your own health, please speak to a doctor or pharmacist.
+</Callout>
+
+**Read further:** [ClinicalTrials.gov: learn about studies](https://clinicaltrials.gov/study-basics/learn-about-studies)

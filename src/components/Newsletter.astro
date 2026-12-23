@@ -1,22 +1,19 @@
 ---
-// A real weekly mailing needs a provider (see NEWSLETTER in consts.ts). Until one
-// is set, this offers the ways to follow along that actually work today.
-import { NEWSLETTER, SITE } from "../consts";
+// The email signup. Feeds go out by email through Blogtrottr (see src/lib/feeds.ts), so no
+// address is ever collected here. Set NEWSLETTER in consts.ts to use your own provider.
+import { NEWSLETTER } from "../consts";
 import Icon from "./Icon.astro";
+import { FEEDS, byEmail } from "../lib/feeds";
 interface Props { variant?: "card" | "inline" }
 const action = NEWSLETTER.actionUrl || (NEWSLETTER.buttondownUser ? `https://buttondown.com/api/emails/embed-subscribe/${NEWSLETTER.buttondownUser}` : "");
-const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("Tell me about new Polymath articles")}&body=${encodeURIComponent("Please let me know when new articles come out.")}`;
 ---
 <section class="on-lapis rounded-3xl bg-[#2333bd] p-8 text-white sm:p-12 dark:bg-[#1a2585]">
   <div class="flex flex-wrap items-center justify-between gap-8">
-    <div class="max-w-xl"><h2 class="font-serif text-3xl font-bold">Hear about new articles</h2><p class="mt-2 text-lg text-[#dbe0ff]">{action ? NEWSLETTER.blurb : "Follow the feed in any reader app, or ask to be told by email. No list is ever sold or shared."}</p></div>
+    <div class="max-w-xl"><h2 class="font-serif text-3xl font-bold">Five minutes each morning</h2><p class="mt-2 text-lg text-[#dbe0ff]">Polymath Daily brings the headlines, a date in history, one idea and one question. Free, and easy to leave.</p></div>
     {action ? (
       <form action={action} method="post" target="_blank" class="flex w-full max-w-md gap-2"><label class="sr-only" for="nl">Email</label><input id="nl" type="email" name="email" required placeholder="you@example.com" autocomplete="email" class="min-h-12 min-w-0 flex-1 rounded-lg bg-white px-4 text-[#14173a]" /><button class="btn btn-coral">Subscribe</button></form>
     ) : (
-      <div class="flex flex-wrap gap-3"><button type="button" id="rss-copy" class="btn btn-coral"><Icon name="rss" /> Copy feed address</button><a class="btn btn-line" href={mail}><Icon name="mail" /> Ask by email</a></div>
+      <div><div class="flex flex-wrap gap-3"><a class="btn btn-coral" href={byEmail(FEEDS.daily)} target="_blank" rel="noopener"><Icon name="mail" />Get it by email</a><a class="btn btn-line" href="/newsletter">How it works</a></div><p class="mt-3 text-sm text-[#dbe0ff]">Sent by Blogtrottr, which adds an advert.</p></div>
     )}
   </div>
 </section>
-<script is:inline define:vars={{ feed: SITE.url.replace(/\/$/, "") + "/rss.xml" }}>
-  document.getElementById("rss-copy")?.addEventListener("click", () => Poly.copy(feed, "Feed address copied. Paste it into your reader app."));
-</script>

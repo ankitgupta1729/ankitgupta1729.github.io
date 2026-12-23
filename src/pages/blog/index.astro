@@ -3,15 +3,16 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import { readingTime } from "../../lib/utils";
-import { CATEGORIES } from "../../consts";
+import { CATEGORIES, GROUPS } from "../../consts";
 const posts = (await getCollection("blog")).filter((p) => !p.data.draft).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const cats = CATEGORIES.filter((c) => posts.some((p) => p.data.category === c.slug));
 ---
-<BaseLayout title="Articles" description={`${posts.length} explainers across AI, maths, physics, computing, finance and history.`}>
+<BaseLayout title="Articles" description={`${posts.length} explainers across 22 subjects, from medicine and politics to physics and AI.`}>
   <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Articles</h1><p class="mt-3 max-w-2xl text-lg">{posts.length} explainers, written to be understood on the first read.</p>
     <label class="sr-only" for="bq">Filter articles</label><input id="bq" type="search" class="mt-6 min-h-13 w-full max-w-xl rounded-xl bg-white px-5 text-lg text-[#14173a]" placeholder="Filter by title or topic" autocomplete="off" /></div></section>
   <section class="wrap py-10">
-    <div class="mb-8 flex flex-wrap items-center gap-2"><div id="bf" class="flex flex-wrap gap-2" role="group" aria-label="Filter by subject"><button type="button" class="filter-chip active" data-c="" aria-pressed="true">All</button>{cats.map((c) => <button type="button" class="filter-chip" data-c={c.slug} aria-pressed="false">{c.name}</button>)}</div>
+    <div class="mb-8 flex flex-wrap items-center gap-2"><div id="bf" class="flex flex-wrap gap-2" role="group" aria-label="Filter by group"><button type="button" class="filter-chip active" data-c="" aria-pressed="true">All</button>{GROUPS.map((g) => <button type="button" class="filter-chip" data-c={cats.filter((c) => c.group === g).map((c) => c.slug).join(" ")} aria-pressed="false">{g}</button>)}</div>
+      <label class="flex items-center gap-2">Subject<select id="bt" class="field !w-auto"><option value="">Any</option>{GROUPS.map((g) => <optgroup label={g}>{cats.filter((c) => c.group === g).map((c) => <option value={c.slug}>{c.name}</option>)}</optgroup>)}</select></label>
       <label class="ml-auto flex items-center gap-2">Sort<select id="bs" class="field !w-auto"><option value="new">Newest</option><option value="short">Shortest</option><option value="az">A to Z</option></select></label></div>
     <p id="bn" role="status" class="sr-only"></p>
     <ul id="bl" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{posts.map((p, i) => <li data-c={p.data.category} data-i={i} data-m={readingTime(p.body ?? "")} data-t={p.data.title} data-q={`${p.data.title} ${p.data.description} ${p.data.tags.join(" ")}`.toLowerCase()}><ArticleCard level="h2" url={`/blog/${p.id}`} title={p.data.title} description={p.data.description} category={p.data.category} pubDate={p.data.pubDate} minutes={readingTime(p.body ?? "")} /></li>)}</ul>
@@ -19,8 +20,9 @@ const cats = CATEGORIES.filter((c) => posts.some((p) => p.data.category === c.sl
   </section>
   <script is:inline>
     (function () { const $ = (i) => document.getElementById(i), li = [...$("bl").children], bs = [...document.querySelectorAll("#bf button")]; let c = "";
-      const run = () => { const q = $("bq").value.trim().toLowerCase(); let n = 0; li.forEach((l) => { const ok = (!c || l.dataset.c === c) && l.dataset.q.includes(q); l.hidden = !ok; n += ok; }); $("be").hidden = !!n; $("bn").textContent = n + " articles"; };
-      bs.forEach((b) => b.addEventListener("click", () => { c = b.dataset.c; bs.forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); run(); }));
+      const run = () => { const q = $("bq").value.trim().toLowerCase(); let n = 0; li.forEach((l) => { const ok = (!c || c.split(" ").includes(l.dataset.c)) && l.dataset.q.includes(q); l.hidden = !ok; n += ok; }); $("be").hidden = !!n; $("bn").textContent = n + " articles"; };
+      bs.forEach((b) => b.addEventListener("click", () => { c = b.dataset.c; $("bt").value = ""; bs.forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); run(); }));
+      $("bt").addEventListener("change", (e) => { c = e.target.value; bs.forEach((x) => { const on = !c && !x.dataset.c; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on); }); run(); });
       $("bq").addEventListener("input", run);
       $("bs").addEventListener("change", (e) => { const v = e.target.value; li.sort((a, b) => (v === "short" ? a.dataset.m - b.dataset.m : v === "az" ? a.dataset.t.localeCompare(b.dataset.t) : a.dataset.i - b.dataset.i)).forEach((l) => $("bl").appendChild(l)); }); })();
   </script>

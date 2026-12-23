@@ -1,0 +1,30 @@
+---
+import Icon from "../Icon.astro";
+const uid = "w" + Math.random().toString(36).slice(2, 8);
+---
+<div id={uid} class="not-prose my-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
+  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="palette" /></span><h4 class="m-0 font-bold text-gray-900 dark:text-white">Mix light, mix paint</h4></div>
+  <p class="mb-4 text-gray-700 dark:text-gray-300">Light adds up towards white. Ink takes light away, towards black. Use the same three sliders for both.</p>
+  <div class="mb-4 flex gap-2" role="group" aria-label="What to mix"><button type="button" class="filter-chip active" data-k="l" aria-pressed="true">Light</button><button type="button" class="filter-chip" data-k="i" aria-pressed="false">Ink</button></div>  <div class="grid gap-4 sm:grid-cols-3">
+    <label class="block text-sm"><span class="flex justify-between gap-2 font-medium text-gray-700 dark:text-gray-300"><span data-n>Red</span> <b data-o="a" class="text-brand-600 dark:text-brand-300"></b></span><input data-i="a" type="range" min="0" max="100" step="1" value="100" class="mt-1 w-full accent-brand-600" /></label>
+    <label class="block text-sm"><span class="flex justify-between gap-2 font-medium text-gray-700 dark:text-gray-300"><span data-n>Green</span> <b data-o="b" class="text-brand-600 dark:text-brand-300"></b></span><input data-i="b" type="range" min="0" max="100" step="1" value="70" class="mt-1 w-full accent-brand-600" /></label>
+    <label class="block text-sm"><span class="flex justify-between gap-2 font-medium text-gray-700 dark:text-gray-300"><span data-n>Blue</span> <b data-o="c" class="text-brand-600 dark:text-brand-300"></b></span><input data-i="c" type="range" min="0" max="100" step="1" value="0" class="mt-1 w-full accent-brand-600" /></label>
+  </div>
+  <div class="mt-5 grid gap-4 sm:grid-cols-2"><svg viewBox="0 0 260 220" class="w-full rounded-xl" data-v role="img" aria-label="Three overlapping circles showing each mixture"><rect width="260" height="220" data-bg/><g data-c></g></svg><div class="grid min-h-40 place-items-center rounded-xl border border-gray-200 text-center font-bold dark:border-white/20" data-m></div></div><p class="mt-4" data-t role="status"></p>
+</div>
+<script is:inline define:vars={{ uid }}>
+  (function () {
+    const root = document.getElementById(uid); if (!root) return; const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+    const V = (k) => +$(`[data-i="${k}"]`).value, O = (k, t) => ($(`[data-o="${k}"]`).textContent = t);
+    let k = "l"; const hex = (c) => "#" + c.map((x) => Math.round(x).toString(16).padStart(2, "0")).join(""), lum = (c) => { const [r, g, b] = c.map((x) => ((x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+    const mix = (v) => (k === "l" ? v.map((x) => x * 2.55) : v.map((x) => 255 - x * 2.55)); const ids = uid;
+    function run() { const v = ["a", "b", "c"].map(V); ["a", "b", "c"].forEach((x, i) => O(x, v[i] + "%")); const c = mix(v), n = hex(c), L = lum(c), on = (w) => (1.05) / (L + .05) > (L + .05) / .058 ? "#fff" : "#14173a";
+      $("[data-bg]").setAttribute("fill", k === "l" ? "#000" : "#fff"); const C = [[130, 80], [96, 138], [164, 138]], cir = (i) => '<circle cx="' + C[i][0] + '" cy="' + C[i][1] + '" r="58" ';
+      const pair = (a, b, extra) => '<g clip-path="url(#' + ids + a + ')"><g ' + (extra != null ? 'clip-path="url(#' + ids + extra + ')"' : "") + ">" + cir(b) + 'fill="' + hex(mix(v.map((x, i) => (i === a || i === b || i === extra ? x : 0)))) + '"/></g></g>';
+      $("[data-c]").innerHTML = "<defs>" + [0, 1, 2].map((i) => '<clipPath id="' + ids + i + '">' + cir(i) + "/></clipPath>").join("") + "</defs>" + [0, 1, 2].map((i) => cir(i) + 'fill="' + hex(mix(v.map((x, j) => (j === i ? x : 0)))) + '"/>').join("") + pair(0, 1) + pair(1, 2) + pair(0, 2) + pair(0, 1, 2);
+      const m = $("[data-m]"); m.style.background = n; m.style.color = on(); m.textContent = n.toUpperCase();
+      $("[data-t]").textContent = "Contrast with white text is " + (1.05 / (L + .05)).toFixed(1) + " to 1, and with black text " + ((L + .05) / .05).toFixed(1) + " to 1. Small text needs at least 4.5."; }
+    $$("[data-k]").forEach((b) => (b.onclick = () => { k = b.dataset.k; $$("[data-k]").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); const N = k === "l" ? ["Red", "Green", "Blue"] : ["Cyan", "Magenta", "Yellow"]; $$("[data-n]").forEach((x, i) => (x.textContent = N[i])); run(); }));
+    $$("input").forEach((x) => x.addEventListener("input", run)); run();
+  })();
+</script>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Digest from "../components/Digest.astro";
+import { DIGESTS, longDate } from "../lib/news";
+const d = DIGESTS[0];
+---
+<BaseLayout title="Today" description="Today's digest: headlines from trusted publishers, what happened on this day, a picture, one idea and one question.">
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Today</h1><p class="mt-3 max-w-2xl text-lg">{longDate(d.date)}. The world in five minutes, then something worth knowing.</p>
+    <div class="mt-5 flex flex-wrap gap-3"><a class="btn btn-coral" href="/newsletter">Get this by email, free</a><a class="btn btn-line" href="/news">All headlines</a></div></div></section>
+  <Digest d={d} />
+</BaseLayout>

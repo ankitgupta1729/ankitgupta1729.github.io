@@ -1,0 +1,54 @@
+---
+title: "Supply and Demand, Without the Jargon"
+description: "How millions of strangers agree on a price without ever meeting, and when that goes wrong."
+category: "economics"
+tags: ["markets", "prices", "microeconomics"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "shopping-cart"
+---
+
+import Callout from "../../components/Callout.astro";
+import SupplyDemand from "../../components/widgets/SupplyDemand.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Nobody decides how many mangoes should arrive in your city today. Yet there are usually about enough. The thing that coordinates farmers, lorry drivers and shoppers is the price.
+
+## Two sides
+
+**Demand** is how much people want to buy at each price. If mangoes get dearer, some people buy bananas. So demand slopes down.
+
+**Supply** is how much sellers offer at each price. A higher price makes it worth picking the far orchard. So supply slopes up.
+
+Where the two meet is the **equilibrium**: the amount buyers want equals the amount sellers bring.
+
+## How it finds the point
+
+Too high a price leaves unsold mangoes, and sellers cut it. Too low, and the stall is empty by ten in the morning, so sellers raise it. No one needs to know the whole picture.
+
+<Callout type="key" title="Moving along, or moving the line">
+A change in *price* moves you along a curve. A change in anything else, such as incomes, weather or fashion, shifts the whole curve. Mixing the two is the most common error in exams and in newspapers.
+</Callout>
+
+## Elasticity: how much do people react?
+
+If petrol rises by 10%, most people still have to get to work, so they buy only a little less. Demand is **inelastic**. If one brand of biscuit rises by 10%, many switch. Demand is **elastic**. This explains why a poor harvest can raise farmers' total income while leaving shoppers worse off: people keep buying staple food even as the price jumps.
+
+## When the simple story fails
+
+The model assumes many buyers and sellers, good information and no effects on bystanders. Real markets often break those rules.
+
+- A **monopoly** can hold the price up.
+- **Pollution** is a cost that neither the buyer nor the seller pays.
+- When sellers know more than buyers, as with used cars, trust can collapse.
+- A market responds to ability to pay, which isn't the same as need.
+
+How much governments should step in when this happens is debated, and depends on values as well as evidence. The curves are a starting point for that discussion, not the end of it.
+
+Try it for yourself:
+
+<SupplyDemand />
+
+<Quiz questions={[{"q": "Frost destroys half the orange crop. What happens to price and quantity?", "options": ["Nothing", "Price falls, quantity rises", "Price rises, quantity falls", "Both fall"], "answer": 2, "explain": "Supply shifts left. Fewer oranges are sold, each at a higher price."}, {"q": "Which is likely to have the most inelastic demand?", "options": ["One brand of soap", "Cinema tickets", "Salt", "Holidays abroad"], "answer": 2, "explain": "Salt is cheap, needed and has few substitutes, so people barely react to its price."}]} />
+
+**Read further:** [Supply and demand, Encyclopaedia Britannica](https://www.britannica.com/money/supply-and-demand)

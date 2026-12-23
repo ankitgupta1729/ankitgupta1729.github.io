@@ -1,0 +1,48 @@
+---
+title: "Why Some Notes Sound Good Together"
+description: "Harmony has simple fractions underneath, and a small error that every piano has to hide."
+category: "arts"
+tags: ["music", "sound", "harmony", "mathematics"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "music"
+---
+
+import Callout from "../../components/Callout.astro";
+import Harmony from "../../components/widgets/Harmony.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Halve the length of a guitar string and it sounds the same note, only higher. Shorten it to two-thirds and you get the most pleasing partner to the original. Legend credits Pythagoras with noticing that harmony is made of small whole numbers.
+
+## Sound is a wiggle
+
+A note is air pressure going up and down. More wiggles per second means a higher pitch. The A that orchestras tune to is usually 440 per second.
+
+- **Octave**: 2 to 1. 440 and 880. So alike that we give them the same name.
+- **Fifth**: 3 to 2. The opening leap of "Twinkle, Twinkle".
+- **Fourth**: 4 to 3.
+- **Major third**: 5 to 4. Warm and bright.
+
+## Why simple ratios?
+
+A real string vibrates as a whole and also in halves, thirds and quarters, so each note carries a stack of quieter **overtones**. When two notes have a simple ratio, many overtones coincide. When they almost coincide, they beat against each other and sound rough.
+
+Physics isn't the whole story. A study of the Tsimane', a people in the Bolivian Amazon with little contact with Western music, found that they rated rough and smooth chords as equally pleasant. What we call beautiful is partly learned.
+
+<Callout type="key" title="The flaw in the piano">
+Go up twelve fifths and you should land on the same note as going up seven octaves. But (3/2)¹² is about 129.75, and 2⁷ is 128. They miss by a little over 1%. No keyboard can have every fifth and every octave perfect.
+</Callout>
+
+<Harmony />
+
+## The compromise
+
+The usual answer now is **equal temperament**: divide the octave into twelve identical steps, each multiplying the frequency by the twelfth root of 2, about 1.0595. Every fifth is very slightly flat, and every key is usable. Zhu Zaiyu in China and Simon Stevin in Europe both worked out these numbers around the end of the 1500s.
+
+## Other choices
+
+Twelve isn't sacred. Indian classical music sets its notes against a constant drone and shades them finely; theorists speak of 22 *shrutis*. Arabic music uses steps between our piano keys. Gamelan orchestras in Java and Bali tune pairs of instruments slightly apart on purpose, for the shimmer.
+
+<Quiz questions={[{"q": "Two notes have frequencies 300 and 200. What is the interval?", "options": ["A fifth", "A fourth", "An octave", "A third"], "answer": 0, "explain": "300 to 200 is 3 to 2."}, {"q": "Why can't a piano have every fifth and octave perfect?", "options": ["It has black keys", "Strings are too short", "Wood warps", "Twelve pure fifths don't equal seven octaves"], "answer": 3, "explain": "Powers of 3/2 never land exactly on a power of 2."}]} />
+
+**Read further:** [Musical temperament, Wikipedia](https://en.wikipedia.org/wiki/Musical_temperament)

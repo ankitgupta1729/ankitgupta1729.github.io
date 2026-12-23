@@ -1,0 +1,47 @@
+---
+title: "The Replication Crisis: When Science Checked Its Own Work"
+description: "Researchers repeated famous studies, and many didn't hold up. What went wrong, and what is being fixed."
+category: "science"
+tags: ["scientific-method", "statistics", "research"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "repeat"
+---
+
+import Callout from "../../components/Callout.astro";
+import Quiz from "../../components/Quiz.astro";
+
+In 2015 a team of 270 researchers published the results of repeating 100 psychology studies from respected journals. Nearly all the originals had reported a clear effect. When repeated, only a little over a third did. Other fields, including parts of cancer biology, had similar shocks.
+
+Did this show that science is broken? It showed science doing its most important job, a little late.
+
+## How honest people get false results
+
+**Small samples.** With few subjects, chance produces big effects, and big effects get published.
+
+**The 5% rule.** A result is often called significant if chance alone would produce something at least as extreme less than 5% of the time. Test twenty useless ideas and you should expect about one to pass.
+
+**Forking paths.** Drop an outlier here, split by age there. Each choice seems reasonable. Together they give chance many more tickets in the lottery. This is known as **p-hacking**, and people can do it without realising.
+
+**The file drawer.** Exciting results are printed. Failures stay in a drawer. The published record then looks far more certain than it should.
+
+<Callout type="key" title="A p-value isn't the chance you're wrong">
+A p-value of 0.05 doesn't mean a 5% chance that the finding is false. It says how surprising the data would be *if* there were no effect. For an unlikely idea, even a "significant" result may well be false.
+</Callout>
+
+## The repairs
+
+- **Preregistration.** Write down the question and the analysis before seeing the data.
+- **Registered reports.** Journals accept a study on its method, before the results are known.
+- **Open data and code.** Let others check.
+- **Bigger studies**, often shared across many laboratories.
+
+## How to read a finding
+
+Treat a single surprising study as an interesting rumour. Trust grows when different teams, using different methods, reach the same answer. That's why we can be confident about evolution or the age of the Earth, and cautious about this week's headline on coffee.
+
+Failing to replicate doesn't prove fraud. It may mean the first result was luck, or that the effect depends on something nobody noticed. Finding out which is how knowledge advances.
+
+<Quiz questions={[{"q": "You test 20 ideas that are all false, at the 5% level. How many \"discoveries\" should you expect?", "options": ["Five", "Ten", "None", "About one"], "answer": 3, "explain": "Twenty chances at 5% each gives one on average."}, {"q": "What does preregistration prevent?", "options": ["Fraud of every kind", "Small samples", "Choosing the analysis after seeing the results", "Publishing"], "answer": 2, "explain": "It fixes the rules before the game starts."}]} />
+
+**Read further:** [Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)

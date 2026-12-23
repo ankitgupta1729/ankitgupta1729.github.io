@@ -1,0 +1,30 @@
+---
+import Icon from "../Icon.astro";
+const uid = "w" + Math.random().toString(36).slice(2, 8);
+---
+<div id={uid} class="not-prose my-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
+  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="shopping-cart" /></span><h4 class="m-0 font-bold text-gray-900 dark:text-white">Find the price</h4></div>
+  <p class="mb-4 text-gray-700 dark:text-gray-300">Move the curves and watch the price settle where buyers and sellers agree. Then try fixing the price yourself.</p>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="block text-sm"><span class="flex justify-between gap-2 font-medium text-gray-700 dark:text-gray-300">Demand: how much buyers want it <b data-o="d" class="text-brand-600 dark:text-brand-300"></b></span><input data-i="d" type="range" min="-30" max="30" step="1" value="0" class="mt-1 w-full accent-brand-600" /></label>
+    <label class="block text-sm"><span class="flex justify-between gap-2 font-medium text-gray-700 dark:text-gray-300">Supply: how easy it is to make <b data-o="s" class="text-brand-600 dark:text-brand-300"></b></span><input data-i="s" type="range" min="-30" max="30" step="1" value="0" class="mt-1 w-full accent-brand-600" /></label>
+    <label class="block text-sm"><span class="flex justify-between gap-2 font-medium text-gray-700 dark:text-gray-300">How strongly buyers react to price <b data-o="e" class="text-brand-600 dark:text-brand-300"></b></span><input data-i="e" type="range" min="0.4" max="2" step="0.1" value="1" class="mt-1 w-full accent-brand-600" /></label>
+    <label class="block text-sm"><span class="flex justify-between gap-2 font-medium text-gray-700 dark:text-gray-300">Price limit set by law (0 is none) <b data-o="f" class="text-brand-600 dark:text-brand-300"></b></span><input data-i="f" type="range" min="0" max="90" step="1" value="0" class="mt-1 w-full accent-brand-600" /></label>
+  </div>
+  <svg viewBox="0 0 600 340" class="mt-4 w-full" role="img" aria-label="Supply and demand lines crossing at the market price"><g data-g></g><g class="text-gray-500 dark:text-gray-300" fill="currentColor" font-size="13"><text x="14" y="18">Price</text><text x="590" y="332" text-anchor="end">Quantity</text></g></svg><p class="font-semibold text-gray-900 dark:text-white" data-t role="status"></p>
+</div>
+<script is:inline define:vars={{ uid }}>
+  (function () {
+    const root = document.getElementById(uid); if (!root) return; const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+    const V = (k) => +$(`[data-i="${k}"]`).value, O = (k, t) => ($(`[data-o="${k}"]`).textContent = t);
+    function run() {
+      const d = V("d"), s = V("s"), e = V("e"), f = V("f"), A = 50 + 50 * e + d, D = (p) => A - e * p, U = (p) => p + s, p = Math.max(0, (A - s) / (1 + e)), q = Math.max(0, U(p)), X = (v) => 50 + v * 3.6, Y = (v) => 310 - v * 2.9, clip = (F) => { let o = []; for (let k = 0; k <= 100; k += .5) { const z = F(k); if (z >= 0 && z <= 150) o.push(X(z).toFixed(1) + " " + Y(k).toFixed(1)); } return "M" + o.join("L"); };
+      let h = '<path d="M50 14V310H594" fill="none" stroke="#9aa0bd"/><path d="' + clip(D) + '" fill="none" stroke="#4a63e0" stroke-width="4"/><path d="' + clip(U) + '" fill="none" stroke="#e8502f" stroke-width="4"/>'; const T = (x, y, t, c) => '<text x="' + x + '" y="' + y + '" font-size="15" font-weight="700" fill="' + c + '" stroke="none">' + t + "</text>";
+      h += '<path d="M50 ' + Y(p) + "H" + X(q) + "V310\" fill=\"none\" stroke=\"#9aa0bd\" stroke-dasharray=\"5 6\"/><circle cx=\"" + X(q) + '" cy="' + Y(p) + '" r="8" fill="#ff6f52" stroke="#fff" stroke-width="2"/>'; const g = document.documentElement.classList.contains("dark"); const hi = Math.min(100, Math.max(0, 142 - s)); h += T(Math.min(520, X(Math.max(0, Math.min(140, U(88)))) - 74), Y(92), "Supply", g ? "#ff9d86" : "#c23c1f") + T(Math.min(520, X(Math.max(4, Math.min(132, D(6)))) - 4), Y(12), "Demand", g ? "#a9b9fa" : "#2a3bd1");
+      let m = "The market settles at a price of " + Math.round(p) + ", with " + Math.round(q) + " sold.";
+      if (f > 0) { const a = Math.max(0, D(f)), b = Math.max(0, U(f)); h += '<path d="M50 ' + Y(f) + 'H594" stroke="#2e8b57" stroke-width="3" stroke-dasharray="10 6"/>'; m += f < p ? " A top price of " + f + " leaves a shortage: buyers want " + Math.round(a) + " but sellers offer only " + Math.round(b) + "." : " A top price of " + f + " is above the market price, so it changes nothing. As a minimum price it would leave " + Math.round(b - a) + " unsold."; }
+      $("[data-g]").innerHTML = h; $("[data-t]").textContent = m; O("d", (d > 0 ? "+" : "") + d); O("s", (s > 0 ? "+" : "") + s); O("e", e.toFixed(1)); O("f", f || "none");
+    }
+    $$("input").forEach((x) => x.addEventListener("input", run)); run();
+  })();
+</script>

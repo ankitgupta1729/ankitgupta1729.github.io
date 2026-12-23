@@ -1,0 +1,26 @@
+---
+import Icon from "../Icon.astro";
+const uid = "w" + Math.random().toString(36).slice(2, 8);
+---
+<div id={uid} class="not-prose my-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
+  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="dna" /></span><h4 class="m-0 font-bold text-gray-900 dark:text-white">From gene to protein</h4></div>
+  <p class="mb-4 text-gray-700 dark:text-gray-300">Type a DNA coding strand. The cell copies it to RNA, reads it three letters at a time and builds a chain of amino acids.</p>
+  <label class="block text-sm font-medium" >DNA (A, T, G, C)<textarea data-i rows="2" spellcheck="false" class="field mt-1 font-mono tracking-wider">ATGGTTCATCTGACTCCTGAGGAGAAGTAA</textarea></label><div class="mt-3 flex flex-wrap gap-2"><button type="button" class="btn btn-line" data-b="mut">Change one letter</button><button type="button" class="btn btn-line" data-b="sick">Sickle cell change</button><button type="button" class="btn btn-line" data-b="del">Delete one letter</button><button type="button" class="btn btn-line" data-b="reset">Start again</button></div>
+  <p class="mt-4 text-sm font-medium">Messenger RNA</p><p data-r class="break-all font-mono text-gray-900 dark:text-white"></p><p class="mt-3 text-sm font-medium">Protein</p><ol data-p class="mt-1 flex flex-wrap gap-1.5"></ol><p class="mt-3 font-semibold text-gray-900 dark:text-white" data-t role="status"></p>
+</div>
+<script is:inline define:vars={{ uid }}>
+  (function () {
+    const root = document.getElementById(uid); if (!root) return; const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+    const B = "UCAG", AA = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG", N = { F: "Phe", L: "Leu", S: "Ser", Y: "Tyr", C: "Cys", W: "Trp", P: "Pro", H: "His", Q: "Gln", R: "Arg", I: "Ile", M: "Met", T: "Thr", N: "Asn", K: "Lys", V: "Val", A: "Ala", D: "Asp", E: "Glu", G: "Gly" }, O0 = "ATGGTTCATCTGACTCCTGAGGAGAAGTAA", K = { water: "#a8dcf5", oil: "#ffd29d", acid: "#ffb4a2", base: "#cdd6ff" };
+    const kind = (a) => ("DE".includes(a) ? "acid" : "KRH".includes(a) ? "base" : "AVLIMFWPGC".includes(a) ? "oil" : "water"), i = $("[data-i]"), clean = () => i.value.toUpperCase().replace(/U/g, "T").replace(/[^ATGC]/g, "").slice(0, 600);
+    const tr = (d) => { const r = d.replace(/T/g, "U"), s = r.indexOf("AUG"); if (s < 0) return { r, s, p: "", stop: false }; let p = "", stop = false; for (let k = s; k + 2 < r.length; k += 3) { const a = AA[B.indexOf(r[k]) * 16 + B.indexOf(r[k + 1]) * 4 + B.indexOf(r[k + 2])]; if (a === "*") { stop = true; break; } p += a; } return { r, s, p, stop }; };
+    let prev = "";
+    function run(note) { const d = clean(), x = tr(d); $("[data-r]").textContent = (x.s > 0 ? x.r.slice(0, x.s) + " " : "") + (x.s < 0 ? x.r : x.r.slice(x.s)).replace(/(.{3})/g, "$1 ");
+      $("[data-p]").innerHTML = x.p.split("").map((a, k) => '<li class="rounded-md px-2 py-1 text-sm text-[#14173a]" style="background:' + K[kind(a)] + ";" + (note && prev && a !== prev[k] ? "outline:3px solid #e8502f" : "") + '">' + N[a] + "</li>").join("");
+      let m = x.s < 0 ? "No start signal (ATG) here, so nothing is built." : x.p.length + " amino acids, " + (x.stop ? "ending at a stop signal." : "with no stop signal before the end."); if (note) m = note + " " + (x.p === prev ? "The protein is unchanged." : x.p.length !== prev.length ? "The protein is now " + x.p.length + " long, not " + prev.length + "." : "One building block changed.") ; $("[data-t]").textContent = m; if (!note) prev = x.p; }
+    const go = (s, n) => { prev = tr(clean()).p; i.value = s; run(n); };
+    $$("[data-b]").forEach((b) => (b.onclick = () => { const d = clean(), k = b.dataset.b; if (k === "reset") { i.value = O0; prev = ""; return run(); } if (d.length < 6 && k !== "sick") return Poly.toast("Type a longer sequence first."); const p = 3 + Math.floor(Math.random() * (d.length - 3));
+      if (k === "mut") { const c = "ATGC".replace(d[p], "")[Math.floor(Math.random() * 3)]; go(d.slice(0, p) + c + d.slice(p + 1), "Letter " + (p + 1) + " changed from " + d[p] + " to " + c + "."); } else if (k === "del") go(d.slice(0, p) + d.slice(p + 1), "Letter " + (p + 1) + " deleted, so every later group of three shifts."); else { i.value = O0; prev = tr(O0).p; i.value = O0.slice(0, 19) + "T" + O0.slice(20); run("One A became T in the haemoglobin gene, so glutamic acid became valine."); } }));
+    i.addEventListener("input", () => run()); run();
+  })();
+</script>

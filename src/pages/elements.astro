@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import raw from "../data/elements.json";
+const E = raw as any[];
+const FAM: [string, string][] = [["Alkali metal", "#ffb4a2"], ["Alkaline earth metal", "#ffd29d"], ["Transition metal", "#cdd6ff"], ["Other metal", "#b8e3dc"], ["Metalloid", "#d9e8a6"], ["Reactive non-metal", "#a8dcf5"], ["Halogen", "#e6c6f5"], ["Noble gas", "#f7c1da"], ["Lanthanide", "#e9d9bd"], ["Actinide", "#d8c9c0"], ["Unknown", "#dfe1ea"]];
+const c = Object.fromEntries(FAM);
+---
+<BaseLayout title="Periodic table" description="All 118 elements. Colour them by family, state, size or pull on electrons, melt them with a temperature slider and test yourself.">
+  <section class="aurora"><div class="wrap py-10"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Periodic table</h1><p class="mt-3 max-w-2xl text-lg">All 118 elements. Change the colouring to see the patterns that Mendeleev saw, or turn up the heat and watch them melt. <a class="link" href="/blog/periodic-table-story">The story behind the table</a></p></div></section>
+  <section class="wrap py-8">
+    <div class="flex flex-wrap items-end gap-4">
+      <label><span class="mb-1 block font-semibold">Colour by</span><select id="ec" class="field min-w-56"><option value="fam">Family</option><option value="phase">State at a temperature</option><option value="7">Pull on electrons (electronegativity)</option><option value="8">Atom size</option><option value="9">Energy to remove an electron</option><option value="12">Density</option><option value="15">When it was discovered</option></select></label>
+      <label class="flex-1 sm:max-w-xs"><span class="mb-1 block font-semibold">Find an element</span><input id="ef" class="field" placeholder="Name, symbol or number" autocomplete="off" /></label>
+      <label id="tw" hidden class="w-full sm:w-80"><span class="mb-1 block font-semibold">Temperature: <b id="tv"></b></span><input id="et" type="range" min="0" max="6000" value="298" class="w-full accent-brand-600" /></label>
+      <button type="button" id="eq" class="btn btn-line">Test me</button>
+    </div>
+    <p id="em" class="mt-3 min-h-7" role="status"></p>
+    <div class="mt-3 grid items-start gap-6 xl:grid-cols-[1fr_19rem]">
+      <div class="min-w-0"><div class="overflow-x-auto pb-3" tabindex="0" role="region" aria-label="Periodic table, scrolls sideways on small screens"><div id="pt" class="grid min-w-[50rem] gap-1" style="grid-template-columns:repeat(18,minmax(0,1fr))">
+        {E.map((e) => <button type="button" data-z={e[0]} style={`grid-row:${e[5]};grid-column:${e[6]};background:${c[e[4]]}`} class:list={["el rounded-md p-1 text-left text-[#14173a]", e[5] === 9 && "mt-0", e[5] > 8 && "low"]} aria-label={`${e[2]}, ${e[0]}`}><span class="block text-[11px] leading-none">{e[0]}</span><b class="block text-lg leading-tight">{e[1]}</b><span class="nm block truncate text-[10.5px] leading-tight">{e[2]}</span></button>)}
+        <span class="grid place-items-center rounded-md bg-[#e9d9bd] text-xs text-[#14173a]" style="grid-row:6;grid-column:3">57–71</span><span class="grid place-items-center rounded-md bg-[#d8c9c0] text-xs text-[#14173a]" style="grid-row:7;grid-column:3">89–103</span><span class="h-4" style="grid-row:8;grid-column:1"></span>
+      </div></div><div id="el" class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm"></div></div>
+      <aside id="ed" class="panel p-6 xl:sticky xl:top-24" aria-live="polite"></aside>
+    </div>
+    <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Data: <a class="link" href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/" target="_blank" rel="noopener">PubChem, US National Library of Medicine</a>. Carbon and arsenic turn straight to gas at normal pressure. Nothing is known for certain about how the newest elements look or behave.</p>
+  </section>
+  <style is:global>.el { min-height: 3.9rem; transition: background .25s; } .el:hover, .el:focus-visible { outline: 3px solid #ff6f52; outline-offset: 0; } .el[aria-pressed="true"] { box-shadow: 0 0 0 3px #ff6f52; } .el.dim { opacity: .22; } .hide .nm, .hide b, .hide .el > span { visibility: hidden; }</style>
+  <script is:inline define:vars={{ E, FAM }}>
+    (function () {
+      const $ = (i) => document.getElementById(i), by = Object.fromEntries(E.map((e) => [e[0], e])), els = [...document.querySelectorAll(".el")], esc = Poly.esc, fam = Object.fromEntries(FAM);
+      const ramp = ["#eef1ff", "#cfd8ff", "#a9b9fa", "#8499f0", "#ff9d86"], none = "#dfe1ea", PH = { Solid: "#cdd6ff", Liquid: "#8fd3f4", Gas: "#ffc2b3", Unknown: none };
+      const LAB = { 7: ["Pull on shared electrons, on the Pauling scale", ""], 8: ["Van der Waals radius", " pm"], 9: ["Energy to pull off the first electron", " eV"], 12: ["Density, gases included", " g/cm³"], 15: ["Year of discovery", ""] };
+      const num = (e, k) => (k === 15 ? (e[15] === "Ancient" ? 0 : +e[15] || null) : e[k]);
+      const phase = (e, T) => { if (e[16] === "Unknown") return "Unknown"; const m = e[10], b = e[11]; if (m == null && b == null) return "Unknown"; if (e[0] === 6 || e[0] === 33) return T < (e[0] === 6 ? 3915 : 887) ? "Solid" : "Gas"; if (e[0] === 2) return T < 4.2 ? "Liquid" : "Gas"; if (m != null && T < m) return "Solid"; if (b == null) return "Unknown"; return T < b ? "Liquid" : "Gas"; };
+      const key = (L) => ($("el").innerHTML = L.map(([n, c]) => '<span class="flex items-center gap-2"><i class="inline-block h-4 w-5 rounded" style="background:' + c + '"></i>' + n + "</span>").join(""));
+      function paint() {
+        const k = $("ec").value; $("tw").hidden = k !== "phase";
+        if (k === "fam") { els.forEach((x) => (x.style.background = fam[by[x.dataset.z][4]])); key(FAM.map(([n, c]) => [n === "Unknown" ? "Not yet known" : n, c])); }
+        else if (k === "phase") { const T = +$("et").value; $("tv").textContent = T + " K, " + Math.round(T - 273.15) + " °C"; els.forEach((x) => (x.style.background = PH[phase(by[x.dataset.z], T)])); key(Object.entries(PH).map(([n, c]) => [n === "Unknown" ? "Not known" : n, c])); }
+        else { const i = +k, v = E.map((e) => num(e, i)).filter((x) => x != null && (i !== 15 || x)).sort((a, b) => a - b), cut = [1, 2, 3, 4].map((q) => v[Math.floor((q * v.length) / 5)]), u = LAB[i][1];
+          els.forEach((x) => { const y = num(by[x.dataset.z], i); x.style.background = y == null ? none : ramp[cut.filter((c) => y >= c).length]; }); key([[LAB[i][0] + ":", "transparent"], ...ramp.map((c, q) => [q === 0 ? "under " + cut[0] + u : q === 4 ? cut[3] + u + " or more" : "from " + cut[q - 1] + u, c]), ...(E.some((e) => num(e, i) == null) ? [["no figure", none]] : [])]); }
+      }
+      const K = (t) => (t == null ? null : Math.round(t - 273.15).toLocaleString("en") + " °C");
+      function show(z) { const e = by[z]; els.forEach((x) => x.setAttribute("aria-pressed", x.dataset.z == z));
+        const L = [["Family", e[4] === "Unknown" ? "Not yet known" : e[4]], ["At room temperature", phase(e, 298) === "Unknown" ? "Not known" : phase(e, 298)], ["Atomic mass", e[3]], ["Electrons", e[13]], ["Common charges", e[14]], ["Electronegativity", e[7]], [e[0] === 6 || e[0] === 33 ? "Turns to gas at" : "Melts at", e[0] === 6 ? "about 3,640 °C" : e[0] === 33 ? "about 614 °C" : e[0] === 2 ? null : K(e[10])], ["Boils at", e[0] === 6 || e[0] === 33 ? null : K(e[11])], ["Density", e[12] == null ? null : e[12] + " g/cm³"], ["Discovered", e[15] === "Ancient" ? "Known since ancient times" : e[15]]].filter((x) => x[1] != null && x[1] !== "");
+        $("ed").innerHTML = '<div class="flex items-end gap-4"><span class="grid h-20 w-20 place-items-center rounded-xl text-4xl font-bold text-[#14173a]" style="background:' + fam[e[4]] + '">' + e[1] + '</span><div><p>Element ' + e[0] + '</p><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">' + esc(e[2]) + '</h2></div></div><p class="mt-4">' + esc(e[17]) + '.</p><dl class="mt-4">' + L.map(([a, b]) => '<div class="flex justify-between gap-4 border-t border-gray-200 py-2 dark:border-white/15"><dt>' + a + '</dt><dd class="text-right font-semibold text-gray-900 dark:text-white">' + esc(String(b)) + "</dd></div>").join("") + '</dl><a class="link mt-3 inline-block" href="' + polyUrl("explore/?q=" + encodeURIComponent(e[2] + " element")) + '">Read more</a>'; }
+      let game = null;
+      const ask = () => { const e = E[Math.floor(Math.random() * 103)]; game.e = e; $("em").innerHTML = "Find <b>" + esc(e[2]) + "</b>. " + game.ok + " right out of " + game.n + "."; };
+      els.forEach((x, i) => { x.addEventListener("click", () => { if (game) { const ok = +x.dataset.z === game.e[0], w = game.e; game.n++; game.ok += ok; Poly.toast(ok ? "Yes, " + w[1] + " is " + w[2] + "." : "That was " + by[x.dataset.z][2] + ". " + w[2] + " is " + w[1] + ", number " + w[0] + "."); show(w[0]); return ask(); } show(+x.dataset.z); });
+        x.addEventListener("keydown", (ev) => { const e = by[x.dataset.z], d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[ev.key]; if (!d) return; ev.preventDefault(); for (let r = e[5] + d[0], c = e[6] + d[1]; r > 0 && r < 11 && c > 0 && c < 19; r += d[0], c += d[1]) { const t = E.find((q) => q[5] === r && q[6] === c); if (t) { els.find((q) => +q.dataset.z === t[0]).focus(); break; } } }); });
+      $("eq").addEventListener("click", () => { game = game ? null : { n: 0, ok: 0 }; $("eq").textContent = game ? "Stop" : "Test me"; $("em").textContent = ""; if (game) ask(); });
+      $("ec").addEventListener("change", paint); $("et").addEventListener("input", paint);
+      $("ef").addEventListener("input", (ev) => { const q = ev.target.value.trim().toLowerCase(); const hit = E.filter((e) => !q || e[2].toLowerCase().includes(q) || e[1].toLowerCase() === q || String(e[0]) === q), s = new Set(hit.map((e) => e[0])); els.forEach((x) => x.classList.toggle("dim", !s.has(+x.dataset.z))); const top = hit.find((e) => e[1].toLowerCase() === q || String(e[0]) === q || e[2].toLowerCase().startsWith(q)) || hit[0]; if (q && top) show(top[0]); if (!game) $("em").textContent = q && !hit.length ? "No element matches that." : ""; });
+      paint(); show(26);
+    })();
+  </script>
+</BaseLayout>

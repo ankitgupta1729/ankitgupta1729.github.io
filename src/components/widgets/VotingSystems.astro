@@ -1,0 +1,25 @@
+---
+import Icon from "../Icon.astro";
+const uid = "w" + Math.random().toString(36).slice(2, 8);
+---
+<div id={uid} class="not-prose my-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
+  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="vote" /></span><h4 class="m-0 font-bold text-gray-900 dark:text-white">Same votes, different winners</h4></div>
+  <p class="mb-4 text-gray-700 dark:text-gray-300">Five districts and four imaginary parties. Set the votes, then see what each way of counting gives.</p>
+  <div class="overflow-x-auto"><table class="w-full min-w-[26rem] text-sm"><thead><tr data-h><th class="p-1 text-left">Votes (thousands)</th></tr></thead><tbody data-b></tbody></table></div><div class="mt-3 flex flex-wrap gap-2"><button type="button" class="btn btn-line" data-p="0">Close contest</button><button type="button" class="btn btn-line" data-p="1">Spread-out party</button><button type="button" class="btn btn-line" data-p="2">Regional party</button></div>
+  <div data-g class="mt-5 space-y-5"></div><p class="mt-4 font-semibold text-gray-900 dark:text-white" data-t role="status"></p><p class="mt-1 text-sm text-gray-600 dark:text-gray-300">Each district sends four members. "Winner takes all" gives all four to the party with most votes there. "Shared by district" and "shared nationally" use the Sainte-Laguë method. Parties and numbers are invented.</p>
+</div>
+<script is:inline define:vars={{ uid }}>
+  (function () {
+    const root = document.getElementById(uid); if (!root) return; const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+    const P = [["Sun", "#e09f1f"], ["River", "#2a6fdb"], ["Forest", "#2e8b57"], ["Hill", "#b0486f"]], PRE = [[[38, 34, 18, 10], [36, 37, 15, 12], [40, 31, 19, 10], [33, 36, 21, 10], [39, 33, 16, 12]], [[42, 30, 20, 8], [41, 31, 21, 7], [44, 28, 20, 8], [30, 41, 22, 7], [40, 32, 21, 7]], [[41, 38, 15, 6], [37, 42, 16, 5], [40, 39, 14, 7], [38, 40, 17, 5], [18, 15, 7, 60]]]; let v = PRE[0].map((r) => r.slice());
+    $("[data-h]").insertAdjacentHTML("beforeend", P.map((p) => '<th class="p-1 text-left"><i class="mr-1.5 inline-block h-3 w-3 rounded-full" style="background:' + p[1] + '"></i>' + p[0] + "</th>").join(""));
+    const grid = () => { $("[data-b]").innerHTML = v.map((r, d) => '<tr><th class="p-1 text-left font-medium">District ' + (d + 1) + "</th>" + r.map((n, p) => '<td class="p-1"><input type="number" min="0" max="999" value="' + n + '" data-d="' + d + '" data-k="' + p + '" class="field !min-h-10 !px-2" aria-label="' + P[p][0] + " votes in district " + (d + 1) + '"></td>').join("") + "</tr>").join(""); };
+    const sl = (w, n) => { const s = w.map(() => 0); if (!w.some((x) => x > 0)) return s; for (let k = 0; k < n; k++) { let b = 0; w.forEach((x, i) => { if (x / (2 * s[i] + 1) > w[b] / (2 * s[b] + 1)) b = i; }); s[b]++; } return s; }, add = (a) => a.reduce((x, y) => x.map((q, i) => q + y[i]));
+    function run() { const tot = add(v), all = tot.reduce((a, b) => a + b, 0) || 1, S = [["Winner takes all", add(v.map((r) => { const m = Math.max(...r); return r.map((x, i) => (m > 0 && i === r.indexOf(m) ? 4 : 0)); }))], ["Shared by district", add(v.map((r) => sl(r, 4)))], ["Shared nationally", sl(tot, 20)]];
+      const bar = (n, a, w, u) => '<div><p class="mb-1 flex justify-between text-sm"><b class="text-gray-900 dark:text-white">' + n + "</b></p><div class=\"flex h-9 overflow-hidden rounded-lg\">" + a.map((x, i) => (x ? '<span class="grid place-items-center text-sm font-bold text-white" style="width:' + (x / w) * 100 + "%;background:" + ["#94640a", "#2461c2", "#24734a", "#a03c62"][i] + '" title="' + P[i][0] + '">' + ((x / w) > .05 ? (u ? Math.round((x / w) * 100) + "%" : x) : "") + "</span>" : "")).join("") + '</div><p class="mt-1 text-sm">' + a.map((x, i) => P[i][0] + " " + (u ? Math.round((x / w) * 100) + "%" : x)).join(", ") + "</p></div>";
+      $("[data-g]").innerHTML = bar("Share of all votes", tot, all, true) + S.map(([n, s]) => bar(n + ", 20 seats", s, 20)).join(""); const top = tot.indexOf(Math.max(...tot)), w = S[0][1], lead = w.indexOf(Math.max(...w));
+      $("[data-t]").textContent = P[top][0] + " has the most votes (" + Math.round((tot[top] / all) * 100) + "%). It gets " + w[top] + " of 20 seats when the winner takes all, and " + S[2][1][top] + " when they are shared nationally." + (lead !== top ? " " + P[lead][0] + " comes first in seats with fewer votes." : ""); }
+    root.addEventListener("input", (e) => { const t = e.target; if (t.dataset.d == null) return; v[t.dataset.d][t.dataset.k] = Math.max(0, Math.min(999, +t.value || 0)); run(); });
+    $$("[data-p]").forEach((b) => (b.onclick = () => { v = PRE[b.dataset.p].map((r) => r.slice()); grid(); run(); })); grid(); run();
+  })();
+</script>

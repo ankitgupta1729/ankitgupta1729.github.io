@@ -1,0 +1,49 @@
+---
+title: "How Voting Systems Shape Results"
+description: "The same votes can elect different parliaments, depending on how you count. A neutral guide to the main systems."
+category: "politics"
+tags: ["elections", "democracy", "voting", "game-theory"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "vote"
+---
+
+import Callout from "../../components/Callout.astro";
+import VotingSystems from "../../components/widgets/VotingSystems.astro";
+import Quiz from "../../components/Quiz.astro";
+
+Suppose every voter in a country has made up their mind. You might think the result is now fixed. It isn't. The rules for turning votes into seats can change who governs, without a single person voting differently.
+
+## The main families
+
+**First past the post** is used in India's Lok Sabha, the United Kingdom and Canada. The country is split into constituencies, and the candidate with the most votes in each wins, even with well under half.
+
+**Proportional representation** is used in much of Europe, South Africa and elsewhere. A party with 30% of the votes gets roughly 30% of the seats. Many countries set a minimum share, such as 5%, to enter parliament.
+
+**Ranked choice**, also called instant runoff, is used for Australia's House of Representatives. Voters number the candidates. The last-placed one is removed and those votes move to the next choice, until someone has a majority.
+
+**Mixed systems**, as in Germany and New Zealand, combine local representatives with party lists.
+
+## What each side values
+
+Supporters of first past the post say it gives a clear local representative, is simple to count and often produces stable single-party governments. Critics answer that many votes elect nobody and that a party can win a big majority of seats on a minority of votes.
+
+Supporters of proportional systems say every vote counts about equally and smaller groups are heard. Critics answer that coalitions can be slow or fragile, and that small parties may hold outsized bargaining power.
+
+Which of these matters most is a question of values, and countries have settled on different answers.
+
+<Callout type="key" title="There is no perfect system">
+In 1951 the economist Kenneth Arrow proved that, with three or more options, no ranked voting method can satisfy a short list of reasonable fairness conditions all at once. Every system gives something up.
+</Callout>
+
+## Rules change behaviour too
+
+Where only the top candidate wins, voters may drop a small favourite for a larger second choice, and parties tend to merge into two big camps. Political scientists call this tendency Duverger's law, although India, with its strong regional parties, shows that it isn't a firm one.
+
+Try it for yourself:
+
+<VotingSystems />
+
+<Quiz questions={[{"q": "A party wins 35% of votes and 60% of seats. Which system makes this most likely?", "options": ["Only a referendum", "First past the post", "Proportional representation", "Neither can do it"], "answer": 1, "explain": "Winning many constituencies narrowly turns a modest vote share into many seats."}, {"q": "What did Arrow's theorem show?", "options": ["Two parties are always enough", "No ranked method meets every fairness condition at once", "Proportional systems are best", "Voting is pointless"], "answer": 1, "explain": "It is a result about trade-offs, not a verdict on which system to choose."}]} />
+
+**Read further:** [ACE Electoral Knowledge Network](https://aceproject.org/)

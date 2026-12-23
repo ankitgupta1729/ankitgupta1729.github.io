@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import raw from "../data/timeline.json";
+const T = raw as [number, string, string, string][];
+const themes: [string, string, string][] = [["Nature", "trees", "#46721d"], ["Ideas", "lightbulb", "#2a3bd1"], ["Technology", "cog", "#0b74b8"], ["Medicine", "stethoscope", "#b92b49"], ["Politics", "landmark", "#85571d"], ["Arts", "palette", "#9436a0"]];
+const th = Object.fromEntries(themes.map((t) => [t[0], t]));
+const when = (y: number) => (y <= -1e9 ? `${+(-y / 1e9).toFixed(2)} billion years ago` : y <= -1e6 ? `${-y / 1e6} million years ago` : y <= -12000 ? `${(-y).toLocaleString("en")} years ago` : y < 0 ? `${-y >= 10000 ? (-y).toLocaleString("en") : -y} BCE` : String(y));
+const eras: [string, number, number][] = [["Before history", -2e10, -3300], ["The ancient world", -3300, 500], ["The middle centuries", 500, 1500], ["The age of discovery", 1500, 1800], ["The industrial age", 1800, 1900], ["The twentieth century", 1900, 2000], ["Our own time", 2000, 3000]];
+---
+<BaseLayout title="Timeline" description={`${T.length} turning points in nature, ideas, medicine, politics, technology and the arts, plus a game to test your sense of time.`}>
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Timeline</h1><p class="mt-3 max-w-2xl text-lg">{T.length} turning points, from the Big Bang to now. Follow one thread, or see what was happening side by side.</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a href="#game" class="btn btn-coral">Play the order game</a>{eras.map(([n], i) => <a class="link self-center" href={`#e${i}`}>{n}</a>)}</div></div></section>
+  <section class="wrap py-10">
+    <div class="flex flex-wrap items-center gap-2" id="tf" role="group" aria-label="Choose threads"><button type="button" class="filter-chip active" aria-pressed="true" data-t="">Everything</button>{themes.map(([n, i]) => <button type="button" class="filter-chip" aria-pressed="false" data-t={n}><Icon name={i} />{n}</button>)}<label class="sr-only" for="tq">Search the timeline</label><input id="tq" type="search" class="field ml-auto !w-full sm:!w-64" placeholder="Search the timeline" autocomplete="off" /></div>
+    <p id="tn" role="status" class="mt-3 min-h-7"></p>
+    {eras.map(([n, a, b], i) => <section data-era id={`e${i}`} class="scroll-mt-24"><h2 class="mt-10 font-serif text-3xl font-bold text-gray-900 dark:text-white">{n}</h2>
+      <ol class="ml-4 mt-5 border-l-2 border-gray-300 dark:border-white/20">{T.filter((t) => t[0] >= a && t[0] < b).map((t) => <li data-th={t[1]} data-q={t.slice(2).join(" ").toLowerCase() + " " + when(t[0])} class="relative grid gap-x-6 pb-7 pl-8 sm:grid-cols-[11rem_1fr]"><span class="absolute -left-[1.06rem] top-0 grid h-8 w-8 place-items-center rounded-full text-white" style={`background:${th[t[1]][2]}`}><Icon name={th[t[1]][1]} /></span><span class="pt-0.5 font-semibold text-gray-600 dark:text-gray-300">{when(t[0])}</span><div><h3 class="font-serif text-xl font-bold text-gray-900 dark:text-white">{t[2]}</h3><p class="mt-1 max-w-prose">{t[3]}</p><a class="link text-sm" href={`/explore?q=${encodeURIComponent(t[2])}`}>Look it up<span class="sr-only">: {t[2]}</span></a></div></li>)}</ol></section>)}
+  </section>
+  <section class="wrap pb-16" id="game"><div class="panel p-6 sm:p-9"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Which came first?</h2><p class="mt-2">Put these five in order, earliest at the top.</p><ol id="gl" class="mt-5 space-y-2"></ol><div class="mt-5 flex flex-wrap gap-3"><button type="button" id="gc" class="btn btn-primary">Check my order</button><button type="button" id="gn" class="btn btn-line">New set</button></div><p id="gs" class="mt-4 min-h-7 font-semibold" role="status"></p></div></section>
+  <script is:inline define:vars={{ T: T.map((t) => [t[0], t[2], when(t[0])]) }}>
+    (function () {
+      const $ = (i) => document.getElementById(i), li = [...document.querySelectorAll("[data-th]")], bs = [...$("tf").querySelectorAll("button")]; let t = "";
+      const run = () => { const q = $("tq").value.trim().toLowerCase(); let n = 0; li.forEach((l) => { const ok = (!t || l.dataset.th === t) && l.dataset.q.includes(q); l.hidden = !ok; n += ok; }); document.querySelectorAll("[data-era]").forEach((s) => (s.hidden = !s.querySelector("li:not([hidden])"))); $("tn").textContent = t || q ? (n ? n + (n === 1 ? " moment" : " moments") : "Nothing matches. Try another word.") : ""; };
+      bs.forEach((b) => b.addEventListener("click", () => { t = b.dataset.t; bs.forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); run(); })); $("tq").addEventListener("input", run);
+      let g = [], done = false;
+      const draw = (f) => { const right = g.slice().sort((a, b) => a[0] - b[0]); $("gl").innerHTML = g.map((x, i) => '<li class="flex items-center gap-3 rounded-xl border-2 p-3 ' + (!done ? "border-gray-200 dark:border-white/15" : right[i] === x ? "border-[#1d7a3e]" : "border-[#b3261e]") + '"><span class="flex-1"><b class="text-gray-900 dark:text-white">' + Poly.esc(x[1]) + "</b>" + (done ? '<span class="block">' + Poly.esc(x[2]) + "</span>" : "") + "</span>" + (done ? "" : [["up", -1, "earlier", "↑"], ["down", 1, "later", "↓"]].map(([k, d, w, a]) => '<button type="button" class="grid h-11 w-11 place-items-center rounded-lg border border-gray-300 text-lg disabled:opacity-30 dark:border-white/25" aria-label="Move ' + Poly.esc(x[1]) + " " + w + '" data-m="' + i + "," + d + '"' + (i + d < 0 || i + d > 4 ? " disabled" : "") + ">" + a + "</button>").join("")) + "</li>").join(""); if (f) $("gl").querySelector('[data-m="' + f + '"]')?.focus(); };
+      const fresh = () => { const p = T.filter((x) => x[0] > -4000); g = []; while (g.length < 5) { const x = p[Math.floor(Math.random() * p.length)]; if (!g.some((y) => Math.abs(y[0] - x[0]) < 12)) g.push(x); } const s = (a) => a.every((x, i) => !i || a[i - 1][0] <= x[0]); if (s(g)) g.reverse(); done = false; $("gs").textContent = ""; $("gc").hidden = false; draw(); };
+      $("gl").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; const [i, d] = b.dataset.m.split(",").map(Number); [g[i], g[i + d]] = [g[i + d], g[i]]; draw(i + d + "," + d); });
+      $("gc").addEventListener("click", () => { const r = g.slice().sort((a, b) => a[0] - b[0]), n = g.filter((x, i) => x === r[i]).length; done = true; draw(); $("gc").hidden = true; $("gs").textContent = n === 5 ? "All five in the right place." : n + " of 5 in the right place. The order should be: " + r.map((x) => x[1]).join(", ") + "."; });
+      $("gn").addEventListener("click", fresh); fresh();
+    })();
+  </script>
+</BaseLayout>

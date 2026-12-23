@@ -1,7 +1,7 @@
 ---
 title: "Entropy and the Arrow of Time"
 description: "Why can you unscramble an egg in a video played backward, but never in real life? The answer — entropy — may be the deepest reason time only flows one way."
-category: "science"
+category: "physics"
 tags: ["thermodynamics", "entropy", "time", "physics"]
 author: "Ankit Gupta"
 pubDate: 2026-05-27

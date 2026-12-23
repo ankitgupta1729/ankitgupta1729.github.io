@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { QUIZZES } from "../lib/quizzes";
-import { EXAMS } from "../consts";
+import { EXAMS, GENERAL } from "../consts";
 ---
 <BaseLayout title="Mock test" description="Take a timed mock test with scoring, explanations and topic analysis.">
   <div class="wrap max-w-6xl py-8"><a href="/mock-tests" class="link">All mock tests</a><div id="qz" class="mt-4"><p>Loading the test…</p></div><noscript>Mock tests need JavaScript.</noscript></div>
-  <script is:inline define:vars={{ quizzes: QUIZZES, names: Object.fromEntries(EXAMS.map((e) => [e.slug, e.name])) }}>
+  <script is:inline define:vars={{ quizzes: QUIZZES, names: Object.fromEntries([...EXAMS, GENERAL].map((e) => [e.slug, e.name])) }}>
     (function () {
       const root = document.getElementById("qz"), esc = Poly.esc, id = new URLSearchParams(location.search).get("id"), z = quizzes.find((q) => q.slug === id);
       if (!z) { root.innerHTML = '<div class="card p-10 text-center"><h1 class="font-serif text-3xl font-bold">That test isn\'t here</h1><p class="mt-2">Pick one from the full list instead.</p><a class="btn btn-primary mt-5" href="' + polyUrl("mock-tests") + '">See all mock tests</a></div>'; return; }

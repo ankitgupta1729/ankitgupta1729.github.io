@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Digest from "../../components/Digest.astro";
+import { DIGESTS, longDate } from "../../lib/news";
+export const getStaticPaths = () => DIGESTS.map((d, i) => ({ params: { date: d.date }, props: { d, newer: DIGESTS[i - 1]?.date, older: DIGESTS[i + 1]?.date } }));
+const { d, newer, older } = Astro.props;
+---
+<BaseLayout title={`Daily digest, ${longDate(d.date)}`} description={`Headlines, history, one idea and one question for ${longDate(d.date)}.`}>
+  <section class="aurora"><div class="wrap py-12"><a href="/news" class="link">News</a><h1 class="mt-2 font-serif text-4xl font-bold sm:text-[2.9rem]">{longDate(d.date)}</h1>
+    <nav class="mt-5 flex flex-wrap gap-3" aria-label="Other days">{older && <a class="btn btn-line" href={`/news/${older}`}>Day before</a>}{newer && <a class="btn btn-line" href={`/news/${newer}`}>Day after</a>}<a class="btn btn-line" href="/newsletter">Get this by email</a></nav></div></section>
+  <Digest d={d} />
+</BaseLayout>

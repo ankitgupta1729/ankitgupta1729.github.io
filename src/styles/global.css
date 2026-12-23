@@ -364,3 +364,5 @@ dialog::backdrop { background: rgb(13 17 48 / 0.6); }
 .dark :is(.lab-rate > div, .lab-chunks > div, .lab-table :is(th, td), .lab-slots button) { border-color: rgb(255 255 255 / 0.16); }
 .dark .lab-chunks > .on { color: #14173a; } .dark .lab-task { background: #1b2052; color: #e9ebfa; } .dark .lab-rate button { color: #6c719b; } .dark .lab-rate button.on { color: #ff8a70; }
 .dark .lab-f input[type="range"], .dark .lab-c input { accent-color: #8a99ff; }
+/* Links inside the blue page headers */
+.aurora .link { color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ff8a71; }

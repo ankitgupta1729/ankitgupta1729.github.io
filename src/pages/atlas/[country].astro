@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { COUNTRIES, BY_A3, PATHS, DOTS, MEASURES, value, year, rank, fmt, inView } from "../../lib/atlas";
+export const getStaticPaths = () => COUNTRIES.map((c, i) => ({ params: { country: c.slug }, props: { c, prev: COUNTRIES[(i + COUNTRIES.length - 1) % COUNTRIES.length], next: COUNTRIES[(i + 1) % COUNTRIES.length] } }));
+const { c, prev, next } = Astro.props;
+const near = c.borders.map((b: string) => BY_A3.get(b)).filter(Boolean);
+const list = (a: string[]) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1));
+const facts = [["Official name", c.official], ["Capital", c.capital], ["Region", c.sub || c.region], [c.langs.length > 1 ? "Languages" : "Language", list(c.langs)], ["Money", list(c.money)], ["Coast", c.landlocked ? "None. It is landlocked." : ""], ["Calling code", c.dial], ["Web address ending", c.tld]].filter(([, v]) => v);
+const [x, y] = DOTS[c.a2], w = Math.min(520, Math.max(150, Math.sqrt(c.area) / 5.2)), vx = Math.max(0, Math.min(1100 - w, x - w / 2)), vy = Math.max(0, Math.min(550 - w * .66, y - w * .33));
+const pop = value(c, "pop");
+---
+<BaseLayout title={c.name} description={`${c.name} at a glance: capital, languages, neighbours, and how it ranks on population, income, life expectancy and more.`}>
+  <section class="aurora"><div class="wrap flex flex-wrap items-center gap-x-8 gap-y-5 py-10"><img src={`/flags/${c.a2.toLowerCase()}.svg`} alt={`Flag of ${c.name}`} width="150" height="100" class="rounded-lg border border-gray-200 shadow-sm dark:border-white/20" />
+    <div><a href="/atlas" class="link">World atlas</a><h1 class="mt-1 font-serif text-4xl font-bold sm:text-[2.9rem]">{c.name}</h1><p class="mt-2 text-lg">{[c.capital && `Capital: ${c.capital}`, pop && `${fmt(pop, "n")} people`, `${Math.round(c.area).toLocaleString("en")} km²`].filter(Boolean).join(" · ")}</p></div></div></section>
+  <section class="wrap grid items-start gap-10 py-10 lg:grid-cols-[1.5fr_1fr]">
+    <div class="min-w-0"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">In numbers</h2>
+      <table class="mt-4 w-full text-left"><thead><tr class="border-b-2 border-gray-300 dark:border-white/30"><th class="py-2 pr-3">Measure</th><th class="py-2 pr-3">Figure</th><th class="py-2">World rank</th></tr></thead><tbody>{MEASURES.map((m) => { const r = rank(c, m.k), yr = year(c, m.k); return <tr class="border-b border-gray-200 align-top dark:border-white/15"><td class="py-3 pr-3"><b class="block font-semibold text-gray-900 dark:text-white">{m.name}</b><span class="hidden text-sm text-gray-600 sm:block dark:text-gray-300">{m.note}</span></td><td class="py-3 pr-3 font-semibold text-gray-900 dark:text-white">{fmt(value(c, m.k), m.f)}{yr && <span class="block text-sm font-normal text-gray-600 dark:text-gray-300">{yr}</span>}</td><td class="py-3">{r && c.un ? `${r[0]} of ${r[1]}` : "–"}</td></tr>; })}</tbody></table>
+      <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">Rank 1 is the largest figure, not the best. Source: World Bank Open Data, CC BY 4.0. Ranks cover UN members with a figure.</p></div>
+    <div class="min-w-0 space-y-10"><div><svg viewBox={`${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${(w * .66).toFixed(1)}`} class="block w-full rounded-2xl border border-gray-200 bg-[#e9effa] dark:border-white/10 dark:bg-[#0f1435]" role="img" aria-label={`Map showing where ${c.name} is`}><g class="cm">{Object.entries(PATHS).filter(([id]) => id !== c.a2 && inView(id, vx, vy, w, w * .66)).map(([, d]) => <path d={d} />)}{PATHS[c.a2] && <path d={PATHS[c.a2]} class="me" />}{(c.area < 3000 || !PATHS[c.a2]) && <circle cx={x} cy={y} r={w / 28} fill="none" stroke="#ff6f52" stroke-width={w / 130} />}</g></svg></div>
+      <dl class="space-y-3">{facts.map(([k, v]) => <div class="grid grid-cols-[9rem_1fr] gap-3"><dt class="text-gray-600 dark:text-gray-300">{k}</dt><dd class="font-semibold text-gray-900 dark:text-white">{v}</dd></div>)}</dl>
+      {near.length > 0 && <div><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Neighbours</h2><ul class="mt-3 flex flex-wrap gap-2">{near.map((n: any) => <li><a class="filter-chip" href={`/atlas/${n.slug}`}><img src={`/flags/${n.a2.toLowerCase()}.svg`} alt="" width="24" height="16" loading="lazy" class="rounded-sm" />{n.name}</a></li>)}</ul></div>}
+      <p><a class="link" href={`/explore?q=${encodeURIComponent(c.name)}`}>Read more about {c.name}</a></p></div>
+  </section>
+  <nav class="wrap flex justify-between gap-4 pb-14" aria-label="Other countries"><a class="btn btn-line" href={`/atlas/${prev.slug}`}>{prev.name}</a><a class="btn btn-line" href={`/atlas/${next.slug}`}>{next.name}</a></nav>
+  <style>.cm path { fill: #c9cfe3; stroke: #fff; stroke-width: .8; vector-effect: non-scaling-stroke; } .cm .me { fill: #2a3bd1; } :global(.dark) .cm path { fill: #333a68; stroke: #0f1435; } :global(.dark) .cm .me { fill: #93abff; }</style>
+</BaseLayout>

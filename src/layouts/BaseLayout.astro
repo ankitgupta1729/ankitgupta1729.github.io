@@ -69,7 +69,8 @@ const ogImage = SITE.url.replace(/\/$/, "") + image;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} articles`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Polymath Daily" href="/daily.xml" />
 
     {article && <link rel="stylesheet" href="/vendor/katex.css" />}
     {noindex && <meta name="robots" content="noindex" />}

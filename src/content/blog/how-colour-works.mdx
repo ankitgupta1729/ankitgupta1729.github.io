@@ -1,0 +1,49 @@
+---
+title: "How Colour Works, From Light to Paint"
+description: "Why screens mix red, green and blue, printers use cyan, magenta and yellow, and a dress once divided the internet."
+category: "arts"
+tags: ["colour", "design", "vision", "art"]
+author: "Ankit Gupta"
+pubDate: 2026-12-23
+heroEmoji: "palette"
+---
+
+import Callout from "../../components/Callout.astro";
+import ColourMixer from "../../components/widgets/ColourMixer.astro";
+import Quiz from "../../components/Quiz.astro";
+
+There is no yellow light coming from the yellow on your screen. Look through a magnifying glass and you'll see only tiny red and green lamps. The yellow is made in you.
+
+## Three sensors
+
+Your eye has three kinds of colour cell, called cones, which respond best to long, medium and short wavelengths. The brain compares the three signals, and that comparison *is* colour. Pure yellow light and a mixture of red and green can give the same three signals, so they look identical.
+
+Many birds have four kinds. Most mammals have two. Around 1 in 12 men and 1 in 200 women, among people of northern European descent, see colour differently because one cone type is missing or shifted. So never let colour alone carry a message, as with red for bad and green for good.
+
+## Adding and taking away
+
+**Light adds.** Red, green and blue together make white. Screens and stage lights work this way.
+
+**Paint takes away.** A pigment absorbs some wavelengths and reflects the rest. Mix more and less comes back, so the mixture darkens. Printers use cyan, magenta and yellow, each of which removes one primary light, plus black for depth.
+
+<Callout type="key" title="Why the school primaries still work">
+Red, yellow and blue are a painter's tradition from before anyone understood cones. They can't mix every colour. They mix enough to be useful, and they taught us a great deal.
+</Callout>
+
+<ColourMixer />
+
+## Colour depends on its neighbours
+
+A grey square looks lighter on black than on white. The brain judges colours against their surroundings and corrects for the lighting, so a white shirt looks white at noon and by lamplight. In 2015 one photograph of a dress split the world into blue-and-black and white-and-gold, because people made different guesses about the light it was in.
+
+## Using it
+
+- **Opposites** on the colour wheel, such as blue and orange, make each other stand out.
+- **Neighbours**, such as blue and green, feel calm.
+- **Lightness matters most.** If a design works in grey, it will work in colour. Text needs strong contrast to be readable.
+
+What a colour *means* depends on where you are. Brides wear white in some places and red in others, and in parts of Asia white is for mourning.
+
+<Quiz questions={[{"q": "Red and green light together look yellow because:", "options": ["green is partly yellow", "they stimulate the cones as yellow light does", "they turn into yellow light", "screens add yellow"], "answer": 1, "explain": "The eye reports only three signals, and the two mixtures match."}, {"q": "What happens when you mix many paints?", "options": ["It gets darker, because each absorbs more light", "Nothing changes", "You get white", "It glows"], "answer": 0, "explain": "Every pigment takes something away from the light."}]} />
+
+**Read further:** [Color, Encyclopaedia Britannica](https://www.britannica.com/science/color)
