@@ -2,6 +2,10 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="Page not found" noindex>
+  <script is:inline>
+    // The site lived at /vidyorbit/ and /polymath/ for a while. Send those links to the same page here.
+    (function () { const m = location.pathname.match(/^\/(?:vidyorbit|polymath)(\/.*)?$/); if (m) location.replace((m[1] || "/") + location.search + location.hash); })();
+  </script>
   <section class="aurora"><div class="wrap max-w-4xl py-24"><h1 class="font-serif text-5xl font-bold">That page isn't here</h1><p class="mt-4 text-lg">The link may be old or mistyped. Try a search, or head back to something good.</p>
     <div class="on-lapis mt-8 flex flex-wrap gap-3"><a href="/search" class="btn btn-coral">Search the site</a><a href="/" class="btn btn-line">Home</a><a href="/blog" class="btn btn-line">All articles</a></div></div></section>
 </BaseLayout>

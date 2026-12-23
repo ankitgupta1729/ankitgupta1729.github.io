@@ -5,7 +5,7 @@ import { NEWSLETTER, SITE } from "../consts";
 import Icon from "./Icon.astro";
 interface Props { variant?: "card" | "inline" }
 const action = NEWSLETTER.actionUrl || (NEWSLETTER.buttondownUser ? `https://buttondown.com/api/emails/embed-subscribe/${NEWSLETTER.buttondownUser}` : "");
-const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("Tell me about new Vidyorbit articles")}&body=${encodeURIComponent("Please let me know when new articles come out.")}`;
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("Tell me about new Polymath articles")}&body=${encodeURIComponent("Please let me know when new articles come out.")}`;
 ---
 <section class="on-lapis rounded-3xl bg-[#2333bd] p-8 text-white sm:p-12 dark:bg-[#1a2585]">
   <div class="flex flex-wrap items-center justify-between gap-8">

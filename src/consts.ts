@@ -1,12 +1,12 @@
 // Central site configuration. Edit values here to rebrand the whole site.
 
 export const SITE = {
-  name: "Vidyorbit",
+  name: "Polymath",
   tagline: "Knowledge, beautifully organized.",
   description:
-    "Vidyorbit is a free, open knowledge hub exploring AI, machine learning, data science, mathematics, physics, cryptography, finance, history, science and technology — with a community that discusses, questions and learns together.",
+    "Polymath is a free, open knowledge hub exploring AI, machine learning, data science, mathematics, physics, cryptography, finance, history, science and technology — with a community that discusses, questions and learns together.",
   // Set SITE_URL / BASE at build time when you deploy somewhere else.
-  url: (process.env.SITE_URL as string) || "https://ankitgupta1729.github.io/vidyorbit",
+  url: (process.env.SITE_URL as string) || "https://ankitgupta1729.github.io",
   author: "Ankit Gupta",
   email: "ankitgupta1729@gmail.com",
   locale: "en",
@@ -30,7 +30,7 @@ export const AUTH = {
   providers: ["github", "google"] as ("google" | "github" | "facebook")[],
 };
 
-// "Ask Vidya", the site assistant. It answers from the site's own content at
+// "Ask Poly", the site assistant. It answers from the site's own content at
 // once, and can load an open-weight chat model that runs on the visitor's own
 // device through Transformers.js. No API key, no server, no running cost.
 export const AI = {
@@ -65,8 +65,8 @@ export const CREATOR = {
   alma: "Indian Statistical Institute (ISI), Kolkata",
   almaShort: "ISI Kolkata",
   almaUrl: "https://www.isical.ac.in",
-  headline: "ISI Kolkata alumnus · builder of Vidyorbit",
-  bio: "I'm Ankit Gupta, an alumnus of the Indian Statistical Institute (ISI), Kolkata. I built Vidyorbit and the apps on this site — free, open learning resources and tools across AI, machine learning, data science, mathematics and exam preparation.",
+  headline: "ISI Kolkata alumnus · builder of Polymath",
+  bio: "I'm Ankit Gupta, an alumnus of the Indian Statistical Institute (ISI), Kolkata. I built Polymath and the apps on this site — free, open learning resources and tools across AI, machine learning, data science, mathematics and exam preparation.",
   email: "ankitgupta1729@gmail.com",
   links: [
     { key: "linkedin", label: "LinkedIn", handle: "ankit-gupta-05aa6b87", href: "https://www.linkedin.com/in/ankit-gupta-05aa6b87", note: "Professional profile" },
@@ -167,7 +167,7 @@ export const NEWSLETTER = {
   actionUrl: "", // optional: full form action URL for any provider (overrides buttondownUser)
   title: "Get one good idea a week",
   blurb:
-    "A short, ad-free digest of new Vidyorbit articles across AI, science, maths and more. No spam, unsubscribe anytime.",
+    "A short, ad-free digest of new Polymath articles across AI, science, maths and more. No spam, unsubscribe anytime.",
 };
 
 // ---------------------------------------------------------------------------
@@ -238,8 +238,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "gateoverflow-chatbot",
-    local: "gate-tutor", shot: "gateoverflow",
-    name: "GATE Tutor",
+    local: "prep-pilot", shot: "gateoverflow",
+    name: "PrepPilot",
     tagline: "Chat, mock tests and revision for GATE CS and DA",
     description:
       "Ask about any GATE topic and see the sources, take tests marked with GATE's negative marking, revise with spaced flashcards, and follow a plan up to your exam date. A rebuild of the GateOverflow Chatbot that runs in your browser.",
@@ -331,8 +331,8 @@ export const PROJECTS: Project[] = [
     status: "live",
   },
   {
-    slug: "vidyorbit",
-    name: "Vidyorbit",
+    slug: "polymath",
+    name: "Polymath",
     tagline: "This site — a free, open knowledge hub",
     description:
       "Explainers across AI, maths, science and finance, with exam prep, mock tests, interactive simulations, a community forum and an in-browser AI assistant.",
@@ -342,8 +342,8 @@ export const PROJECTS: Project[] = [
     platform: "GitHub Pages",
     tech: ["Astro", "Tailwind CSS", "Supabase", "Transformers.js"],
     highlights: ["Articles & exam prep", "Simulations & arcade", "On-device AI assistant"],
-    liveUrl: "https://ankitgupta1729.github.io/vidyorbit/",
-    repoUrl: "https://github.com/ankitgupta1729/vidyorbit",
+    liveUrl: "https://ankitgupta1729.github.io/",
+    repoUrl: "https://github.com/ankitgupta1729/polymath",
     status: "live",
     self: true,
   },

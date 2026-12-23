@@ -7,7 +7,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from "
 import { join, relative } from "node:path";
 import { createHash } from "node:crypto";
 const dist = process.env.DIST || "dist", flat = process.env.FLAT === "1";
-const base = (process.env.SITE_URL ? new URL(process.env.SITE_URL).pathname : "/vidyorbit/").replace(/\/?$/, "/");
+const base = (process.env.SITE_URL ? new URL(process.env.SITE_URL).pathname : "/").replace(/\/?$/, "/");
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 // Bundled apps already use relative paths; never touch their code.
 const files = walk(dist).filter((f) => !relative(dist, f).startsWith("apps/"));

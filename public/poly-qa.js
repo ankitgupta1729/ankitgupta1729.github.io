@@ -11,9 +11,9 @@ window.PolyQA = (function () {
   // A worked example, so a first-time visitor sees how a good question reads.
   function seed() {
     const t = (d) => new Date(Date.now() - d * 86400000).toISOString();
-    const qs = [{ id: "seed-q1", title: "Example: why does a solid sphere beat a ring rolling down an incline?", body: "Both start from rest at the same height. Energy is conserved, so why does the sphere always win, whatever its mass or radius?", author_name: "Vidyorbit", exam: "iit-jee", tags: ["mechanics", "rotation"], votes: 0, status: "solved", accepted_answer_id: "seed-a1", created_at: t(1) }];
+    const qs = [{ id: "seed-q1", title: "Example: why does a solid sphere beat a ring rolling down an incline?", body: "Both start from rest at the same height. Energy is conserved, so why does the sphere always win, whatever its mass or radius?", author_name: "Polymath", exam: "iit-jee", tags: ["mechanics", "rotation"], votes: 0, status: "solved", accepted_answer_id: "seed-a1", created_at: t(1) }];
     write(LSQ, qs);
-    write("doubtsA:seed-q1", [{ id: "seed-a1", question_id: "seed-q1", body: "Energy splits between moving and spinning:\n\n$$mgh = \\tfrac12 mv^2 + \\tfrac12 I\\omega^2$$\n\nWith $v = r\\omega$ and $I = k\\,mr^2$ this gives $v = \\sqrt{\\dfrac{2gh}{1+k}}$, so mass and radius cancel. A solid sphere has $k = 2/5$ and a ring has $k = 1$. The sphere puts less energy into spin, so it's faster.", author_name: "Vidyorbit", votes: 0, created_at: t(1) }]);
+    write("doubtsA:seed-q1", [{ id: "seed-a1", question_id: "seed-q1", body: "Energy splits between moving and spinning:\n\n$$mgh = \\tfrac12 mv^2 + \\tfrac12 I\\omega^2$$\n\nWith $v = r\\omega$ and $I = k\\,mr^2$ this gives $v = \\sqrt{\\dfrac{2gh}{1+k}}$, so mass and radius cancel. A solid sphere has $k = 2/5$ and a ring has $k = 1$. The sphere puts less energy into spin, so it's faster.", author_name: "Polymath", votes: 0, created_at: t(1) }]);
     return qs;
   }
   function ensureSeed() { let q = read(LSQ, null); if (!q) q = seed(); return q; }

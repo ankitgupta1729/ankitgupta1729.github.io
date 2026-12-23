@@ -11,7 +11,7 @@ import { EXAMS } from "../consts";
       if (!z) { root.innerHTML = '<div class="card p-10 text-center"><h1 class="font-serif text-3xl font-bold">That test isn\'t here</h1><p class="mt-2">Pick one from the full list instead.</p><a class="btn btn-primary mt-5" href="' + polyUrl("mock-tests") + '">See all mock tests</a></div>'; return; }
       const N = z.questions.length, KEY = "quizRun:" + z.slug; let S = null, timer = 0;
       const fresh = (o) => ({ a: Array(N).fill(-1), flag: Array(N).fill(false), t: Array(N).fill(0), cur: 0, neg: !!o.neg, end: o.timed ? Date.now() + z.minutes * 6e4 : 0, start: Date.now() });
-      document.title = z.title + " · Vidyorbit";
+      document.title = z.title + " · Polymath";
       function intro() {
         const sv = Poly.store.get(KEY, null), can = sv && sv.a && sv.a.length === N && (!sv.end || sv.end > Date.now());
         root.innerHTML = '<div class="mx-auto max-w-2xl"><p class="text-gray-600 dark:text-gray-300">' + esc(names[z.exam]) + " · " + esc(z.subject) + " · " + z.difficulty + '</p><h1 class="mt-1 font-serif text-4xl font-bold text-gray-900 dark:text-white">' + esc(z.title) + '</h1><p class="mt-4 text-lg">' + N + " questions, " + z.minutes + ' minutes. You can move between questions, mark them for review and change answers until you submit.</p>' +

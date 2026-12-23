@@ -4,8 +4,8 @@ import { AI } from "../consts";
 const page = Astro.url.pathname.startsWith("/assistant");
 ---
 {AI.enabled && !page && <>
-  <button id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel" class="fixed bottom-5 right-5 z-40 inline-flex min-h-13 items-center gap-2 rounded-full bg-[#ff6f52] px-5 font-semibold text-[#14173a] shadow-lg shadow-black/20 hover:bg-[#ff8a71] [&[hidden]]:hidden"><Icon name="sparkles" size="1.25rem" /> Ask Vidya</button>
-  <section id="ai-panel" hidden aria-label="Ask Vidya, the site assistant" class="pc fixed inset-x-2 bottom-2 z-50 h-[min(44rem,calc(100dvh-1rem))] sm:left-auto sm:right-5 sm:bottom-5 sm:w-[27rem]"></section>
+  <button id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel" class="fixed bottom-5 right-5 z-40 inline-flex min-h-13 items-center gap-2 rounded-full bg-[#ff6f52] px-5 font-semibold text-[#14173a] shadow-lg shadow-black/20 hover:bg-[#ff8a71] [&[hidden]]:hidden"><Icon name="sparkles" size="1.25rem" /> Ask Poly</button>
+  <section id="ai-panel" hidden aria-label="Ask Poly, the site assistant" class="pc fixed inset-x-2 bottom-2 z-50 h-[min(44rem,calc(100dvh-1rem))] sm:left-auto sm:right-5 sm:bottom-5 sm:w-[27rem]"></section>
 </>}
 <style is:global>
   .pc { display: flex; flex-direction: column; overflow: hidden; border-radius: 1.125rem; border: 1px solid var(--color-gray-300); background: #fff; color: #23274a; box-shadow: 0 24px 60px rgb(13 17 48 / 0.28); }

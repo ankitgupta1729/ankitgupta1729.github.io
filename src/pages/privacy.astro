@@ -2,13 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { CREATOR } from "../consts";
 ---
-<BaseLayout title="Privacy" description="What Vidyorbit stores, where it stores it, and how to delete it.">
+<BaseLayout title="Privacy" description="What Polymath stores, where it stores it, and how to delete it.">
   <section class="aurora"><div class="wrap max-w-4xl py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Privacy</h1><p class="mt-3 text-lg">No ads, no analytics, no tracking cookies. Here is everything that does get stored.</p></div></section>
   <section class="wrap prose prose-lg max-w-4xl py-10 prose-headings:font-serif dark:prose-invert">
-    <h2>On your device</h2><p>Your theme, reading list, test scores, flashcard progress, study plan, drafts and chats with Vidya are kept in this browser's storage. They aren't sent anywhere. Clearing site data removes them, and so does the button below.</p>
+    <h2>On your device</h2><p>Your theme, reading list, test scores, flashcard progress, study plan, drafts and chats with Poly are kept in this browser's storage. They aren't sent anywhere. Clearing site data removes them, and so does the button below.</p>
     <p><button type="button" id="wipe" class="btn btn-line">Delete everything stored on this device</button></p>
     <h2>In the shared database</h2><p>If you post a comment, question, answer, idea or article, it is public, along with the name you gave. If you create an account, your email address and display name are held by Supabase, the database provider. Likes and votes are stored as counts, without your name.</p>
-    <h2>The assistant</h2><p>Ask Vidya's quick answers are worked out in your browser. If you turn on the full chat model, it downloads once from Hugging Face and then runs on your own device, so your messages stay there. If you open this site inside Claude, you can choose to have Claude answer instead. Those messages go to Claude under your own account.</p>
+    <h2>The assistant</h2><p>Ask Poly's quick answers are worked out in your browser. If you turn on the full chat model, it downloads once from Hugging Face and then runs on your own device, so your messages stay there. If you open this site inside Claude, you can choose to have Claude answer instead. Those messages go to Claude under your own account.</p>
     <h2>Other services</h2><p>Videos load from YouTube's no-cookie domain only when you press play. The MCP client contacts another server only when you add its address. The Madrigal demo draws its maps with tiles from OpenStreetMap. The author photo loads from GitHub. The linked apps are separate sites.</p>
     <h2>Ask for removal</h2><p>To have a public post or account deleted, write to <a href={`mailto:${CREATOR.email}`}>{CREATOR.email}</a>.</p>
   </section>

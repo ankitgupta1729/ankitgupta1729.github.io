@@ -9,7 +9,7 @@ import rehypeKatex from "rehype-katex";
 // https://astro.build/config
 export default defineConfig({
   // Links are made relative after the build (scripts/relativize.mjs), so no `base` is needed.
-  site: process.env.SITE_URL || "https://ankitgupta1729.github.io/vidyorbit",
+  site: process.env.SITE_URL || "https://ankitgupta1729.github.io",
   build: { assets: "bundle" },
   integrations: [mdx(), sitemap()],
   markdown: {

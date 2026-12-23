@@ -18,7 +18,7 @@ const a = "inline-flex min-h-9 items-center text-[#dbe0ff] hover:text-white hove
     <nav aria-label="Apps and site"><h2 class="font-semibold text-white">Live apps</h2>
       <ul class="mt-2">{PROJECTS.filter((p) => !p.self).map((p) => <li><a class={a} href={`/projects/${p.slug}#run`}>{p.name}</a></li>)}</ul>
       <h2 class="mt-6 font-semibold text-white">Site</h2>
-      <ul class="mt-2">{NAV_LINKS.map((n) => <li><a class={a} href={n.href}>{n.name}</a></li>)}<li><a class={a} href="/assistant">Ask Vidya</a></li><li><a class={a} href="/progress">My progress</a></li><li><a class={a} href="/reading-list">Reading list</a></li><li><a class={a} href="/contact">Contact</a></li><li><a class={a} href="/privacy">Privacy</a></li></ul>
+      <ul class="mt-2">{NAV_LINKS.map((n) => <li><a class={a} href={n.href}>{n.name}</a></li>)}<li><a class={a} href="/assistant">Ask Poly</a></li><li><a class={a} href="/progress">My progress</a></li><li><a class={a} href="/reading-list">Reading list</a></li><li><a class={a} href="/contact">Contact</a></li><li><a class={a} href="/privacy">Privacy</a></li></ul>
     </nav>
   </div>
   <div class="border-t border-white/15"><p class="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-6 text-sm"><span>© {new Date().getFullYear()} {SITE.author}. Articles are <a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, code is MIT.</span><span>No ads. No trackers. <a class="underline" href="/rss.xml">RSS feed</a></span></p></div>

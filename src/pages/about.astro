@@ -24,14 +24,14 @@ const principles = [
 ];
 ---
 
-<BaseLayout title="About" description={`What Vidyorbit is, why it exists, and who built it — ${CREATOR.name}, ${CREATOR.alma} alumnus.`}>
+<BaseLayout title="About" description={`What Polymath is, why it exists, and who built it — ${CREATOR.name}, ${CREATOR.alma} alumnus.`}>
   <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
   <CreatorCard />
 
   <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
     <div class="prose prose-lg max-w-none dark:prose-invert">
       <h2>About {SITE.name}</h2>
-      <p><em>Vidya</em> is the Sanskrit word for knowledge, and an <em>orbit</em> is a path that keeps coming back round. The name is the plan: one calm place for ideas across AI, mathematics, physics, finance, history and everything between them.</p>
+      <p>A <em>polymath</em> is someone who learns across many fields and lets each one light up the others. This site is built for that habit: one calm place for medicine and mathematics, politics and physics, art and algorithms.</p>
       <p>The best explanations online are scattered over dozens of sites, half of them behind paywalls or buried under ads. {SITE.name} collects deep, readable explainers, lets you play with the ideas, and lets readers answer back.</p>
       <h2>How it works</h2>
       <p>This is a static site built with <a href="https://astro.build">Astro</a>, so pages load fast and cost nothing to serve. Search runs in your browser. Comments, likes and accounts use a free Supabase database, and fall back to your own browser when it can't be reached. The assistant answers from the site's own content, and can load an open-weight chat model that runs entirely on your device.</p>

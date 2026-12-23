@@ -1,7 +1,7 @@
 ---
 import { MENU, NAV_LINKS, PROJECTS } from "../consts";
 import Icon from "./Icon.astro";
-const quick = [...MENU.flatMap((m) => m.items.slice(0, 3)).map((i) => [i.name, i.href.slice(1) + "/", m0(i.desc)]), ...NAV_LINKS.map((n) => [n.name, n.href.slice(1) + "/", ""]), ["Ask Vidya", "assistant/", "The site's AI assistant"], ["My progress", "progress/", "Scores and streaks"]];
+const quick = [...MENU.flatMap((m) => m.items.slice(0, 3)).map((i) => [i.name, i.href.slice(1) + "/", m0(i.desc)]), ...NAV_LINKS.map((n) => [n.name, n.href.slice(1) + "/", ""]), ["Ask Poly", "assistant/", "The site's AI assistant"], ["My progress", "progress/", "Scores and streaks"]];
 function m0(s: string) { return s; }
 const apps = PROJECTS.filter((p) => !p.self).map((p) => [p.name, `projects/${p.slug}/#run`, "Live app"]);
 ---

@@ -1,4 +1,4 @@
-/* Ask Vidya: the site's assistant.
+/* Ask Poly: the site's assistant.
    Three ways to answer, best available first:
    1. An open-weight chat model running on the visitor's own device (opt-in download, then cached).
    2. Claude, only when this page is opened inside Claude and the visitor agrees.
@@ -94,9 +94,9 @@ window.PolyChat = (function () {
     [/^(how are you|how('?s| is) it going|what'?s up|sup)\b.*$/i, () => "Doing well, and ready to help. What are you working on?"],
     [/^(thanks?|thank you|thx|ty|great|awesome|nice|cool|perfect|ok(ay)?|got it)\b[\s\w!.,]{0,20}$/i, () => "Glad that helped. Anything else?"],
     [/^(bye|goodbye|see you|good night)\b.*$/i, () => "Goodbye, and good luck with your studies."],
-    [/^(who|what) are you\b|^what('?s| is) your name|are you (an? )?(ai|bot|human|robot|chatgpt)/i, () => "I'm Vidya, Vidyorbit's assistant. I'm software, not a person. " + (M.state === "ready" ? "Right now I'm answering with " + M.name + ", an open-weight model running on your device." : "I answer from this site's articles, notes, formulas and tests, and link to where each answer came from.")],
+    [/^(who|what) are you\b|^what('?s| is) your name|are you (an? )?(ai|bot|human|robot|chatgpt)/i, () => "I'm Poly, Polymath's assistant. I'm software, not a person. " + (M.state === "ready" ? "Right now I'm answering with " + M.name + ", an open-weight model running on your device." : "I answer from this site's articles, notes, formulas and tests, and link to where each answer came from.")],
     [/^(help|what can you do|how do(es)? (this|you) work)\b/i, () => "Here's what I can do:\n\n- **Explain** anything covered on the site, with links to read more\n- **Look up** formulas, definitions and exam dates\n- **Quiz you**: say “quiz me on GATE” or “quiz me on physics”\n- **Calculate**, like “18% of 2400” or “sqrt(2)*10”\n- **Summarise** an article by its title"],
-    [/who (made|built|created|runs|owns) (you|this|vidyorbit|the site)|who is ankit/i, () => ({ text: "Vidyorbit was built by **Ankit Gupta**, an alumnus of the Indian Statistical Institute, Kolkata. He also built the apps listed under Projects.", src: [["About", "about/"], ["Projects", "projects/"]] })],
+    [/who (made|built|created|runs|owns) (you|this|polymath|the site)|who is ankit/i, () => ({ text: "Polymath was built by **Ankit Gupta**, an alumnus of the Indian Statistical Institute, Kolkata. He also built the apps listed under Projects.", src: [["About", "about/"], ["Projects", "projects/"]] })],
   ];
   async function quizCard(q) {
     if (!/\b(quiz|test) me\b|\bask me (a|some)\b.*question|^(another|next)( one| question)?[.!]?$/i.test(q)) return null;
@@ -151,7 +151,7 @@ window.PolyChat = (function () {
   }
 
   /* ---------- answering ---------- */
-  const SYS = "You are Vidya, the friendly tutor on Vidyorbit, a free learning site built by Ankit Gupta. Explain clearly and correctly in plain English. Lead with the answer, keep it short, use Markdown, and write maths as $LaTeX$. If you are not sure, say so. ";
+  const SYS = "You are Poly, the friendly tutor on Polymath, a free learning site built by Ankit Gupta. Explain clearly and correctly in plain English. Lead with the answer, keep it short, use Markdown, and write maths as $LaTeX$. If you are not sure, say so. ";
   const STYLES = { plain: ["Explain", ""], hint: ["Hints only", "Act as a Socratic tutor: don't give the answer. Give one hint or ask one guiding question at a time. "], notes: ["Short notes", "Answer as compact revision notes: bullet points, key formulas and one common mistake. "], hindi: ["हिन्दी", "Answer in simple Hindi, keeping technical terms in English. "] };
   const sys = () => SYS + (STYLES[store.get("polyStyle", "plain")] || STYLES.plain)[1];
   const styleBox = () => '<label class="flex items-center gap-2"><span class="sr-only">Answer style</span><select data-style>' + Object.keys(STYLES).map((k) => '<option value="' + k + '"' + (k === store.get("polyStyle", "plain") ? " selected" : "") + ">" + STYLES[k][0] + "</option>").join("") + "</select></label>";
@@ -186,9 +186,9 @@ window.PolyChat = (function () {
     if (view) view.root.innerHTML = "";
     view = { root, full };
     root.innerHTML =
-      '<div class="pc-top"><b class="font-serif text-lg">Ask Vidya</b><span class="ml-auto"></span><button type="button" data-a="new" class="pc-b">New chat</button><button type="button" data-a="hist" class="pc-b" aria-expanded="false">History</button>' + (full ? "" : '<a class="pc-b" href="' + polyUrl("assistant") + '">Full page</a><button type="button" data-a="close" class="pc-b" aria-label="Close chat">✕</button>') + "</div>" +
+      '<div class="pc-top"><b class="font-serif text-lg">Ask Poly</b><span class="ml-auto"></span><button type="button" data-a="new" class="pc-b">New chat</button><button type="button" data-a="hist" class="pc-b" aria-expanded="false">History</button>' + (full ? "" : '<a class="pc-b" href="' + polyUrl("assistant") + '">Full page</a><button type="button" data-a="close" class="pc-b" aria-label="Close chat">✕</button>') + "</div>" +
       '<div class="pc-hist" hidden></div><div class="pc-model"></div><div class="pc-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>' +
-      '<form class="pc-form"><label class="sr-only" for="pc-in">Message</label><textarea id="pc-in" rows="1" maxlength="2000" placeholder="Ask anything" enterkeyhint="send"></textarea><button class="btn btn-primary" data-send>Send</button></form><p class="pc-foot">Vidya can be wrong. Check anything that matters.</p>';
+      '<form class="pc-form"><label class="sr-only" for="pc-in">Message</label><textarea id="pc-in" rows="1" maxlength="2000" placeholder="Ask anything" enterkeyhint="send"></textarea><button class="btn btn-primary" data-send>Send</button></form><p class="pc-foot">Poly can be wrong. Check anything that matters.</p>';
     const $ = (s) => root.querySelector(s), inp = $("textarea");
     const size = () => { inp.style.height = "auto"; inp.style.height = Math.min(160, inp.scrollHeight + 2) + "px"; };
     inp.addEventListener("input", size);
