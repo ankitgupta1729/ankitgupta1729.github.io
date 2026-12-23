@@ -77,7 +77,7 @@ export const RESOURCES: ExamResources[] = [
       { title: "Quantum CAT", author: "Sarvesh K. Verma", note: "Concept + shortcut heavy QA." },
     ],
     lectures: [
-      { title: "CAT quant & DILR (free)", source: "2IIM (YouTube)", url: "https://www.youtube.com/@2IIMonline" },
+      { title: "CAT quant & DILR (free)", source: "2IIM", url: "https://online.2iim.com/" },
       { title: "Math fundamentals refresh", source: "Khan Academy", url: "https://www.khanacademy.org" },
       { title: "Official CAT sample material", source: "IIM CAT", url: "https://iimcat.ac.in" },
     ],

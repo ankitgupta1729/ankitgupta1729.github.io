@@ -12,7 +12,7 @@ jobs:
     if: endsWith(github.repository, '.github.io')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: |
           URL=$(grep -oE 'https://[a-z]+\.supabase\.co' src/consts.ts | head -1)
           KEY=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+' src/consts.ts | head -1)
