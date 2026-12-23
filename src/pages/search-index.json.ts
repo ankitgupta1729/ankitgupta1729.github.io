@@ -8,6 +8,7 @@ import { FORMULAS } from "../data/formulas";
 import { QUIZZES } from "../lib/quizzes";
 import { PRACTICE } from "../data/practice";
 import { TOOLS } from "../data/tools";
+import { rawTracks } from "../lib/learn";
 import { COUNTRIES, MEASURES, value, fmt } from "../lib/atlas";
 import ELEMENTS from "../data/elements.json";
 import TIMELINE from "../data/timeline.json";
@@ -32,6 +33,12 @@ export const GET: APIRoute = async () => {
     sections(p.id, p.data.title, `blog/${p.id}/`, "Article", p.body ?? "");
   }
   for (const n of await getCollection("notes")) sections(n.id, n.data.title, `notes/${n.id}/`, "Notes", n.body ?? "");
+  for (const t of rawTracks()) for (const l of t.lessons) {
+    const url = l.url.slice(1) + "/";
+    rows.push([l.title, "", url, "Lesson", plain(l.one), `interview ${t.title}`]);
+    sections(l.slug, l.title, url, "Lesson", l.body.replace(/^::.*$/gm, "").replace(/```[\s\S]*?```/g, ""));
+    for (const q of l.qa) rows.push([plain(q.q), "", url + "#questions", "Interview question", plain(q.a.replace(/```[\s\S]*?```/g, "")), t.title]);
+  }
   for (const g of GLOSSARY) rows.push([g.term, "", `glossary/#${g.id}`, "Glossary", g.def]);
   for (const f of FORMULAS) rows.push([f.name, f.topic, `formulas/#${f.id}`, "Formula", `${f.note} $${f.tex}$`]);
   for (const p of PROJECTS.filter((p) => !p.self)) rows.push([p.name, "", `projects/${p.slug}/`, "App", `${p.tagline}. ${p.description} ${p.highlights.join(". ")}. Built with ${p.tech.join(", ")}.`]);

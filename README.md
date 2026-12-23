@@ -15,6 +15,7 @@ A free home for curious people. Clear explainers across 22 subjects, from medici
 | Periodic table, timeline, look it up | [/elements](https://ankitgupta1729.github.io/elements/), [/timeline](https://ankitgupta1729.github.io/timeline/), [/explore](https://ankitgupta1729.github.io/explore/) | The last searches Wikipedia in 12 languages |
 | 25 simulations | [/labs](https://ankitgupta1729.github.io/labs/) | Epidemics, elections, genetics, markets, music and more |
 | 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
+| Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 191 lessons, 415 questions with answers, 382 quiz questions, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CAT and UPSC |
 | Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
 
@@ -66,11 +67,34 @@ node scripts/update-news.mjs   # fetch headlines now
 | Name, links, menus, subjects, projects, chat models | `src/consts.ts` |
 | Articles | `src/content/blog/*.md(x)` |
 | Practice questions, formulas, glossary, timeline, elements, countries | `src/data/` |
+| Interview lessons and questions | `src/data/interview/*.md`, one file per topic (format below) |
+| Interview roles, coding problems, coverage map | `src/data/interview-roles.ts`, `interview-lab.ts`, `interview-coverage.ts` |
+| Interview diagrams and simulations | `src/lib/figs.ts`, `public/interview-sims.js` |
 | Mock tests and quizzes | `src/lib/quizzes.ts` |
 | Exam dates | `src/lib/examAlerts.ts` |
 | AI tools | `src/data/tools.ts` (text), `public/play/*.js` (code) |
 | PrepPilot questions and topics | `public/apps/prep-pilot/bank.js`, `concepts.js` |
 | Income-tax rules by year | `public/apps/shared/tax.js` |
+
+### Interview lesson format
+
+```text
+=== slug | Title | 1          level: 1 core, 2 often asked, 3 deeper
+> The answer in one sentence.
+@ An everyday picture of the idea.
+Body in Markdown, with $maths$ and code.
+::fig name || Caption         also ::flow, ::plot, ::bars, ::sim name, ::play tool-slug
+!! A common mistake.
+%% A phrase that helps to remember it.
+Q: An interview question?
+A: A model answer.
+? A quiz question
+- wrong option
++ right option
+= Why it is right.
+```
+
+Everything else (question bank, revision cards, tests, search, sheets) is built from these files.
 
 In a fork, set Settings, Pages, Source to **GitHub Actions**, and remove the `if:` line in `deploy.yml`. Links are made relative after each build by `scripts/relativize.mjs`, so the site works at any address.
 

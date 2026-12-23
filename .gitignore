@@ -27,3 +27,7 @@ pnpm-debug.log*
 # editor
 .vscode/
 .idea/
+
+# large runtimes, copied from node_modules before each build
+public/vendor/pyodide/
+public/vendor/sql-wasm.*

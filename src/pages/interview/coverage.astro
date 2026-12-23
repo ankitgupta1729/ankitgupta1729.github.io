@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/interview/Nav.astro";
+import { rawTracks } from "../../lib/learn";
+import { COVERAGE } from "../../data/interview-coverage";
+const tracks = rawTracks(), name = new Map<string, string>(); tracks.forEach((t) => { name.set(t.slug, t.title + " (whole topic)"); t.lessons.forEach((l) => name.set(`${t.slug}/${l.slug}`, l.title)); });
+const label = (k: string) => { const n = name.get(k); if (!n) throw new Error("Coverage: unknown lesson " + k); return n; };
+---
+<BaseLayout title="Coverage map" description="Which interview lesson covers which module of the AI-ML-DS repository.">
+  <Nav at="" />
+  <section class="aurora"><div class="wrap py-12"><a class="hover:underline" href="/interview">Interview prep</a><h1 class="mt-3 font-serif text-4xl font-bold sm:text-[2.9rem]">Coverage map</h1><p class="mt-3 max-w-2xl text-lg">Each module of the AI-ML-DS repository, and the lessons on the same subject. The repository gives the syllabus; the lessons were written fresh for this site.</p></div></section>
+  <div class="wrap py-10">{COVERAGE.map((g) => <section class="mb-10"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">{g.group}</h2><dl class="mt-3">{g.rows.map(([m, ks, note]) => <div class="grid gap-x-8 gap-y-1 border-t border-gray-200 py-3.5 md:grid-cols-[22rem_minmax(0,1fr)] dark:border-white/10"><dt class="font-semibold text-gray-900 dark:text-white">{m}</dt><dd class="flex flex-wrap gap-x-5 gap-y-1 text-gray-600 dark:text-gray-300">{ks.map((k) => <a class="link" href={`/interview/${k}`}>{label(k)}</a>)}{note}</dd></div>)}</dl></section>)}</div>
+</BaseLayout>

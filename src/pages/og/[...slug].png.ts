@@ -3,11 +3,14 @@ import { getCollection } from "astro:content";
 import sharp from "sharp";
 import { SITE } from "../../consts";
 import { categoryBySlug } from "../../lib/utils";
+import { rawTracks } from "../../lib/learn";
 
 // Social preview cards, drawn at build time.
 export async function getStaticPaths() {
   const posts = (await getCollection("blog")).filter((p) => !p.data.draft);
   return [
+    { params: { slug: "interview" }, props: { title: "Interview prep for data, ML and AI", sub: "Lessons, questions, tests and a coding lab", color: "#2333bd" } },
+    ...rawTracks().map((t) => ({ params: { slug: `interview-${t.slug}` }, props: { title: t.title, sub: "Interview prep", color: t.color } })),
     { params: { slug: "site" }, props: { title: "Understand how things work", sub: "Free explainers, simulations and exam practice", color: "#2333bd" } },
     ...posts.map((p) => ({ params: { slug: p.id }, props: { title: p.data.title, sub: categoryBySlug(p.data.category)?.name ?? "", color: categoryBySlug(p.data.category)?.color ?? "#2333bd" } })),
   ];

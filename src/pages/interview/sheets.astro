@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/interview/Nav.astro";
+import { getTracks } from "../../lib/learn";
+const tracks = await getTracks();
+---
+<BaseLayout title="Interview revision sheets" description="Every interview topic in one sentence and one memory hook. Made for the evening before, and for printing." image="/og/interview.png" article>
+  <Nav at="interview/sheets" />
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Revision sheets</h1><p class="mt-3 max-w-2xl text-lg">Every lesson in one sentence and one hook, for the evening before. Cover the right side and test yourself.</p>
+    <div class="on-lapis noprint mt-6 flex flex-wrap items-end gap-3"><div><label for="pt" class="font-semibold">Topic</label><select id="pt" class="field mt-1 !bg-white !text-gray-900"><option value="">All topics</option>{tracks.map((t) => <option value={t.slug}>{t.title}</option>)}</select></div><button type="button" id="hide" class="btn btn-line" aria-pressed="false">Hide the answers</button><button type="button" id="pr" class="btn btn-coral">Print</button></div></div></section>
+  <div class="wrap py-10">{tracks.map((t) => <section id={t.slug} class="sheet-sec mb-12 scroll-mt-24"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">{t.title}</h2><dl class="mt-4">{t.lessons.map((l) => <div class="sheet-t grid gap-x-8 gap-y-1 border-t border-gray-200 py-4 md:grid-cols-[16rem_minmax(0,1fr)] dark:border-white/10"><dt class="font-semibold"><a class="hover:underline" href={l.url}>{l.title}</a></dt><dd class="ans leading-relaxed text-gray-700 dark:text-gray-200"><p set:html={l.oneH} /><p class="mt-1.5 text-brand-700 dark:text-brand-300" set:html={l.hookH} /></dd></div>)}</dl></section>)}</div>
+  <style is:global>.hid .ans { filter: blur(7px); cursor: pointer; } .hid .ans.show { filter: none; } @media print { .ans { filter: none !important; } }</style>
+  <script is:inline>
+    (function () {
+      const s = document.getElementById("pt"), h = document.getElementById("hide"), secs = [...document.querySelectorAll(".sheet-sec")], go = () => secs.forEach((x) => (x.hidden = !!s.value && x.id !== s.value));
+      s.addEventListener("change", go); const k = location.hash.slice(1); if (k && document.getElementById(k)) { s.value = k; go(); }
+      h.addEventListener("click", () => { const on = document.body.classList.toggle("hid"); h.setAttribute("aria-pressed", on); h.textContent = on ? "Show the answers" : "Hide the answers"; document.querySelectorAll(".ans.show").forEach((e) => e.classList.remove("show")); });
+      document.addEventListener("click", (e) => { const a = e.target.closest(".hid .ans"); if (a) a.classList.toggle("show"); });
+      document.getElementById("pr").addEventListener("click", () => print());
+    })();
+  </script>
+</BaseLayout>

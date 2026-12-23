@@ -13,6 +13,7 @@ const examMap = Object.fromEntries(EXAMS.map((e) => [e.slug, e.name]));
     </div>
     <p id="pg-source" class="mb-6 text-sm text-gray-400"></p>
 
+    <a href="/interview" id="pg-iv" class="card card-lift mb-8 flex flex-wrap items-baseline justify-between gap-3 p-5"><b class="font-serif text-lg text-gray-900 dark:text-white">Interview prep</b><span id="pg-ivn">191 lessons to learn from</span></a>
     <div id="pg-empty" class="hidden rounded-2xl border border-dashed border-gray-300 p-12 text-center dark:border-white/10">
       <p class="text-4xl"><Icon e="📝" /></p>
       <p class="mt-3 text-lg font-semibold text-gray-800 dark:text-gray-200">No attempts yet</p>
@@ -44,6 +45,8 @@ const examMap = Object.fromEntries(EXAMS.map((e) => [e.slug, e.name]));
 
 <script is:inline define:vars={{ examMap }}>
   (function () {
+    const ivd = Object.keys(Poly.store.get("ivDone", {})).length, ivs = Object.keys(Poly.store.get("ivSolved", {})).length;
+    if (ivd || ivs) document.getElementById("pg-ivn").textContent = `${ivd} of 191 lessons learned, ${ivs} of 50 coding problems solved`;
     const fmt = (t) => { try { return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }); } catch (e) { return ""; } };
     const pctColor = (p) => (p >= 70 ? "#22c55e" : p >= 40 ? "#f59e0b" : "#ef4444");
 

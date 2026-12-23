@@ -151,6 +151,16 @@ export const MENU = [
     { name: "Books and lectures", href: "/resources", icon: "library", desc: "Standard texts, free courses" },
     { name: "How to prepare", href: "/prep", icon: "list-checks", desc: "Technique and strategy" },
   ] },
+  { name: "Interviews", items: [
+    { name: "Interview prep", href: "/interview", icon: "briefcase", desc: "191 lessons for data, ML and AI roles" },
+    { name: "Questions", href: "/interview/questions", icon: "messages-square", desc: "415 with model answers" },
+    { name: "Revise", href: "/interview/revise", icon: "layers", desc: "Cards that return in time" },
+    { name: "Tests", href: "/interview/test", icon: "clipboard-check", desc: "By role or by topic" },
+    { name: "Mock interview", href: "/interview/mock", icon: "mic", desc: "Answer aloud, then compare" },
+    { name: "Coding lab", href: "/interview/lab", icon: "square-terminal", desc: "Python and SQL in your browser" },
+    { name: "Study plan", href: "/interview/plan", icon: "calendar-days", desc: "Day by day to your interview" },
+    { name: "Revision sheets", href: "/interview/sheets", icon: "scroll-text", desc: "Every topic in one line" },
+  ] },
   { name: "Community", items: [
     { name: "Doubts", href: "/doubts", icon: "circle-help", desc: "Ask, answer and vote" },
     { name: "Forum", href: "/forum", icon: "messages-square", desc: "Six discussion rooms" },
