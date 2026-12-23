@@ -79,7 +79,9 @@ h1.font-serif, h2.font-serif, h3.font-serif { letter-spacing: -0.012em; font-wei
 p { text-wrap: pretty; }
 button, [role="button"], summary, select { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-input, textarea, select { font-size: max(16px, 1em); color: inherit; }
+input, textarea, select { font-size: max(16px, 1em); }
+:where(input, textarea, select) { color: inherit; }
+.aurora input:not([type="range"]), .on-lapis input.bg-white { color: #14173a; }
 select option { color: #14173a; }
 ::selection { background: #ff6f52; color: #14173a; }
 
