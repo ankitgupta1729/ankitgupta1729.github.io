@@ -1,4 +1,5 @@
 [
+ "FAIL india ThePrint empty",
  "ok   ai Ars Technica 15",
  "ok   ai Berkeley AI Research 10",
  "ok   ai IEEE Spectrum 30",
@@ -61,7 +62,6 @@
  "ok   india BBC News 23",
  "ok   india Hindustan Times 100",
  "ok   india The Hindu 60",
- "ok   india ThePrint 20",
  "ok   india Times of India 20",
  "ok   maths MIT News 50",
  "ok   maths Phys.org 30",
@@ -113,7 +113,7 @@
  "ok   technology The Hindu 60",
  "ok   technology The Verge 10",
  "ok   world Al Jazeera 25",
- "ok   world BBC News 28",
+ "ok   world BBC News 29",
  "ok   world DW 12",
  "ok   world NPR 10",
  "ok   world The Guardian 45",
