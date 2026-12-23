@@ -58,7 +58,7 @@ The site as it was before December 2026 is kept in the `old-site` branch (source
 GitHub Actions and Pages are free for public repositories. GitHub switches off schedules after 60 days without a commit, and the news commits prevent that.
 
 - **Change the news sources** in `scripts/feeds.mjs`. A feed that fails is skipped. Only headlines, links and dates are stored.
-- **The newsletter** is the feed `/daily.xml`. [Blogtrottr](https://blogtrottr.com) turns it into email, free, with an advert in each message. To use your own provider, fill in `NEWSLETTER` in `src/consts.ts`.
+- **The newsletters** are three feeds: `/daily.xml`, `/weekly.xml` (Sundays, after 7 am in India) and `/rss.xml`. All three emails are built in `src/lib/email.ts`. [Blogtrottr](https://blogtrottr.com) turns them into email, free, with an advert in each message. To use your own provider, fill in `NEWSLETTER` in `src/consts.ts`.
 
 ## Work on it
 

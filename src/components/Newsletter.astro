@@ -9,11 +9,11 @@ const action = NEWSLETTER.actionUrl || (NEWSLETTER.buttondownUser ? `https://but
 ---
 <section class="on-lapis rounded-3xl bg-[#2333bd] p-8 text-white sm:p-12 dark:bg-[#1a2585]">
   <div class="flex flex-wrap items-center justify-between gap-8">
-    <div class="max-w-xl"><h2 class="font-serif text-3xl font-bold">Five minutes each morning</h2><p class="mt-2 text-lg text-[#dbe0ff]">Polymath Daily brings the headlines, a date in history, one idea and one question. Free, and easy to leave.</p></div>
+    <div class="max-w-xl"><h2 class="font-serif text-3xl font-bold">Five minutes each morning</h2><p class="mt-2 text-lg text-[#dbe0ff]">Polymath Daily brings the top stories, one idea, one question and one good read. Prefer Sundays? There is a weekly too.</p></div>
     {action ? (
       <form action={action} method="post" target="_blank" class="flex w-full max-w-md gap-2"><label class="sr-only" for="nl">Email</label><input id="nl" type="email" name="email" required placeholder="you@example.com" autocomplete="email" class="min-h-12 min-w-0 flex-1 rounded-lg bg-white px-4 text-[#14173a]" /><button class="btn btn-coral">Subscribe</button></form>
     ) : (
-      <div><div class="flex flex-wrap gap-3"><a class="btn btn-coral" href={byEmail(FEEDS.daily)} target="_blank" rel="noopener"><Icon name="mail" />Get it by email</a><a class="btn btn-line" href="/newsletter">How it works</a></div><p class="mt-3 text-sm text-[#dbe0ff]">Sent by Blogtrottr, which adds an advert.</p></div>
+      <div><div class="flex flex-wrap gap-3"><a class="btn btn-coral" href={byEmail(FEEDS.daily)} target="_blank" rel="noopener"><Icon name="mail" />Get it by email</a><a class="btn btn-line" href="/newsletter">See an issue</a></div><p class="mt-3 text-sm text-[#dbe0ff]">Sent by Blogtrottr, which adds an advert.</p></div>
     )}
   </div>
 </section>
