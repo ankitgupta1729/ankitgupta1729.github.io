@@ -362,7 +362,7 @@ export const PROJECTS: Project[] = [
     name: "Polymath",
     tagline: "This site — a free, open knowledge hub",
     description:
-      "Explainers across AI, maths, science and finance, with exam prep, mock tests, interactive simulations, a community forum and an in-browser AI assistant.",
+      "Explainers across 22 subjects, daily news, a world atlas, exam prep, interactive models, a community forum and an assistant that runs on your own device.",
     icon: "🧠",
     gradient: ["#2a3bd1", "#4a5ae8"],
     kind: "web",

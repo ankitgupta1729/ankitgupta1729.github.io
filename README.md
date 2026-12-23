@@ -1,8 +1,22 @@
 # Polymath
 
-A free learning site: 40 AI tools that run in the browser, 47 articles, 17 simulations, and practice for JEE, NEET, GATE, ISI, CAT and UPSC. Built by [Ankit Gupta](https://github.com/ankitgupta1729).
+A free home for curious people. Clear explainers across 22 subjects, from medicine and politics to physics and AI, with daily news, a world atlas, interactive models, exam practice and an assistant that runs on your own device. Built by [Ankit Gupta](https://github.com/ankitgupta1729).
 
 **Live site: https://ankitgupta1729.github.io/**
+
+## What's inside
+
+| Part | Where | Notes |
+|---|---|---|
+| 85 articles in 22 subjects | [/blog](https://ankitgupta1729.github.io/blog/) | Each new one ends with a short quiz and a source to read further |
+| News | [/news](https://ankitgupta1729.github.io/news/) | Headlines from about 28 publishers, refreshed every four hours |
+| Daily digest and newsletter | [/today](https://ankitgupta1729.github.io/today/), [/newsletter](https://ankitgupta1729.github.io/newsletter/) | By web, RSS or free email |
+| World atlas | [/atlas](https://ankitgupta1729.github.io/atlas/) | 200 country pages, 12 measures, three quizzes |
+| Periodic table, timeline, look it up | [/elements](https://ankitgupta1729.github.io/elements/), [/timeline](https://ankitgupta1729.github.io/timeline/), [/explore](https://ankitgupta1729.github.io/explore/) | The last searches Wikipedia in 12 languages |
+| 25 simulations | [/labs](https://ankitgupta1729.github.io/labs/) | Epidemics, elections, genetics, markets, music and more |
+| 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
+| Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CAT and UPSC |
+| Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
 
 ## The apps
 
@@ -17,15 +31,26 @@ Six apps run inside the site, each in its own folder under `public/apps`.
 | MCP Client | `mcp-client` | An agent that finds tools on MCP servers and uses them |
 | Madrigal Influence | `madrigal` | Compiled demo on synthetic data. Refresh it with `scripts/import-madrigal.py` |
 
-They share a design, a tax engine, a search index and an optional on-device model in `public/apps/shared`.
+## Two repositories, one site
 
-## Hosting
+- **[ankitgupta1729.github.io](https://github.com/ankitgupta1729/ankitgupta1729.github.io)** publishes the live site. **Make changes there.**
+- **[polymath](https://github.com/ankitgupta1729/polymath)** is a full public copy, updated once a day by `mirror.yml`. Changes made directly in it are overwritten.
 
-GitHub Pages builds and publishes every push to `main` (`.github/workflows/deploy.yml`). In a fork, open Settings, then Pages, and set Source to **GitHub Actions**.
+The site as it was before December 2026 is kept in the `old-site` branch (source) and the `gh-pages` branch (built pages) of the first repository. To go back to it, open Settings, then Pages, and set Source to "Deploy from a branch", `gh-pages`.
 
-**For Google and GitHub sign-in on the new address:** in Supabase, open Authentication, then URL Configuration, and add `https://ankitgupta1729.github.io/**` to the redirect URLs.
+## What runs by itself
 
-Cloudflare Pages also works: build command `npm run build`, output folder `dist`, and an environment variable `SITE_URL` set to the site's address.
+| Workflow | When | What it does |
+|---|---|---|
+| `deploy.yml` | Every push, and every four hours | Fetches headlines, makes the day's digest, builds and publishes |
+| `keep-awake.yml` | Twice a day | Reads the free database so it isn't paused |
+| `links.yml` | Weekly | Reports outside links that have died |
+| `mirror.yml` | Daily, in `polymath` only | Copies the code and data across |
+
+GitHub Actions and Pages are free for public repositories. GitHub switches off schedules after 60 days without a commit, and the news commits prevent that.
+
+- **Change the news sources** in `scripts/feeds.mjs`. A feed that fails is skipped. Only headlines, links and dates are stored.
+- **The newsletter** is the feed `/daily.xml`. [Blogtrottr](https://blogtrottr.com) turns it into email, free, with an advert in each message. To use your own provider, fill in `NEWSLETTER` in `src/consts.ts`.
 
 ## Work on it
 
@@ -33,30 +58,26 @@ Cloudflare Pages also works: build command `npm run build`, output folder `dist`
 npm ci
 npm run dev      # http://localhost:4321
 npm run build    # writes ./dist
+node scripts/update-news.mjs   # fetch headlines now
 ```
 
 | To change | Edit |
 |---|---|
-| Name, links, menus, projects, chat models | `src/consts.ts` |
+| Name, links, menus, subjects, projects, chat models | `src/consts.ts` |
 | Articles | `src/content/blog/*.md(x)` |
-| Practice questions | `src/data/practice.ts` |
+| Practice questions, formulas, glossary, timeline, elements, countries | `src/data/` |
+| Mock tests and quizzes | `src/lib/quizzes.ts` |
 | Exam dates | `src/lib/examAlerts.ts` |
-| AI tools: text and links | `src/data/tools.ts` |
-| AI tools: code | `public/play/*.js` |
-| Formulas, glossary | `src/data/` |
-| PrepPilot: questions and topics | `public/apps/prep-pilot/bank.js`, `concepts.js` |
+| AI tools | `src/data/tools.ts` (text), `public/play/*.js` (code) |
+| PrepPilot questions and topics | `public/apps/prep-pilot/bank.js`, `concepts.js` |
 | Income-tax rules by year | `public/apps/shared/tax.js` |
 
-Links are made relative after each build by `scripts/relativize.mjs`, so the site works at any address or sub-folder.
+In a fork, set Settings, Pages, Source to **GitHub Actions**, and remove the `if:` line in `deploy.yml`. Links are made relative after each build by `scripts/relativize.mjs`, so the site works at any address.
 
 ## Database
 
-Comments, likes, doubts and forum posts use the same Supabase project as the original site. To keep them separate, create a new free Supabase project and change `SUPABASE` in `src/consts.ts`. Without a database, everything is kept in the visitor's own browser.
+Comments, likes, doubts, forum posts and accounts use a free Supabase project, set in `src/consts.ts`. Without it, everything is kept in the visitor's own browser. If the project has been paused, open the Supabase dashboard and press **Resume project**. For Google and GitHub sign-in, add `https://ankitgupta1729.github.io/**` under Authentication, URL Configuration, Redirect URLs.
 
-**Free Supabase projects pause after about a week without use.** `.github/workflows/keep-awake.yml` reads a few rows twice a day to prevent that. If the project is already paused, open the Supabase dashboard and press **Resume project**. GitHub switches off scheduled jobs in a public repository after 60 days without a commit.
+## Credits and licences
 
-## The assistant
-
-Ask Poly answers at once from the site's own content. Visitors can also switch on an open-weight chat model (Qwen3, Llama 3.2, Qwen2.5 or SmolLM2 from Hugging Face). It downloads once and runs on their device, so there is no key, server or bill.
-
-Articles are CC BY 4.0. Code is MIT. Models and data are credited on the AI playground page. The sentiment word list is from Pattern (PDDL) and the method from TextBlob (MIT). PDF reading uses pdf.js (Apache 2.0).
+Articles are CC BY 4.0. Code is MIT. Data: World Bank Open Data (CC BY 4.0), [countries](https://github.com/mledoze/countries) (ODbL), Natural Earth (public domain, in its edition for India), PubChem (public domain), Wikipedia (CC BY-SA 4.0). Flags: country-flag-icons (MIT). Icons: Lucide (ISC). AI models and datasets are credited on the playground page. The sentiment word list is from Pattern (PDDL) and the method from TextBlob (MIT). PDF reading uses pdf.js (Apache 2.0).

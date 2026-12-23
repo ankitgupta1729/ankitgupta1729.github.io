@@ -1,0 +1,20 @@
+# Checks every outside link once a week. Broken ones appear as warnings on the run.
+name: Check outside links
+on:
+  push:
+    paths: [scripts/check-links.mjs]
+  schedule:
+    - cron: "37 1 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    if: endsWith(github.repository, '.github.io')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-links.mjs

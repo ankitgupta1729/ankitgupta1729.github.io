@@ -1,0 +1,50 @@
+# Runs only in the polymath repository. Copies the live site's code here once a day,
+# and points anyone who opens /polymath/ to the site itself.
+name: Mirror the live site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: mirror
+jobs:
+  copy:
+    if: endsWith(github.repository, '/polymath') && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "polymath-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth 1 https://github.com/${{ github.repository_owner }}/${{ github.repository_owner }}.github.io.git main
+          # Everything except the workflows, which GitHub doesn't let a workflow change.
+          git rm -rq --cached . && git read-tree FETCH_HEAD
+          git rm -rq --cached .github && git read-tree --prefix=.github/ HEAD:.github
+          git diff --cached --quiet HEAD || { git commit -qm "Copy of the live site, $(date -u '+%d %b %Y')"; git push; }
+  redirect:
+    if: endsWith(github.repository, '/polymath')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - run: |
+          mkdir out
+          cat > out/404.html <<'HTML'
+          <!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Polymath has moved</title><link rel="canonical" href="https://ankitgupta1729.github.io/">
+          <script>location.replace((location.pathname.replace(/^\/polymath/, "") || "/") + location.search + location.hash)</script>
+          <p>Polymath lives at <a href="https://ankitgupta1729.github.io/">ankitgupta1729.github.io</a>.</p></html>
+          HTML
+          cp out/404.html out/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+      - id: d
+        uses: actions/deploy-pages@v4
