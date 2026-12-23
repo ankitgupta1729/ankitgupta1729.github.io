@@ -171,6 +171,10 @@ const ogImage = SITE.url.replace(/\/$/, "") + image;
             Poly.copy(code ? code.innerText : pre.innerText, "Code copied");
           });
           pre.appendChild(btn);
+          // Python examples can be opened in the code editor, unless they need a library that browsers can't run.
+          const src = pre.querySelector("code")?.textContent || "";
+          if (pre.dataset.language !== "python" || /\b(torch|tensorflow|keras|transformers|pyspark|xgboost|lightgbm|catboost|langchain|langgraph|openai|anthropic|cv2|airflow|mlflow|fastapi|numba|shap|threading|multiprocessing|concurrent)\b|\.\.\.|\bopen\(/.test(src) || src.length > 6000) return;
+          const run = document.createElement("a"); run.textContent = "Run it"; run.href = Poly.url("code/") + Poly.code("py", src); run.style.cssText = btn.style.cssText + ";right:4.2rem;text-decoration:none"; pre.appendChild(run);
         });
 
         // Hover anchor links on article headings (click to copy section URL)

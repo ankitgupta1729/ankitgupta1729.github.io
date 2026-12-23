@@ -31,3 +31,10 @@ pnpm-debug.log*
 # large runtimes, copied from node_modules before each build
 public/vendor/pyodide/
 public/vendor/sql-wasm.*
+public/vendor/run/
+public/vendor/clang/
+public/vendor/java/
+public/vendor/octave/
+public/vendor/webr/
+public/vendor/pg/
+public/vendor/prolog/

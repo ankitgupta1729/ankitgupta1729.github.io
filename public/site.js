@@ -125,7 +125,9 @@
   let sidx = null;
   const searchIndex = () => sidx || (sidx = fetch(W.polyUrl("search-index.json")).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch((e) => { sidx = null; throw e; }));
 
-  W.Poly = { esc, store, avatar, when, toast, ask, copy, script, css, markdown, highlight, searchIndex, url: W.polyUrl };
+  W.Poly = { esc, store, avatar, when, toast, ask, copy, script, css, markdown, highlight, searchIndex, url: W.polyUrl,
+    /** The part after /code/ that opens a program in the code editor. */
+    code: (lang, src, inp) => { const b = (s) => { let o = ""; for (const c of new TextEncoder().encode(s)) o += String.fromCharCode(c); return btoa(o).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }; return "#" + lang + "/" + b(src) + (inp ? "/" + b(inp) : ""); } };
 
   // Remote pictures that can't load fall back quietly.
   document.addEventListener("error", (e) => { const t = e.target; if (t && t.tagName === "IMG" && t.dataset.fallback !== undefined) t.remove(); }, true);

@@ -1,7 +1,7 @@
 ---
 import "../../styles/interview.css";
 const { at } = Astro.props as { at: string };
-const items = [["interview", "Overview"], ["interview/questions", "Questions"], ["interview/revise", "Revise"], ["interview/test", "Tests"], ["interview/mock", "Mock interview"], ["interview/lab", "Coding lab"], ["interview/plan", "Study plan"], ["interview/sheets", "Revision sheets"]];
+const items = [["interview", "Overview"], ["interview/questions", "Questions"], ["interview/revise", "Revise"], ["interview/test", "Tests"], ["interview/mock", "Mock interview"], ["interview/lab", "Coding lab"], ["code", "Code editor"], ["interview/plan", "Study plan"], ["interview/sheets", "Revision sheets"]];
 ---
 <nav class="ivnav" aria-label="Interview prep"><div class="wrap"><ul>{items.map(([h, n]) => <li><a href={"/" + h} aria-current={h === at ? "page" : undefined}>{n}</a></li>)}</ul></div></nav>
 <script is:inline src="/interview.js"></script>

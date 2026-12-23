@@ -130,3 +130,5 @@
 html:not(.dark) .astro-code span[style*="#E36209"] { color: #a84300 !important; }
 .dark .astro-code span[style*="--shiki-dark:#6A737D"] { color: #a3abc4 !important; }
 .dim { opacity: 0.85; } .dark .sim-wait { color: #b9bedd; }
+.ed .cm-editor { height: 100%; }
+.code, .astro-code { font-variant-ligatures: none; }

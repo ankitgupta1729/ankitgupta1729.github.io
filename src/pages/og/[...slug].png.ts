@@ -9,6 +9,7 @@ import { rawTracks } from "../../lib/learn";
 export async function getStaticPaths() {
   const posts = (await getCollection("blog")).filter((p) => !p.data.draft);
   return [
+    { params: { slug: "code" }, props: { title: "Write and run code in your browser", sub: "Python, SQL, MATLAB, Go, C++, Java, R and more", color: "#0a0e2a" } },
     { params: { slug: "interview" }, props: { title: "Interview prep for data, ML and AI", sub: "Lessons, questions, tests and a coding lab", color: "#2333bd" } },
     ...rawTracks().map((t) => ({ params: { slug: `interview-${t.slug}` }, props: { title: t.title, sub: "Interview prep", color: t.color } })),
     { params: { slug: "site" }, props: { title: "Understand how things work", sub: "Free explainers, simulations and exam practice", color: "#2333bd" } },

@@ -158,6 +158,7 @@ export const MENU = [
     { name: "Tests", href: "/interview/test", icon: "clipboard-check", desc: "By role or by topic" },
     { name: "Mock interview", href: "/interview/mock", icon: "mic", desc: "Answer aloud, then compare" },
     { name: "Coding lab", href: "/interview/lab", icon: "square-terminal", desc: "Python and SQL in your browser" },
+    { name: "Code editor", href: "/code", icon: "terminal", desc: "Python, SQL, MATLAB, Go, C++, Java, R" },
     { name: "Study plan", href: "/interview/plan", icon: "calendar-days", desc: "Day by day to your interview" },
     { name: "Revision sheets", href: "/interview/sheets", icon: "scroll-text", desc: "Every topic in one line" },
   ] },

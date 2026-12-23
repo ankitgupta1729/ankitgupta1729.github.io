@@ -22,3 +22,10 @@ for (const f of readdirSync(nm + "katex/dist/fonts")) if (f.endsWith(".woff2")) 
 // Python for the interview coding lab.
 mkdirSync(`${out}/pyodide`);
 for (const f of ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"]) cpSync(`${nm}pyodide/${f}`, `${out}/pyodide/${f}`);
+// Compilers and interpreters for the /code editor. Go and Octave's extra scripts are in public/go and public/octave.
+const copy = (from, to, keep = () => true) => cpSync(nm + from, `${out}/${to}`, { recursive: true, filter: (f) => keep(f) });
+copy("@live-codes/clang-wasm/assets", "clang"); copy("@live-codes/java-wasm/dist", "java", (f) => !f.endsWith(".d.ts")); copy("@liudonghua123/octave-wasm/dist", "octave", (f) => !/index\.html|server3\.py/.test(f));
+for (const f of ["R.js", "R.wasm", "libRblas.so", "libRlapack.so", "webr-worker.js", "vfs"]) copy("webr/dist/" + f, "webr/" + f, (x) => !/help\.data|doc\.data|\/help\.js|\/doc\.js/.test(x));
+for (const f of ["pglite.wasm", "initdb.wasm", "pglite.data"]) copy("@electric-sql/pglite/dist/" + f, "pg/" + f);
+for (const f of ["core.js", "lists.js"]) copy("tau-prolog/modules/" + f, "prolog/" + f);
+await import("./runtimes.mjs");

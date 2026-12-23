@@ -26,7 +26,7 @@ const featured = posts.find((p) => p.data.featured) ?? posts[0];
 const show = ["medicine", "politics", "astronomy", "arts", "psychology", "economics"];
 const latest = show.map((c) => posts.find((p) => p.data.category === c && p.id !== featured.id)).filter(Boolean) as typeof posts;
 const today = DIGESTS[0];
-const heads = ["world", "india", "science", "health", "politics", "technology"].map((k) => [k, NEWS.sections[k]?.items.find((x) => gentle(x.t))] as const).filter(([, x]) => x);
+const heads = ["ailabs", "world", "science", "india", "physics", "maths"].map((k) => [k, NEWS.sections[k]?.items.find((x) => gentle(x.t))] as const).filter(([, x]) => x);
 const fact = [...today.history].reverse().find((x) => gentle(x.t));
 const card = (p: any) => ({ url: `/blog/${p.id}`, title: p.data.title, description: p.data.description, category: p.data.category, pubDate: p.data.pubDate, minutes: readingTime(p.body ?? "") });
 const nq = QUIZZES.reduce((n, q) => n + q.questions.length, 0);
