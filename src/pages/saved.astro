@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+---
+<BaseLayout title="Saved data and backup" description="See what Polymath keeps in your browser, download a backup, restore it on another device, or delete it." noindex>
+  <div class="wrap max-w-4xl py-12"><h1 class="font-serif text-4xl font-bold text-gray-900 dark:text-white">Saved data and backup</h1>
+    <p class="mt-3 text-lg leading-relaxed text-gray-600 dark:text-gray-300">Your notes, boards, code and progress save by themselves in this browser. There are no cookies to accept: browser storage does the same job, holds much more, and is never sent to a server.</p>
+    <div class="mt-7 flex flex-wrap gap-3"><button type="button" class="btn btn-primary" id="sb"><Icon name="download" />Download a backup</button><label class="btn btn-line cursor-pointer focus-within:outline-3 focus-within:outline-[#ff6f52]"><Icon name="upload" />Restore a backup<input type="file" id="sf" accept="application/json,.json" class="sr-only" /></label><button type="button" class="btn btn-line" id="sp" hidden><Icon name="lock" />Ask the browser to keep it</button></div>
+    <p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-300" id="sm" role="status"></p>
+    <h2 class="mt-10 font-serif text-2xl font-bold text-gray-900 dark:text-white">What's stored here</h2><ul id="sl" class="mt-3"></ul>
+    <h2 class="mt-10 font-serif text-2xl font-bold text-gray-900 dark:text-white">Moving to another device</h2><ol class="mt-3 list-decimal space-y-1.5 pl-6 leading-relaxed"><li>Download a backup here.</li><li>Send the file to the other device, for example through your own cloud drive or email.</li><li>Open this page there and restore it.</li></ol><p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">A backup leaves out the PDFs you added, because they can be very large, and anything to do with signing in. Private browsing windows forget everything when you close them.</p>
+    <h2 class="mt-10 font-serif text-2xl font-bold text-gray-900 dark:text-white">Start again</h2><p class="mt-2"><button type="button" class="btn btn-line" id="sw">Delete everything on this device</button></p></div>
+  <script is:inline src="/saved.js" defer></script>
+</BaseLayout>

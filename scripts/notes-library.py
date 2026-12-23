@@ -5,11 +5,13 @@ import sys, os, re, glob, json, io, shutil, pymupdf
 from PIL import Image
 SRC = sys.argv[1]; OUT = "public/library"
 # Notes written in the author's own words. Everything else (course screenshots and transcripts, book text) is listed, but read from the reader's own device.
-OPEN = """DS-ML-Revision-Notes DS-ML-Handwritten-Notes-Vol1 DS-ML-Handwritten-Notes-Vol2 SQL-Notes Python-Practice-Notes Python-Decorators-Notes Python-for-Everybody-Notes
+OPEN = """DS-ML-Revision-Notes DS-ML-Handwritten-Notes-Vol1 SQL-Notes Python-Practice-Notes Python-Decorators-Notes Python-for-Everybody-Notes
 PySpark-Notes-Part-1 PySpark-Notes-Part-2 PySpark-Tutorial-Notes Databricks-Fundamentals-Notes GenAI-Databricks-Notes-1 GenAI-Databricks-Notes-2 Generative-AI-with-LLMs-Coursera-Notes Generative-AI-for-Everyone-Notes
 GenAI-AgenticAI-Prompt-Engineering-Notes LangGraph-Notes LLMs-with-LangChain-Notes Build-Your-AI-Agent-with-LangGraph-Notes Scalable-AI-Chatbot-with-Memory-Notes RAG-and-Fine-Tuning-LLM-Notes Claude-Code-Deep-Dive-Notes
-Hugging-Face-Transformers-Notes ML-Algorithms-from-Scratch-Notes Time-Series-Analysis-Practice-Notes AI-Nanodegree-Notes MLflow-Notes CICD-Pipeline-Notes
+Hugging-Face-Transformers-Notes ML-Algorithms-from-Scratch-Notes Time-Series-Analysis-Practice-Notes MLflow-Notes CICD-Pipeline-Notes
 Git-Notes Debugger-Notes GPU-Setup-Notes GPU-Setup-Guide-macOS-Linux-Windows Pipenv-Notes UV-Package-Manager-Notes UV-Tutorial-Notes Go-Introduction-Notes Go-Programming-Full-Course-Notes Prolog-Practice-Notes""".split()
+# These two copy out course text from Part III or IV on, so only their first two parts are published: name -> last page.
+PART = {"DS-ML-Revision-Notes": 79, "DS-ML-Handwritten-Notes-Vol1": 57}
 SKIP = {"AGENTS", "Interview-Feedback-Notes"}  # repository rules and personal feedback
 GROUP = {"foundations": "Foundations", "career": "Interview revision", "machine-learning": "Machine learning", "deep-learning": "Deep learning", "nlp": "Language (NLP)", "computer-vision": "Computer vision", "generative-ai": "Generative AI and agents", "data-engineering": "Data engineering", "mlops": "MLOps and cloud", "dev-tools": "Developer tools", "programming-languages": "Languages", "docs": "Developer tools"}
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/covers"); items = []; search = []
@@ -26,7 +28,10 @@ for p in sorted(glob.glob(SRC + "/**/pdf/*.pdf", recursive=True) + glob.glob(SRC
     if vl or (vol and "Volume" in vl): it["vol"] = squash(vl.split("·")[0])
     pix = d[0].get_pixmap(dpi=54); Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB").resize((280, 396)).save(f"{OUT}/covers/{it['id']}.webp", quality=72)
     if it["open"]:
-        it["toc"] = toc; shutil.copy(p, f"{OUT}/{name}.pdf")
+        last = PART.get(name)
+        if last: it["here"] = last; toc = [t for t in toc if t[2] <= last]; d.set_toc([t for t in d.get_toc() if t[2] <= last]); d.select(range(last)); d.save(f"{OUT}/{name}.pdf", garbage=4, deflate=True)
+        else: shutil.copy(p, f"{OUT}/{name}.pdf")
+        it["toc"] = toc
         for i in range(1, len(d)):
             t = squash(d[i].get_text().replace("\u2010\n", "").replace("\u2011", "-"))
             t = re.sub(r"^.{0,140}?\d+ / \d+ (?:YouTube|Databricks Academy|Course notes|Personal notes|Practice notebooks|Digital edition of the handwritten notes)?[^.]{0,20}?(?=[A-Z(\d])", "", t)

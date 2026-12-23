@@ -18,7 +18,8 @@ const goals: { icon: string; title: string; steps: [string, string, string][] }[
   { icon: "briefcase", title: "I have an interview coming up", steps: [
     ["Pick a track and read", "/interview", "Short lessons for data, ML and AI roles"],
     ["Set your date", "/interview/plan", "A day-by-day plan"],
-    ["Write code", "/code", "Python, SQL, Go, C++, Java, R and more, in your browser"],
+    ["Revise from the PDF notes", "/library", "Highlight, bookmark, and get each section back in time"],
+    ["Write code", "/code", "13 languages with their libraries, in your browser"],
     ["Practise aloud", "/interview/mock", "Then compare with a model answer"],
   ] },
   { icon: "lightbulb", title: "I'm just curious", steps: [
@@ -37,7 +38,11 @@ const goals: { icon: string; title: string; steps: [string, string, string][] }[
 const tips: [string, string, string][] = [
   ["search", "Search everything", "Press Ctrl+K, or ⌘K on a Mac, on any page. It finds articles, formulas, problems, countries and tools."],
   ["message-circle", "Ask Poly", "The assistant is on every page. It answers from the site at once. You can also load a small AI model that runs on your own device."],
-  ["bookmark", "Keep your place", "Save articles to your reading list. Test scores, flashcards and plans stay in your browser, so use the same one each time."],
+  ["bookmark", "Keep your place", "Bookmark any page from your desk, or save an article with its own button. Both appear in Bookmarks."],
+  ["file-text", "Revise from PDF notes", "After each section choose “I know this” or “Not yet”. It returns after 1, 3, 7, 16 and 35 days, and the notes page lists what is due today."],
+  ["terminal", "Use your own data in the code editor", "Drop a CSV or Excel file on the editor. Python and R read it by name, and SQL turns a CSV into a table. Shift+Enter runs only the part you selected."],
+  ["notebook-pen", "Open your desk", "The notebook button at the top of every page opens a quick note, tasks, a focus timer, a calculator and your bookmarks."],
+  ["hard-drive", "Back up what you have saved", "Your work is saved in this browser as you go. Once a month, download a backup from Saved data. The same file moves everything to another device."],
   ["user", "Sign in only if you want to", "You need an account to comment, ask doubts or write posts. Everything else works without one."],
   ["download", "Put it on your phone", "Use your browser's “Add to Home screen” or “Install”. Pages you have opened can work without a connection."],
   ["calendar-days", "A good daily half hour", "Ten minutes of flashcards, one practice problem written out in full, then today's issue."],
@@ -60,7 +65,7 @@ const tips: [string, string, string][] = [
       <div class="mt-6 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
         {MENU.map((m) => <div><h3 class="text-lg font-bold text-gray-900 dark:text-white">{m.name}</h3><ul class="mt-2">{m.items.filter((x) => x.href !== "/guide").map((x) => <li class="py-1.5"><a class="link font-semibold" href={x.href}>{x.name}</a><span class="block text-gray-600 dark:text-gray-300">{x.desc}</span></li>)}</ul></div>)}
         <div><h3 class="text-lg font-bold text-gray-900 dark:text-white">News and apps</h3><ul class="mt-2"><li class="py-1.5"><a class="link font-semibold" href="/news">News</a><span class="block text-gray-600 dark:text-gray-300">Twenty sections, each headline with its source</span></li>{PROJECTS.filter((p) => !p.self).map((p) => <li class="py-1.5"><a class="link font-semibold" href={`/projects/${p.slug}`}>{p.name}</a><span class="block text-gray-600 dark:text-gray-300">{p.tagline}</span></li>)}</ul></div>
-        <div><h3 class="text-lg font-bold text-gray-900 dark:text-white">Your things</h3><ul class="mt-2">{[["Ask Poly", "/assistant", "The site's assistant"], ["My progress", "/progress", "Scores and weak topics"], ["Reading list", "/reading-list", "Articles you saved"], ["Search", "/search", "Across the whole site"], ["Contact", "/contact", "Report a mistake or say hello"]].map(([n, u, d]) => <li class="py-1.5"><a class="link font-semibold" href={u}>{n}</a><span class="block text-gray-600 dark:text-gray-300">{d}</span></li>)}</ul></div>
+        <div><h3 class="text-lg font-bold text-gray-900 dark:text-white">Your things</h3><ul class="mt-2">{[["Ask Poly", "/assistant", "The site's assistant"], ["My progress", "/progress", "Scores and weak topics"], ["Saved data and backup", "/saved", "See what this browser keeps, and move it to another device"], ["Search", "/search", "Across the whole site"], ["Contact", "/contact", "Report a mistake or say hello"]].map(([n, u, d]) => <li class="py-1.5"><a class="link font-semibold" href={u}>{n}</a><span class="block text-gray-600 dark:text-gray-300">{d}</span></li>)}</ul></div>
       </div>
     </section>
     <section id="tips" class="scroll-mt-24"><h2 class={h2}>Get more out of it</h2>

@@ -34,5 +34,6 @@ copy("@astral-sh/ruff-wasm-web/ruff_wasm_bg.wasm", "fmt/ruff.wasm"); copy("@wasm
 copy("plotly.js-cartesian-dist-min/plotly-cartesian.min.js", "plotly.js");
 for (const f of ["build/pdf.min.mjs", "build/pdf.worker.min.mjs", "build/pdf.renderer.min.mjs", "web/pdf_viewer.mjs", "web/pdf_viewer.css"]) copy("pdfjs-dist/" + f, "pdf/" + f.split("/")[1]);
 for (const f of ["wasm", "standard_fonts", "cmaps", "iccs"]) copy("pdfjs-dist/" + f, "pdf/" + f);
+copy("pdfjs-dist/web/images", "pdf/images");
 for (const f of ["core", "lists", "random", "statistics", "format", "charsio", "os", "js"].map((x) => x + ".js")) copy("tau-prolog/modules/" + f, "prolog/" + f);
 await import("./runtimes.mjs");

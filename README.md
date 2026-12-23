@@ -16,7 +16,11 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | 25 simulations | [/labs](https://ankitgupta1729.github.io/labs/) | Epidemics, elections, genetics, markets, music and more |
 | 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
 | Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 191 lessons, 415 questions with answers, 382 quiz questions, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
-| Code editor | [/code](https://ankitgupta1729.github.io/code/) | Python, SQL, MATLAB syntax, Octave, Go, C, C++, Java, R, JavaScript, TypeScript and Prolog, compiled and run in the browser |
+| PDF notes | [/library](https://ankitgupta1729.github.io/library/) | 102 sets of revision notes with a reader: contents, search, highlights, bookmarks, notes, night mode and spaced revision |
+| Notebook | [/notebook](https://ankitgupta1729.github.io/notebook/) | Markdown notes with maths, checklists, tags, templates and export |
+| Whiteboard | [/whiteboard](https://ankitgupta1729.github.io/whiteboard/) | Endless board with pen, shapes, text, sticky notes and pictures |
+| Bookmarks, backup | [/reading-list](https://ankitgupta1729.github.io/reading-list/), [/saved](https://ankitgupta1729.github.io/saved/) | Saved pages; backup and restore of everything kept in the browser |
+| Code editor | [/code](https://ankitgupta1729.github.io/code/) | Python, SQL, MATLAB syntax, Octave, Go, C, C++, Java, R, JavaScript, TypeScript and Prolog, compiled and run in the browser, with 186 Python libraries, file tabs, a console, data files and formatting |
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
 | Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
 | Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
@@ -76,6 +80,8 @@ node scripts/update-news.mjs   # fetch headlines now
 | Mock tests and quizzes | `src/lib/quizzes.ts` |
 | News sources | `scripts/feeds.mjs`; `src/data/news/status.json` shows which feeds answered |
 | Code editor languages and examples | `src/data/code-examples.ts`, `src/runtimes/*.js` (bundled by `scripts/runtimes.mjs`) |
+| PDF notes | `scripts/notes-library.py <folder of PDFs>` writes `public/library/` and `src/data/library.json`; the reader is `public/reader.js` |
+| Python libraries | `scripts/python-packages.py` writes `public/py/` |
 | Exam dates | `src/lib/examAlerts.ts` |
 | AI tools | `src/data/tools.ts` (text), `public/play/*.js` (code) |
 | PrepPilot questions and topics | `public/apps/prep-pilot/bank.js`, `concepts.js` |

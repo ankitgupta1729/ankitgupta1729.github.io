@@ -128,6 +128,9 @@ export const MENU = [
     { name: "Topics", href: "/categories", icon: "shapes", desc: "Browse by subject" },
     { name: "Glossary", href: "/glossary", icon: "book-a", desc: "Key terms in plain words" },
     { name: "Open frontiers", href: "/frontiers", icon: "telescope", desc: "Unsolved problems of science" },
+    { name: "Notebook", href: "/notebook", icon: "notebook-pen", desc: "Your notes, with maths and checklists" },
+    { name: "Whiteboard", href: "/whiteboard", icon: "presentation", desc: "Draw, write and plan on an endless board" },
+    { name: "Bookmarks", href: "/reading-list", icon: "bookmark", desc: "Pages, articles and PDF pages you saved" },
     { name: "Today", href: "/today", icon: "sunrise", desc: "News, history, one idea, one question" },
   ] },
   { name: "Explore", items: [
@@ -159,7 +162,8 @@ export const MENU = [
     { name: "Tests", href: "/interview/test", icon: "clipboard-check", desc: "By role or by topic" },
     { name: "Mock interview", href: "/interview/mock", icon: "mic", desc: "Answer aloud, then compare" },
     { name: "Coding lab", href: "/interview/lab", icon: "square-terminal", desc: "Python and SQL in your browser" },
-    { name: "Code editor", href: "/code", icon: "terminal", desc: "Python, SQL, MATLAB, Go, C++, Java, R" },
+    { name: "PDF notes", href: "/library", icon: "file-text", desc: "102 sets of notes, read and revised here" },
+    { name: "Code editor", href: "/code", icon: "terminal", desc: "13 languages, libraries included" },
     { name: "Study plan", href: "/interview/plan", icon: "calendar-days", desc: "Day by day to your interview" },
     { name: "Revision sheets", href: "/interview/sheets", icon: "scroll-text", desc: "Every topic in one line" },
   ] },
@@ -170,12 +174,12 @@ export const MENU = [
     { name: "Write", href: "/write", icon: "pen-line", desc: "Markdown and LaTeX editor" },
     { name: "Leaderboard", href: "/community", icon: "trophy", desc: "Top contributors" },
     { name: "Ideas & feedback", href: "/feedback", icon: "lightbulb", desc: "Vote on what comes next" },
+    { name: "Projects and apps", href: "/projects", icon: "app-window", desc: "PrepPilot, tax tools and more" },
+    { name: "About", href: "/about", icon: "user", desc: "Who makes Polymath, and why" },
   ] },
 ] as const;
 export const NAV_LINKS = [
   { name: "News", href: "/news" },
-  { name: "Projects", href: "/projects" },
-  { name: "About", href: "/about" },
 ];
 export const NAV = [{ name: "Home", href: "/" }, ...MENU.flatMap((m) => m.items.map((i) => ({ name: i.name, href: i.href }))), ...NAV_LINKS];
 

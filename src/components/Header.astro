@@ -30,8 +30,9 @@ const on = (h: string) => path === h || path.startsWith(h + "/");
       ))}
       {NAV_LINKS.map((n) => <li><a href={n.href} aria-current={on(n.href) ? "page" : undefined} class="flex min-h-11 items-center rounded-lg px-2 font-semibold xl:px-3 text-gray-700 hover:bg-gray-100 aria-[current]:text-brand-600 dark:text-gray-200 dark:hover:bg-white/10 dark:aria-[current]:text-white">{n.name}</a></li>)}
     </ul>
-    <div class="ml-auto flex items-center gap-1.5">
-      <button id="palette-trigger" type="button" class="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10 xl:border xl:border-gray-300 xl:px-3 dark:xl:border-white/25"><Icon name="search" size="1.2rem" /><span class="sr-only xl:not-sr-only">Search</span><kbd class="hidden font-sans text-sm text-gray-500 xl:inline" aria-hidden="true">/</kbd></button>
+    <div class="site-tools ml-auto flex items-center gap-1.5">
+      <button id="palette-trigger" type="button" class="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10" title="Search (/)"><Icon name="search" size="1.2rem" /><span class="sr-only">Search</span></button>
+      <button id="desk-btn" type="button" aria-haspopup="dialog" aria-controls="desk" class="relative flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10" title="My desk: notes, tasks, timer, calculator, bookmarks"><Icon name="notebook-pen" size="1.2rem" /><span class="sr-only">My desk</span><span id="desk-t" class="hidden font-semibold tabular-nums xl:[&:not([hidden])]:inline" hidden></span><span class="dot absolute right-1 top-1 size-2.5 rounded-full bg-[#ff6f52] xl:!hidden" aria-hidden="true"></span></button>
       <ThemeToggle />
       <AuthWidget />
       <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" class="grid h-11 w-11 place-items-center rounded-lg text-gray-700 hover:bg-gray-100 lg:hidden dark:text-gray-200 dark:hover:bg-white/10"><Icon name="menu" size="1.5rem" /></button>
@@ -46,7 +47,7 @@ const on = (h: string) => path === h || path.startsWith(h + "/");
     <button type="button" id="mm-sign" class="btn btn-primary mt-4 w-full sm:hidden">Sign in</button>
   </div>
 </header>
-<style is:global>[data-menu][data-open] .menu { display: block; }</style>
+<style is:global>@media (max-width: 24.9rem) { .site-tools { gap: 0; } .site-tools > button, .site-tools > * > button { min-width: 2.5rem; width: 2.5rem; padding: 0; } } @media (max-width: 21.4rem) { .site-head nav > a > span { display: none; } } #desk-t[hidden] + .dot { display: none; } [data-menu][data-open] .menu { display: block; }</style>
 <script is:inline>
   (function () {
     const menus = [...document.querySelectorAll("[data-menu]")];
