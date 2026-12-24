@@ -24,6 +24,8 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
 | Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
 | 3D lab | [/3d](https://ankitgupta1729.github.io/3d/) | 51 models to turn, take apart and change |
+| Questions and bugs | [/doubts](https://ankitgupta1729.github.io/doubts/) | Questions, discussions, bugs and ideas, with votes and answers. Also on the home page |
+| YouTube channels | [/channels](https://ankitgupta1729.github.io/channels/) | 52 channels and their newest videos. Edit `src/data/channels.json` to change the list |
 | Chat | [/chat](https://ankitgupta1729.github.io/chat/) | Seven community rooms and private messages |
 | How it is made | [/how-its-made](https://ankitgupta1729.github.io/how-its-made/) | Every language, tool and service, part by part |
 | Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |

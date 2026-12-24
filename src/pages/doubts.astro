@@ -6,14 +6,14 @@ import { EXAMS } from "../consts";
 const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
 ---
 
-<BaseLayout title="Doubts — ask & answer" description="A student Q&A community. Ask your doubts, answer others, vote and accept the best solutions.">
+<BaseLayout title="Questions, discussions and bugs" description="Ask a question, start a discussion, report a bug or suggest an idea. Answer others, vote, and mark the best answer.">
   <section class="aurora">
     <div class="wrap py-12">
-      <h1 class="font-serif text-4xl font-bold text-gray-900 sm:text-[2.9rem] sm:leading-[1.08] dark:text-white">Doubts</h1>
+      <h1 class="font-serif text-4xl font-bold text-gray-900 sm:text-[2.9rem] sm:leading-[1.08] dark:text-white">Questions and discussions</h1>
       <p class="mt-3 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
-        Stuck on a concept or a problem? Ask here. Get answers you can vote on, accept the best one, and help others by answering theirs.
+        Stuck on a problem, spotted a bug, or want to talk something through? Post it here. Vote on the answers, accept the best one, and help with someone else's.
       </p>
-      <button id="ask-toggle" class="mt-5 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700">Ask a question</button>
+      <button id="ask-toggle" class="mt-5 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700">New post</button>
     </div>
   </section>
 
@@ -24,10 +24,11 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
 
     <!-- Ask form -->
     <form id="ask-form" class="mb-8 hidden rounded-2xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-white/[0.03]">
-      <h2 class="mb-3 text-lg font-bold text-gray-900 dark:text-white">Ask a question</h2>
-      <input id="q-title" aria-label="Question" required maxlength="200" placeholder="Be specific — e.g. 'Why is angular momentum conserved here?'" class="w-full rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-white/15" />
+      <h2 class="mb-3 text-lg font-bold text-gray-900 dark:text-white">New post</h2>
+      <input id="q-title" aria-label="Question" required maxlength="200" placeholder="Why is angular momentum conserved here?" class="w-full rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-white/15" />
       <textarea id="q-body" aria-label="Details" rows="5" placeholder="Explain your doubt. Markdown + LaTeX supported, e.g. $E = mc^2$ or $$\int_0^1 x\,dx$$" class="mt-3 w-full resize-y rounded-lg border border-gray-300 bg-transparent px-3 py-2 font-mono text-sm outline-none focus:border-brand-500 dark:border-white/15"></textarea>
       <div class="mt-3 flex flex-wrap gap-3">
+        <select id="q-kind" aria-label="Kind of post" class="rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm dark:border-white/15"><option value="">Question</option><option value="discussion">Discussion</option><option value="bug">Bug</option><option value="idea">Idea</option></select>
         <select id="q-exam" aria-label="Exam" class="rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm dark:border-white/15">
           <option value="">General</option>
           {examOpts.map((e) => <option value={e.slug}>{e.name}</option>)}
@@ -36,7 +37,7 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
       </div>
       <div class="mt-3 flex items-center justify-between">
         <span id="q-asname" class="text-[13px] text-gray-400"></span>
-        <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">Post question</button>
+        <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">Post</button>
       </div>
       <p id="q-msg" class="mt-2 hidden text-sm font-medium"></p>
     </form>
@@ -44,6 +45,7 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
     <!-- Controls -->
     <div class="mb-5 flex flex-wrap items-center gap-3">
       <input id="d-search" aria-label="Search questions" placeholder="Search questions…" class="flex-1 rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-white/15" />
+      <select id="d-kind" aria-label="Filter by kind" class="rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm dark:border-white/15"><option value="">All kinds</option><option value="question">Questions</option><option value="discussion">Discussions</option><option value="bug">Bugs</option><option value="idea">Ideas</option></select>
       <select id="d-exam" aria-label="Filter by exam" class="rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm dark:border-white/15">
         <option value="">All exams</option>
         {examOpts.map((e) => <option value={e.slug}>{e.name}</option>)}
@@ -61,11 +63,11 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
       ))}
     </div>
     <div id="d-list" class="space-y-3"></div>
-    <p id="d-empty" class="hidden rounded-2xl border border-dashed border-gray-300 p-10 text-center text-gray-500 dark:border-white/10">No questions match. Be the first to ask!</p>
+    <p id="d-empty" class="hidden rounded-2xl border border-dashed border-gray-300 p-10 text-center text-gray-500 dark:border-white/10">Nothing here yet. Write the first post.</p>
   </section>
 </BaseLayout>
 
-<script is:inline src="/poly-qa.js?v=3"></script>
+<script is:inline src="/poly-qa.js?v=4"></script>
 <script is:inline define:vars={{ examMap: Object.fromEntries(EXAMS.map((e) => [e.slug, e.name])) }}>
   (function () {
     const listEl = document.getElementById("d-list");
@@ -73,7 +75,8 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
     const emptyEl = document.getElementById("d-empty");
     let all = [], answerCounts = {}, sort = "new";
     const url = new URLSearchParams(location.search);
-    let examFilter = url.get("exam") || "";
+    let examFilter = url.get("exam") || "", kindFilter = url.get("kind") || "";
+    const kindOf = (q) => ["discussion", "bug", "idea"].find((k) => (q.tags || []).includes(k)) || "question";
 
     const esc = (s) => (s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const strip = (s) => esc((s || "").replace(/[#*_`$>\[\]()]/g, "").replace(/\s+/g, " ").trim().slice(0, 160));
@@ -92,7 +95,7 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
     function render() {
       skel.classList.add("hidden");
       const term = (document.getElementById("d-search").value || "").toLowerCase();
-      let rows = all.filter((q) => (!examFilter || q.exam === examFilter) && (!term || (q.title + " " + (q.tags || []).join(" ")).toLowerCase().includes(term)));
+      let rows = all.filter((q) => (!examFilter || q.exam === examFilter) && (!kindFilter || kindOf(q) === kindFilter) && (!term || (q.title + " " + (q.tags || []).join(" ")).toLowerCase().includes(term)));
       if (sort === "votes") rows.sort((a, b) => (b.votes || 0) - (a.votes || 0));
       else if (sort === "unanswered") rows = rows.filter((q) => !(answerCounts[q.id] > 0)).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
       else rows.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
@@ -123,13 +126,13 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
     async function refresh() {
       all = await window.PolyQA.listQuestions();
       // answer counts (best-effort)
-      answerCounts = {};
-      await Promise.all(all.map(async (q) => { try { answerCounts[q.id] = (await window.PolyQA.listAnswers(q.id)).length; } catch (e) { answerCounts[q.id] = 0; } }));
+      try { answerCounts = await window.PolyQA.countAnswers(all.map((q) => q.id)); } catch (e) { answerCounts = {}; }
       render();
     }
 
     document.getElementById("d-search").addEventListener("input", render);
     document.getElementById("d-exam").addEventListener("change", (e) => { examFilter = e.target.value; render(); });
+    document.getElementById("d-kind").value = kindFilter; document.getElementById("d-kind").addEventListener("change", (e) => { kindFilter = e.target.value; render(); });
     document.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => {
       sort = b.getAttribute("data-sort");
       document.querySelectorAll("[data-sort]").forEach((x) => x.classList.remove("bg-white", "text-brand-600", "shadow-sm", "dark:bg-white/10"));
@@ -144,7 +147,7 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
       const body = document.getElementById("q-body").value.trim();
       if (!title) return;
       const u = user();
-      const q = { title, body, exam: document.getElementById("q-exam").value || null, tags: document.getElementById("q-tags").value.split(",").map((t) => t.trim()).filter(Boolean), author_id: u && u.id, author_name: u && u.name };
+      const q = { title, body, exam: document.getElementById("q-exam").value || null, tags: [...new Set([document.getElementById("q-kind").value, ...document.getElementById("q-tags").value.split(",").map((t) => t.trim().toLowerCase())].filter(Boolean))].slice(0, 6), author_id: u && u.id, author_name: u && u.name };
       const msg = document.getElementById("q-msg");
       const { data, error } = await window.PolyQA.createQuestion(q);
       if (error) { msg.textContent = error.message || "Couldn't post."; msg.style.color = "#e11d48"; msg.classList.remove("hidden"); return; }

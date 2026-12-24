@@ -144,6 +144,7 @@ export const MENU = [
     { name: "Timeline", href: "/timeline", icon: "hourglass", desc: "The big moments, in order" },
     { name: "Look it up", href: "/explore", icon: "search", desc: "Wikipedia, in 12 languages" },
     { name: "AI playground", href: "/playground", icon: "brain-circuit", desc: "Forty tools on your own device" },
+    { name: "YouTube channels", href: "/channels", icon: "tv", desc: "52 to follow, with their newest videos" },
     { name: "Arcade", href: "/play", icon: "gamepad-2", desc: "Quick games for the mind" },
     { name: "Newsletter", href: "/newsletter", icon: "mail", desc: "A free daily email" },
   ] },
@@ -173,7 +174,7 @@ export const MENU = [
   ] },
   { name: "Community", items: [
     { name: "Chat", href: "/chat", icon: "message-circle", desc: "Live rooms and private messages" },
-    { name: "Doubts", href: "/doubts", icon: "circle-help", desc: "Ask, answer and vote" },
+    { name: "Questions and bugs", href: "/doubts", icon: "circle-help", desc: "Ask, discuss, report and vote" },
     { name: "Forum", href: "/forum", icon: "messages-square", desc: "Six discussion rooms" },
     { name: "Community posts", href: "/posts", icon: "newspaper", desc: "Articles by readers" },
     { name: "Write", href: "/write", icon: "pen-line", desc: "Markdown and LaTeX editor" },

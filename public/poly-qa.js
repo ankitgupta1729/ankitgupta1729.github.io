@@ -49,6 +49,12 @@ window.PolyQA = (function () {
       if (await mode() === "live") { const { data } = await _sb.from("answers").select("*").eq("question_id", qid).order("votes", { ascending: false }); return data || []; }
       return read("doubtsA:" + qid, []);
     },
+    // How many answers each question has, in one request.
+    async countAnswers(ids) {
+      const n = {}; if (!ids.length) return n;
+      if (await mode() === "live") { for (let i = 0; i < ids.length; i += 100) { const { data } = await _sb.from("answers").select("question_id").in("question_id", ids.slice(i, i + 100)); (data || []).forEach((a) => (n[a.question_id] = (n[a.question_id] || 0) + 1)); } return n; }
+      ids.forEach((i) => (n[i] = read("doubtsA:" + i, []).length)); return n;
+    },
     async createAnswer(a) {
       if (await mode() === "live") { const { data, error } = await _sb.from("answers").insert(a).select().maybeSingle(); return { data, error }; }
       const arr = read("doubtsA:" + a.question_id, []); const row = Object.assign({ id: uid("a-"), votes: 0, created_at: new Date().toISOString() }, a); arr.push(row); write("doubtsA:" + a.question_id, arr); return { data: row };

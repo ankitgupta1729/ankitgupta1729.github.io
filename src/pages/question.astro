@@ -6,14 +6,14 @@ import { EXAMS } from "../consts";
 <BaseLayout title="Question" description="A student doubt on Polymath.">
 
   <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-    <a href="/doubts" class="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300">All doubts</a>
+    <a href="/doubts" class="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300">All questions and discussions</a>
     <p id="q-loading" class="mt-6 text-center text-gray-400">Loading…</p>
     <p id="q-missing" class="mt-6 hidden rounded-2xl border border-dashed border-gray-300 p-12 text-center text-gray-500 dark:border-white/10">This question couldn't be found.</p>
     <div id="q-wrap" class="hidden"></div>
   </section>
 </BaseLayout>
 
-<script is:inline src="/poly-qa.js?v=3"></script>
+<script is:inline src="/poly-qa.js?v=4"></script>
 <script is:inline define:vars={{ examMap: Object.fromEntries(EXAMS.map((e) => [e.slug, e.name])) }}>
   (function () {
     const id = new URLSearchParams(location.search).get("id");

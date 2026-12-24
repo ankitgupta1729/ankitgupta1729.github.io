@@ -11,6 +11,9 @@ import Orrery from "../components/Orrery.astro";
 import Icon from "../components/Icon.astro";
 import HomeLab from "../lab3d/HomeLab";
 import { SIMS, simById } from "../lab3d/meta";
+import Board from "../board/Board";
+import VideoCard from "../components/VideoCard.astro";
+import { freshVideos, CHANNEL_COUNT } from "../lib/videos";
 import GradientDescent from "../components/widgets/GradientDescent.astro";
 import { readingTime } from "../lib/utils";
 import { QUIZZES } from "../lib/quizzes";
@@ -31,6 +34,7 @@ const today = DIGESTS[0];
 const heads = ["ailabs", "world", "science", "india", "physics", "maths"].map((k) => [k, NEWS.sections[k]?.items.find((x) => gentle(x.t))] as const).filter(([, x]) => x);
 const fact = [...today.history].reverse().find((x) => gentle(x.t));
 const card = (p: any) => ({ url: `/blog/${p.id}`, title: p.data.title, description: p.data.description, category: p.data.category, pubDate: p.data.pubDate, minutes: readingTime(p.body ?? "") });
+const videos = freshVideos(8);
 const nq = QUIZZES.reduce((n, q) => n + q.questions.length, 0);
 const apps = PROJECTS.filter((p) => !p.self);
 const upcoming = EXAM_ALERTS.filter((e) => e.firm && e.examDate).map((e) => ({ name: e.name, date: e.examDate, end: e.examEnd || e.examDate, when: e.when, link: "/exam-alerts" }));
@@ -42,7 +46,7 @@ const tools = [
   ["layers", "Flashcards", "Spaced repetition that remembers what you forget", "/flashcards"],
   ["calendar-days", "Study planner", "Turns an exam date into a weekly schedule", "/planner"],
   ["book-a", "Glossary", `${GLOSSARY.length} terms in plain words`, "/glossary"],
-  ["circle-help", "Doubts", "Ask a question, get answers, vote for the best", "/doubts"],
+  ["circle-help", "Doubts", "Ask, discuss, report a bug and vote for the best answer", "/doubts"],
 ];
 ---
 
@@ -73,6 +77,11 @@ const tools = [
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{latest.map((p) => <ArticleCard {...card(p)} />)}</div>
   </section>
 
+  <section id="community" class="wrap scroll-mt-20 pt-20">
+    <div class="mb-6 max-w-3xl"><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">Ask, discuss, report a bug</h2><p class="mt-2 text-lg">Post a question and vote for the best answer, talk an idea through, or tell us what's broken. For a quick chat, use the live room.</p></div>
+    <Board client:visible={{ rootMargin: "800px" }} />
+  </section>
+
   <section class="wrap pt-20">
     <div class="grid items-center gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <div><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">See it in 3D</h2><p class="mt-4 text-lg">Turn a black hole, train a neural network, take a gearbox apart. There are {SIMS.length} models, each with a plain explanation and things to try.</p>
@@ -89,6 +98,11 @@ const tools = [
       <aside class="on-lapis self-start rounded-2xl bg-[#161f66] p-7 text-[#dbe0ff]"><h2 class="font-serif text-2xl font-bold text-white">On this day</h2>{fact && <p class="mt-3"><b class="block font-serif text-3xl text-[#ff8a71]">{fact.y}</b>{fact.t}</p>}<div class="mt-5 flex flex-wrap gap-3"><a href="/today" class="btn btn-coral">Today's digest</a><a href="/newsletter" class="btn btn-line">Get it by email</a></div></aside>
     </div>
   </section>
+
+  {videos.length > 3 && <section class="wrap pt-20">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div class="max-w-2xl"><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">New from YouTube's best teachers</h2><p class="mt-2 text-lg">The newest videos from {CHANNEL_COUNT} channels worth following, gathered through the day.</p></div><a href="/channels" class="btn btn-primary">All channels</a></div>
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{videos.map((v) => <li><VideoCard v={v} /></li>)}</ul>
+  </section>}
 
   <section class="wrap pt-20">
     <h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">Twenty-two subjects</h2>
@@ -142,6 +156,7 @@ const tools = [
 
   <section class="wrap pt-20"><Newsletter variant="card" /></section>
 
+  <script is:inline src="/poly-qa.js?v=4"></script>
   <script is:inline define:vars={{ upcoming }}>
     (function () {
       document.getElementById("ask").addEventListener("submit", (e) => { e.preventDefault(); const v = document.getElementById("ask-in").value.trim() || "Why is the sky blue?"; if (window.PolyChat) PolyChat.open(v); else location.href = polyUrl("assistant/?q=" + encodeURIComponent(v)); });
