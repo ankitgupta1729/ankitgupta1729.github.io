@@ -31,10 +31,6 @@
   "ok": "2026-12-24",
   "n": 50
  },
- "CERN": {
-  "bad": "2026-12-24",
-  "why": "HTTP 404"
- },
  "Chalkdust": {
   "ok": "2026-12-24",
   "n": 10
@@ -87,6 +83,10 @@
   "ok": "2026-12-24",
   "n": 20
  },
+ "Fermilab News": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
  "FlowingData": {
   "ok": "2026-12-24",
   "n": 10
@@ -110,10 +110,6 @@
  "IACR ePrint": {
   "ok": "2026-12-24",
   "n": 100
- },
- "Import AI": {
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
  },
  "In the Pipeline": {
   "ok": "2026-12-24",
@@ -139,10 +135,6 @@
   "ok": "2026-12-24",
   "n": 11
  },
- "Lawfare": {
-  "bad": "2026-12-24",
-  "why": "no dated items"
- },
  "Liberty Street Economics": {
   "ok": "2026-12-24",
   "n": 100
@@ -159,21 +151,9 @@
   "ok": "2026-12-24",
   "n": 10
  },
- "Medical Xpress": {
-  "bad": "2026-12-24",
-  "why": "HTTP 404"
- },
  "NASA Earth Observatory": {
   "ok": "2026-12-24",
   "n": 10
- },
- "NBER": {
-  "bad": "2026-12-24",
-  "why": "no dated items"
- },
- "NIH": {
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
  },
  "Open Culture": {
   "ok": "2026-12-24",
@@ -199,6 +179,10 @@
   "ok": "2026-12-24",
   "n": 20
  },
+ "Psyche": {
+  "ok": "2026-12-24",
+  "n": 18
+ },
  "Quanta Magazine": {
   "ok": "2026-12-24",
   "n": 5
@@ -215,10 +199,6 @@
   "ok": "2026-12-24",
   "n": 25
  },
- "SEBI": {
-  "bad": "2026-12-24",
-  "why": "no dated items"
- },
  "Schneier on Security": {
   "ok": "2026-12-24",
   "n": 10
@@ -226,6 +206,10 @@
  "Science News": {
   "ok": "2026-12-24",
   "n": 20
+ },
+ "ScienceDaily": {
+  "ok": "2026-12-24",
+  "n": 60
  },
  "Sky & Telescope": {
   "ok": "2026-12-24",
@@ -242,10 +226,6 @@
  "Statistical Modeling": {
   "ok": "2026-12-24",
   "n": 48
- },
- "Symmetry": {
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
  },
  "Terence Tao": {
   "ok": "2026-12-24",
