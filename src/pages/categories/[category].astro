@@ -34,11 +34,10 @@ const { cat, posts } = Astro.props;
         class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 dark:opacity-25"
       />
     )}
-    <div class="absolute inset-0 bg-gradient-to-t from-paper via-paper/60 to-transparent dark:from-ink dark:via-ink/60"></div>
     <div class="wrap py-12">
       <a href="/categories" class="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300">All topics</a>
       <div class="mt-4 flex items-center gap-4">
-        <div class="grid h-16 w-16 place-items-center rounded-2xl text-4xl" style={`--c:${cat.color}`}><Icon e={cat.icon} /></div>
+        <div class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-4xl" style={`--c:${cat.color}`}><Icon e={cat.icon} /></div>
         <div>
           <h1 class="font-serif text-4xl font-bold text-gray-900 sm:text-[2.9rem] sm:leading-[1.08] dark:text-white">{cat.name}</h1>
           <p class="mt-1 text-lg text-gray-600 dark:text-gray-400">{cat.blurb}</p>
