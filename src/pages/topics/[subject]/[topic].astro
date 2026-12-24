@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Icon from "../../../components/Icon.astro";
+import Rows from "../../../components/Rows.astro";
+import VideoCard from "../../../components/VideoCard.astro";
+import PlaylistCard from "../../../components/PlaylistCard.astro";
+import { CATEGORIES } from "../../../consts";
+import { asVideo } from "../../../lib/fresh";
+import { TOPICS, topicsOf, newest, introOf, coursesOf, playlistsOf, booksOf, type Topic } from "../../../lib/topics";
+import { SIMS } from "../../../lab3d/meta";
+import { GLOSSARY } from "../../../data/glossary";
+import { FORMULAS } from "../../../data/formulas";
+import { rawTracks } from "../../../lib/learn";
+export const getStaticPaths = () => TOPICS.map((t) => ({ params: { subject: t.subject, topic: t.id }, props: { t } }));
+const t = Astro.props.t as Topic, cat = CATEGORIES.find((c) => c.slug === t.subject)!;
+const intro = introOf(t.key), lists = playlistsOf(t.key).slice(0, 6), courses = coursesOf(t.key), books = booksOf(t), videos = newest([t.key], "w", 9), reads = newest([t.key], "r", 10), papers = newest([t.key], "s", 8), talks = newest([t.key], "l", 5);
+// What this site has on the topic
+const ROOM: Record<string, string[]> = { ai: ["ai"], "machine-learning": ["ai"], physics: ["physics", "machines"], astronomy: ["space"], environment: ["space"], chemistry: ["chemistry"], biology: ["biology"], medicine: ["biology"], mathematics: ["maths"], "data-science": ["maths", "ai"], finance: ["maths"], technology: ["machines", "ai"], science: [] };
+const posts = (await getCollection("blog")).filter((p) => !p.data.draft && p.data.category === t.subject && t.re.test(`${p.data.title} ${p.data.description} ${p.data.tags.join(" ").replace(/-/g, " ")}`)).map((p) => [p.data.title, `/blog/${p.id}`, "Article"]);
+const models = SIMS.filter((s) => ROOM[t.subject]?.includes(s.subject) && t.re.test(`${s.name} ${s.line}`)).map((s) => [s.name, `/3d/${s.id}`, "3D model"]);
+const lessons = ["ai", "machine-learning", "data-science", "technology"].includes(t.subject) ? rawTracks().flatMap((x) => x.lessons).filter((l) => t.re.test(l.title)).slice(0, 6).map((l) => [l.title, l.url, "Lesson"]) : [];
+const sheets = FORMULAS.filter((f) => f.subject.toLowerCase() === t.subjectName.toLowerCase() && t.re.test(f.topic)).slice(0, 4).map((f) => [f.name, `/formulas#${f.id}`, "Formula"]);
+const terms = GLOSSARY.filter((g) => g.cat === t.subject && t.re.test(g.term)).slice(0, 4).map((g) => [g.term, `/glossary#${g.id}`, "Key term"]);
+const here = [...posts.slice(0, 6), ...models.slice(0, 4), ...lessons, ...sheets, ...terms];
+const h2 = "font-serif text-3xl font-bold text-gray-900 dark:text-white";
+const jump = [[lists.length, "courses", "Complete courses"], [here.length, "here", "On Polymath"], [videos.length, "videos", "New videos"], [talks.length, "listen-to", "Podcasts"], [reads.length + papers.length, "reading", "Reading"], [courses.length + books.length, "study", "University courses and books"]].filter((x) => x[0]) as [number, string, string][];
+---
+<BaseLayout title={`${t.name}: ${t.subjectName}`} description={`Learn ${t.name.toLowerCase()} free: an introduction, complete video courses, textbooks, and the newest videos, podcasts, articles and research.`}>
+  <section class="aurora"><div class="wrap py-12"><p class="flex flex-wrap gap-x-2 text-sm font-semibold"><a class="text-white hover:underline" href="/categories">All subjects</a><span aria-hidden="true">/</span><a class="text-white hover:underline" href={`/categories/${t.subject}`}>{t.subjectName}</a></p>
+    <h1 class="mt-4 font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">{t.name}</h1>
+    {intro ? <><p class="mt-4 max-w-3xl text-lg">{intro.x}</p><p class="mt-2 text-sm">From <a class="text-white underline" href={intro.u} target="_blank" rel="noopener">Wikipedia’s article “{intro.t}”</a>, shared under <a class="text-white underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></> : <p class="mt-4 max-w-3xl text-lg">{cat.blurb}</p>}
+    <nav class="on-lapis mt-6 flex flex-wrap gap-2" aria-label="On this page">{jump.map(([, id, n]) => <a class="btn btn-line" href={`#${id}`}>{n}</a>)}</nav></div></section>
+  <div class="wrap grid gap-16 py-12">
+    {lists.length > 0 && <section id="courses" class="scroll-mt-24"><h2 class={h2}>Complete courses</h2><p class="mt-1">Whole playlists, from the first lesson to the last. They play here.</p><ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{lists.map((x) => <li><PlaylistCard x={x} /></li>)}</ul></section>}
+    {here.length > 0 && <section id="here" class="scroll-mt-24"><h2 class={h2}>On Polymath</h2><ul class="mt-4 grid gap-x-12 sm:grid-cols-2">{here.map(([n, u, k]) => <li class="border-t border-gray-200 py-3 dark:border-white/15"><a class="block break-words font-semibold leading-snug text-gray-900 hover:underline dark:text-white" href={u}>{n}</a><span class="text-sm text-gray-600 dark:text-gray-300">{k}</span></li>)}</ul></section>}
+    {videos.length > 0 && <section id="videos" class="scroll-mt-24"><h2 class={h2}>New videos</h2><ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{videos.map((x) => <li><VideoCard v={asVideo(x)} /></li>)}</ul></section>}
+    {talks.length > 0 && <section id="listen-to" class="scroll-mt-24"><h2 class={h2}>Podcasts</h2><p class="mt-1">Choose an episode and it plays at the foot of the page.</p><Rows items={talks} class="mt-4 grid gap-x-12 lg:grid-cols-2" /></section>}
+    {(reads.length > 0 || papers.length > 0) && <section id="reading" class:list={["grid scroll-mt-24 gap-x-12 gap-y-12", reads.length > 0 && papers.length > 0 && "lg:grid-cols-2"]}>{([[reads, "New articles"], [papers, "Research papers"]] as const).filter(([l]) => l.length).map(([l, n]) => <div class="min-w-0"><h2 class={h2}>{n}</h2><Rows items={l} class={reads.length && papers.length ? "mt-4" : "mt-4 grid gap-x-12 lg:grid-cols-2"} /></div>)}</section>}
+    {(courses.length > 0 || books.length > 0) && <section id="study" class="grid scroll-mt-24 gap-x-12 gap-y-10 lg:grid-cols-2">
+      {courses.length > 0 && <div class="min-w-0"><h2 class={h2}>University courses</h2><p class="mt-1">Lecture notes, assignments and exams from MIT, free.</p><ul class="mt-4">{courses.map((x) => <li class="border-t border-gray-200 py-3 dark:border-white/15"><a class="block break-words font-semibold leading-snug text-gray-900 hover:underline dark:text-white" href={x.u} target="_blank" rel="noopener">{x.t}</a><span class="text-sm text-gray-600 dark:text-gray-300">MIT OpenCourseWare{x.y ? `, ${x.y}` : ""}</span></li>)}</ul></div>}
+      {books.length > 0 && <div class="min-w-0"><h2 class={h2}>Free textbooks</h2><p class="mt-1">Reviewed by teachers. Read them online or download them.</p><ul class="mt-4">{books.map((x) => <li class="border-t border-gray-200 py-3 dark:border-white/15"><a class="block break-words font-semibold leading-snug text-gray-900 hover:underline dark:text-white" href={x.u} target="_blank" rel="noopener">{x.t}</a><span class="text-sm text-gray-600 dark:text-gray-300">OpenStax, Rice University</span></li>)}</ul></div>}
+    </section>}
+    {jump.length === 0 && <p class="text-lg">Material for this topic is being gathered. Until then, see <a class="link" href={`/categories/${t.subject}`}>everything in {t.subjectName}</a>.</p>}
+    <section><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">More topics in {t.subjectName}</h2><ul class="mt-4 flex flex-wrap gap-2">{topicsOf(t.subject).filter((x) => x.id !== t.id).map((x) => <li><a class="filter-chip" href={x.url}>{x.name}</a></li>)}</ul>
+      <p class="mt-8 text-gray-600 dark:text-gray-300">New items are gathered through the day and sorted by the words in their titles, so now and then one lands in the wrong place. <a class="link" href="/doubts?kind=bug">Tell us</a> if you see one.</p></section>
+  </div>
+</BaseLayout>

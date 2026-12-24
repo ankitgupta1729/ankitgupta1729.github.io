@@ -1,5 +1,5 @@
 ---
-// Plays YouTube videos inside the site. Any link to a YouTube video, on any page, opens here when it is pressed.
+// Plays YouTube videos and podcasts inside the site. Any link to a YouTube video, on any page, opens here when it is pressed.
 // Nothing loads from YouTube until then, and it uses YouTube's no-cookie address. Without JavaScript the links simply open YouTube.
 ---
 <dialog id="player" aria-labelledby="player-t">
@@ -7,6 +7,7 @@
   <div id="player-box" class="relative aspect-video w-full bg-black"></div>
   <div class="flex flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 sm:px-5"><button type="button" id="player-next" class="btn btn-coral">Next video</button><a id="player-lib" class="inline-flex min-h-11 items-center font-semibold text-white underline">Open in the video library</a><a id="player-yt" data-ext target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-white underline">Won't play? Watch on YouTube</a></div>
 </dialog>
+<section id="listen" aria-label="Podcast player" hidden><div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 lg:pr-44"><div class="min-w-0 flex-1"><p id="listen-t" class="line-clamp-1 break-words font-serif text-lg font-bold text-white"></p><p class="text-[#cdd3ff]"><span id="listen-by"></span>. <a id="listen-u" data-ext target="_blank" rel="noopener nofollow" class="text-white underline">Episode page</a></p><p id="listen-e" class="text-white" role="alert"></p></div><audio id="listen-a" controls preload="none" class="order-last h-11 w-full md:order-none md:w-80"></audio><button type="button" id="listen-x" class="grid size-11 shrink-0 place-items-center rounded-lg text-2xl text-white hover:bg-white/15" aria-label="Close the podcast player">✕</button></div></section>
 <script is:inline>
   (function () {
     const $ = (i) => document.getElementById(i), d = $("player"), box = $("player-box"); let last = null, now = "";
@@ -17,11 +18,16 @@
     // The page's other videos, in order, so that Next can go through them
     const others = () => { const s = new Set(), o = []; document.querySelectorAll('main a[href*="youtube.com/watch"], main a[href*="youtu.be/"]').forEach((a) => { const x = read(a.href); if (x && !a.closest("dialog") && !s.has(x.v)) { s.add(x.v); o.push(a); } }); return o; };
     const name = (a) => (a.dataset.title || (a.querySelector("b") || a).textContent).trim(), by = (a) => a.dataset.by || "";
-    function open(a) { const x = read(a.href); if (!x) return; now = x.v; $("player-t").textContent = name(a); $("player-by").textContent = by(a); $("player-by").hidden = !by(a); $("player-yt").href = a.href; $("player-lib").href = polyUrl("watch/?v=" + x.v); $("player-next").hidden = others().length < 2; box.replaceChildren(frame(x, name(a))); if (!d.open) { last = a; d.showModal(); } }
+    function open(a) { const x = read(a.href); if (!x) return; now = x.v; $("player-t").textContent = name(a); $("player-by").textContent = by(a); $("player-by").hidden = !by(a); $("player-yt").href = a.href; $("player-lib").href = polyUrl("watch/?v=" + x.v); $("player-lib").hidden = !!x.l; $("player-next").hidden = others().length < 2; box.replaceChildren(frame(x, name(a))); if (!d.open) { last = a; d.showModal(); } }
     d.addEventListener("close", () => { box.replaceChildren(); if (last && last.isConnected) last.focus(); });
     $("player-x").addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
     $("player-next").addEventListener("click", () => { const o = others(), i = o.findIndex((a) => read(a.href).v === now); open(o[(i + 1) % o.length]); });
     document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || "ext" in a.dataset || !read(a.href)) return; e.preventDefault(); if ("inline" in a.dataset) { const f = frame(read(a.href), name(a)); a.replaceWith(f); f.focus(); } else open(a); });
+    // Podcast episodes play in a bar at the foot of the page. The sound comes straight from the publisher, and only when asked.
+    const bar = $("listen"), au = $("listen-a"); let from = null;
+    document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-audio]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !/^https:\/\//.test(a.dataset.audio)) return; e.preventDefault(); from = a; $("listen-t").textContent = a.textContent.trim(); $("listen-by").textContent = a.dataset.by || "Podcast"; $("listen-u").href = a.href; $("listen-e").textContent = ""; bar.hidden = false; document.body.classList.add("listening"); document.body.style.setProperty("--bar", bar.offsetHeight + "px"); if (au.src !== a.dataset.audio) au.src = a.dataset.audio; const p = au.play(); if (p) p.catch(() => {}); if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: a.textContent.trim(), artist: a.dataset.by || "" }); });
+    au.addEventListener("error", () => { if (au.getAttribute("src")) $("listen-e").textContent = "This episode won't play here. Open its page instead."; });
+    $("listen-x").addEventListener("click", () => { au.pause(); au.removeAttribute("src"); au.load(); bar.hidden = true; document.body.classList.remove("listening"); if (from && from.isConnected) from.focus(); });
     window.PolyPlayer = { frame, read };
   })();
 </script>

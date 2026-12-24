@@ -12,6 +12,7 @@ import Icon from "../components/Icon.astro";
 import HomeLab from "../lab3d/HomeLab";
 import { SIMS, simById } from "../lab3d/meta";
 import VideoCard from "../components/VideoCard.astro";
+import { busy, TOPICS } from "../lib/topics";
 import { freshVideos, CHANNEL_COUNT } from "../lib/videos";
 import GradientDescent from "../components/widgets/GradientDescent.astro";
 import { readingTime } from "../lib/utils";
@@ -47,6 +48,7 @@ const tools = [
   ["book-a", "Glossary", `${GLOSSARY.length} terms in plain words`, "/glossary"],
   ["circle-help", "Questions and bugs", "Ask, answer and vote for the best solution", "/doubts"],
 ];
+const hot = busy(7);
 ---
 
 <BaseLayout>
@@ -96,6 +98,7 @@ const tools = [
   {videos.length > 3 && <section class="wrap pt-20">
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div class="max-w-2xl"><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">New from YouTube's best teachers</h2><p class="mt-2 text-lg">The newest videos from {CHANNEL_COUNT} channels worth following, gathered through the day.</p></div><div class="flex flex-wrap gap-3"><a href="/fresh" class="btn btn-primary">What's new by subject</a><a href="/channels" class="btn btn-line">All channels</a></div></div>
     <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{videos.map((v) => <li><VideoCard v={v} /></li>)}</ul>
+    {hot.length > 3 && <div class="mt-8"><h3 class="font-serif text-xl font-bold text-gray-900 dark:text-white">Busiest topics this week</h3><ul class="mt-3 flex flex-wrap gap-2">{hot.map(({ t }) => <li><a class="filter-chip" href={t.url}>{t.name}</a></li>)}<li><a class="filter-chip" href="/categories">All {TOPICS.length} topics</a></li></ul></div>}
   </section>}
 
   <section class="wrap pt-20">

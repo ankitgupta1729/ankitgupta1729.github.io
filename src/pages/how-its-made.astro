@@ -21,7 +21,7 @@ const langs = [
 ].sort((a, b) => b.size - a.size), most = langs[0].size;
 const flow = [
   ["pen-line", "Write", "Articles and lessons are plain text files in a public GitHub repository."],
-  ["refresh-cw", "Collect", "Every two hours a script reads publishers' news feeds and keeps the headline, link and date. Two more collect the newest videos from YouTube's public channel feeds, articles from chosen sites, and papers from arXiv and Europe PMC, for all 22 subjects."],
+  ["refresh-cw", "Collect", "Every two hours a script reads publishers' news feeds and keeps the headline, link and date. Two more collect the newest videos from YouTube's public channel feeds, articles and podcasts from chosen publishers, and papers from arXiv and Europe PMC, for all 22 subjects. A last one finds courses, textbooks and introductions for each of the 178 topics."],
   ["hammer", "Build", "Astro turns the files into finished web pages and draws the maths in advance."],
   ["cloud-upload", "Publish", "GitHub Actions sends the pages to GitHub Pages, which serves them to everyone."],
   ["monitor-smartphone", "Run", "Your browser does the rest: search, code, simulations and AI all work on your device."],

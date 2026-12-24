@@ -128,7 +128,7 @@ export const MENU = [
     { name: "Articles", href: "/blog", icon: "book-open", desc: "Explainers across 22 subjects" },
     { name: "How to use this site", href: "/guide", icon: "map", desc: "Every section, and where to begin" },
     { name: "Learning paths", href: "/start-here", icon: "route", desc: "Articles in the right order" },
-    { name: "Topics", href: "/categories", icon: "shapes", desc: "Browse by subject" },
+    { name: "Subjects and topics", href: "/categories", icon: "shapes", desc: "Courses, books and news for each" },
     { name: "Glossary", href: "/glossary", icon: "book-a", desc: "Key terms in plain words" },
     { name: "Open frontiers", href: "/frontiers", icon: "telescope", desc: "Unsolved problems of science" },
     { name: "Notebook", href: "/notebook", icon: "notebook-pen", desc: "Your notes, with maths and checklists" },
@@ -137,7 +137,7 @@ export const MENU = [
     { name: "Today", href: "/today", icon: "sunrise", desc: "News, history, one idea, one question" },
   ] },
   { name: "Explore", items: [
-    { name: "What's new", href: "/fresh", icon: "sparkles", desc: "New videos, articles and papers by subject" },
+    { name: "What's new", href: "/fresh", icon: "sparkles", desc: "New videos, podcasts, articles and papers" },
     { name: "Video library", href: "/watch", icon: "circle-play", desc: "Search and play videos in every subject" },
     { name: "World atlas", href: "/atlas", icon: "globe", desc: "Every country, mapped and compared" },
     { name: "3D lab", href: "/3d", icon: "box", desc: "51 models to turn and take apart" },

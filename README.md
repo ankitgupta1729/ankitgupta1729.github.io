@@ -24,7 +24,8 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
 | Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
 | 3D lab | [/3d](https://ankitgupta1729.github.io/3d/) | 51 models to turn, take apart and change |
-| What's new | [/fresh](https://ankitgupta1729.github.io/fresh/) | New videos, articles and papers for all 22 subjects, gathered by a pipeline, with filters and a feed for each subject |
+| Topics | [/categories](https://ankitgupta1729.github.io/categories/) | 178 topics in the 22 subjects. Each page fills itself with an introduction, complete video courses, MIT courses, free textbooks, and new videos, podcasts, articles and papers |
+| What's new | [/fresh](https://ankitgupta1729.github.io/fresh/) | New videos, podcasts, articles and papers for all 22 subjects, gathered by a pipeline, and the busiest topics of the week, with filters and a feed for each subject |
 | Video library | [/watch](https://ankitgupta1729.github.io/watch/) | Every video, with search. Videos play inside the site on every page |
 | YouTube channels | [/channels](https://ankitgupta1729.github.io/channels/) | Well-known channels by subject, with their newest videos |
 | Community | [/community](https://ankitgupta1729.github.io/community/) | Questions, discussions, bugs and ideas with votes and answers, a live room, and the leaderboard |
@@ -57,7 +58,7 @@ The site as it was before December 2026 is kept in the `old-site` branch (source
 
 | Workflow | When | What it does |
 |---|---|---|
-| `deploy.yml` | Every push, and every two hours | Fetches headlines, videos, articles and papers, makes the day's digest, builds and publishes |
+| `deploy.yml` | Every push, and every two hours | Fetches headlines, videos, podcasts, articles, papers and courses, makes the day's digest, builds and publishes |
 | `add-source.yml` | When you send the form | Checks a video, article, paper, channel or feed, adds it, and publishes |
 | `freshness.yml` | Six times a day | Checks the live site; restarts the update if the news is over 5 hours old, and opens an issue if it stays old for a day |
 | `keep-awake.yml` | Twice a day | Reads the free database so it isn't paused |
@@ -77,12 +78,18 @@ New material reaches every subject page by itself. Nothing needs a key or costs 
 src/data/channels.json ─► scripts/update-videos.mjs ─► src/data/news/videos.json ─┐
 src/data/sources.json ──► scripts/update-fresh.mjs ──────────────────────────────┼─► src/data/fresh.json ─► subject pages,
 scripts/feeds.mjs ──────► scripts/update-news.mjs ──► src/data/news/latest.json ──┤    articles, exams, /fresh, /watch, feeds
-src/data/picks.json ─────────────────────────────────────────────────────────────┘
+src/data/podcasts.json ──────────────────────────────────────────────────────────┤
+src/data/picks.json ─────────────────────────────────────────────────────────────┴─► src/data/archive.json ─┐
+                                                                                                             ├─► topic pages, interviews
+src/data/topics.json, courses.json ──► scripts/update-learn.mjs ──► src/data/learn.json ─────────────────────┘
 ```
 
 - **Videos** come from YouTube's public channel feeds. Shorts are left out. A channel about everything is sorted into subjects by the words in each title.
 - **Articles** come from the feeds of chosen publishers, and **papers** from arXiv and Europe PMC, twice a day.
-- Only the title, link, source and date are kept. No text is copied, and none is written by a machine.
+- **Podcasts** come from each show's own feed, and play from the publisher's own file.
+- **Topics:** `src/data/topics.json` lists 178 topics with the words that identify them. Each new item is sorted by its title into up to three topics, and `archive.json` keeps the newest of each for longer than the subject pages do.
+- **Lasting material**, renewed about once a week: introductions from Wikipedia (CC BY-SA 4.0, credited on the page), courses and lecture playlists from MIT Learn's open catalogue, textbooks from OpenStax, and the YouTube courses in `src/data/courses.json`. A playlist or podcast is used only if it carries the name we expect, so a wrong or moved address can't put a stranger's work on the site. What failed, and why, is at the end of `learn.json` and in `fresh-status.json`.
+- Apart from those credited introductions, only the title, link, source and date are kept. Nothing is written by a machine.
 - No single source can fill a page. A source that fails keeps its last items, and `src/data/fresh-status.json` says which ones are failing and since when. After five days the run shows a warning.
 
 ### Add something yourself
@@ -93,7 +100,7 @@ src/data/picks.json ────────────────────
 - **One video, article or paper** stays on the subject's page.
 - **Suggestions from other people** are checked too, but wait until you put the label `approved` on them.
 
-You can also press **Run workflow** on [Add a source](https://github.com/ankitgupta1729/ankitgupta1729.github.io/actions/workflows/add-source.yml), or edit the JSON files above. To remove something, delete its entry from the same file.
+You can also press **Run workflow** on [Add a source](https://github.com/ankitgupta1729/ankitgupta1729.github.io/actions/workflows/add-source.yml), or edit the JSON files above. To remove a source, delete its entry from the same file. To hide a single item from the topic pages, add its address to `src/data/hidden.json`.
 
 ## Work on it
 

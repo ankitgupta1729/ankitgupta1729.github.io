@@ -11,7 +11,9 @@ import { SHEETS } from "../../data/formulas";
 import { resourcesFor } from "../../lib/resources";
 import { EXAM_ALERTS, CHECKED } from "../../lib/examAlerts";
 import VideoCard from "../../components/VideoCard.astro";
-import { examVideos } from "../../lib/fresh";
+import { examVideos, asVideo } from "../../lib/fresh";
+import Rows from "../../components/Rows.astro";
+import { EXAM_SUBJECTS, topicsOf, newest } from "../../lib/topics";
 import { guideFor } from "../../data/exam-guides";
 
 export async function getStaticPaths() {
@@ -27,7 +29,8 @@ const formulas = SHEETS.filter((s) => s.exams.includes(exam.slug)).reduce((n, s)
 const noteIds = g?.notes ?? (exam.slug === "gate" ? ["gate-cs", "gate-da", "gate-strategy"] : []);
 const notes = (await getCollection("notes")).filter((n) => noteIds.includes(n.id));
 const dates = EXAM_ALERTS.filter((e) => e.hub === exam.slug && e.examDate >= CHECKED);
-const videos = examVideos(exam.slug).slice(0, 4);
+const fields = (EXAM_SUBJECTS[exam.slug] ?? []).map((s) => ({ name: topicsOf(s)[0].subjectName, topics: topicsOf(s) })), keys = fields.flatMap((f) => f.topics.map((t) => t.key));
+const own = examVideos(exam.slug), videos = [...own, ...(own.length < 4 ? newest(keys, "w", 8).map(asVideo).filter((v) => !own.some((o) => o.v === v.v)) : [])].slice(0, 4), reads = newest(keys, "r", 40).filter((x, i, l) => l.slice(0, i).filter((y) => y.s === x.s).length < 2).slice(0, 8);
 const h2 = "font-serif text-2xl font-bold text-gray-900 dark:text-white";
 const tools = [
   [`/practice?exam=${exam.slug}`, "pencil-ruler", `${practice.length} solved problems`],
@@ -81,6 +84,8 @@ const tools = [
 
     {g && <section><h2 class={h2}>How to prepare</h2><ol class="mt-4 max-w-3xl list-decimal space-y-3 pl-6 text-lg marker:font-bold marker:text-brand-600 dark:marker:text-brand-300">{g.plan.map((p) => <li class="pl-2">{p}</li>)}</ol></section>}
 
+    {fields.length > 0 && <section><h2 class={h2}>Study by topic</h2><p class="mt-1">Courses, lectures and free textbooks for each. They cover more than the exam does, so keep the syllabus beside you.</p><div class="mt-5 grid gap-6">{fields.map((f) => <div><h3 class="font-semibold text-gray-900 dark:text-white">{f.name}</h3><ul class="mt-2 flex flex-wrap gap-2">{f.topics.map((t) => <li><a class="filter-chip" href={t.url}>{t.name}</a></li>)}</ul></div>)}</div></section>}
+
     {books && <section><h2 class={h2}>Books</h2><ul class="mt-3 grid gap-x-10 md:grid-cols-2">{books.books.map((b) => <li class="border-t border-gray-200 py-3 dark:border-white/15"><cite class="font-semibold text-gray-900 dark:text-white">{b.title}</cite>, {b.author}{b.note && <span class="block text-gray-600 dark:text-gray-300">{b.note}</span>}</li>)}</ul><a class="link mt-3 inline-flex min-h-11 items-center" href={`/resources#${exam.slug}`}>Free lectures for {exam.name}</a></section>}
 
     <section><h2 class={`mb-6 ${h2}`}>Concept guides</h2>
@@ -90,6 +95,7 @@ const tools = [
     </section>
 
     {g && g.also.length > 0 && <section><h2 class={h2}>Exams that share this syllabus</h2><ul class="mt-4 flex flex-wrap gap-2">{g.also.map((s) => examBySlug(s)!).map((e) => <li><a class="filter-chip" href={`/exams/${e.slug}`}><Icon e={e.icon} />{e.name}</a></li>)}</ul></section>}
-    {videos.length > 0 && <section><h2 class={h2}>New videos for {exam.name}</h2><ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{videos.map((v) => <li><VideoCard v={v} /></li>)}</ul></section>}
+    {videos.length > 0 && <section><h2 class={h2}>{own.length ? `New videos for ${exam.name}` : "New videos in these subjects"}</h2><ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{videos.map((v) => <li><VideoCard v={v} /></li>)}</ul></section>}
+    {reads.length > 0 && <section><h2 class={h2}>New reading in these subjects</h2><p class="mt-1">{exam.slug === "cat" ? "Good practice for reading comprehension." : exam.slug === "upsc" ? "Useful for current affairs. Check facts against official sources." : "To see where the syllabus leads."}</p><Rows items={reads} class="mt-4 grid gap-x-12 lg:grid-cols-2" /></section>}
   </div>
 </BaseLayout>

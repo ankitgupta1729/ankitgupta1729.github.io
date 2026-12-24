@@ -1,0 +1,6 @@
+---
+// One complete video course. It opens in the player, starting with the first lesson.
+import type { Playlist } from "../lib/topics";
+const { x } = Astro.props as { x: Playlist };
+---
+<a href={`https://www.youtube.com/watch?v=${x.v}&list=${x.p}`} data-by={x.by} data-title={x.t} target="_blank" rel="noopener" class="card card-lift flex h-full flex-col overflow-hidden"><span class="vid"><img src={`https://i.ytimg.com/vi/${x.v}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></span><span class="flex flex-1 flex-col p-4"><b class="line-clamp-3 break-words leading-snug text-gray-900 dark:text-white">{x.t}</b><span class="mt-auto pt-2 text-sm text-gray-600 dark:text-gray-300">{x.by}, {x.n === 15 ? "15 videos or more" : `${x.n} videos`}</span></span></a>

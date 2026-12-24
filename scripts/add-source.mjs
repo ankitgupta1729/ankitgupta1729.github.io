@@ -2,7 +2,7 @@
 //   ADDRESS=https://www.youtube.com/@numberphile NAME=Numberphile SUBJECT=mathematics MAY_ADD=true node scripts/add-source.mjs
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { channelFeed, channelId, same } from "./update-videos.mjs";
-import { parse, text } from "./parse-feed.mjs";
+import { parse, head, feedName, text } from "./parse-feed.mjs";
 const E = process.env, body = E.ISSUE_BODY ?? "", part = (h) => { const m = new RegExp(`### ${h.replace("?", "\\?")}\\s+([\\s\\S]*?)(?=\\n### |$)`).exec(body.replace(/\r/g, "")); const v = m?.[1].trim(); return v === "_No response_" ? "" : v; };
 const clean = (s, n) => String(s ?? "").replace(/[\u0000-\u001f<>`]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const address = clean(E.ADDRESS || part("Address"), 300), name = clean(E.NAME || part("Name"), 60), subject = clean(E.SUBJECT || part("Subject"), 30), about = clean(E.ABOUT || part("What is it good for?"), 90);
@@ -37,8 +37,10 @@ try {
     } else {
     if (Object.values(sources).some((s) => s.read?.some((r) => r[1] === u.href) && sources[subject] === s)) throw new Error("That feed is already on this page.");
     const r = await fetch(u, { headers: { "User-Agent": "PolymathNews/1.0 (+https://ankitgupta1729.github.io/fresh/)" }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(`The address answered with an error (${r.status}).`);
-    let items = []; try { items = parse(await r.text()).filter((x) => x.d); } catch {} if (!items.length) throw new Error("That page isn't a feed with dated items. Look for the site's RSS or Atom address.");
-    found = `The feed works. It has ${items.length} items, and the newest is from ${day(Math.max(...items.map((x) => x.d)))}.`; add = () => { (sources[subject].read ??= []).push([name || u.hostname.replace(/^www\./, ""), u.href]); save("src/data/sources.json", sources); }; }
+    const raw = head(await r.text()); let items = []; try { items = parse(raw).filter((x) => x.d); } catch {} if (!items.length) throw new Error("That page isn't a feed with dated items. Look for the site's RSS or Atom address.");
+    found = `The feed works. It has ${items.length} items, and the newest is from ${day(Math.max(...items.map((x) => x.d)))}.`; add = () => { (sources[subject].read ??= []).push([name || u.hostname.replace(/^www\./, ""), u.href]); save("src/data/sources.json", sources); };
+    // A feed whose newest items carry sound is a podcast. It is kept under the name in its feed, which update-fresh.mjs checks each time.
+    if (items.slice(0, 5).filter((x) => x.a).length > 2) { const shows = read("src/data/podcasts.json"), n = clean(feedName(raw), 80), was = shows.find((p) => p.u === u.href || p.n === n); if (!n) throw new Error("That podcast's feed has no name."); if (was?.s.includes(subject)) throw new Error("That podcast is already on this page."); found = `The podcast "${n}" works. Its newest episode is from ${day(Math.max(...items.map((x) => x.d)))}.`; add = () => { if (was) was.s.push(subject); else shows.push({ n, u: u.href, s: [subject] }); writeFileSync("src/data/podcasts.json", "[\n" + shows.map((p) => " " + JSON.stringify(p)).join(",\n") + "\n]\n"); }; } }
   }
   if (E.MAY_ADD === "true") { add(); say(`${found} It's been added to the ${subject} page, which updates in a few minutes.`, true); } else say(`${found} Thank you. The site's owner will look at it, and it's added once they approve it.`, false);
 } catch (e) { say(`This couldn't be added. ${e.message}`, false); }

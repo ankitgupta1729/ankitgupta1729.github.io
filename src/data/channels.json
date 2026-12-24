@@ -19,6 +19,9 @@
     "s": [
      "machine-learning",
      "data-science"
+    ],
+    "x": [
+     "interview"
     ]
    },
    {
@@ -109,6 +112,9 @@
     "d": "SQL, Excel, Python and Power BI for data jobs.",
     "s": [
      "data-science"
+    ],
+    "x": [
+     "interview"
     ]
    },
    {
@@ -117,6 +123,28 @@
     "d": "The maths behind data science, worked by hand.",
     "s": [
      "data-science"
+    ]
+   },
+   {
+    "h": "krishnaik06",
+    "n": "Krish Naik",
+    "d": "Data science and AI projects, explained while building.",
+    "s": [
+     "data-science"
+    ],
+    "x": [
+     "interview"
+    ]
+   },
+   {
+    "h": "codebasics",
+    "n": "codebasics",
+    "d": "Data skills and career advice, one step at a time.",
+    "s": [
+     "data-science"
+    ],
+    "x": [
+     "interview"
     ]
    }
   ]
@@ -165,6 +193,9 @@
     "d": "System design in clear animated diagrams.",
     "s": [
      "technology"
+    ],
+    "x": [
+     "interview"
     ]
    },
    {
@@ -173,6 +204,9 @@
     "d": "Coding interview problems, solved and explained.",
     "s": [
      "technology"
+    ],
+    "x": [
+     "interview"
     ]
    },
    {
@@ -181,6 +215,9 @@
     "d": "Data structures and algorithms from start to finish.",
     "s": [
      "technology"
+    ],
+    "x": [
+     "interview"
     ]
    },
    {
@@ -216,6 +253,14 @@
     "d": "Hacking explained by taking things apart.",
     "s": [
      "cryptography"
+    ]
+   },
+   {
+    "h": "tryexponent",
+    "n": "Exponent",
+    "d": "Mock interviews for technology and data roles.",
+    "x": [
+     "interview"
     ]
    }
   ]
@@ -666,6 +711,9 @@
     "d": "GATE and university computer science in Hindi.",
     "x": [
      "gate"
+    ],
+    "s": [
+     "technology"
     ]
    },
    {
@@ -701,6 +749,66 @@
     "x": [
      "gate",
      "iit-jam"
+    ]
+   },
+   {
+    "h": "Rodha",
+    "n": "Rodha",
+    "d": "Quant, reasoning and verbal lessons for CAT.",
+    "x": [
+     "cat"
+    ]
+   },
+   {
+    "h": "2iimcat",
+    "n": "2IIM",
+    "d": "CAT questions solved step by step, with strategy.",
+    "x": [
+     "cat"
+    ]
+   },
+   {
+    "h": "DrishtiIASEnglish",
+    "n": "Drishti IAS",
+    "d": "Current affairs and essays for the civil services, in English.",
+    "x": [
+     "upsc"
+    ]
+   },
+   {
+    "h": "StudyIQEducationLtd",
+    "n": "StudyIQ",
+    "d": "Daily current affairs and analysis for UPSC.",
+    "x": [
+     "upsc"
+    ]
+   },
+   {
+    "h": "physicsbyfiziks",
+    "n": "Physics by fiziks",
+    "d": "Problem solving for physics entrance exams after a degree.",
+    "x": [
+     "jest",
+     "tifr",
+     "iit-jam"
+    ]
+   },
+   {
+    "h": "ICTStalks",
+    "n": "International Centre for Theoretical Sciences",
+    "d": "Lectures from TIFR's centre for theoretical sciences in Bengaluru.",
+    "x": [
+     "tifr",
+     "jest",
+     "imsc"
+    ]
+   },
+   {
+    "h": "matsciencechannel",
+    "n": "matsciencechannel",
+    "d": "Lectures from the Institute of Mathematical Sciences, Chennai.",
+    "x": [
+     "imsc"
     ]
    }
   ]

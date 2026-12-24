@@ -1,0 +1,8 @@
+---
+// A plain list of articles, papers or podcast episodes from other sites. Podcasts play in the bar at the foot of the page (Player.astro).
+import { when } from "../lib/videos";
+import type { Fresh } from "../lib/fresh";
+interface Props { items: Fresh[]; class?: string }
+const { items, class: cls = "mt-3" } = Astro.props;
+---
+<ul class={cls}>{items.map((x) => <li class="border-t border-gray-200 py-3 dark:border-white/15"><a class="block break-words font-semibold leading-snug text-gray-900 hover:underline dark:text-white" href={x.u} data-audio={x.a} data-by={x.a && x.s} target="_blank" rel="noopener noreferrer nofollow">{x.t}</a><span class="text-sm text-gray-600 dark:text-gray-300">{x.s}, {x.pick && "added "}{when(x.d)}{x.m ? `, ${x.m} min` : ""}</span></li>)}</ul>

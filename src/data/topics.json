@@ -1,0 +1,224 @@
+{
+ "ai": [
+  {"id": "large-language-models", "name": "Large language models", "wiki": "Large language model", "words": "\\bLLMs?\\b|language model|\\bGPT\\b|chatgpt|\\bclaude\\b|\\bgemini\\b|token(s|iz|is)|prompt|chatbot|open.?weights?|context window|retrieval.augmented|\\bRAG\\b|hallucinat|attention.*transformers|vLLM|llama|deepseek|qwen|mistral|natural language processing", "q": "natural language processing"},
+  {"id": "ai-agents", "name": "AI agents", "wiki": "Intelligent agent", "words": "\\bagent(s|ic)?\\b|copilot|tool use|model context protocol|\\bMCP\\b|computer use|vibe coding|coding assistant|autonomous (system|agent)", "q": "artificial intelligence"},
+  {"id": "computer-vision", "name": "Computer vision", "wiki": "Computer vision", "words": "computer vision|\\bvision\\b|object detection|image (recognition|classif|segment)|\\bimages?\\b|face recognition|\\bOCR\\b|vision.language"},
+  {"id": "generative-ai", "name": "Generative AI", "wiki": "Generative artificial intelligence", "words": "generat(ive|or)|diffusion model|text.to.(image|video|speech)|\\bimage model|video model|\\bsora\\b|\\bveo\\b|midjourney|stable diffusion|synthetic (data|media)|deepfake|\\bGANs?\\b"},
+  {"id": "robotics", "name": "Robotics", "wiki": "Robotics", "words": "robot|humanoid|self.driving|autonomous (vehicle|driv|car)|drones?\\b|manipulation|\\bdexter"},
+  {"id": "ai-safety", "name": "AI safety and alignment", "wiki": "AI alignment", "words": "safety|align(ment|ing)|interpretab|misus|jailbreak|red.team|guardrail|trustworth|responsib|ethic|\\bbias|explainab|\\bharm|superintelligen|\\brisks?\\b", "q": "ethics of artificial intelligence"},
+  {"id": "ai-and-society", "name": "AI and society", "wiki": "Artificial intelligence", "words": "regulat|\\bjobs?\\b|labou?r|workforce|copyright|policy|governance|\\blaws?\\b|econom|educat|school|teacher|societ|democra|election", "q": "social and ethical responsibilities of computing"}
+ ],
+ "machine-learning": [
+  {"id": "neural-networks", "name": "Neural networks", "wiki": "Neural network (machine learning)", "words": "neural net|backprop|perceptron|deep learning|activation function|multilayer|convolution|\\bCNNs?\\b|\\bRNNs?\\b|autoencoder"},
+  {"id": "supervised-learning", "name": "Supervised learning", "wiki": "Supervised learning", "words": "supervised|classif|regress|decision tree|random forest|boosting|xgboost|support vector|\\bSVMs?\\b|nearest neighbou?r|naive bayes|linear model|logistic", "q": "statistical learning"},
+  {"id": "unsupervised-learning", "name": "Clustering and dimension reduction", "wiki": "Unsupervised learning", "words": "unsupervised|cluster|k.means|dimension(ality)? reduc|\\bPCA\\b|principal component|embedding|topic (model|discover)|anomal|self.supervised|t.SNE|\\bUMAP\\b", "q": "clustering"},
+  {"id": "reinforcement-learning", "name": "Reinforcement learning", "wiki": "Reinforcement learning", "words": "reinforcement|\\bRLHF\\b|\\bRL\\b|policy gradient|q.learning|bandit|reward|markov decision|world model"},
+  {"id": "transformers", "name": "Transformers and attention", "wiki": "Transformer (deep learning)", "words": "transformer|attention|\\bBERT\\b|positional|mixture.of.experts|\\bMoE\\b|\\bKV cache|language model|\\bLLMs?\\b", "q": "deep learning"},
+  {"id": "training-and-optimisation", "name": "Training and optimisation", "wiki": "Gradient descent", "words": "gradient|optimi[sz]|fine.tun|learning rate|training|loss function|regulari[sz]|overfit|generali[sz]|hyperparameter|scaling|distill|quanti[sz]|adam\\b|batch", "q": "optimization methods machine learning"},
+  {"id": "machine-learning-in-practice", "name": "Machine learning in practice", "wiki": "MLOps", "words": "deploy|production|pipeline|MLOps|serving|inference|benchmark|evaluat|dataset|feature (engineer|store)|monitor|python|scikit|pytorch|tensorflow|SHAP|imbalanced"}
+ ],
+ "data-science": [
+  {"id": "statistics", "name": "Statistics", "wiki": "Statistics", "words": "statistic|hypothesis|p.values?|confidence interval|significan|sampling|\\bmean\\b|variance|distribution|t.test|ANOVA|causal|correlat|estimat|inference"},
+  {"id": "probability", "name": "Probability", "wiki": "Probability theory", "words": "probabilit|bayes|random|stochastic|markov|likelihood|\\bodds\\b|monte carlo|uncertaint"},
+  {"id": "data-visualisation", "name": "Data visualisation", "wiki": "Data and information visualization", "words": "visuali[sz]|charts?\\b|graphs?\\b|\\bmaps?\\b|plot|dashboard|tableau|power bi|d3\\b|infographic|colou?r", "q": "visualization data"},
+  {"id": "data-analysis", "name": "Data analysis with Python and SQL", "wiki": "Data analysis", "words": "python|pandas|\\bSQL\\b|excel|\\bR\\b|data analy|spreadsheet|query|polars|duckdb|jupyter|notebook|clean", "q": "computational thinking data science"},
+  {"id": "experiments", "name": "Experiments and A/B tests", "wiki": "A/B testing", "words": "experiment|A/B|trial|randomi[sz]|treatment|power analysis|causal|quasi|survey design", "q": "experimental design"},
+  {"id": "forecasting", "name": "Forecasting and time series", "wiki": "Time series", "words": "forecast|time series|predict|arima|trend|season|nowcast"},
+  {"id": "data-engineering", "name": "Databases and data engineering", "wiki": "Data engineering", "words": "database|data engineer|warehouse|\\bETL\\b|spark|kafka|pipeline|data lake|big data|vector (search|database|store)|query|index(es|ing)?\\b", "q": "database systems"}
+ ],
+ "cryptography": [
+  {"id": "symmetric-encryption", "name": "Symmetric encryption", "wiki": "Symmetric-key algorithm", "words": "symmetric|\\bAES\\b|block cipher|stream cipher|authenticated encryption|\\bcipher|\\bDES\\b", "q": "cryptography"},
+  {"id": "public-key-cryptography", "name": "Public-key cryptography", "wiki": "Public-key cryptography", "words": "public.key|\\bRSA\\b|diffie|elliptic|key exchange|discrete log|signature|asymmetric|certificate", "q": "cryptography and cryptanalysis"},
+  {"id": "hashing", "name": "Hash functions and passwords", "wiki": "Cryptographic hash function", "words": "hash|password|\\bSHA|merkle|passkey|credential|authenticat"},
+  {"id": "post-quantum-cryptography", "name": "Post-quantum cryptography", "wiki": "Post-quantum cryptography", "words": "post.quantum|quantum|lattice|kyber|dilithium|ML.KEM|isogen|\\bPQC\\b"},
+  {"id": "zero-knowledge-proofs", "name": "Zero-knowledge proofs", "wiki": "Zero-knowledge proof", "words": "zero.knowledge|\\bzk|snarks?\\b|proof system|multi.?party|homomorphic|commitment|succinct|private set|garbled"},
+  {"id": "network-security", "name": "Security in practice", "wiki": "Computer security", "words": "attack|vulnerab|exploit|hack|malware|ransomware|phish|breach|\\bTLS\\b|HTTPS|\\bbug\\b|side.channel|zero.day|spyware|patch", "q": "computer systems security"},
+  {"id": "privacy-and-anonymity", "name": "Privacy", "wiki": "Privacy-enhancing technologies", "words": "privacy|anonym|surveil|tracking|backdoor|end.to.end|messag|differential priva|\\bTor\\b|signal"},
+  {"id": "blockchain", "name": "Blockchains", "wiki": "Blockchain", "words": "blockchain|bitcoin|ethereum|cryptocurrenc|consensus|smart contract|crypto (wallet|exchange|token)", "q": "blockchain and money"}
+ ],
+ "technology": [
+  {"id": "algorithms", "name": "Algorithms and data structures", "wiki": "Algorithm", "words": "algorithm|data structure|sorting|binary (search|tree)|linked list|dynamic programming|graph (theory|algo)|recursion|big.?O|leetcode|stacks?, queues|\\barrays?\\b|heap|hash (map|table)|dijkstra", "q": "introduction to algorithms"},
+  {"id": "operating-systems", "name": "Operating systems", "wiki": "Operating system", "words": "operating system|\\blinux\\b|kernel|scheduling|deadlock|virtual memory|paging|\\bwindows\\b|macos|semaphore|process(es)? (synchron|manage)|threads?\\b", "q": "operating system engineering"},
+  {"id": "computer-networks", "name": "Computer networks and the internet", "wiki": "Computer network", "words": "network(s|ing)?\\b|internet|TCP|\\bIP\\b|\\bDNS\\b|router|wi.?fi|\\b[56]G\\b|subnet|HTTP|\\bcloud|bandwidth", "q": "computer networks"},
+  {"id": "programming", "name": "Programming", "wiki": "Computer programming", "words": "programming|python|javascript|typescript|\\brust\\b|\\bjava\\b|C\\+\\+|golang|coding|\\bcode\\b|compiler|debug|\\bgit\\b|developer|web dev|react\\b|\\bAPIs?\\b|software", "q": "introduction to programming python"},
+  {"id": "computer-architecture", "name": "Computer architecture and chips", "wiki": "Computer architecture", "words": "\\bCPUs?\\b|\\bGPUs?\\b|processor|\\bchips?\\b|semiconductor|transistor|\\bcache|pipelin|instruction set|RISC|nvidia|\\bintel\\b|\\bTSMC\\b|quantum comput|computer organi"},
+  {"id": "databases", "name": "Databases", "wiki": "Database", "words": "database|\\bSQL|\\bDBMS|normali[sz]ation|transaction|postgres|mysql|mongodb|redis|normal form|relational", "q": "database systems"},
+  {"id": "theory-of-computation", "name": "Theory of computation", "wiki": "Theory of computation", "words": "automat(a|on)|turing|context.free|regular (language|expression)|P (vs|versus) NP|NP.(complete|hard)|undecidab|computab|complexity (theory|class)|lambda calculus|pushdown"},
+  {"id": "gadgets-and-industry", "name": "Devices and the tech industry", "wiki": "Technology", "words": "phones?\\b|iphone|android|apple|google|microsoft|\\bmeta\\b|amazon|laptop|startup|battery|electric (car|vehicle)|headset|wearable|app store|tesla|samsung|robot", "q": "technology innovation"},
+  {"id": "software-engineering", "name": "Software engineering", "wiki": "Software engineering", "words": "system design|software engineer|architecture|microservice|kubernetes|docker|devops|testing|technical debt|scal(e|ing|able)|open.source|refactor|code review|agile|outage|deploy"}
+ ],
+ "medicine": [
+  {"id": "heart-and-blood", "name": "Heart and blood", "wiki": "Cardiology", "words": "heart|cardi|blood|vascular|stroke|hypertens|cholesterol|statin|arter|anaemi|anemi|leuk", "q": "cardiovascular"},
+  {"id": "cancer", "name": "Cancer", "wiki": "Cancer", "words": "cancer|tumou?r|oncolog|carcinoma|lymphoma|melanoma|chemotherap|immunotherap|leuk"},
+  {"id": "infectious-disease", "name": "Infectious disease", "wiki": "Infection", "words": "infect|virus|viral|bacteri|antibiotic|antimicrob|malaria|tubercul|\\bHIV\\b|covid|influenza|\\bflu\\b|outbreak|epidemic|pandemic|ebola|measles|cholera|mpox|sepsis|fung"},
+  {"id": "vaccines-and-immunity", "name": "Vaccines and immunity", "wiki": "Immune system", "words": "vaccin|immun|antibod|allerg|inflamm|autoimmun|T.cells?|lupus"},
+  {"id": "brain-and-nerves", "name": "Brain and nerves", "wiki": "Neurology", "words": "brain|neuro|alzheimer|dementia|parkinson|epilep|migraine|headache|\\bnerves?\\b|spinal|sclerosis|concussion|autis", "q": "neurology"},
+  {"id": "mental-health", "name": "Mental health", "wiki": "Mental health", "words": "mental|depress|anxi|psychiatr|suicid|schizophren|addict|sleep|stress|trauma|bipolar|ADHD"},
+  {"id": "nutrition-and-metabolism", "name": "Nutrition and metabolism", "wiki": "Human nutrition", "words": "nutrit|diet|food|obes|weight|diabet|insulin|metabol|vitamin|\\bGLP|sugar|exercise|liver|kidney|gut\\b"},
+  {"id": "public-health", "name": "Public health", "wiki": "Public health", "words": "public health|global health|\\bWHO\\b|health (system|care|service|polic|equit|worker|insur)|mortality|epidemiolog|screening|maternal|tobacco|smok|air pollution|world health|countr"},
+  {"id": "anatomy-and-physiology", "name": "Anatomy and physiology", "wiki": "Human body", "words": "anatomy|physiolog|muscle|bones?\\b|skeleton|lungs?\\b|respirat|digest|hormone|endocrin|kidney|renal|reflex|organs?\\b|skin|\\bECG\\b|joints?\\b", "q": "human physiology"},
+  {"id": "medical-research", "name": "Clinical trials and new treatments", "wiki": "Clinical trial", "words": "trial|drug|therap|treatment|gene therapy|stem cell|\\bFDA\\b|approv|surger|transplant|biotech|crispr|implant|transfusion"}
+ ],
+ "biology": [
+  {"id": "cells", "name": "Cells", "wiki": "Cell (biology)", "words": "\\bcells?\\b|cellular|mitochond|organelle|membrane|mitosis|meiosis|cytoskelet|nucleus|stem cell", "q": "cell biology"},
+  {"id": "genetics", "name": "Genetics and DNA", "wiki": "Genetics", "words": "\\bgenes?\\b|genetic|genom|\\bDNA\\b|\\bRNA\\b|crispr|inherit|mutation|chromosom|epigenet|transcript"},
+  {"id": "evolution", "name": "Evolution", "wiki": "Evolution", "words": "evol(ution|ve)|natural selection|darwin|speciat|fossil|ancestor|dinosaur|phylogen|adapt|extinct"},
+  {"id": "ecology", "name": "Ecology", "wiki": "Ecology", "words": "ecolog|ecosystem|biodivers|conservation|habitat|predator|food (web|chain)|population|invasive|pollinat|wildlife|coral|forest"},
+  {"id": "animals", "name": "Animals", "wiki": "Animal", "words": "animals?\\b|birds?\\b|fish(es)?\\b|insects?\\b|mammals?|bees?\\b|\\bants?\\b|whales?|sharks?|\\bcats?\\b|\\bdogs?\\b|primate|monkeys?|octopus|reptile|spiders?|frogs?|mice\\b|mouse|bats?\\b|snakes?"},
+  {"id": "plants-and-fungi", "name": "Plants and fungi", "wiki": "Plant", "words": "\\bplants?\\b|photosynth|flower|\\bfung|mushroom|\\btrees?\\b|seeds?\\b|crops?\\b|roots?\\b|algae|botan|leaf|leaves"},
+  {"id": "microbes", "name": "Microbes", "wiki": "Microorganism", "words": "microb|bacteri|virus|viral|phage|archaea|yeast|pathogen|antibiotic", "q": "microbiology"},
+  {"id": "molecular-biology", "name": "Proteins and molecules", "wiki": "Molecular biology", "words": "protein|enzyme|molecul|alphafold|ribosom|receptor|signal(l)?ing|biochem|peptide|\\bATP\\b|lipid", "q": "molecular biology"}
+ ],
+ "psychology": [
+  {"id": "memory-and-learning", "name": "Memory and learning", "wiki": "Memory", "words": "memor|learn|forget|recall|study(ing)? (tip|skill)|attention|focus|cognit", "q": "memory cognition"},
+  {"id": "emotions", "name": "Emotions", "wiki": "Emotion", "words": "emotion|feel(ing)?s?\\b|happi|\\bfear|anger|\\bjoy|\\blove\\b|lonel|empath|gratitude|grief|mood|awe\\b"},
+  {"id": "thinking-and-decisions", "name": "Thinking and decisions", "wiki": "Decision-making", "words": "decision|bias|judg(e)?ment|reasoning|thinking|\\bchoice|choos|intuiti|heuristic|belief|misinform|conspirac|risk"},
+  {"id": "social-psychology", "name": "People and groups", "wiki": "Social psychology", "words": "social|friend|relationship|partner|group|conform|prejudice|stereotyp|cooperat|trust|gender|romantic|marriage|dating|politic"},
+  {"id": "personality", "name": "Personality", "wiki": "Personality", "words": "personalit|\\btraits?\\b|narciss|introver|extraver|self.(esteem|control|worth)|identity|intelligence|\\bIQ\\b|psychopath|attachment"},
+  {"id": "child-development", "name": "How children develop", "wiki": "Developmental psychology", "words": "child|infant|\\bbab(y|ies)|teen|adolescen|parent|toddler|school|develop", "q": "infant and early childhood cognition"},
+  {"id": "mental-wellbeing", "name": "Mental wellbeing", "wiki": "Mental health", "words": "therap|anxi|depress|stress|mindful|meditat|wellbeing|well.being|burnout|resilien|trauma|ADHD|autis|sleep|psychedelic"},
+  {"id": "brain-science", "name": "The brain", "wiki": "Neuroscience", "words": "brain|neuro|neuron|cortex|dopamine|conscious|percept|\\bdreams?|hippocamp|psilocybin", "q": "brain and cognitive sciences"}
+ ],
+ "mathematics": [
+  {"id": "algebra", "name": "Algebra", "wiki": "Algebra", "words": "algebra|equation|polynomial|quadratic|factor(ing|i[sz]ation)?\\b|\\bgroups?\\b|\\brings?\\b|\\bfields?\\b|galois|logarithm|roots?\\b", "q": "abstract algebra"},
+  {"id": "calculus", "name": "Calculus and analysis", "wiki": "Calculus", "words": "calculus|derivative|integra(l|te|tion)|limits?\\b|differenti|\\bseries\\b|converge|taylor|continuous|\\banalysis\\b|gradient", "q": "single variable calculus"},
+  {"id": "linear-algebra", "name": "Linear algebra", "wiki": "Linear algebra", "words": "linear algebra|matri(x|ces)|vector|eigen|determinant|linear (map|transform)|tensor|singular value"},
+  {"id": "geometry-and-topology", "name": "Geometry and topology", "wiki": "Geometry", "words": "geometr|topolog|triangle|circle|\\bcurve|manifold|\\bknots?\\b|polygon|tiling|\\bshapes?\\b|sphere|\\bpi\\b|trigonom|angle|surface", "q": "geometry"},
+  {"id": "number-theory", "name": "Number theory", "wiki": "Number theory", "words": "number theory|\\bprimes?\\b|integers?\\b|riemann|diophant|modular|fermat|divisib|fibonacci|\\bdigits?\\b|collatz|\\bnumbers?\\b|zeta"},
+  {"id": "combinatorics-and-graphs", "name": "Combinatorics and graph theory", "wiki": "Combinatorics", "words": "combinator|\\bgraphs?\\b|count(ing)?\\b|permutation|ramsey|erd[oő]s|puzzle|\\bnetworks?\\b|colou?ring|pigeonhole|cayley|trees?\\b", "q": "combinatorics"},
+  {"id": "probability-and-statistics", "name": "Probability and statistics", "wiki": "Probability and statistics", "words": "probabilit|statistic|random|stochastic|bayes|expected value|markov|\\bdice\\b|\\bcoin"},
+  {"id": "logic-and-proof", "name": "Logic and proof", "wiki": "Mathematical logic", "words": "\\blogic|proofs?\\b|\\bprov(e|ing)\\b|g[oö]del|axiom|\\bset theory|infinit|paradox|theorem prover|\\blean\\b|conjecture|theorem", "q": "mathematics for computer science"},
+  {"id": "differential-equations", "name": "Differential equations", "wiki": "Differential equation", "words": "differential equation|\\bODEs?\\b|\\bPDEs?\\b|dynamical|chaos|fluid|navier|laplace|fourier"}
+ ],
+ "physics": [
+  {"id": "mechanics", "name": "Mechanics", "wiki": "Classical mechanics", "words": "mechanic(s|al)|newton|\\bforces?\\b|motion|momentum|torque|rotat|friction|pendulum|gravity|orbit|collision|energy conserv|kinematic|spin(ning)?\\b", "q": "classical mechanics"},
+  {"id": "thermodynamics", "name": "Thermodynamics", "wiki": "Thermodynamics", "words": "thermodynam|\\bheat\\b|entropy|temperature|statistical (mechanics|physics)|\\bthermal|engine|phase transition|cooling"},
+  {"id": "electromagnetism", "name": "Electricity and magnetism", "wiki": "Electromagnetism", "words": "electr(ic|o)|magnet|maxwell|circuit|voltage|\\bcharge|current|superconduct|capacitor|inductor", "q": "electricity and magnetism"},
+  {"id": "waves-and-optics", "name": "Waves, sound and light", "wiki": "Optics", "words": "\\bwaves?\\b|optic|\\blight\\b|laser|photon|\\bsound\\b|lens|interferen|diffract|harmonic|holograph|spectr|acoustic", "q": "vibrations and waves optics"},
+  {"id": "quantum-physics", "name": "Quantum physics", "wiki": "Quantum mechanics", "words": "quantum|entangle|superposition|schr[oö]dinger|wave ?function|qubit|heisenberg|uncertainty principle|bell('s)? (test|theorem)"},
+  {"id": "relativity", "name": "Relativity and gravity", "wiki": "Theory of relativity", "words": "relativi|einstein|spacetime|space.time|time dilation|black holes?|gravitational|gravity|warp|wormhole", "q": "general relativity"},
+  {"id": "particle-physics", "name": "Particle physics", "wiki": "Particle physics", "words": "particle|\\bquark|higgs|\\bLHC\\b|\\bCERN\\b|collider|neutrino|muon|standard model|hadron|boson|antimatter|proton|fermilab|dark matter|antihel"},
+  {"id": "matter-and-materials", "name": "Matter and materials", "wiki": "Condensed matter physics", "words": "material|crystal|superconduct|semiconductor|graphene|solid|magnet|metal|topological|kagome|glass|superfluid|polymer|2D\\b", "q": "solid state physics"},
+  {"id": "nuclear-physics", "name": "Nuclear physics and fusion", "wiki": "Nuclear physics", "words": "nuclear|fusion|fission|radioact|reactor|isotope|\\batoms?\\b|tokamak|plasma|thorium"}
+ ],
+ "science": [
+  {"id": "how-science-works", "name": "How science works", "wiki": "Scientific method", "words": "scientific method|peer review|replicat|research integrity|retract|publish|scientists?\\b|hypothes|funding|experiment|\\bmethod"},
+  {"id": "discoveries", "name": "New discoveries", "wiki": "Discovery (observation)", "words": "discover|breakthrough|first (time|ever)|new (species|stud|evidence|find)|reveal|uncover|find(s|ings)?\\b|highlight"},
+  {"id": "human-body", "name": "The human body", "wiki": "Human body", "words": "\\bbody\\b|brain|heart|\\bcells?\\b|health|disease|sleep|ageing|aging|muscle|immune|blood|human"},
+  {"id": "living-world", "name": "The living world", "wiki": "Life", "words": "animals?\\b|\\bplants?\\b|species|evolution|birds?\\b|insects?|fossil|dinosaur|ocean life|bacteria|whale|shark|fish\\b"},
+  {"id": "earth-and-space", "name": "Earth and space", "wiki": "Outer space", "words": "\\bspace\\b|planet|\\bearth\\b|\\bmoon\\b|\\bmars\\b|\\bstars?\\b|volcano|ocean|asteroid|galax|universe|\\bsun\\b|climate"},
+  {"id": "physics-and-chemistry", "name": "Matter and energy", "wiki": "Physical science", "words": "physic|chemi|quantum|\\batoms?\\b|molecul|energy|light\\b|material|particle|magnet|nuclear|\\bice\\b|water"},
+  {"id": "science-and-society", "name": "Science and society", "wiki": "Science policy", "words": "policy|societ|govern|ethic|public|educat|climate|\\bAI\\b|funding|politic|\\btrust|women"}
+ ],
+ "chemistry": [
+  {"id": "atoms-and-periodic-table", "name": "Atoms and the periodic table", "wiki": "Periodic table", "words": "\\batoms?\\b|periodic|element|isotope|electron|orbital|nucle(us|ar)|gold|uranium|noble gas|radioact|metal", "q": "principles of chemical science"},
+  {"id": "chemical-bonding", "name": "Bonding and molecules", "wiki": "Chemical bond", "words": "\\bbond|molecul|covalent|ionic|hydrogen bond|VSEPR|hybridi|structure|lewis|polar"},
+  {"id": "organic-chemistry", "name": "Organic chemistry", "wiki": "Organic chemistry", "words": "organic|carbon|synthe(sis|si[sz]|tic)|benzene|alkane|alkene|aromatic|alcohol|functional group|reagent|SN[12]|polymer|C.H\\b"},
+  {"id": "acids-and-bases", "name": "Acids, bases and solutions", "wiki": "Acid–base reaction", "words": "\\bacid|\\bbases?\\b|\\bpH\\b|buffer|titrat|solution|solub|solvent|salt|concentration"},
+  {"id": "reactions-and-energy", "name": "Reactions, energy and rates", "wiki": "Chemical reaction", "words": "reaction|cataly|kinetic|enthalpy|equilibrium|thermodynam|combust|explo|oxid|redox|rate\\b|burn", "q": "thermodynamics and kinetics"},
+  {"id": "electrochemistry", "name": "Batteries and electrochemistry", "wiki": "Electrochemistry", "words": "electrochem|batter(y|ies)|electroly|lithium|electrode|fuel cell|hydrogen|corros|sodium.ion|solid.state"},
+  {"id": "biochemistry", "name": "Biochemistry", "wiki": "Biochemistry", "words": "biochem|protein|enzyme|\\bDNA\\b|peptide|drug|medicin|metabol|sugar|lipid|amino|antibiotic|vitamin"},
+  {"id": "materials-chemistry", "name": "Materials and nanochemistry", "wiki": "Materials science", "words": "material|nano|plastic|polymer|crystal|glass|MOFs?\\b|framework|membrane|graphene|coating|perovskite|recycl", "q": "solid state chemistry"},
+  {"id": "analytical-chemistry", "name": "Finding out what's there", "wiki": "Analytical chemistry", "words": "spectr|chromatograph|\\bNMR\\b|analy(sis|tical)|detect|mass spec|microscop|measur|sensor|x.ray|forensic", "q": "spectroscopy"}
+ ],
+ "astronomy": [
+  {"id": "solar-system", "name": "The Solar System", "wiki": "Solar System", "words": "solar system|planets?\\b|\\bmars\\b|jupiter|saturn|venus|mercury|uranus|neptune|pluto|asteroid|comet|\\bmoons?\\b|meteor|europa|titan\\b|lunar", "q": "the solar system"},
+  {"id": "stars", "name": "Stars", "wiki": "Star", "words": "\\bstars?\\b|stellar|supernova|neutron star|white dwarf|\\bsun\\b|solar (flare|wind|storm)|nebula|pulsar|red giant|betelgeuse", "q": "astrophysics"},
+  {"id": "galaxies", "name": "Galaxies", "wiki": "Galaxy", "words": "galax|milky way|andromeda|quasar|cluster|active galactic|hubble|star.forming"},
+  {"id": "black-holes", "name": "Black holes", "wiki": "Black hole", "words": "black holes?|event horizon|gravitational wave|\\bLIGO\\b|hawking|singularit|merger|accretion"},
+  {"id": "cosmology", "name": "The universe", "wiki": "Cosmology", "words": "universe|cosmolog|big bang|dark (matter|energy)|expansion|cosmic|inflation|hubble (tension|constant)|multiverse|redshift", "q": "the early universe"},
+  {"id": "exoplanets-and-life", "name": "Exoplanets and life elsewhere", "wiki": "Exoplanet", "words": "exoplanet|alien|habitab|biosignature|\\bSETI\\b|life (on|elsewhere|beyond)|astrobiolog|other worlds|trappist|super.earth"},
+  {"id": "space-missions", "name": "Space missions", "wiki": "Space exploration", "words": "\\bNASA\\b|\\bISRO\\b|\\bESA\\b|spacex|rocket|launch|astronaut|mission|space station|\\bISS\\b|artemis|gaganyaan|chandrayaan|spacewalk|rover|satellite|starship|capsule|spacecraft|probe", "q": "aerospace engineering space systems"},
+  {"id": "telescopes", "name": "Telescopes", "wiki": "Telescope", "words": "telescope|webb|\\bJWST\\b|hubble|rubin|observator|radio (astronom|telescope)|interferomet|\\bELT\\b|\\bimages?\\b|sky (watch|survey|tonight)|euclid"}
+ ],
+ "environment": [
+  {"id": "climate-change", "name": "Climate change", "wiki": "Climate change", "words": "climate|global warming|warming|greenhouse|emission|\\bCO2\\b|carbon|net.zero|\\bCOP\\d|temperature|heat.?wave|methane|paris agreement"},
+  {"id": "energy-transition", "name": "Clean energy", "wiki": "Renewable energy", "words": "renewable|solar (power|panel|energy|farm)|\\bwind (power|farm|turbine|energy)|batter(y|ies)|\\bgrid\\b|electric|nuclear|hydrogen|coal\\b|\\boil\\b|\\bgas\\b|energy|heat pump|geothermal", "q": "sustainable energy"},
+  {"id": "weather", "name": "Weather", "wiki": "Weather", "words": "weather|storm|hurricane|cyclone|typhoon|tornado|rain|monsoon|drought|flood|lightning|snow|el ni[nñ]o|la ni[nñ]a|forecast", "q": "atmosphere weather"},
+  {"id": "oceans", "name": "Oceans", "wiki": "Ocean", "words": "ocean|\\bsea\\b|marine|coral|reef|\\btide|deep.sea|fisher|gulf stream|\\bAMOC\\b|coast|sea.level", "q": "oceanography"},
+  {"id": "earth-structure", "name": "Inside the Earth", "wiki": "Geology", "words": "geolog|earthquake|volcan|tectonic|mantle|magma|\\brocks?\\b|mineral|seismic|crust|mountain|lava|fault\\b|\\bcore\\b", "q": "geology"},
+  {"id": "ice-and-water", "name": "Ice, rivers and water", "wiki": "Hydrology", "words": "\\bice\\b|glaci|antarctic|arctic|greenland|river|\\blakes?\\b|groundwater|\\bwater\\b|permafrost|aquifer|\\bdams?\\b"},
+  {"id": "biodiversity-and-land", "name": "Forests, land and wildlife", "wiki": "Biodiversity", "words": "biodivers|forest|deforest|wildlife|species|nature\\b|wildfire|\\bfires?\\b|soil|farm|agricultur|conservation|desert|amazon\\b|rewild|wetland"},
+  {"id": "pollution", "name": "Pollution and waste", "wiki": "Pollution", "words": "pollut|plastic|waste|recycl|air quality|smog|toxic|\\bPFAS\\b|chemical|landfill|microplastic"}
+ ],
+ "finance": [
+  {"id": "investing", "name": "Investing", "wiki": "Investment", "words": "invest|portfolio|diversif|index fund|\\bETFs?\\b|returns?\\b|stock|equit|asset|dividend|factor|value premium|vanguard|retire", "q": "investments"},
+  {"id": "personal-finance", "name": "Personal finance", "wiki": "Personal finance", "words": "budget|\\bsav(e|ing)s?\\b|debt|mortgage|credit|retire|insurance|\\bhome\\b|\\brent|salary|spend|\\btax|pension|wealth|financial (plan|advi)"},
+  {"id": "markets", "name": "Markets", "wiki": "Financial market", "words": "\\bmarkets?\\b|trad(e|er|ing)|\\bprices?\\b|volatil|crash|bubble|rally|wall street|hedge fund|momentum|liquidity|\\bIPO\\b|sell.?off", "q": "finance theory"},
+  {"id": "banking-and-money", "name": "Banking and money", "wiki": "Bank", "words": "\\bbank|\\bmoney\\b|currenc|central bank|federal reserve|\\bthe fed\\b|interest rate|payment|stablecoin|lending|\\bloan|deposit|monetary|\\bRBI\\b"},
+  {"id": "bonds-and-interest", "name": "Bonds and interest rates", "wiki": "Bond (finance)", "words": "\\bbonds?\\b|yield|interest rate|treasur|fixed income|duration|inflation|credit spread|sovereign debt|private credit"},
+  {"id": "quantitative-finance", "name": "Quantitative finance", "wiki": "Mathematical finance", "words": "quant|\\boptions?\\b|derivative|black.scholes|hedg|risk (model|manage|premi)|stochastic|backtest|algorithmic|pricing|arbitrage|factor|machine learning", "q": "mathematics with applications in finance"},
+  {"id": "company-finance", "name": "Companies and accounting", "wiki": "Corporate finance", "words": "compan(y|ies)|corporate|earnings|profit|accounting|valuation|merger|acquisition|buyback|\\bCEO|revenue|private equity|venture|fraud|startup|cash flow", "q": "financial accounting"}
+ ],
+ "history": [
+  {"id": "ancient-world", "name": "The ancient world", "wiki": "Ancient history", "words": "ancient|\\brom(e|an)\\b|greek|greece|egypt|mesopotam|pharaoh|bronze age|babylon|persia|carthag|sparta|athen|sumer|pyramid|archaeolog|neolithic|\\bBCE?\\b|pompeii"},
+  {"id": "indian-history", "name": "History of India", "wiki": "History of India", "words": "\\bindia|mughal|maurya|gupta (empire|dynasty)|gandhi|\\bdelhi|partition|indus|vijayanagar|maratha|chola|ashoka|nehru|east india company|\\braj\\b", "q": "south asia"},
+  {"id": "medieval-world", "name": "The medieval world", "wiki": "Middle Ages", "words": "medieval|middle ages|viking|crusad|knight|castle|byzant|mongol|black death|plague|feudal|norman|ottoman|samurai|\\b1[0-4]th.century|islamic golden"},
+  {"id": "early-modern-world", "name": "Exploration, reform and revolution", "wiki": "Early modern period", "words": "renaissance|reformation|enlighten|columbus|explor|colon(y|ial|ies)|slave|\\b1[5-8]th.century|revolution|napoleon|tudor|empire|pirate|constitution"},
+  {"id": "industrial-age", "name": "The industrial age", "wiki": "Industrial Revolution", "words": "industrial|victorian|19th.century|civil war|railway|railroad|factory|steam|lincoln|imperial|gilded age|rockefeller|abolition"},
+  {"id": "world-wars", "name": "The World Wars", "wiki": "World war", "words": "world war|\\bWW[I12]|nazi|hitler|holocaust|1914|1918|1939|1945|d.day|trench|churchill|hiroshima|pearl harbor|stalin|blitz"},
+  {"id": "modern-world", "name": "The world since 1945", "wiki": "Contemporary history", "words": "cold war|soviet|vietnam|decoloni|civil rights|apartheid|20th.century|\\b19[5-9]0s|kennedy|berlin wall|1960s|korea|cuba|iran|independence", "q": "twentieth century history"},
+  {"id": "history-of-ideas", "name": "History of science and ideas", "wiki": "History of science", "words": "history of (science|medicine|technology|mathematics|ideas)|invent|scientist|newton|galileo|darwin|printing|library|writing|philosoph|discover|alphabet"},
+  {"id": "people-and-daily-life", "name": "People and daily life", "wiki": "Social history", "words": "women|\\bfood\\b|clothing|fashion|daily life|famil(y|ies)|children|\\bqueen|\\bking\\b|sport|\\bchristmas|religio|marriage|letters?\\b|crime|murder|photograph|museum", "q": "social history"}
+ ],
+ "politics": [
+  {"id": "democracy-and-elections", "name": "Democracy and elections", "wiki": "Democracy", "words": "democra|election|vot(e|er|ing)|ballot|campaign|referendum|poll(s|ing)?\\b|electoral|candidate"},
+  {"id": "government-and-institutions", "name": "Government and institutions", "wiki": "Government", "words": "government|parliament|congress|senate|president|prime minister|constitution|cabinet|minister|\\bbill\\b|legislat|governor|assembly|supreme court", "q": "american political institutions"},
+  {"id": "international-relations", "name": "International relations", "wiki": "International relations", "words": "diploma|foreign (policy|minister|affairs)|treaty|sanction|alliance|\\bNATO\\b|united nations|\\bUN\\b|summit|bilateral|geopolit|\\bG20\\b|\\bBRICS\\b|\\bEU\\b|relations|ambassador|tariff"},
+  {"id": "indian-politics", "name": "Politics in India", "wiki": "Politics of India", "words": "\\bindia|lok sabha|rajya sabha|\\bBJP\\b|\\bmodi\\b|supreme court of india|panchayat|\\bAAP\\b|\\bdelhi|kashmir|bihar|bengal|tamil nadu|kerala|maharashtra|uttar pradesh"},
+  {"id": "war-and-security", "name": "War and security", "wiki": "International security", "words": "\\bwars?\\b|military|troops|missile|ceasefire|defen[cs]e|nuclear|terror|conflict|attack|strike|weapon|security|army|drone|invasion|hostage|ukraine|gaza|taiwan", "q": "war international security"},
+  {"id": "political-ideas", "name": "Political ideas", "wiki": "Political philosophy", "words": "liberal|conservativ|socialis|populis|authoritarian|nationalis|ideolog|capitalis|communis|libert(y|arian)|polari[sz]|political (theor|philosoph|science)|autocra|state\\b.*power", "q": "political philosophy"},
+  {"id": "public-policy", "name": "Public policy", "wiki": "Public policy", "words": "policy|reform|welfare|immigra|migra|\\bhousing|education|health ?care|budget|regulat|infrastructure|subsid|climate|\\btax"}
+ ],
+ "economics": [
+  {"id": "microeconomics", "name": "Supply, demand and prices", "wiki": "Microeconomics", "words": "supply|demand|\\bprices?\\b|consumer|market (power|failure)|elasticit|monopol|competition|incentive|cost|auction|firm|antitrust|microeconom", "q": "principles of microeconomics"},
+  {"id": "macroeconomics", "name": "The whole economy", "wiki": "Macroeconomics", "words": "macro|\\bGDP\\b|recession|growth|unemploy|fiscal|output|productivity|business cycle|econom(y|ies)\\b|slowdown|stimulus", "q": "principles of macroeconomics"},
+  {"id": "inflation-and-money", "name": "Inflation and money", "wiki": "Inflation", "words": "inflation|monetary|interest rate|central bank|federal reserve|\\bthe fed\\b|\\bRBI\\b|currency|exchange rate|\\bECB\\b|deflation|rupee|dollar|cost of living"},
+  {"id": "trade-and-globalisation", "name": "Trade", "wiki": "International trade", "words": "\\btrade\\b|tariff|export|import|globali[sz]|supply chain|comparative advantage|\\bWTO\\b|customs|sanction|free.trade"},
+  {"id": "labour-and-inequality", "name": "Work and inequality", "wiki": "Labour economics", "words": "labou?r|wage|\\bjobs?\\b|inequal|poverty|income|employ|minimum wage|worker|gender (gap|pay)|wealth|migra|union", "q": "labor economics"},
+  {"id": "development-economics", "name": "Development", "wiki": "Development economics", "words": "develop(ing|ment)|poor (countr|nation)|africa|\\bIMF\\b|world bank|aid\\b|low.income|emerging|india|foreign aid|microfinance|bangladesh|demograph|population"},
+  {"id": "behavioural-economics", "name": "Behaviour and games", "wiki": "Behavioral economics", "words": "behaviou?r|game theor|nudge|psycholog|prisoner|irrational|bias|decision|experiment|cooperat|\\btrust", "q": "game theory"},
+  {"id": "public-economics", "name": "Taxes and government spending", "wiki": "Public economics", "words": "\\btax|public (spend|debt|finance|good)|deficit|budget|subsid|welfare|pension|national debt|government (spend|debt)|social security|health ?care", "q": "public finance"}
+ ],
+ "law": [
+  {"id": "constitutional-law", "name": "Constitutional law", "wiki": "Constitutional law", "words": "constitution|supreme court|amendment|separation of powers|judicial review|fundamental right|\\bjustices?\\b|federalis|article \\d|executive (order|power)|free speech"},
+  {"id": "criminal-law", "name": "Criminal law", "wiki": "Criminal law", "words": "crim(e|inal)|murder|prosecut|\\bpolice|sentenc|prison|\\bjury|guilty|convict|death penalty|fraud|arrest|bail\\b|indict|plea|homicide|trial"},
+  {"id": "contracts-and-business", "name": "Contracts and business", "wiki": "Contract", "words": "contract|business|corporate|compan(y|ies)|merger|antitrust|bankrupt|employ|consumer|liabilit|\\bdeals?\\b|commercial|arbitrat|shareholder", "q": "business law"},
+  {"id": "intellectual-property", "name": "Copyright, patents and ideas", "wiki": "Intellectual property", "words": "copyright|patent|trademark|intellectual property|fair use|licen[sc]|piracy|trade secret|\\bIP\\b", "q": "patents copyrights"},
+  {"id": "international-law", "name": "International law", "wiki": "International law", "words": "international (law|court|criminal|human)|treaty|\\bICC\\b|\\bICJ\\b|war crime|genocide|refugee|human rights|sovereign|law of the sea|hague|sanction|extradit"},
+  {"id": "rights-and-justice", "name": "Rights and justice", "wiki": "Human rights", "words": "rights?\\b|discriminat|equal|justice|liberty|privacy|gender|race|racial|abortion|asylum|immigra|protest|civil libert|voting"},
+  {"id": "technology-law", "name": "Law and technology", "wiki": "Information technology law", "words": "\\bAI\\b|artificial intelligence|tech|data protection|\\bGDPR\\b|online|internet|platform|cyber|social media|algorithm|digital|surveil", "q": "ethics and the law on the electronic frontier"},
+  {"id": "courts-and-procedure", "name": "Courts and how cases work", "wiki": "Court", "words": "\\bcourts?\\b|judge|appeal|lawsuit|litigat|\\bcases?\\b|ruling|rules\\b|evidence|lawyer|attorney|hearing|settle|precedent|\\bsue|circuit|tribunal|bench", "q": "law and society"}
+ ],
+ "philosophy": [
+  {"id": "ethics", "name": "Ethics", "wiki": "Ethics", "words": "ethic|moral|\\bgood\\b|\\bevil|virtue|utilitarian|trolley|duty|\\bright and wrong|harm|animals?\\b|charity|obligat|blame|forgiv"},
+  {"id": "logic-and-knowledge", "name": "Knowledge and logic", "wiki": "Epistemology", "words": "knowledge|epistem|\\blogic|truth|belief|skeptic|sceptic|reason(ing)?\\b|paradox|argument|evidence|certain|bayes|fallac", "q": "theory of knowledge"},
+  {"id": "mind-and-consciousness", "name": "Mind and consciousness", "wiki": "Philosophy of mind", "words": "\\bmind\\b|conscious|free will|\\bself\\b|identity|qualia|brain|thought|artificial intelligence|\\bAI\\b|dream|percept|panpsych", "q": "minds and machines"},
+  {"id": "metaphysics", "name": "What there is", "wiki": "Metaphysics", "words": "metaphys|existence|reality|\\btime\\b|causa|possible world|ontolog|universals|determinis|\\bgod\\b|nothing(ness)?|infinite|\\bbeing\\b"},
+  {"id": "ancient-philosophy", "name": "Ancient philosophy", "wiki": "Ancient philosophy", "words": "plato|aristotle|socrat|stoic|epicur|ancient|greek|marcus aurelius|seneca|epictetus|cynic|virtue"},
+  {"id": "indian-and-eastern-philosophy", "name": "Indian and Eastern philosophy", "wiki": "Eastern philosophy", "words": "\\bindia|buddh|hindu|confuc|dao|tao|\\bzen\\b|yoga|vedant|\\bkarma|chinese|japanese|nagarjuna|gita|upanishad|jain|islamic"},
+  {"id": "modern-philosophy", "name": "Modern philosophers", "wiki": "Modern philosophy", "words": "descartes|\\bkant|hume\\b|nietzsche|hegel|spinoza|locke\\b|wittgenstein|heidegger|sartre|beauvoir|camus|existential|marx|arendt|foucault|kierkegaard|leibniz|rousseau|schopenhauer"},
+  {"id": "political-and-social-philosophy", "name": "Politics and society", "wiki": "Political philosophy", "words": "politic|justice|freedom|liberty|rights?\\b|democra|equal|societ|power|\\brawls|state\\b|race\\b|gender|feminis|work\\b|technology"},
+  {"id": "meaning-and-living-well", "name": "Meaning and living well", "wiki": "Meaning of life", "words": "meaning|happi|\\blife\\b|living|death|\\bdying|\\blove|friend|wisdom|suffer|absurd|purpose|lonel|grief|\\bhope|leisure"}
+ ],
+ "literature": [
+  {"id": "novels-and-stories", "name": "Novels and stories", "wiki": "Novel", "words": "\\bnovels?\\b|fiction|stor(y|ies)|narrative|character|\\bplots?\\b|storytell|austen|dickens|tolstoy|orwell|author|booker", "q": "the novel"},
+  {"id": "poetry", "name": "Poetry", "wiki": "Poetry", "words": "poe(m|t|try)|verse|sonnet|\\brhym|haiku|lyric|keats|dickinson|whitman|eliot|heaney|plath"},
+  {"id": "drama-and-shakespeare", "name": "Drama and Shakespeare", "wiki": "Drama", "words": "shakespeare|hamlet|macbeth|drama|theat(re|er)|playwright|tragedy|comedy|\\bplays?\\b|stage", "q": "shakespeare"},
+  {"id": "language-history", "name": "How languages change", "wiki": "Historical linguistics", "words": "etymolog|language|\\benglish\\b|\\bwords?\\b|\\borigin|latin|indo.european|dialect|accent|proto|old norse|spelling|surname|linguist", "q": "linguistics"},
+  {"id": "grammar-and-writing", "name": "Grammar and writing", "wiki": "Grammar", "words": "grammar|\\bwrit(e|ing)\\b|sentence|punctuation|\\bstyle\\b|essay|\\bediting|verb|pronoun|syntax|\\bletters?\\b|alphabet"},
+  {"id": "world-literature", "name": "World literature", "wiki": "World literature", "words": "translat|\\bindia|russian|french|spanish|african|japanese|arabic|chinese|tagore|m[aá]rquez|kafka|homer|odyssey|nobel|international|latin america"},
+  {"id": "books-and-ideas", "name": "Books and ideas", "wiki": "Book", "words": "\\bbooks?\\b|reading|\\breview|essay|library|publish|memoir|biograph|interview|editor|bookshop|critic"},
+  {"id": "myth-and-folklore", "name": "Myth and folklore", "wiki": "Mythology", "words": "myth|legend|folklore|\\bgods?\\b|goddess|fairy ?tale|epic|\\bhero|monster|dragon|zeus|thor\\b|odin|arthur|mahabharat|ramayan"}
+ ],
+ "arts": [
+  {"id": "painting-and-drawing", "name": "Painting and drawing", "wiki": "Painting", "words": "paint|draw(ing)?\\b|portrait|canvas|watercolou?r|sketch|monet|van gogh|picasso|rembrandt|leonardo|impressionis|landscape|still life|fresco"},
+  {"id": "music-theory", "name": "Music theory", "wiki": "Music theory", "words": "\\bchords?\\b|\\bscales?\\b|harmon|melod|rhythm|\\bkey\\b|\\bnotes?\\b|music theory|progression|time signature|modulat|minor|major|interval|mode\\b", "q": "harmony and counterpoint"},
+  {"id": "music-history", "name": "Music and musicians", "wiki": "Music", "words": "music|\\bsongs?\\b|\\bbands?\\b|album|composer|orchestra|beethoven|mozart|bach|jazz|opera|piano|guitar|singer|concert|symphony|hip.hop|beatles|raga", "q": "introduction to western music"},
+  {"id": "film-and-photography", "name": "Film and photography", "wiki": "Film", "words": "\\bfilms?\\b|movie|cinema|director|photograph|camera|\\bscene|hollywood|documentar|animation|kubrick|hitchcock", "q": "film experience"},
+  {"id": "architecture-and-design", "name": "Architecture and design", "wiki": "Architecture", "words": "architect|design|building|cathedral|\\bcity\\b|urban|interior|bauhaus|furniture|typograph|\\bfonts?\\b|house\\b|\\bbridge|skyscraper|poster", "q": "architecture history"},
+  {"id": "sculpture-and-craft", "name": "Sculpture and craft", "wiki": "Sculpture", "words": "sculpt|statue|ceramic|potter|textile|\\bcraft|marble|bronze|carv|weav|jewel|glass|\\bwood"},
+  {"id": "art-history", "name": "Art history", "wiki": "History of art", "words": "art history|museum|exhibit|renaissance|baroque|modern(ism| art)|gallery|\\bmet\\b|curator|collection|medieval|\\bancient|\\bcentury|artwork|masterpiece"},
+  {"id": "colour-and-seeing", "name": "Colour and how we see", "wiki": "Color theory", "words": "colou?r|\\blight\\b|pigment|perspective|\\bblue\\b|\\bred\\b|visual|illusion|percept|composition|shadow"}
+ ]
+}

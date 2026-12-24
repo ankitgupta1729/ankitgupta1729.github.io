@@ -2,7 +2,7 @@
 // It uses YouTube's public feeds, so there is no key and no cost. If a channel doesn't answer, its last good list stays.
 import { XMLParser } from "fast-xml-parser";
 import { readFileSync, writeFileSync } from "node:fs";
-const FILE = "src/data/news/videos.json", UA = "Mozilla/5.0 (compatible; PolymathNews/1.0; +https://ankitgupta1729.github.io/channels/)", KEEP = 8;
+const FILE = "src/data/news/videos.json", UA = "Mozilla/5.0 (compatible; PolymathNews/1.0; +https://ankitgupta1729.github.io/channels/)", KEEP = 15;
 const read = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return d; } };
 const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", processEntities: true, htmlEntities: true });
 const arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]), wait = (ms) => new Promise((f) => setTimeout(f, ms));

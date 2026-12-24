@@ -13,7 +13,7 @@ body:
     id: kind
     attributes:
       label: What is it?
-      options: ["A channel or feed, which keeps adding by itself", "One video", "One article", "One paper"]
+      options: ["A channel, podcast or feed, which keeps adding by itself", "One video", "One article", "One paper"]
     validations: { required: true }
   - type: dropdown
     id: subject

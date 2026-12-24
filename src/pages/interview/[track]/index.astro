@@ -3,8 +3,13 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Icon from "../../../components/Icon.astro";
 import Nav from "../../../components/interview/Nav.astro";
 import { getTracks, LEVELS } from "../../../lib/learn";
+import VideoCard from "../../../components/VideoCard.astro";
+import PlaylistCard from "../../../components/PlaylistCard.astro";
+import { asVideo } from "../../../lib/fresh";
+import { TRACK_TOPICS, topic, newest, playlistsOf } from "../../../lib/topics";
 export async function getStaticPaths() { return (await getTracks()).map((t) => ({ params: { track: t.slug }, props: { t } })); }
 const { t } = Astro.props as any;
+const keys = TRACK_TOPICS[t.slug] ?? [], lists = [...new Map(keys.flatMap(playlistsOf).map((x) => [x.p, x])).values()].slice(0, 3), videos = newest(keys, "w", 6 - lists.length).map(asVideo);
 const q = t.lessons.reduce((s: number, l: any) => s + l.qa.length, 0), m = t.lessons.reduce((s: number, l: any) => s + l.mcq.length, 0);
 ---
 <BaseLayout title={`${t.title}: interview prep`} description={`${t.blurb} ${t.lessons.length} lessons, ${q} interview questions and a test.`} image={`/og/interview-${t.slug}.png`} article>
@@ -20,4 +25,5 @@ const q = t.lessons.reduce((s: number, l: any) => s + l.qa.length, 0), m = t.les
       <p class="text-gray-600 dark:text-gray-300">{q} questions with model answers and {m} quiz questions in this topic.</p>
     </aside>
   </div>
+  {keys.length > 0 && <section class="border-t border-gray-200 py-12 dark:border-white/10"><div class="wrap"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Go deeper</h2><p class="mt-1">Courses and new videos from other teachers, updated through the day.</p><ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{lists.map((x) => <li><PlaylistCard x={x} /></li>)}{videos.map((v) => <li><VideoCard v={v} /></li>)}</ul><ul class="mt-6 flex flex-wrap gap-2">{keys.map(topic).map((x) => <li><a class="filter-chip" href={x.url}>{x.name}</a></li>)}</ul></div></section>}
 </BaseLayout>
