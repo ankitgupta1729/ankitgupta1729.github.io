@@ -175,6 +175,190 @@
   "ok": "2026-12-24",
   "n": 48
  },
+ "Podcast: 99% Invisible": {
+  "ok": "2026-12-24",
+  "n": 132
+ },
+ "Podcast: A Way with Words": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "Podcast: Astronomy Cast": {
+  "ok": "2026-12-24",
+  "n": 249
+ },
+ "Podcast: Chemistry World": {
+  "bad": "2026-12-24",
+  "why": "HTTP 403"
+ },
+ "Podcast: Climate One": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "Podcast: Darknet Diaries": {
+  "ok": "2026-12-24",
+  "n": 53
+ },
+ "Podcast: Data Skeptic": {
+  "ok": "2026-12-24",
+  "n": 228
+ },
+ "Podcast: Distillations": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "Podcast: EconTalk": {
+  "ok": "2026-12-24",
+  "n": 153
+ },
+ "Podcast: Fall of Civilizations": {
+  "ok": "2026-12-24",
+  "n": 22
+ },
+ "Podcast: Freakonomics Radio": {
+  "ok": "2026-12-24",
+  "n": 87
+ },
+ "Podcast: Hidden Brain": {
+  "ok": "2026-12-24",
+  "n": 122
+ },
+ "Podcast: Houston We Have a Podcast": {
+  "ok": "2026-12-24",
+  "n": 267
+ },
+ "Podcast: Machine Learning Street Talk": {
+  "ok": "2026-12-24",
+  "n": 61
+ },
+ "Podcast: Mindscape": {
+  "ok": "2026-12-24",
+  "n": 97
+ },
+ "Podcast: My Favorite Theorem": {
+  "bad": "2026-12-24",
+  "why": "nothing new for a year"
+ },
+ "Podcast: NASA's Curious Universe": {
+  "ok": "2026-12-24",
+  "n": 98
+ },
+ "Podcast: Nature Podcast": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "Podcast: New Books in Mathematics": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "Podcast: Philosophize This": {
+  "bad": "2026-12-24",
+  "why": "nothing new for a year"
+ },
+ "Podcast: Philosophy Bites": {
+  "ok": "2026-12-24",
+  "n": 313
+ },
+ "Podcast: Physics World": {
+  "ok": "2026-12-24",
+  "n": 100
+ },
+ "Podcast: Planet Money": {
+  "ok": "2026-12-24",
+  "n": 77
+ },
+ "Podcast: Practical AI": {
+  "ok": "2026-12-24",
+  "n": 61
+ },
+ "Podcast: Rational Reminder": {
+  "ok": "2026-12-24",
+  "n": 42
+ },
+ "Podcast: Science Friday": {
+  "ok": "2026-12-24",
+  "n": 83
+ },
+ "Podcast: Security Now": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Podcast: Short Wave": {
+  "ok": "2026-12-24",
+  "n": 128
+ },
+ "Podcast: Software Engineering Radio": {
+  "ok": "2026-12-24",
+  "n": 157
+ },
+ "Podcast: Song Exploder": {
+  "ok": "2026-12-24",
+  "n": 134
+ },
+ "Podcast: Speaking of Psychology": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "Podcast: StarTalk Radio": {
+  "bad": "2026-12-24",
+  "why": "this is \"StarTalk with Neil deGrasse Tyson\""
+ },
+ "Podcast: TWIML AI Podcast": {
+  "ok": "2026-12-24",
+  "n": 135
+ },
+ "Podcast: Talk Python To Me": {
+  "ok": "2026-12-24",
+  "n": 201
+ },
+ "Podcast: The Ancients": {
+  "ok": "2026-12-24",
+  "n": 67
+ },
+ "Podcast: The Changelog": {
+  "ok": "2026-12-24",
+  "n": 85
+ },
+ "Podcast: The History of English": {
+  "ok": "2026-12-24",
+  "n": 204
+ },
+ "Podcast: The Indicator from Planet Money": {
+  "ok": "2026-12-24",
+  "n": 105
+ },
+ "Podcast: The Lawfare Podcast": {
+  "bad": "2026-12-24",
+  "why": "HTTP 403"
+ },
+ "Podcast: The Lonely Palette": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "Podcast: This Week in Evolution": {
+  "bad": "2026-12-24",
+  "why": "HTTP 403"
+ },
+ "Podcast: This Week in Microbiology": {
+  "bad": "2026-12-24",
+  "why": "HTTP 403"
+ },
+ "Podcast: This Week in Virology": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Podcast: Throughline": {
+  "ok": "2026-12-24",
+  "n": 152
+ },
+ "Podcast: Volts": {
+  "ok": "2026-12-24",
+  "n": 5
+ },
+ "Podcast: We the People": {
+  "bad": "2026-12-24",
+  "why": "no episodes"
+ },
  "PsyPost": {
   "ok": "2026-12-24",
   "n": 20
