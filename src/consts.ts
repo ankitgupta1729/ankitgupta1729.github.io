@@ -27,6 +27,9 @@ export const SUPABASE = {
 // e.g. once GitHub works, use: providers: ["github"]
 export const AUTH = {
   emailPassword: true,
+  // New accounts by email need a confirmation message, and Supabase's built-in mail only reaches the project's own team.
+  // Set this to true once a custom SMTP sender is added in Supabase (Authentication, Emails, SMTP settings).
+  emailSignup: false,
   providers: ["github", "google"] as ("google" | "github" | "facebook")[],
 };
 

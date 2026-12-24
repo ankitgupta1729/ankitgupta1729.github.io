@@ -1,5 +1,7 @@
 ---
-// The logo, rendered in 3D. The strip holds 24 frames of the electron going round; it plays when the link round it is pointed at or focused.
-const { size = 38 } = Astro.props;
+// The logo, rendered in 3D. The strip holds 40 frames of two electrons, one on each orbit, going opposite ways.
+// `intro` plays one turn as the page opens. Pointing at the link round it plays it again. `on` keeps it going.
+const { size = 38, intro = false, on = false } = Astro.props;
 ---
-<span class="logo3d" style={`width:${size}px;height:${size}px`} aria-hidden="true"></span>
+<span class:list={["logo3d", (intro || on) && "is-on"]} data-intro={intro ? "" : undefined} style={`width:${size}px;height:${size}px`} aria-hidden="true"></span>
+{intro && <script is:inline>(function () { const l = document.currentScript.previousElementSibling; l.addEventListener("animationiteration", () => l.classList.remove("is-on"), { once: true }); })();</script>}

@@ -80,7 +80,7 @@ const examOpts = EXAMS.map((e) => ({ slug: e.slug, name: e.name }));
     const rel = (iso) => { const d = Date.now() - new Date(iso).getTime(); const days = Math.floor(d / 86400000); if (days > 0) return days + "d ago"; const h = Math.floor(d / 3600000); if (h > 0) return h + "h ago"; return "just now"; };
 
     function user() { return (window.PolyAuth && window.PolyAuth.user) || null; }
-    function syncName() { const u = user(); document.getElementById("q-asname").textContent = u ? "Posting as " + u.name : "Posting anonymously — sign in to attach your name"; }
+    function syncName() { const u = user(); document.getElementById("q-asname").textContent = u ? "Posting as " + u.name : "Posting anonymously. Sign in to use your name."; }
     if (window.PolyAuth) window.PolyAuth.onChange(syncName);
     document.addEventListener("polyauth", syncName);
 

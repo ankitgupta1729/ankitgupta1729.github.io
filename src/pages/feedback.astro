@@ -75,7 +75,7 @@ const live = !!(SUPABASE.url && SUPABASE.anonKey);
     function saveVoted(s) { localStorage.setItem("fbVotes", JSON.stringify([...s])); }
 
     function user() { return (window.PolyAuth && window.PolyAuth.user) || null; }
-    function syncName() { const u = user(); asName.textContent = u ? "Posting as " + u.name : "Posting anonymously — sign in to attach your name"; }
+    function syncName() { const u = user(); asName.textContent = u ? "Posting as " + u.name : "Posting anonymously. Sign in to use your name."; }
     if (window.PolyAuth) window.PolyAuth.onChange(syncName);
     document.addEventListener("polyauth", syncName);
 

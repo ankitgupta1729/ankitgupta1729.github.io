@@ -1,9 +1,15 @@
 ---
 import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
 import { SUPABASE, AUTH } from "../consts";
 const live = !!(SUPABASE.url && SUPABASE.anonKey);
 const providers = AUTH.providers || [];
 const hasSocial = providers.length > 0;
+const SOCIAL = [
+  { id: "google", name: "Google", icon: `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3 0-5.6-2-6.5-4.8H1.5v3a12 12 0 0 0 10.5 6.5z"/><path fill="#FBBC05" d="M5.5 14.5a7.2 7.2 0 0 1 0-4.6v-3H1.5a12 12 0 0 0 0 10.6l4-3z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.5 6.9l4 3C6.4 7.1 9 4.8 12 4.8z"/></svg>` },
+  { id: "github", name: "GitHub", icon: `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>` },
+  { id: "facebook", name: "Facebook", icon: `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>` },
+] as const;
 ---
 
 <!-- Header auth control -->
@@ -29,15 +35,15 @@ const hasSocial = providers.length > 0;
     <a href="/my-posts" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"><Icon e="📝" /> My posts</a>
     <a href="/progress" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"><Icon e="📈" /> My progress</a>
     <a href="/reading-list" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"><Icon e="🔖" /> Bookmarks</a>
-    <button id="auth-signout" class="block w-full px-3 py-2 text-left text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-white/5">↩ Sign out</button>
+    <button id="auth-signout" class="block w-full px-3 py-2 text-left text-sm text-red-700 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-white/5"><Icon name="log-out" /> Sign out</button>
   </div>
 </div>
 
 <!-- Auth modal -->
 <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" class="fixed inset-0 z-[60] hidden items-center justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-sm">
-  <div class="my-auto max-h-[92vh] w-full max-w-sm overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-white/10 dark:bg-ink">
+  <div class="auth-card my-auto max-h-[92vh] w-full max-w-sm overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-white/10 dark:bg-ink">
     <div class="flex items-center justify-between border-b border-gray-200 px-5 py-3 dark:border-white/10">
-      <h2 id="auth-title" class="text-lg font-bold text-gray-900 dark:text-white">Welcome back</h2>
+      <div class="flex items-center gap-3"><Logo size={44} on /><h2 id="auth-title" class="text-xl font-bold text-gray-900 dark:text-white">Welcome back</h2></div>
       <button id="auth-modal-close" type="button" aria-label="Close" class="grid h-11 w-11 place-items-center rounded-lg p-1 text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5">✕</button>
     </div>
 
@@ -46,41 +52,25 @@ const hasSocial = providers.length > 0;
       <div id="auth-online">
       <!-- Social (only providers enabled in Supabase + listed in AUTH.providers) -->
       {hasSocial && (
-        <div class="grid gap-2">
-          {providers.includes("google") && (
-            <button data-oauth="google" class="auth-social flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-white/15 dark:text-gray-200 dark:hover:bg-white/5">
-              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3 0-5.6-2-6.5-4.8H1.5v3a12 12 0 0 0 10.5 6.5z"/><path fill="#FBBC05" d="M5.5 14.5a7.2 7.2 0 0 1 0-4.6v-3H1.5a12 12 0 0 0 0 10.6l4-3z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.5 6.9l4 3C6.4 7.1 9 4.8 12 4.8z"/></svg>
-              Continue with Google
-            </button>
-          )}
-          <div class="grid gap-2" class:list={[providers.includes("github") && providers.includes("facebook") ? "grid-cols-2" : "grid-cols-1"]}>
-            {providers.includes("github") && (
-              <button data-oauth="github" class="auth-social flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-white/15 dark:text-gray-200 dark:hover:bg-white/5">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-                GitHub
-              </button>
-            )}
-            {providers.includes("facebook") && (
-              <button data-oauth="facebook" class="auth-social flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-white/15 dark:text-gray-200 dark:hover:bg-white/5">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>
-                Facebook
-              </button>
-            )}
-          </div>
+        <div class="grid gap-3">
+          {SOCIAL.filter((p) => providers.includes(p.id)).map((p) => (
+            <button type="button" data-oauth={p.id} data-name={p.name} class="auth-social"><Fragment set:html={p.icon} /><span>Continue with {p.name}</span></button>
+          ))}
         </div>
       )}
 
       {hasSocial && AUTH.emailPassword && (
-        <div class="my-4 flex items-center gap-3 text-[13px] text-gray-400"><span class="h-px flex-1 bg-gray-200 dark:bg-white/10"></span>or with email<span class="h-px flex-1 bg-gray-200 dark:bg-white/10"></span></div>
+        <div id="auth-or" class="my-4 flex items-center gap-3 text-[13px] text-gray-400"><span class="h-px flex-1 bg-gray-200 dark:bg-white/10"></span>or use your email<span class="h-px flex-1 bg-gray-200 dark:bg-white/10"></span></div>
       )}
 
+        <p id="auth-new" class="mt-4 hidden text-gray-600 dark:text-gray-300">Your account is made the first time you continue. There's no new password to remember, and you can read, practise and use every tool without one.</p>
       </div>
+      <p id="auth-error" role="alert" class="mt-3 mb-3 hidden"></p>
       <form id="auth-form" class="space-y-3">
         <label class="hidden block"><span class="mb-1 block font-semibold">Display name</span><input id="auth-name" type="text" autocomplete="name" class="field" /></label>
         <label class="block"><span class="mb-1 block font-semibold">Email</span><input id="auth-email" type="email" required autocomplete="email" class="field" /></label>
         <label class="block"><span class="mb-1 block font-semibold">Password</span><input id="auth-password" type="password" required minlength="6" autocomplete="current-password" class="field" /></label>
-        <p id="auth-error" role="alert" class="hidden text-red-700 dark:text-red-300"></p>
-        <button type="submit" id="auth-submit" class="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">Sign in</button>
+        <button type="submit" id="auth-submit" class="bg-brand-600 text-white hover:bg-brand-700">Sign in</button>
       </form>
 
       <p class="mt-3 text-center text-sm text-gray-500 dark:text-gray-400">
@@ -91,7 +81,7 @@ const hasSocial = providers.length > 0;
   </div>
 </div>
 
-<script is:inline define:vars={{ live, url: SUPABASE.url, key: SUPABASE.anonKey }}>
+<script is:inline define:vars={{ live, emailSignup: AUTH.emailSignup, url: SUPABASE.url, key: SUPABASE.anonKey }}>
   (function () {
     const root = document.getElementById("auth-root");
     if (!root) return;
@@ -185,11 +175,13 @@ const hasSocial = providers.length > 0;
       $("auth-password").closest("label").classList.toggle("hidden", !PolyAuth.live); $("auth-password").required = PolyAuth.live;
       $("auth-error").classList.add("hidden");
       $("auth-name").closest("label").classList.toggle("hidden", m !== "signup");
+      const social = m === "signup" && PolyAuth.live && !emailSignup;
+      $("auth-form").classList.toggle("hidden", social); $("auth-new").classList.toggle("hidden", !social); if ($("auth-or")) $("auth-or").classList.toggle("hidden", social);
       $("auth-title").textContent = m === "signup" ? "Create your account" : "Welcome back";
       $("auth-submit").textContent = m === "signup" ? "Create account" : "Sign in";
       $("auth-switch-text").textContent = m === "signup" ? "Already have an account?" : "New here?";
       $("auth-switch").textContent = m === "signup" ? "Sign in" : "Create an account";
-      const modal = $("auth-modal"); modal.classList.remove("hidden"); modal.classList.add("flex"); lastFocus = lastFocus || document.activeElement; setTimeout(() => $(m === "signup" ? "auth-name" : "auth-email").focus(), 30);
+      const modal = $("auth-modal"); modal.classList.remove("hidden"); modal.classList.add("flex"); lastFocus = lastFocus || document.activeElement; setTimeout(() => (social ? document.querySelector("#auth-modal .auth-social") : $(m === "signup" ? "auth-name" : "auth-email")).focus(), 30);
     }
     function closeModal() { const m = $("auth-modal"); m.classList.add("hidden"); m.classList.remove("flex"); if (lastFocus) lastFocus.focus(); lastFocus = null; }
     let lastFocus = null;
@@ -208,7 +200,19 @@ const hasSocial = providers.length > 0;
     document.addEventListener("click", (e) => { if (!root.contains(e.target)) $("auth-menu").classList.add("hidden"); });
     $("auth-signout").addEventListener("click", () => PolyAuth.signOut());
 
-    function showErr(msg) { const e = $("auth-error"); e.textContent = msg; e.classList.remove("hidden"); }
+    function showErr(msg, ok) { const e = $("auth-error"); e.textContent = msg; e.classList.toggle("is-ok", !!ok); e.classList.remove("hidden"); }
+    const busy = (el, on) => el.setAttribute("aria-busy", on ? "true" : "false");
+    // The account server's messages, in plain words.
+    function why(err) {
+      const m = String((err && err.message) || err || "");
+      if (/invalid login/i.test(m)) return "That email and password don't match. Check both and try again.";
+      if (/not confirmed/i.test(m)) return "Confirm your email first. Open the link we sent you, then sign in.";
+      if (/already registered/i.test(m)) return "This email already has an account. Sign in instead.";
+      if (/rate limit|too many/i.test(m)) return "Too many tries just now. Wait a few minutes, or continue with Google or GitHub.";
+      if (/not authorized|sending confirmation/i.test(m)) return "We couldn't send an email to that address. Continue with Google or GitHub instead.";
+      if (/fetch|network/i.test(m)) return "The account server can't be reached. Check your connection and try again.";
+      return m || "Something went wrong. Try again.";
+    }
 
     $("auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -217,17 +221,18 @@ const hasSocial = providers.length > 0;
       const name = $("auth-name").value.trim();
       if (PolyAuth.live) {
         if (!supabase) return showErr("Still connecting. Try again in a moment.");
+        const go = $("auth-submit"); busy(go, true); $("auth-error").classList.add("hidden");
         try {
           if (mode === "signup") {
-            const { error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name || email.split("@")[0] } } });
-            if (error) return showErr(error.message);
-            showErr("Check your email to confirm your account ");
-            return;
+            const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name || email.split("@")[0] } } });
+            if (error) return showErr(why(error));
+            if (data.user && data.user.identities && !data.user.identities.length) return showErr(why("already registered"));
+            if (!data.session) return showErr("Nearly there. Open the link we've sent to " + email + " to confirm your account.", true);
           } else {
             const { error } = await supabase.auth.signInWithPassword({ email, password });
-            if (error) return showErr(error.message);
+            if (error) return showErr(why(error));
           }
-        } catch (err) { return showErr("Auth error — try again."); }
+        } catch (err) { return showErr(why(err)); } finally { busy(go, false); }
         closeModal();
       } else {
         // Demo mode: store locally
@@ -238,12 +243,11 @@ const hasSocial = providers.length > 0;
     });
 
     document.querySelectorAll(".auth-social").forEach((b) => b.addEventListener("click", async () => {
-      const provider = b.getAttribute("data-oauth");
-      if (supabase) {
-        try { await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: location.href } }); } catch (e) { showErr("Could not start " + provider + " login."); }
-      } else {
-        showErr("Social sign-in needs a connection to the account server.");
-      }
+      const provider = b.dataset.oauth;
+      if (!supabase) return showErr("Still connecting. Try again in a moment.");
+      busy(b, true); setTimeout(() => busy(b, false), 8000);
+      try { const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: location.href } }); if (error) throw error; }
+      catch (e) { busy(b, false); showErr("Sign-in with " + b.dataset.name + " didn't start. " + why(e)); }
     }));
 
     // ---- Init ----
