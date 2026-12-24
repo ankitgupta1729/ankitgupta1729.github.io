@@ -263,10 +263,6 @@
   "ok": "2026-12-24",
   "n": 134
  },
- "Podcast: StarTalk": {
-  "bad": "2026-12-24",
-  "why": "no episodes"
- },
  "Podcast: TWIML AI Podcast": {
   "ok": "2026-12-24",
   "n": 135
@@ -457,6 +453,6 @@
  },
  "eLife digests": {
   "ok": "2026-12-24",
-  "n": 99
+  "n": 28
  }
 }
