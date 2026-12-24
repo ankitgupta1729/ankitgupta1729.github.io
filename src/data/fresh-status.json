@@ -45,9 +45,7 @@
  },
  "Compound Interest": {
   "ok": "2026-12-24",
-  "n": 10,
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Cryptography Engineering": {
   "ok": "2026-12-24",
@@ -103,9 +101,7 @@
  },
  "History Today": {
   "ok": "2026-12-24",
-  "n": 10,
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Hugging Face": {
   "ok": "2026-12-24",
@@ -225,11 +221,13 @@
  },
  "Stanford Encyclopedia of Philosophy": {
   "ok": "2026-12-24",
-  "n": 13
+  "n": 12
  },
  "Statistical Modeling": {
   "ok": "2026-12-24",
-  "n": 48
+  "n": 48,
+  "bad": "2026-12-24",
+  "why": "HTTP 504"
  },
  "Terence Tao": {
   "ok": "2026-12-24",
