@@ -1,12 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import Board from "../board/Board";
 ---
-<BaseLayout title="Leaderboard" description="The readers who write, answer doubts and share ideas on Polymath.">
-  <section class="aurora"><div class="wrap max-w-4xl py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Leaderboard</h1><p class="mt-3 max-w-2xl text-lg">Points come from helping: articles you publish, doubts you answer, comments and ideas.</p>
-    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="/doubts">Answer a doubt</a><a class="btn btn-line on-lapis" href="/write">Write an article</a></div></div></section>
+<BaseLayout title="Community" description="Ask a question, start a discussion, report a bug or chat live with other readers, and see who has helped the most.">
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Community</h1><p class="mt-3 max-w-2xl text-lg">Ask a question and vote for the best answer, talk an idea through, or tell us what's broken. For a quick chat, use the live room.</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="/doubts">Answer a question</a><a class="btn btn-line on-lapis" href="/write">Write an article</a></div></div></section>
+  <section id="board" class="wrap scroll-mt-20 pt-12"><h2 class="sr-only">Board and live chat</h2><Board client:load /></section>
   <!-- Live points leaderboard (real contributors) -->
-  <section class="wrap max-w-3xl pt-12">
+  <section id="leaderboard" class="wrap max-w-3xl scroll-mt-20 pt-16">
     <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-6">
       <h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Leaderboard</h2>
       <span class="text-[13px] text-gray-400">Posts ×10 · Comments ×2 · Ideas ×3</span>
@@ -20,20 +22,21 @@ import Icon from "../components/Icon.astro";
     </div>
     <ol id="lb-list" class="space-y-2"></ol>
     <p id="lb-empty" class="hidden rounded-2xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500 dark:border-white/10">
-      No points yet — publish an article, comment, or suggest an idea to climb the board!
+      No points yet. Publish an article, comment or suggest an idea to be first.
     </p>
 
     <div class="mb-5 mt-12 flex items-center justify-between">
-      <h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Top doubt-solvers</h2>
+      <h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Top answerers</h2>
       <span class="text-[13px] text-gray-400">Answers ×3 · Upvotes ×1</span>
     </div>
     <ol id="ds-list" class="space-y-2"></ol>
     <p id="ds-empty" class="hidden rounded-2xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500 dark:border-white/10">
-      No answers yet — be the first to <a href="/doubts" class="font-semibold text-brand-600">solve a doubt</a> and top this board!
+      No answers yet. <a href="/doubts" class="link">Answer a question</a> to be first.
     </p>
   </section>
 
   <div class="pb-6"></div>
+  <script is:inline src="/poly-qa.js?v=4"></script>
   <script is:inline>
     (function () {
       const skel = document.getElementById("lb-skeleton");

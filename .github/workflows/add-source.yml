@@ -1,18 +1,23 @@
-# Adds a YouTube channel or a feed to the subject pages. Two ways to use it:
+# Adds something to the subject pages: a YouTube channel or a feed, which then keeps adding by itself, or one video, article or paper. Two ways to use it:
 #   1. Actions tab, Add a source, Run workflow, fill in the form.
-#   2. Open an issue with the "Add a source" form. The owner's issues are added at once.
+#   2. Open an issue with the "Add a video, article or source" form. The owner's issues are added at once.
 #      Anyone else's are checked, then wait until the owner puts the label "approved" on them.
 name: Add a source
 on:
   workflow_dispatch:
     inputs:
-      address: { description: "YouTube channel or feed address", required: true }
-      name: { description: "Name", required: true }
+      address: { description: "Address of the video, article, channel or feed", required: true }
+      kind:
+        description: "What is it?"
+        required: true
+        type: choice
+        options: ["A channel or feed, which keeps adding by itself", "One video", "One article", "One paper"]
       subject:
         description: "Subject"
         required: true
         type: choice
         options: [ai, machine-learning, data-science, cryptography, technology, medicine, biology, psychology, mathematics, physics, science, chemistry, astronomy, environment, finance, history, politics, economics, law, philosophy, literature, arts]
+      name: { description: "Name. Can be left empty", required: false }
       about: { description: "What is it good for? One short sentence", required: false }
   issues:
     types: [opened, labeled]
@@ -31,6 +36,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       # What people typed reaches the script only as text in the environment, never as part of a command.
       ADDRESS: ${{ inputs.address }}
+      KIND: ${{ inputs.kind }}
       NAME: ${{ inputs.name }}
       SUBJECT: ${{ inputs.subject }}
       ABOUT: ${{ inputs.about }}
@@ -49,8 +55,8 @@ jobs:
         run: |
           git config user.name "polymath-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/channels.json src/data/sources.json
-          git commit -m "Add a source to the subject pages"
+          git add src/data/channels.json src/data/sources.json src/data/picks.json
+          git commit -m "Add to the subject pages"
           git pull --rebase origin main && git push
           gh workflow run deploy.yml --ref main
       - if: always() && env.ISSUE != ''

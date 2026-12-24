@@ -3,6 +3,7 @@ import Icon from "../../components/Icon.astro";
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
+import Fresh from "../../components/Fresh.astro";
 import { readingTime } from "../../lib/utils";
 import { CATEGORIES, CATEGORY_IMAGES, unsplash } from "../../consts";
 
@@ -46,7 +47,7 @@ const { cat, posts } = Astro.props;
     </div>
   </section>
 
-  <section class="wrap py-12">
+  <section class="wrap py-12"><h2 class="sr-only">Articles</h2>
     {
       posts.length > 0 ? (
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -72,4 +73,5 @@ const { cat, posts } = Astro.props;
       )
     }
   </section>
+  <Fresh subject={cat.slug} name={cat.name} />
 </BaseLayout>

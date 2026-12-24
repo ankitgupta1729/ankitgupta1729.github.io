@@ -3,7 +3,7 @@ import Icon from "../Icon.astro";
 const uid = "w" + Math.random().toString(36).slice(2, 8);
 ---
 <div id={uid} class="not-prose my-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
-  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="rabbit" /></span><h4 class="m-0 font-bold text-gray-900 dark:text-white">Foxes and rabbits</h4></div>
+  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="rabbit" /></span><h3 class="m-0 font-bold text-gray-900 dark:text-white">Foxes and rabbits</h3></div>
   <p class="mb-4 text-gray-700 dark:text-gray-300">More rabbits feed more foxes. More foxes eat the rabbits. Then the foxes go hungry, and it starts again.</p>
   <div class="grid gap-4 sm:grid-cols-2">
     <label class="block text-sm"><span class="flex justify-between gap-2 font-medium text-gray-700 dark:text-gray-300">Rabbits breed <b data-o="a" class="text-brand-600 dark:text-brand-300"></b></span><input data-i="a" type="range" min="0.3" max="1.6" step="0.05" value="0.8" class="mt-1 w-full accent-brand-600" /></label>

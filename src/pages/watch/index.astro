@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import VideoCard from "../../components/VideoCard.astro";
+import { LIBRARY, LIBRARY_TOPICS } from "../../lib/library";
+import { SUGGEST } from "../../lib/fresh";
+const PAGE = 24, by = new Set(LIBRARY.map((v) => v.s)).size;
+---
+<BaseLayout title="Video library" description={`${LIBRARY.length} videos from ${by} trusted channels in every subject. Search them, choose a subject and watch here.`}>
+  <section class="aurora"><div class="wrap py-10"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Video library</h1><p class="mt-3 max-w-2xl text-lg">{LIBRARY.length} videos from {by} trusted channels, in every subject. New ones arrive through the day, and they all play here.</p></div></section>
+  <section id="stage" class="wrap scroll-mt-20 pt-8" hidden><div class="mx-auto" style="max-width:min(64rem,calc((100dvh - 15rem) * 16 / 9));min-width:min(100%,24rem)"><div id="s-box" class="relative aspect-video w-full overflow-hidden rounded-2xl bg-black"></div>
+    <div class="mt-4 flex flex-wrap items-start justify-between gap-4"><div class="min-w-0 max-w-3xl"><h2 id="s-t" class="break-words font-serif text-2xl font-bold text-gray-900 dark:text-white"></h2><p id="s-by" class="mt-1"></p></div><div class="flex flex-wrap gap-3"><button type="button" id="s-next" class="btn btn-primary">Next video</button><button type="button" id="s-copy" class="btn btn-line">Copy link</button><a id="s-yt" data-ext target="_blank" rel="noopener" class="btn btn-line">Watch on YouTube</a></div></div></div></section>
+  <section class="wrap py-8">
+    <form class="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.4fr]" onsubmit="return false">
+      <label class="grid gap-1"><span class="font-semibold">Subject or exam</span><select id="w-c" class="field"><option value="">All</option>{LIBRARY_TOPICS.map((t) => <option value={t.id}>{t.name}</option>)}</select></label>
+      <label class="grid gap-1"><span class="font-semibold">Channel</span><select id="w-s" class="field"><option value="">All</option>{[...new Set(LIBRARY.map((v) => v.s))].sort((a, b) => a.localeCompare(b)).map((s) => <option>{s}</option>)}</select></label>
+      <label class="grid gap-1 sm:max-lg:col-span-2"><span class="font-semibold">Search</span><input id="w-q" type="search" class="field" autocomplete="off" placeholder="calculus" /></label></form>
+    <p id="w-n" role="status" class="mt-5">{LIBRARY.length} videos</p>
+    <ul id="w-list" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{LIBRARY.slice(0, PAGE).map((v) => <li><VideoCard v={{ ...v, by: v.s, h: "", group: "" }} /></li>)}</ul>
+    <p id="w-none" class="py-14 text-center text-lg" hidden>No videos match that. Try another subject or fewer words.</p>
+    <div class="mt-8 text-center"><button type="button" id="w-more" class="btn btn-line">Show more</button></div>
+    <p class="mt-10">Know a video that belongs here? <a class="link" href={SUGGEST} target="_blank" rel="noopener">Suggest it</a>. To follow the people who make these, see <a class="link" href="/channels">YouTube channels</a>.</p>
+  </section>
+  <script is:inline define:vars={{ PAGE }}>
+    (function () {
+      const $ = (i) => document.getElementById(i), q = new URLSearchParams(location.search), esc = Poly.esc; let all = [], shown = [], n = PAGE, now = "";
+      const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      const has = (s, v) => [...s.options].some((o) => o.value === v); if (has($("w-c"), q.get("subject") || "")) $("w-c").value = q.get("subject") || ""; if (has($("w-s"), q.get("channel") || "")) $("w-s").value = q.get("channel") || ""; if (q.get("q")) $("w-q").value = q.get("q");
+      const address = () => { const u = new URLSearchParams(); if (now) u.set("v", now); if ($("w-c").value) u.set("subject", $("w-c").value); if ($("w-s").value) u.set("channel", $("w-s").value); if ($("w-q").value.trim()) u.set("q", $("w-q").value.trim()); return u.size ? "?" + u : location.pathname; }, note = () => { try { history.replaceState(null, "", address()); } catch (e) {} };
+      const mark = () => document.querySelectorAll("#w-list a").forEach((a) => { a.classList.add("vid-pick"); a.setAttribute("aria-current", !!now && a.href.endsWith("v=" + now)); });
+      function draw() {
+        const c = $("w-c").value, s = $("w-s").value, w = $("w-q").value.trim().toLowerCase().split(/\s+/).filter(Boolean); shown = all.filter((v) => (!c || v.c.includes(c)) && (!s || v.s === s) && w.every((x) => (v.t + " " + v.s).toLowerCase().includes(x)));
+        $("w-n").textContent = shown.length + (shown.length === 1 ? " video" : " videos"); $("w-none").hidden = !!shown.length; $("w-more").hidden = shown.length <= n;
+        $("w-list").innerHTML = shown.slice(0, n).map((v) => '<li><a href="https://www.youtube.com/watch?v=' + esc(v.v) + '" data-by="' + esc(v.s) + '" target="_blank" rel="noopener" class="card card-lift flex h-full flex-col overflow-hidden"><span class="vid"><img src="https://i.ytimg.com/vi/' + esc(v.v) + '/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="flex flex-1 flex-col p-4"><b class="line-clamp-3 break-words leading-snug text-gray-900 dark:text-white">' + esc(v.t) + '</b><span class="mt-auto pt-2 text-sm text-gray-600 dark:text-gray-300">' + esc(v.s) + ", " + day(v.d) + "</span></span></a></li>").join(""); mark(); note();
+      }
+      function play(v, quiet) { now = v.v; $("stage").hidden = false; $("s-t").textContent = v.t; $("s-by").textContent = v.s + ", " + day(v.d); $("s-yt").href = "https://www.youtube.com/watch?v=" + v.v; const f = PolyPlayer.frame({ v: v.v }, v.t); if (quiet) f.src = f.src.replace("autoplay=1", "autoplay=0"); $("s-box").replaceChildren(f); mark(); note(); if (!quiet) $("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+      // On this page a video plays in the large player at the top, and its address can be shared
+      $("w-list").addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return; const x = PolyPlayer.read(a.href), v = x && all.find((y) => y.v === x.v); if (v) { e.preventDefault(); play(v); } });
+      $("s-next").addEventListener("click", () => { const l = shown.length ? shown : all; play(l[(l.findIndex((v) => v.v === now) + 1) % l.length]); }); $("s-copy").addEventListener("click", () => Poly.copy(location.origin + location.pathname + "?v=" + now, "Link copied"));
+      ["w-c", "w-s"].forEach((i) => $(i).addEventListener("change", () => { n = PAGE; draw(); })); let t; $("w-q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { n = PAGE; draw(); }, 180); }); $("w-more").addEventListener("click", () => { n += PAGE; draw(); });
+      fetch(polyUrl("watch/all.json")).then((r) => r.json()).then((l) => { all = l; const v = all.find((x) => x.v === q.get("v")); if (v) play(v, true); else if (q.get("v")) Poly.toast("That video isn't in the library any more. Here are the newest."); draw(); }).catch(() => { $("w-n").textContent = "The full list couldn't be loaded. Check your connection, then reload the page."; });
+    })();
+  </script>
+</BaseLayout>

@@ -1,17 +1,19 @@
-name: Add a source
-description: Suggest a YouTube channel or a website for the subject pages. It is checked automatically.
-title: "Add a source: "
+name: Add a video, article or source
+description: Send a video, an article, a paper, a YouTube channel or a website for the subject pages. It is checked automatically.
+title: "Add: "
 labels: [source]
 body:
   - type: input
     id: address
     attributes:
       label: Address
-      description: A YouTube channel, such as https://www.youtube.com/@3blue1brown, or the address of a website's RSS or Atom feed.
+      description: For a video, paste its YouTube address. For a channel, use its @ address, such as https://www.youtube.com/@3blue1brown. For a website, use its RSS or Atom feed.
     validations: { required: true }
-  - type: input
-    id: name
-    attributes: { label: Name }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: ["A channel or feed, which keeps adding by itself", "One video", "One article", "One paper"]
     validations: { required: true }
   - type: dropdown
     id: subject
@@ -20,7 +22,10 @@ body:
       options: [ai, machine-learning, data-science, cryptography, technology, medicine, biology, psychology, mathematics, physics, science, chemistry, astronomy, environment, finance, history, politics, economics, law, philosophy, literature, arts]
     validations: { required: true }
   - type: input
+    id: name
+    attributes: { label: Name, description: You can leave this empty. }
+  - type: input
     id: about
     attributes:
       label: What is it good for?
-      description: One short sentence.
+      description: One short sentence, for a channel.

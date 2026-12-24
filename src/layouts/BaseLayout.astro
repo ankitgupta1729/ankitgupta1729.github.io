@@ -1,4 +1,5 @@
 ---
+import Player from "../components/Player.astro";
 import "@fontsource-variable/literata/opsz.css";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/jetbrains-mono";
@@ -216,5 +217,6 @@ const ogImage = SITE.url.replace(/\/$/, "") + image;
         window.addEventListener("appinstalled", () => btn && btn.classList.add("hidden"));
       })();
     </script>
+    <Player />
   </body>
 </html>

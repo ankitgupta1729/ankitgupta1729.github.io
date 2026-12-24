@@ -3,18 +3,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import VideoCard from "../components/VideoCard.astro";
 import { CHANNELS, CHANNEL_COUNT, VIDEOS_UPDATED, freshVideos, when } from "../lib/videos";
+import { SUGGEST } from "../lib/fresh";
 const fresh = freshVideos(8);
 const on = VIDEOS_UPDATED && new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(VIDEOS_UPDATED));
 ---
 <BaseLayout title="YouTube channels to learn from" description={`${CHANNEL_COUNT} well-known YouTube channels for AI, coding, maths, physics, biology, world affairs and Indian exams, with their newest videos.`}>
   <section class="aurora"><div class="wrap py-12"><h1 class="max-w-3xl font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">YouTube channels to learn from</h1><p class="mt-3 max-w-2xl text-lg">{CHANNEL_COUNT} channels that explain things well, with their newest videos. All free to watch.</p>
-    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to subject">{CHANNELS.map((g) => <a class="btn btn-line" href={`#${g.id}`}>{g.group}</a>)}</nav></div></section>
+    <p class="mt-5"><a class="btn btn-coral" href="/watch">Open the video library</a></p><nav class="mt-5 flex flex-wrap gap-2" aria-label="Jump to subject">{CHANNELS.map((g) => <a class="btn btn-line" href={`#${g.id}`}>{g.group}</a>)}</nav></div></section>
   <div class="wrap py-12">
     {fresh.length > 3 && <section><div class="flex flex-wrap items-end justify-between gap-3"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Just out</h2>{on && <p class="text-gray-600 dark:text-gray-300">Checked {on} IST</p>}</div><ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{fresh.map((v) => <li><VideoCard v={v} /></li>)}</ul></section>}
     {CHANNELS.map((g) => (
       <section id={g.id} class="scroll-mt-24 pt-14"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">{g.group}</h2>
         <ul class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{g.channels.map((c) => <li class="card flex min-w-0 flex-col p-5"><h3 class="text-lg font-bold"><a class="inline-flex items-center gap-2 text-gray-900 hover:underline dark:text-white" href={c.url} target="_blank" rel="noopener noreferrer">{c.n}<Icon name="external-link" size="1em" /></a></h3><p class="mt-1">{c.d}</p>
-          {c.videos.length > 0 && <ul class="mt-3 grid gap-2 border-t border-gray-200 pt-3 dark:border-white/15">{c.videos.map((v) => <li><a class="block break-words font-semibold leading-snug text-brand-700 hover:underline dark:text-brand-200" href={`https://www.youtube.com/watch?v=${v.v}`} target="_blank" rel="noopener noreferrer">{v.t}</a><span class="text-sm text-gray-600 dark:text-gray-300">{when(v.d)}</span></li>)}</ul>}</li>)}</ul></section>))}
-    <section class="panel mt-14 p-7"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Know a channel that belongs here?</h2><p class="mt-2 max-w-2xl">Polymath isn't connected with these channels or paid by them. Videos open on YouTube, which has its own privacy policy. Suggest another on the board.</p><a class="btn btn-primary mt-4" href="/doubts?kind=idea">Suggest a channel</a></section>
+          {c.videos.length > 0 && <ul class="mt-3 grid gap-2 border-t border-gray-200 pt-3 dark:border-white/15">{c.videos.slice(0, 3).map((v) => <li><a class="block break-words font-semibold leading-snug text-brand-700 hover:underline dark:text-brand-200" href={`https://www.youtube.com/watch?v=${v.v}`} data-by={c.n} target="_blank" rel="noopener">{v.t}</a><span class="text-sm text-gray-600 dark:text-gray-300">{when(v.d)}</span></li>)}</ul>}</li>)}</ul></section>))}
+    <section class="panel mt-14 p-7"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Know a channel that belongs here?</h2><p class="mt-2 max-w-2xl">Polymath isn't connected with these channels or paid by them. Videos play here through YouTube's own player, which has its own privacy policy. Suggest another on the board.</p><a class="btn btn-primary mt-4" href={SUGGEST} target="_blank" rel="noopener">Suggest a channel</a></section>
   </div>
 </BaseLayout>

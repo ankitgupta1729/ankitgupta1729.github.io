@@ -3,6 +3,7 @@ import BaseLayout from "./BaseLayout.astro";
 import ReactionBar from "../components/ReactionBar.astro";
 import CommentBox from "../components/CommentBox.astro";
 import ArticleCard from "../components/ArticleCard.astro";
+import Fresh from "../components/Fresh.astro";
 import BookmarkButton from "../components/BookmarkButton.astro";
 import LikeButton from "../components/LikeButton.astro";
 import { formatDate, categoryBySlug, readingTime } from "../lib/utils";
@@ -70,6 +71,8 @@ const toc = headings.filter((h) => h.depth === 2);
     </div>
   </article>
   {related.length > 0 && <section class="wrap pt-20"><h2 class="mb-6 font-serif text-3xl font-bold text-gray-900 dark:text-white">Related reading</h2><div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((r) => <ArticleCard url={`/blog/${r.id}`} title={r.data.title} description={r.data.description} category={r.data.category} pubDate={r.data.pubDate} minutes={readingTime(r.body ?? "")} />)}</div></section>}
+
+  <Fresh subject={category} name={categoryBySlug(category)?.name ?? "this subject"} short />
 
   <script is:inline define:vars={{ lastRead: { id: post.id, title, category } }}>
     (function () {

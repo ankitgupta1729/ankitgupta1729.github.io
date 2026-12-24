@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Api, NotReady, plain, type Message, type Room } from "../chat/api";
-// The home page board: questions, discussions, bugs and ideas with votes and answers, and a live chat room beside them.
+// The board on the Community page: questions, discussions, bugs and ideas with votes and answers, and a live chat room beside them.
 // Posts live in the same table as the Doubts page. Their kind is kept as a tag, so no database change is needed.
 interface Post { id: string; title: string; body: string | null; author_name: string | null; votes: number; status: string; tags: string[] | null; created_at: string }
 type Kind = "question" | "discussion" | "bug" | "idea";
@@ -47,11 +47,10 @@ function Posts() {
       : <ul className="flex-1 divide-y divide-gray-200 dark:divide-white/15">{list.slice(0, 6).map((p) => { const a = n[p.id] ?? 0, done = p.status === "solved", kd = kindOf(p); return <li key={p.id} className="flex gap-4 p-4"><div className="flex w-16 shrink-0 flex-col gap-1.5 text-center text-sm"><button type="button" className="board-vote" aria-pressed={voted(p.id)} aria-label={`Vote for ${p.title}. ${p.votes || 0} votes`} onClick={() => vote(p)}><b>{p.votes || 0}</b> {p.votes === 1 ? "vote" : "votes"}</button><span className={"board-n" + (done ? " done" : a ? " some" : "")}><b>{a}</b> {a === 1 ? "answer" : "answers"}</span></div>
         <div className="min-w-0 flex-1"><a href={url(p)} className="break-words font-serif text-lg font-bold leading-snug text-gray-900 hover:underline dark:text-white">{p.title}</a>{gist(p.body) && <p className="mt-0.5 line-clamp-2 break-words">{gist(p.body)}</p>}
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600 dark:text-gray-300"><span className={"board-kind " + kd}>{KINDS.find((x) => x.id === kd)!.name}</span>{done && <span className="board-kind done">Solved</span>}{(p.tags ?? []).filter((t) => t !== kd).slice(0, 3).map((t) => <span key={t} className="board-kind">{t}</span>)}<span>{p.author_name || "A reader"}, {ago(p.created_at)}</span></p></div></li>; })}</ul>}
-    <div className="mt-auto flex flex-wrap gap-x-6 gap-y-1 border-t border-gray-200 px-4 py-3 dark:border-white/15"><a className="link inline-flex min-h-11 items-center" href={window_url("doubts/")}>{all?.length ? `See all ${all.length} posts` : "Open the full board"}</a><a className="link inline-flex min-h-11 items-center" href={window_url("forum/")}>Forum rooms</a></div>
+    <div className="mt-auto flex flex-wrap gap-x-6 gap-y-1 border-t border-gray-200 px-4 py-3 dark:border-white/15"><a className="link inline-flex min-h-11 items-center" href={link("doubts/")}>{all?.length ? `See all ${all.length} posts` : "Open the full board"}</a><a className="link inline-flex min-h-11 items-center" href={link("forum/")}>Forum rooms</a></div>
   </section>;
 }
-// On the server there is no window yet; the address is the same as every other link on the home page.
-const window_url = (p: string) => (typeof window === "undefined" || !window.polyUrl ? "./" + p : window.polyUrl(p));
+const link = (p: string) => "../" + p; // The board sits one level down, at /community/.
 
 function Live() {
   const [api, setApi] = useState<Api | null>(null), [phase, setPhase] = useState<"load" | "ok" | "off">("load"), [rooms, setRooms] = useState<Room[]>([]), [room, setRoom] = useState(""), [msgs, setMsgs] = useState<Message[] | null>(null), [me, setMe] = useState<{ id: string; name: string; avatar: string } | null>(null), [text, setText] = useState(""), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [on, setOn] = useState(false), list = useRef<HTMLDivElement>(null), stick = useRef(true), now = useRef(""); now.current = room;
@@ -72,6 +71,6 @@ function Live() {
     <div className="border-t border-gray-200 p-3 dark:border-white/15">{note && <p role="alert" className="mb-2 text-red-700 dark:text-red-300">{note}</p>}
       {me && phase === "ok" ? <form className="flex gap-2" onSubmit={send}><label className="sr-only" htmlFor="board-msg">Message</label><input id="board-msg" className="field min-w-0 flex-1" maxLength={4000} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} placeholder={`Write in ${r?.name ?? "the room"}`} /><button className="btn btn-primary" disabled={busy || !text.trim()}>Send</button></form>
         : <button type="button" className="btn btn-primary w-full" disabled={phase !== "ok"} onClick={() => window.PolyAuth.openModal()}>Sign in to write</button>}
-      <a className="link mt-1 inline-flex min-h-11 items-center" href={window_url("chat/" + (r?.slug ? "#" + r.slug : ""))}>Open the full chat, with private messages</a></div>
+      <a className="link mt-1 inline-flex min-h-11 items-center" href={link("chat/" + (r?.slug ? "#" + r.slug : ""))}>Open the full chat, with private messages</a></div>
   </section>;
 }

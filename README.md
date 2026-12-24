@@ -24,8 +24,11 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
 | Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
 | 3D lab | [/3d](https://ankitgupta1729.github.io/3d/) | 51 models to turn, take apart and change |
-| Questions and bugs | [/doubts](https://ankitgupta1729.github.io/doubts/) | Questions, discussions, bugs and ideas, with votes and answers. Also on the home page |
-| YouTube channels | [/channels](https://ankitgupta1729.github.io/channels/) | 52 channels and their newest videos. Edit `src/data/channels.json` to change the list |
+| What's new | [/fresh](https://ankitgupta1729.github.io/fresh/) | New videos, articles and papers for all 22 subjects, gathered by a pipeline, with filters and a feed for each subject |
+| Video library | [/watch](https://ankitgupta1729.github.io/watch/) | Every video, with search. Videos play inside the site on every page |
+| YouTube channels | [/channels](https://ankitgupta1729.github.io/channels/) | Well-known channels by subject, with their newest videos |
+| Community | [/community](https://ankitgupta1729.github.io/community/) | Questions, discussions, bugs and ideas with votes and answers, a live room, and the leaderboard |
+| Questions and bugs | [/doubts](https://ankitgupta1729.github.io/doubts/) | The full board, with search |
 | Chat | [/chat](https://ankitgupta1729.github.io/chat/) | Seven community rooms and private messages |
 | How it is made | [/how-its-made](https://ankitgupta1729.github.io/how-its-made/) | Every language, tool and service, part by part |
 | Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
@@ -54,7 +57,8 @@ The site as it was before December 2026 is kept in the `old-site` branch (source
 
 | Workflow | When | What it does |
 |---|---|---|
-| `deploy.yml` | Every push, and every two hours | Fetches headlines, makes the day's digest, builds and publishes |
+| `deploy.yml` | Every push, and every two hours | Fetches headlines, videos, articles and papers, makes the day's digest, builds and publishes |
+| `add-source.yml` | When you send the form | Checks a video, article, paper, channel or feed, adds it, and publishes |
 | `freshness.yml` | Six times a day | Checks the live site; restarts the update if the news is over 5 hours old, and opens an issue if it stays old for a day |
 | `keep-awake.yml` | Twice a day | Reads the free database so it isn't paused |
 | `links.yml` | Weekly | Reports outside links that have died |
@@ -64,6 +68,32 @@ GitHub Actions and Pages are free for public repositories. GitHub switches off s
 
 - **Change the news sources** in `scripts/feeds.mjs`. A feed that fails is skipped. Only headlines, links and dates are stored.
 - **The newsletters** are three feeds: `/daily.xml`, `/weekly.xml` (Sundays, after 7 am in India) and `/rss.xml`. All three emails are built in `src/lib/email.ts`. [Blogtrottr](https://blogtrottr.com) turns them into email, free, with an advert in each message. To use your own provider, fill in `NEWSLETTER` in `src/consts.ts`.
+
+## The content pipeline
+
+New material reaches every subject page by itself. Nothing needs a key or costs anything.
+
+```text
+src/data/channels.json ─► scripts/update-videos.mjs ─► src/data/news/videos.json ─┐
+src/data/sources.json ──► scripts/update-fresh.mjs ──────────────────────────────┼─► src/data/fresh.json ─► subject pages,
+scripts/feeds.mjs ──────► scripts/update-news.mjs ──► src/data/news/latest.json ──┤    articles, exams, /fresh, /watch, feeds
+src/data/picks.json ─────────────────────────────────────────────────────────────┘
+```
+
+- **Videos** come from YouTube's public channel feeds. Shorts are left out. A channel about everything is sorted into subjects by the words in each title.
+- **Articles** come from the feeds of chosen publishers, and **papers** from arXiv and Europe PMC, twice a day.
+- Only the title, link, source and date are kept. No text is copied, and none is written by a machine.
+- No single source can fill a page. A source that fails keeps its last items, and `src/data/fresh-status.json` says which ones are failing and since when. After five days the run shows a warning.
+
+### Add something yourself
+
+**The easy way, also from a phone:** open the [Add a video, article or source](https://github.com/ankitgupta1729/ankitgupta1729.github.io/issues/new?template=add-source.yml) form, paste the address, choose what it is and its subject, and submit. It is checked, added and published in about five minutes, and the issue closes itself.
+
+- **A channel or feed** keeps adding its new videos or articles from then on.
+- **One video, article or paper** stays on the subject's page.
+- **Suggestions from other people** are checked too, but wait until you put the label `approved` on them.
+
+You can also press **Run workflow** on [Add a source](https://github.com/ankitgupta1729/ankitgupta1729.github.io/actions/workflows/add-source.yml), or edit the JSON files above. To remove something, delete its entry from the same file.
 
 ## Work on it
 
@@ -83,6 +113,7 @@ node scripts/update-news.mjs   # fetch headlines now
 | Interview roles, coding problems, coverage map | `src/data/interview-roles.ts`, `interview-lab.ts`, `interview-coverage.ts` |
 | Interview diagrams and simulations | `src/lib/figs.ts`, `public/interview-sims.js` |
 | Mock tests and quizzes | `src/lib/quizzes.ts` |
+| Channels, feeds and single picks for the subjects | `src/data/channels.json`, `sources.json`, `picks.json` |
 | News sources | `scripts/feeds.mjs`; `src/data/news/status.json` shows which feeds answered |
 | Code editor languages and examples | `src/data/code-examples.ts`, `src/runtimes/*.js` (bundled by `scripts/runtimes.mjs`) |
 | PDF notes | `scripts/notes-library.py <folder of PDFs>` writes `public/library/` and `src/data/library.json`; the reader is `public/reader.js` |

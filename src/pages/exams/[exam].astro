@@ -10,6 +10,8 @@ import { PRACTICE } from "../../data/practice";
 import { SHEETS } from "../../data/formulas";
 import { resourcesFor } from "../../lib/resources";
 import { EXAM_ALERTS, CHECKED } from "../../lib/examAlerts";
+import VideoCard from "../../components/VideoCard.astro";
+import { examVideos } from "../../lib/fresh";
 import { guideFor } from "../../data/exam-guides";
 
 export async function getStaticPaths() {
@@ -25,6 +27,7 @@ const formulas = SHEETS.filter((s) => s.exams.includes(exam.slug)).reduce((n, s)
 const noteIds = g?.notes ?? (exam.slug === "gate" ? ["gate-cs", "gate-da", "gate-strategy"] : []);
 const notes = (await getCollection("notes")).filter((n) => noteIds.includes(n.id));
 const dates = EXAM_ALERTS.filter((e) => e.hub === exam.slug && e.examDate >= CHECKED);
+const videos = examVideos(exam.slug).slice(0, 4);
 const h2 = "font-serif text-2xl font-bold text-gray-900 dark:text-white";
 const tools = [
   [`/practice?exam=${exam.slug}`, "pencil-ruler", `${practice.length} solved problems`],
@@ -87,5 +90,6 @@ const tools = [
     </section>
 
     {g && g.also.length > 0 && <section><h2 class={h2}>Exams that share this syllabus</h2><ul class="mt-4 flex flex-wrap gap-2">{g.also.map((s) => examBySlug(s)!).map((e) => <li><a class="filter-chip" href={`/exams/${e.slug}`}><Icon e={e.icon} />{e.name}</a></li>)}</ul></section>}
+    {videos.length > 0 && <section><h2 class={h2}>New videos for {exam.name}</h2><ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{videos.map((v) => <li><VideoCard v={v} /></li>)}</ul></section>}
   </div>
 </BaseLayout>

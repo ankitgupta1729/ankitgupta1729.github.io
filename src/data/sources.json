@@ -10,10 +10,6 @@
     "https://bair.berkeley.edu/blog/feed.xml"
    ],
    [
-    "Import AI",
-    "https://importai.substack.com/feed"
-   ],
-   [
     "The Gradient",
     "https://thegradient.pub/rss/"
    ]
@@ -105,10 +101,6 @@
   ],
   "read": [
    [
-    "NIH",
-    "https://www.nih.gov/news-releases/feed.xml"
-   ],
-   [
     "WHO",
     "https://www.who.int/rss-feeds/news-english.xml"
    ]
@@ -135,16 +127,20 @@
   "news": [],
   "read": [
    [
-    "Medical Xpress",
-    "https://medicalxpress.com/rss-feed/psychology-psychiatry-news/"
-   ],
-   [
     "PsyPost",
     "https://www.psypost.org/feed/"
    ],
    [
     "Association for Psychological Science",
     "https://www.psychologicalscience.org/feed"
+   ],
+   [
+    "ScienceDaily",
+    "https://www.sciencedaily.com/rss/mind_brain/psychology.xml"
+   ],
+   [
+    "Psyche",
+    "https://psyche.co/feed.rss"
    ]
   ],
   "epmc": "(JOURNAL:\"Nat Rev Psychol\" OR JOURNAL:\"Behav Brain Sci\" OR JOURNAL:\"Trends Cogn Sci\" OR JOURNAL:\"Neurosci Biobehav Rev\" OR JOURNAL:\"Front Psychol\" OR JOURNAL:\"Transl Psychiatry\") AND PUB_TYPE:\"Review\" AND OPEN_ACCESS:y AND HAS_ABSTRACT:y"
@@ -175,12 +171,8 @@
   ],
   "read": [
    [
-    "CERN",
-    "https://home.cern/api/news/news/feed.rss"
-   ],
-   [
-    "Symmetry",
-    "https://www.symmetrymagazine.org/feed"
+    "Fermilab News",
+    "https://news.fnal.gov/feed/"
    ]
   ],
   "arxiv": "(cat:quant-ph OR cat:hep-ph OR cat:hep-th OR cat:cond-mat.str-el OR cat:physics.ed-ph) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
@@ -273,10 +265,6 @@
     "https://www.rbi.org.in/pressreleases_rss.xml"
    ],
    [
-    "SEBI",
-    "https://www.sebi.gov.in/sebirss.xml"
-   ],
-   [
     "BIS",
     "https://www.bis.org/doclist/bis_fsi_publs.rss"
    ],
@@ -342,10 +330,6 @@
     "https://cepr.org/rss/vox-content"
    ],
    [
-    "NBER",
-    "https://www.nber.org/rss/new.xml"
-   ],
-   [
     "FRED Blog",
     "https://fredblog.stlouisfed.org/feed/"
    ]
@@ -368,12 +352,12 @@
     "https://harvardlawreview.org/feed/"
    ],
    [
-    "Lawfare",
-    "https://www.lawfaremedia.org/feeds/articles"
-   ],
-   [
     "EFF",
     "https://www.eff.org/rss/updates.xml"
+   ],
+   [
+    "The Conversation",
+    "https://theconversation.com/us/topics/law-226/articles.atom"
    ]
   ]
  },

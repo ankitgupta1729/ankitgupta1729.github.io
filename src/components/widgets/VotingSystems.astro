@@ -3,7 +3,7 @@ import Icon from "../Icon.astro";
 const uid = "w" + Math.random().toString(36).slice(2, 8);
 ---
 <div id={uid} class="not-prose my-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
-  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="vote" /></span><h4 class="m-0 font-bold text-gray-900 dark:text-white">Same votes, different winners</h4></div>
+  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="vote" /></span><h3 class="m-0 font-bold text-gray-900 dark:text-white">Same votes, different winners</h3></div>
   <p class="mb-4 text-gray-700 dark:text-gray-300">Five districts and four imaginary parties. Set the votes, then see what each way of counting gives.</p>
   <div class="overflow-x-auto"><table class="w-full min-w-[26rem] text-sm"><thead><tr data-h><th class="p-1 text-left">Votes (thousands)</th></tr></thead><tbody data-b></tbody></table></div><div class="mt-3 flex flex-wrap gap-2"><button type="button" class="btn btn-line" data-p="0">Close contest</button><button type="button" class="btn btn-line" data-p="1">Spread-out party</button><button type="button" class="btn btn-line" data-p="2">Regional party</button></div>
   <div data-g class="mt-5 space-y-5"></div><p class="mt-4 font-semibold text-gray-900 dark:text-white" data-t role="status"></p><p class="mt-1 text-sm text-gray-600 dark:text-gray-300">Each district sends four members. "Winner takes all" gives all four to the party with most votes there. "Shared by district" and "shared nationally" use the Sainte-Laguë method. Parties and numbers are invented.</p>

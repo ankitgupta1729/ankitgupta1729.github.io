@@ -1,0 +1,27 @@
+---
+// Plays YouTube videos inside the site. Any link to a YouTube video, on any page, opens here when it is pressed.
+// Nothing loads from YouTube until then, and it uses YouTube's no-cookie address. Without JavaScript the links simply open YouTube.
+---
+<dialog id="player" aria-labelledby="player-t">
+  <div class="flex items-start gap-3 px-4 py-3 sm:px-5"><div class="min-w-0 flex-1"><h2 id="player-t" class="line-clamp-2 break-words font-serif text-lg font-bold leading-snug text-white sm:text-xl"></h2><p id="player-by" class="text-[#cdd3ff]"></p></div><button type="button" id="player-x" class="grid size-11 shrink-0 place-items-center rounded-lg text-2xl text-white hover:bg-white/15" aria-label="Close the video">✕</button></div>
+  <div id="player-box" class="relative aspect-video w-full bg-black"></div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 sm:px-5"><button type="button" id="player-next" class="btn btn-coral">Next video</button><a id="player-lib" class="inline-flex min-h-11 items-center font-semibold text-white underline">Open in the video library</a><a id="player-yt" data-ext target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-white underline">Won't play? Watch on YouTube</a></div>
+</dialog>
+<script is:inline>
+  (function () {
+    const $ = (i) => document.getElementById(i), d = $("player"), box = $("player-box"); let last = null, now = "";
+    const read = (h) => { try { const u = new URL(h), v = /(^|\.)youtube\.com$/.test(u.hostname) && u.pathname.slice(1) === "watch" ? u.searchParams.get("v") : u.hostname === "youtu.be" ? u.pathname.slice(1) : ""; if (!/^[\w-]{11}$/.test(v || "")) return null; const l = u.searchParams.get("list"), t = parseInt(u.searchParams.get("t") || "0", 10); return { v, l: /^[\w-]{10,64}$/.test(l || "") ? l : "", t: t > 0 ? t : 0 }; } catch (e) { return null; } };
+    const frame = (x, title) => { const f = document.createElement("iframe"); f.title = title || "Video"; f.className = "absolute inset-0 h-full w-full"; f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"; f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin"; // YouTube refuses to play (error 153) if it isn't told which site is asking
+      f.src = "https://www.youtube-nocookie.com/embed/" + x.v + "?autoplay=1&rel=0&playsinline=1" + (x.l ? "&list=" + x.l : "") + (x.t ? "&start=" + x.t : ""); return f; };
+    // The page's other videos, in order, so that Next can go through them
+    const others = () => { const s = new Set(), o = []; document.querySelectorAll('main a[href*="youtube.com/watch"], main a[href*="youtu.be/"]').forEach((a) => { const x = read(a.href); if (x && !a.closest("dialog") && !s.has(x.v)) { s.add(x.v); o.push(a); } }); return o; };
+    const name = (a) => (a.dataset.title || (a.querySelector("b") || a).textContent).trim(), by = (a) => a.dataset.by || "";
+    function open(a) { const x = read(a.href); if (!x) return; now = x.v; $("player-t").textContent = name(a); $("player-by").textContent = by(a); $("player-by").hidden = !by(a); $("player-yt").href = a.href; $("player-lib").href = polyUrl("watch/?v=" + x.v); $("player-next").hidden = others().length < 2; box.replaceChildren(frame(x, name(a))); if (!d.open) { last = a; d.showModal(); } }
+    d.addEventListener("close", () => { box.replaceChildren(); if (last && last.isConnected) last.focus(); });
+    $("player-x").addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    $("player-next").addEventListener("click", () => { const o = others(), i = o.findIndex((a) => read(a.href).v === now); open(o[(i + 1) % o.length]); });
+    document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || "ext" in a.dataset || !read(a.href)) return; e.preventDefault(); if ("inline" in a.dataset) { const f = frame(read(a.href), name(a)); a.replaceWith(f); f.focus(); } else open(a); });
+    window.PolyPlayer = { frame, read };
+  })();
+</script>

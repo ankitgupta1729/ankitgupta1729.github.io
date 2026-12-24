@@ -3,7 +3,7 @@ import Icon from "../Icon.astro";
 const uid = "w" + Math.random().toString(36).slice(2, 8);
 ---
 <div id={uid} class="not-prose my-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
-  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="dna" /></span><h4 class="m-0 font-bold text-gray-900 dark:text-white">What will the children inherit?</h4></div>
+  <div class="mb-3 flex items-center gap-2"><span class="text-xl"><Icon name="dna" /></span><h3 class="m-0 font-bold text-gray-900 dark:text-white">What will the children inherit?</h3></div>
   <p class="mb-4 text-gray-700 dark:text-gray-300">Each parent passes on one of their two gene copies by chance. Capital letters are dominant.</p>
   <div class="grid gap-4 sm:grid-cols-3"><label class="text-sm font-medium">Trait<select data-s="t" class="field mt-1"><option value="pea">Pea colour (yellow over green)</option><option value="snap">Snapdragon (red and white blend)</option><option value="x">Red-green colour vision (on the X)</option></select></label><label class="text-sm font-medium">Mother<select data-s="m" class="field mt-1"></select></label><label class="text-sm font-medium">Father<select data-s="f" class="field mt-1"></select></label></div>
   <div data-g class="mt-5 grid max-w-md gap-1.5 text-center" style="grid-template-columns:3.2rem 1fr 1fr"></div><p class="mt-4 font-semibold text-gray-900 dark:text-white" data-t role="status"></p><button type="button" class="btn btn-line mt-3" data-b>Have 100 children</button><p class="mt-2" data-r role="status"></p><p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Most traits, such as height, depend on many genes and on surroundings.</p>
