@@ -179,21 +179,9 @@
   "ok": "2026-12-24",
   "n": 132
  },
- "Podcast: A Way with Words": {
-  "bad": "2026-12-24",
-  "why": "HTTP 404"
- },
  "Podcast: Astronomy Cast": {
   "ok": "2026-12-24",
   "n": 249
- },
- "Podcast: Chemistry World": {
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
- },
- "Podcast: Climate One": {
-  "bad": "2026-12-24",
-  "why": "HTTP 404"
  },
  "Podcast: Darknet Diaries": {
   "ok": "2026-12-24",
@@ -202,10 +190,6 @@
  "Podcast: Data Skeptic": {
   "ok": "2026-12-24",
   "n": 228
- },
- "Podcast: Distillations": {
-  "bad": "2026-12-24",
-  "why": "HTTP 404"
  },
  "Podcast: EconTalk": {
   "ok": "2026-12-24",
@@ -235,25 +219,9 @@
   "ok": "2026-12-24",
   "n": 97
  },
- "Podcast: My Favorite Theorem": {
-  "bad": "2026-12-24",
-  "why": "nothing new for a year"
- },
  "Podcast: NASA's Curious Universe": {
   "ok": "2026-12-24",
   "n": 98
- },
- "Podcast: Nature Podcast": {
-  "bad": "2026-12-24",
-  "why": "HTTP 404"
- },
- "Podcast: New Books in Mathematics": {
-  "bad": "2026-12-24",
-  "why": "HTTP 404"
- },
- "Podcast: Philosophize This": {
-  "bad": "2026-12-24",
-  "why": "nothing new for a year"
  },
  "Podcast: Philosophy Bites": {
   "ok": "2026-12-24",
@@ -295,13 +263,9 @@
   "ok": "2026-12-24",
   "n": 134
  },
- "Podcast: Speaking of Psychology": {
+ "Podcast: StarTalk": {
   "bad": "2026-12-24",
-  "why": "HTTP 404"
- },
- "Podcast: StarTalk Radio": {
-  "bad": "2026-12-24",
-  "why": "this is \"StarTalk with Neil deGrasse Tyson\""
+  "why": "no episodes"
  },
  "Podcast: TWIML AI Podcast": {
   "ok": "2026-12-24",
@@ -327,21 +291,9 @@
   "ok": "2026-12-24",
   "n": 105
  },
- "Podcast: The Lawfare Podcast": {
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
- },
- "Podcast: The Lonely Palette": {
-  "bad": "2026-12-24",
-  "why": "HTTP 404"
- },
- "Podcast: This Week in Evolution": {
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
- },
- "Podcast: This Week in Microbiology": {
-  "bad": "2026-12-24",
-  "why": "HTTP 403"
+ "Podcast: The Numberphile Podcast": {
+  "ok": "2026-12-24",
+  "n": 68
  },
  "Podcast: This Week in Virology": {
   "ok": "2026-12-24",
@@ -354,10 +306,6 @@
  "Podcast: Volts": {
   "ok": "2026-12-24",
   "n": 5
- },
- "Podcast: We the People": {
-  "bad": "2026-12-24",
-  "why": "no episodes"
  },
  "PsyPost": {
   "ok": "2026-12-24",
