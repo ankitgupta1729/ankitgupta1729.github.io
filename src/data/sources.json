@@ -1,0 +1,451 @@
+{
+ "ai": {
+  "news": [
+   "ailabs",
+   "ai"
+  ],
+  "read": [
+   [
+    "BAIR",
+    "https://bair.berkeley.edu/blog/feed.xml"
+   ],
+   [
+    "Import AI",
+    "https://importai.substack.com/feed"
+   ],
+   [
+    "The Gradient",
+    "https://thegradient.pub/rss/"
+   ]
+  ],
+  "arxiv": "(cat:cs.AI OR cat:cs.CL) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "machine-learning": {
+  "news": [],
+  "read": [
+   [
+    "Hugging Face",
+    "https://huggingface.co/blog/feed.xml"
+   ],
+   [
+    "Lilian Weng",
+    "https://lilianweng.github.io/index.xml"
+   ],
+   [
+    "Ahead of AI",
+    "https://magazine.sebastianraschka.com/feed"
+   ],
+   [
+    "Google Research",
+    "https://research.google/blog/rss/"
+   ],
+   [
+    "Machine Learning Mastery",
+    "https://machinelearningmastery.com/feed/"
+   ]
+  ],
+  "arxiv": "(cat:cs.LG OR cat:stat.ML) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "data-science": {
+  "news": [],
+  "read": [
+   [
+    "FlowingData",
+    "https://flowingdata.com/feed"
+   ],
+   [
+    "Our World in Data",
+    "https://ourworldindata.org/atom.xml"
+   ],
+   [
+    "KDnuggets",
+    "https://www.kdnuggets.com/feed"
+   ],
+   [
+    "Statistical Modeling",
+    "https://statmodeling.stat.columbia.edu/feed/"
+   ]
+  ],
+  "arxiv": "(cat:stat.ME OR cat:stat.AP OR cat:cs.DB) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "cryptography": {
+  "news": [],
+  "read": [
+   [
+    "Schneier on Security",
+    "https://www.schneier.com/feed/atom/"
+   ],
+   [
+    "Cryptography Engineering",
+    "https://blog.cryptographyengineering.com/feed/"
+   ],
+   [
+    "Cloudflare",
+    "https://blog.cloudflare.com/tag/cryptography/rss/"
+   ],
+   [
+    "IACR ePrint",
+    "https://eprint.iacr.org/rss/rss.xml"
+   ]
+  ],
+  "arxiv": "(cat:cs.CR) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "technology": {
+  "news": [
+   "technology",
+   "software",
+   "engineering"
+  ],
+  "read": [],
+  "arxiv": "(cat:cs.SE OR cat:cs.DC OR cat:cs.RO) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "medicine": {
+  "news": [
+   "health"
+  ],
+  "read": [
+   [
+    "NIH",
+    "https://www.nih.gov/news-releases/feed.xml"
+   ],
+   [
+    "WHO",
+    "https://www.who.int/rss-feeds/news-english.xml"
+   ]
+  ],
+  "epmc": "(JOURNAL:\"Nat Med\" OR JOURNAL:\"BMJ\" OR JOURNAL:\"Lancet\" OR JOURNAL:\"JAMA\" OR JOURNAL:\"PLoS Med\" OR JOURNAL:\"BMC Med\" OR JOURNAL:\"Nat Rev Dis Primers\" OR JOURNAL:\"Signal Transduct Target Ther\") AND PUB_TYPE:\"Review\" AND OPEN_ACCESS:y AND HAS_ABSTRACT:y"
+ },
+ "biology": {
+  "news": [
+   "biology"
+  ],
+  "read": [
+   [
+    "eLife digests",
+    "https://elifesciences.org/rss/digests.xml"
+   ],
+   [
+    "The Scientist",
+    "https://www.the-scientist.com/atom/latest"
+   ]
+  ],
+  "epmc": "(JOURNAL:\"Nat Rev Mol Cell Biol\" OR JOURNAL:\"Nat Rev Genet\" OR JOURNAL:\"Cell\" OR JOURNAL:\"Elife\" OR JOURNAL:\"PLoS Biol\" OR JOURNAL:\"BMC Biol\" OR JOURNAL:\"EMBO J\" OR JOURNAL:\"Nat Commun\") AND PUB_TYPE:\"Review\" AND OPEN_ACCESS:y AND HAS_ABSTRACT:y"
+ },
+ "psychology": {
+  "news": [],
+  "read": [
+   [
+    "Medical Xpress",
+    "https://medicalxpress.com/rss-feed/psychology-psychiatry-news/"
+   ],
+   [
+    "PsyPost",
+    "https://www.psypost.org/feed/"
+   ],
+   [
+    "Association for Psychological Science",
+    "https://www.psychologicalscience.org/feed"
+   ]
+  ],
+  "epmc": "(JOURNAL:\"Nat Rev Psychol\" OR JOURNAL:\"Behav Brain Sci\" OR JOURNAL:\"Trends Cogn Sci\" OR JOURNAL:\"Neurosci Biobehav Rev\" OR JOURNAL:\"Front Psychol\" OR JOURNAL:\"Transl Psychiatry\") AND PUB_TYPE:\"Review\" AND OPEN_ACCESS:y AND HAS_ABSTRACT:y"
+ },
+ "mathematics": {
+  "news": [
+   "maths"
+  ],
+  "read": [
+   [
+    "Terence Tao",
+    "https://terrytao.wordpress.com/feed/"
+   ],
+   [
+    "Chalkdust",
+    "https://chalkdustmagazine.com/feed/"
+   ],
+   [
+    "John D. Cook",
+    "https://www.johndcook.com/blog/feed/"
+   ]
+  ],
+  "arxiv": "(cat:math.HO OR cat:math.PR OR cat:math.CO OR cat:math.NT OR cat:math.AG OR cat:math.AP) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "physics": {
+  "news": [
+   "physics"
+  ],
+  "read": [
+   [
+    "CERN",
+    "https://home.cern/api/news/news/feed.rss"
+   ],
+   [
+    "Symmetry",
+    "https://www.symmetrymagazine.org/feed"
+   ]
+  ],
+  "arxiv": "(cat:quant-ph OR cat:hep-ph OR cat:hep-th OR cat:cond-mat.str-el OR cat:physics.ed-ph) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "science": {
+  "news": [
+   "science"
+  ],
+  "read": [
+   [
+    "Science News",
+    "https://www.sciencenews.org/feed"
+   ],
+   [
+    "Knowable",
+    "https://knowablemagazine.org/rss"
+   ],
+   [
+    "Quanta Magazine",
+    "https://www.quantamagazine.org/feed/"
+   ]
+  ],
+  "epmc": "(JOURNAL:\"Science\" OR JOURNAL:\"Nature\" OR JOURNAL:\"Proc Natl Acad Sci U S A\" OR JOURNAL:\"Sci Adv\") AND PUB_TYPE:\"Review\" AND OPEN_ACCESS:y AND HAS_ABSTRACT:y"
+ },
+ "chemistry": {
+  "news": [
+   "chemistry"
+  ],
+  "read": [
+   [
+    "Compound Interest",
+    "https://www.compoundchem.com/feed/"
+   ],
+   [
+    "In the Pipeline",
+    "https://www.science.org/blogs/pipeline/feed"
+   ]
+  ],
+  "arxiv": "(cat:physics.chem-ph OR cat:cond-mat.mtrl-sci) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "astronomy": {
+  "news": [
+   "space"
+  ],
+  "read": [
+   [
+    "Universe Today",
+    "https://www.universetoday.com/feed/"
+   ],
+   [
+    "Sky & Telescope",
+    "https://skyandtelescope.org/astronomy-news/feed/"
+   ],
+   [
+    "Planetary Society",
+    "https://www.planetary.org/rss/articles"
+   ]
+  ],
+  "arxiv": "(cat:astro-ph.GA OR cat:astro-ph.CO OR cat:astro-ph.EP OR cat:astro-ph.HE) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "environment": {
+  "news": [
+   "environment"
+  ],
+  "read": [
+   [
+    "NASA Earth Observatory",
+    "https://earthobservatory.nasa.gov/feeds/earth-observatory.rss"
+   ],
+   [
+    "RealClimate",
+    "https://www.realclimate.org/index.php/feed/"
+   ],
+   [
+    "Yale E360",
+    "https://e360.yale.edu/feed.xml"
+   ]
+  ],
+  "arxiv": "(cat:physics.ao-ph OR cat:physics.geo-ph) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "finance": {
+  "news": [],
+  "read": [
+   [
+    "Federal Reserve",
+    "https://www.federalreserve.gov/feeds/press_all.xml"
+   ],
+   [
+    "RBI",
+    "https://www.rbi.org.in/pressreleases_rss.xml"
+   ],
+   [
+    "SEBI",
+    "https://www.sebi.gov.in/sebirss.xml"
+   ],
+   [
+    "BIS",
+    "https://www.bis.org/doclist/bis_fsi_publs.rss"
+   ],
+   [
+    "Alpha Architect",
+    "https://alphaarchitect.com/feed/"
+   ],
+   [
+    "Liberty Street Economics",
+    "https://libertystreeteconomics.newyorkfed.org/feed/"
+   ]
+  ],
+  "arxiv": "(cat:q-fin.GN OR cat:q-fin.PM OR cat:q-fin.ST OR cat:q-fin.RM OR cat:q-fin.CP) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "history": {
+  "news": [],
+  "read": [
+   [
+    "Smithsonian",
+    "https://www.smithsonianmag.com/rss/history/"
+   ],
+   [
+    "World History Encyclopedia",
+    "https://www.worldhistory.org/rss/"
+   ],
+   [
+    "History Today",
+    "https://www.historytoday.com/feed/rss.xml"
+   ],
+   [
+    "JSTOR Daily",
+    "https://daily.jstor.org/feed/"
+   ],
+   [
+    "The Conversation",
+    "https://theconversation.com/topics/history-86/articles.atom"
+   ]
+  ]
+ },
+ "politics": {
+  "news": [
+   "politics",
+   "world"
+  ],
+  "read": [
+   [
+    "Pew Research Center",
+    "https://www.pewresearch.org/feed/"
+   ],
+   [
+    "Our World in Data",
+    "https://ourworldindata.org/atom.xml"
+   ]
+  ]
+ },
+ "economics": {
+  "news": [
+   "economy"
+  ],
+  "read": [
+   [
+    "CEPR",
+    "https://cepr.org/rss/vox-content"
+   ],
+   [
+    "NBER",
+    "https://www.nber.org/rss/new.xml"
+   ],
+   [
+    "FRED Blog",
+    "https://fredblog.stlouisfed.org/feed/"
+   ]
+  ],
+  "arxiv": "(cat:econ.GN OR cat:econ.EM OR cat:econ.TH) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
+ },
+ "law": {
+  "news": [],
+  "read": [
+   [
+    "SCOTUSblog",
+    "https://www.scotusblog.com/feed/"
+   ],
+   [
+    "Verfassungsblog",
+    "https://verfassungsblog.de/feed/"
+   ],
+   [
+    "Harvard Law Review",
+    "https://harvardlawreview.org/feed/"
+   ],
+   [
+    "Lawfare",
+    "https://www.lawfaremedia.org/feeds/articles"
+   ],
+   [
+    "EFF",
+    "https://www.eff.org/rss/updates.xml"
+   ]
+  ]
+ },
+ "philosophy": {
+  "news": [],
+  "read": [
+   [
+    "Stanford Encyclopedia of Philosophy",
+    "https://plato.stanford.edu/rss/sep.xml"
+   ],
+   [
+    "1000-Word Philosophy",
+    "https://1000wordphilosophy.com/feed/"
+   ],
+   [
+    "Aeon",
+    "https://aeon.co/feed.rss"
+   ],
+   [
+    "Daily Nous",
+    "https://dailynous.com/feed/"
+   ],
+   [
+    "Philosophy Now",
+    "https://philosophynow.org/rss"
+   ]
+  ]
+ },
+ "literature": {
+  "news": [],
+  "read": [
+   [
+    "Literary Hub",
+    "https://lithub.com/feed/"
+   ],
+   [
+    "The Paris Review",
+    "https://www.theparisreview.org/blog/feed/"
+   ],
+   [
+    "The Guardian",
+    "https://www.theguardian.com/books/rss"
+   ],
+   [
+    "Language Log",
+    "https://languagelog.ldc.upenn.edu/nll/?feed=rss2"
+   ]
+  ]
+ },
+ "arts": {
+  "news": [],
+  "read": [
+   [
+    "Smithsonian",
+    "https://www.smithsonianmag.com/rss/arts-culture/"
+   ],
+   [
+    "Open Culture",
+    "https://www.openculture.com/feed"
+   ],
+   [
+    "The Public Domain Review",
+    "https://publicdomainreview.org/rss.xml"
+   ],
+   [
+    "Colossal",
+    "https://www.thisiscolossal.com/feed/"
+   ],
+   [
+    "The Guardian",
+    "https://www.theguardian.com/artanddesign/rss"
+   ]
+  ]
+ }
+}

@@ -1,25 +1,12 @@
 // Fetches the day's headlines and builds the daily digest. Run by .github/workflows/deploy.yml on a schedule.
 //   node scripts/update-news.mjs            -> live feeds
 //   FIXTURES=dir node scripts/update-news.mjs -> reads dir/<n>.xml instead (for tests)
-import { XMLParser } from "fast-xml-parser";
+import { parse, text, arr } from "./parse-feed.mjs";
 import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync, mkdirSync } from "node:fs";
 import { SECTIONS } from "./feeds.mjs";
 const DIR = process.env.OUT || "src/data", now = Date.now(), DAY = 864e5, UA = "PolymathNews/1.0 (+https://ankitgupta1729.github.io/news/; ankitgupta1729@gmail.com)";
 mkdirSync(DIR + "/news", { recursive: true }); mkdirSync(DIR + "/daily", { recursive: true });
 const read = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return d; } };
-const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", trimValues: true, processEntities: true, htmlEntities: true });
-const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…" };
-const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? m);
-const text = (v) => decode(decode(String(v && typeof v === "object" ? v["#text"] ?? "" : v ?? ""))).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-const arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
-export function parse(src) {
-  const d = xml.parse(src), items = arr(d.rss?.channel?.item ?? d.rss?.channel?.[0]?.item ?? d["rdf:RDF"]?.item ?? d.feed?.entry);
-  return items.map((i) => {
-    const l = Array.isArray(i.link) ? (i.link.find((x) => x["@rel"] === "alternate" || !x["@rel"]) ?? i.link[0]) : i.link;
-    const link = text(typeof l === "object" ? l["@href"] ?? l["#text"] : l) || text(i.guid), t = Date.parse(text(i.pubDate ?? i["dc:date"] ?? i.published ?? i.updated ?? i["prism:publicationDate"]));
-    return { t: text(i.title), u: link.replace(/[?&](utm_[a-z]+|at_[a-z]+|traffic_source|maca)=[^&#]*/gi, "").replace(/\?$|(?<=\?)&/g, ""), d: Number.isFinite(t) ? t : 0 };
-  }).filter((x) => x.t.length > 12 && x.t.length < 240 && /^https?:\/\//.test(x.u));
-}
 /** For publishers without a feed: the dated links on their own news page. */
 export function parsePage(src, base, pattern) {
   const out = new Map(), re = new RegExp(`<a\\b[^>]*href="((?:${new URL(base).origin.replace(/[.]/g, "\\.")})?${pattern})"[^>]*>([\\s\\S]*?)</a>`, "g"), date = /\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}|\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*),? 20\d\d\b/;

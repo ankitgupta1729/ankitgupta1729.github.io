@@ -1,0 +1,26 @@
+name: Add a source
+description: Suggest a YouTube channel or a website for the subject pages. It is checked automatically.
+title: "Add a source: "
+labels: [source]
+body:
+  - type: input
+    id: address
+    attributes:
+      label: Address
+      description: A YouTube channel, such as https://www.youtube.com/@3blue1brown, or the address of a website's RSS or Atom feed.
+    validations: { required: true }
+  - type: input
+    id: name
+    attributes: { label: Name }
+    validations: { required: true }
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Subject
+      options: [ai, machine-learning, data-science, cryptography, technology, medicine, biology, psychology, mathematics, physics, science, chemistry, astronomy, environment, finance, history, politics, economics, law, philosophy, literature, arts]
+    validations: { required: true }
+  - type: input
+    id: about
+    attributes:
+      label: What is it good for?
+      description: One short sentence.

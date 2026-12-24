@@ -1,61 +1,716 @@
 [
- {"group":"AI and machine learning","id":"ai","channels":[
-  {"h":"AndrejKarpathy","n":"Andrej Karpathy","d":"Builds language models from an empty file, line by line."},
-  {"h":"statquest","n":"StatQuest with Josh Starmer","d":"Statistics and machine learning in small, friendly steps."},
-  {"h":"TwoMinutePapers","n":"Two Minute Papers","d":"New research papers, shown in a few minutes each."},
-  {"h":"YannicKilcher","n":"Yannic Kilcher","d":"Reads AI papers closely and says what holds up."},
-  {"h":"aiexplained-official","n":"AI Explained","d":"What each big AI release really means."},
-  {"h":"WelchLabs","n":"Welch Labs","d":"The ideas behind neural networks, beautifully drawn."},
-  {"h":"Deeplearningai","n":"DeepLearningAI","d":"Andrew Ng's courses, talks and interviews."},
-  {"h":"stanfordonline","n":"Stanford Online","d":"Full lecture series, including CS229 and CS224N."},
-  {"h":"HuggingFace","n":"Hugging Face","d":"Open models, datasets and how to use them."},
-  {"h":"GoogleDeepMind","n":"Google DeepMind","d":"Research news from the lab behind AlphaFold and Gemini."},
-  {"h":"OpenAI","n":"OpenAI","d":"Launches and demos from the makers of ChatGPT."},
-  {"h":"anthropic-ai","n":"Anthropic","d":"Research and product news from the makers of Claude."}]},
- {"group":"Computer science and coding","id":"code","channels":[
-  {"h":"Computerphile","n":"Computerphile","d":"Computer scientists explain how computers work."},
-  {"h":"freecodecamp","n":"freeCodeCamp.org","d":"Complete free courses, many of them ten hours long."},
-  {"h":"cs50","n":"CS50","d":"Harvard's introduction to computer science."},
-  {"h":"Fireship","n":"Fireship","d":"Developer news and tools at high speed."},
-  {"h":"ByteByteGo","n":"ByteByteGo","d":"System design in clear animated diagrams."},
-  {"h":"NeetCode","n":"NeetCode","d":"Coding interview problems, solved and explained."},
-  {"h":"takeUforward","n":"take U forward","d":"Data structures and algorithms from start to finish."},
-  {"h":"abdul_bari","n":"Abdul Bari","d":"Algorithms on a whiteboard, very clearly."},
-  {"h":"nesoacademy","n":"Neso Academy","d":"Digital logic, networks, operating systems and more."},
-  {"h":"CodeWithHarry","n":"CodeWithHarry","d":"Programming courses in Hindi."}]},
- {"group":"Mathematics","id":"maths","channels":[
-  {"h":"3blue1brown","n":"3Blue1Brown","d":"Mathematics you can see. Start with linear algebra."},
-  {"h":"numberphile","n":"Numberphile","d":"Mathematicians and the numbers they love."},
-  {"h":"Mathologer","n":"Mathologer","d":"Proofs and puzzles, taken all the way."},
-  {"h":"blackpenredpen","n":"blackpenredpen","d":"Calculus problems worked in full."},
-  {"h":"ProfessorLeonard","n":"Professor Leonard","d":"Whole calculus courses, at an easy pace."},
-  {"h":"khanacademy","n":"Khan Academy","d":"Every school topic, from counting to calculus."}]},
- {"group":"Physics and space","id":"physics","channels":[
-  {"h":"veritasium","n":"Veritasium","d":"Surprising science, tested in the real world."},
-  {"h":"pbsspacetime","n":"PBS Space Time","d":"Cosmology and quantum physics without hand-waving."},
-  {"h":"MinutePhysics","n":"minutephysics","d":"Big ideas in quick sketches."},
-  {"h":"fermilab","n":"Fermilab","d":"Particle physics from the people who do it."},
-  {"h":"NASA","n":"NASA","d":"Launches, missions and views of Earth."},
-  {"h":"isroofficial5866","n":"ISRO Official","d":"India's launches and missions, live."}]},
- {"group":"Biology, medicine and chemistry","id":"life","channels":[
-  {"h":"AmoebaSisters","n":"Amoeba Sisters","d":"Biology with cartoons that stick."},
-  {"h":"NinjaNerdOfficial","n":"Ninja Nerd","d":"Medical science drawn out in detail."},
-  {"h":"osmosis","n":"Osmosis from Elsevier","d":"Diseases and treatments, clearly illustrated."},
-  {"h":"NileRed","n":"NileRed","d":"Real chemistry, slowly and carefully filmed."},
-  {"h":"periodicvideos","n":"Periodic Videos","d":"A film for every element."},
-  {"h":"TheOrganicChemistryTutor","n":"The Organic Chemistry Tutor","d":"Worked problems in chemistry, physics and maths."}]},
- {"group":"The world and big ideas","id":"world","channels":[
-  {"h":"kurzgesagt","n":"Kurzgesagt – In a Nutshell","d":"Animated films about life and the universe."},
-  {"h":"TEDEd","n":"TED-Ed","d":"Short animated lessons on almost anything."},
-  {"h":"crashcourse","n":"CrashCourse","d":"History, economics, biology and more, in series."},
-  {"h":"SciShow","n":"SciShow","d":"Curious questions with careful answers."},
-  {"h":"QuantaScienceChannel","n":"Quanta Magazine","d":"New results in maths, physics and biology."},
-  {"h":"EconomicsExplained","n":"Economics Explained","d":"How countries and markets work."}]},
- {"group":"Exams in India","id":"exams","channels":[
-  {"h":"PhysicsWallah","n":"Physics Wallah","d":"JEE and NEET lessons, mostly in Hindi."},
-  {"h":"GateSmashers","n":"Gate Smashers","d":"GATE and university computer science in Hindi."},
-  {"h":"GOClassesforGATECS","n":"GO Classes for GATE CS","d":"GATE computer science in depth."},
-  {"h":"MohitTyagi","n":"Mohit Tyagi","d":"Full JEE maths, physics and chemistry courses."},
-  {"h":"mitocw","n":"MIT OpenCourseWare","d":"Real MIT courses, useful well beyond the exam."},
-  {"h":"iit","n":"NPTEL","d":"Lecture courses from the IITs and IISc."}]}
+ {
+  "group": "AI and machine learning",
+  "id": "ai",
+  "channels": [
+   {
+    "h": "AndrejKarpathy",
+    "n": "Andrej Karpathy",
+    "d": "Builds language models from an empty file, line by line.",
+    "s": [
+     "ai",
+     "machine-learning"
+    ]
+   },
+   {
+    "h": "statquest",
+    "n": "StatQuest with Josh Starmer",
+    "d": "Statistics and machine learning in small, friendly steps.",
+    "s": [
+     "machine-learning",
+     "data-science"
+    ]
+   },
+   {
+    "h": "TwoMinutePapers",
+    "n": "Two Minute Papers",
+    "d": "New research papers, shown in a few minutes each.",
+    "s": [
+     "ai"
+    ]
+   },
+   {
+    "h": "YannicKilcher",
+    "n": "Yannic Kilcher",
+    "d": "Reads AI papers closely and says what holds up.",
+    "s": [
+     "machine-learning"
+    ]
+   },
+   {
+    "h": "aiexplained-official",
+    "n": "AI Explained",
+    "d": "What each big AI release really means.",
+    "s": [
+     "ai"
+    ]
+   },
+   {
+    "h": "WelchLabs",
+    "n": "Welch Labs",
+    "d": "The ideas behind neural networks, beautifully drawn.",
+    "s": [
+     "machine-learning"
+    ]
+   },
+   {
+    "h": "Deeplearningai",
+    "n": "DeepLearningAI",
+    "d": "Andrew Ng's courses, talks and interviews.",
+    "s": [
+     "ai",
+     "machine-learning"
+    ]
+   },
+   {
+    "h": "stanfordonline",
+    "n": "Stanford Online",
+    "d": "Full lecture series, including CS229 and CS224N.",
+    "s": [
+     "machine-learning"
+    ],
+    "w": 1
+   },
+   {
+    "h": "HuggingFace",
+    "n": "Hugging Face",
+    "d": "Open models, datasets and how to use them.",
+    "s": [
+     "machine-learning"
+    ]
+   },
+   {
+    "h": "GoogleDeepMind",
+    "n": "Google DeepMind",
+    "d": "Research news from the lab behind AlphaFold and Gemini.",
+    "s": [
+     "ai"
+    ]
+   },
+   {
+    "h": "OpenAI",
+    "n": "OpenAI",
+    "d": "Launches and demos from the makers of ChatGPT.",
+    "s": [
+     "ai"
+    ]
+   },
+   {
+    "h": "anthropic-ai",
+    "n": "Anthropic",
+    "d": "Research and product news from the makers of Claude.",
+    "s": [
+     "ai"
+    ]
+   },
+   {
+    "h": "AlexTheAnalyst",
+    "n": "Alex The Analyst",
+    "d": "SQL, Excel, Python and Power BI for data jobs.",
+    "s": [
+     "data-science"
+    ]
+   },
+   {
+    "h": "ritvikmath",
+    "n": "ritvikmath",
+    "d": "The maths behind data science, worked by hand.",
+    "s": [
+     "data-science"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Computer science and coding",
+  "id": "code",
+  "channels": [
+   {
+    "h": "Computerphile",
+    "n": "Computerphile",
+    "d": "Computer scientists explain how computers work.",
+    "s": [
+     "technology"
+    ],
+    "w": 1
+   },
+   {
+    "h": "freecodecamp",
+    "n": "freeCodeCamp.org",
+    "d": "Complete free courses, many of them ten hours long.",
+    "s": [
+     "technology"
+    ]
+   },
+   {
+    "h": "cs50",
+    "n": "CS50",
+    "d": "Harvard's introduction to computer science.",
+    "s": [
+     "technology"
+    ],
+    "w": 1
+   },
+   {
+    "h": "Fireship",
+    "n": "Fireship",
+    "d": "Developer news and tools at high speed.",
+    "s": [
+     "technology"
+    ]
+   },
+   {
+    "h": "ByteByteGo",
+    "n": "ByteByteGo",
+    "d": "System design in clear animated diagrams.",
+    "s": [
+     "technology"
+    ]
+   },
+   {
+    "h": "NeetCode",
+    "n": "NeetCode",
+    "d": "Coding interview problems, solved and explained.",
+    "s": [
+     "technology"
+    ]
+   },
+   {
+    "h": "takeUforward",
+    "n": "take U forward",
+    "d": "Data structures and algorithms from start to finish.",
+    "s": [
+     "technology"
+    ]
+   },
+   {
+    "h": "abdul_bari",
+    "n": "Abdul Bari",
+    "d": "Algorithms on a whiteboard, very clearly.",
+    "s": [
+     "technology"
+    ]
+   },
+   {
+    "h": "nesoacademy",
+    "n": "Neso Academy",
+    "d": "Digital logic, networks, operating systems and more.",
+    "s": [
+     "technology"
+    ],
+    "x": [
+     "gate"
+    ]
+   },
+   {
+    "h": "CodeWithHarry",
+    "n": "CodeWithHarry",
+    "d": "Programming courses in Hindi.",
+    "s": [
+     "technology"
+    ]
+   },
+   {
+    "h": "LiveOverflow",
+    "n": "LiveOverflow",
+    "d": "Hacking explained by taking things apart.",
+    "s": [
+     "cryptography"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Mathematics",
+  "id": "maths",
+  "channels": [
+   {
+    "h": "3blue1brown",
+    "n": "3Blue1Brown",
+    "d": "Mathematics you can see. Start with linear algebra.",
+    "s": [
+     "mathematics"
+    ]
+   },
+   {
+    "h": "numberphile",
+    "n": "Numberphile",
+    "d": "Mathematicians and the numbers they love.",
+    "s": [
+     "mathematics"
+    ],
+    "w": 1
+   },
+   {
+    "h": "Mathologer",
+    "n": "Mathologer",
+    "d": "Proofs and puzzles, taken all the way.",
+    "s": [
+     "mathematics"
+    ]
+   },
+   {
+    "h": "blackpenredpen",
+    "n": "blackpenredpen",
+    "d": "Calculus problems worked in full.",
+    "s": [
+     "mathematics"
+    ]
+   },
+   {
+    "h": "ProfessorLeonard",
+    "n": "Professor Leonard",
+    "d": "Whole calculus courses, at an easy pace.",
+    "s": [
+     "mathematics"
+    ],
+    "x": [
+     "isi-cmi",
+     "cmi"
+    ]
+   },
+   {
+    "h": "khanacademy",
+    "n": "Khan Academy",
+    "d": "Every school topic, from counting to calculus.",
+    "w": 1
+   }
+  ]
+ },
+ {
+  "group": "Physics and space",
+  "id": "physics",
+  "channels": [
+   {
+    "h": "veritasium",
+    "n": "Veritasium",
+    "d": "Surprising science, tested in the real world.",
+    "s": [
+     "science"
+    ],
+    "w": 1
+   },
+   {
+    "h": "pbsspacetime",
+    "n": "PBS Space Time",
+    "d": "Cosmology and quantum physics without hand-waving.",
+    "s": [
+     "physics",
+     "astronomy"
+    ]
+   },
+   {
+    "h": "MinutePhysics",
+    "n": "minutephysics",
+    "d": "Big ideas in quick sketches.",
+    "s": [
+     "physics"
+    ]
+   },
+   {
+    "h": "fermilab",
+    "n": "Fermilab",
+    "d": "Particle physics from the people who do it.",
+    "s": [
+     "physics"
+    ]
+   },
+   {
+    "h": "NASA",
+    "n": "NASA",
+    "d": "Launches, missions and views of Earth.",
+    "s": [
+     "astronomy"
+    ]
+   },
+   {
+    "h": "isroofficial5866",
+    "n": "ISRO Official",
+    "d": "India's launches and missions, live.",
+    "s": [
+     "astronomy"
+    ]
+   },
+   {
+    "h": "DrBecky",
+    "n": "Dr. Becky",
+    "d": "An astrophysicist on new discoveries.",
+    "s": [
+     "astronomy"
+    ]
+   },
+   {
+    "h": "EuropeanSpaceAgency",
+    "n": "European Space Agency, ESA",
+    "d": "Missions, launches and science from Europe.",
+    "s": [
+     "astronomy"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Biology, medicine and chemistry",
+  "id": "life",
+  "channels": [
+   {
+    "h": "AmoebaSisters",
+    "n": "Amoeba Sisters",
+    "d": "Biology with cartoons that stick.",
+    "s": [
+     "biology"
+    ]
+   },
+   {
+    "h": "NinjaNerdOfficial",
+    "n": "Ninja Nerd",
+    "d": "Medical science drawn out in detail.",
+    "s": [
+     "medicine"
+    ]
+   },
+   {
+    "h": "osmosis",
+    "n": "Osmosis from Elsevier",
+    "d": "Diseases and treatments, clearly illustrated.",
+    "s": [
+     "medicine"
+    ]
+   },
+   {
+    "h": "NileRed",
+    "n": "NileRed",
+    "d": "Real chemistry, slowly and carefully filmed.",
+    "s": [
+     "chemistry"
+    ]
+   },
+   {
+    "h": "periodicvideos",
+    "n": "Periodic Videos",
+    "d": "A film for every element.",
+    "s": [
+     "chemistry"
+    ]
+   },
+   {
+    "h": "TheOrganicChemistryTutor",
+    "n": "The Organic Chemistry Tutor",
+    "d": "Worked problems in chemistry, physics and maths.",
+    "s": [
+     "chemistry"
+    ]
+   },
+   {
+    "h": "ScienceCommunicationLab",
+    "n": "Science Communication Lab",
+    "d": "Scientists on how life works. The home of iBiology.",
+    "s": [
+     "biology"
+    ]
+   },
+   {
+    "h": "mayoclinic",
+    "n": "Mayo Clinic",
+    "d": "Conditions and treatments, from working doctors.",
+    "s": [
+     "medicine"
+    ]
+   },
+   {
+    "h": "ACSReactions",
+    "n": "Reactions",
+    "d": "Everyday chemistry from the American Chemical Society.",
+    "s": [
+     "chemistry"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "The world and big ideas",
+  "id": "world",
+  "channels": [
+   {
+    "h": "kurzgesagt",
+    "n": "Kurzgesagt – In a Nutshell",
+    "d": "Animated films about life and the universe.",
+    "s": [
+     "science"
+    ],
+    "w": 1
+   },
+   {
+    "h": "TEDEd",
+    "n": "TED-Ed",
+    "d": "Short animated lessons on almost anything.",
+    "w": 1
+   },
+   {
+    "h": "crashcourse",
+    "n": "CrashCourse",
+    "d": "History, economics, biology and more, in series.",
+    "w": 1
+   },
+   {
+    "h": "SciShow",
+    "n": "SciShow",
+    "d": "Curious questions with careful answers.",
+    "s": [
+     "science"
+    ],
+    "w": 1
+   },
+   {
+    "h": "QuantaScienceChannel",
+    "n": "Quanta Magazine",
+    "d": "New results in maths, physics and biology.",
+    "s": [
+     "science"
+    ],
+    "w": 1
+   },
+   {
+    "h": "EconomicsExplained",
+    "n": "Economics Explained",
+    "d": "How countries and markets work.",
+    "s": [
+     "economics"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "History, ideas and the arts",
+  "id": "ideas",
+  "channels": [
+   {
+    "h": "ExtraHistory",
+    "n": "Extra History",
+    "d": "Animated history from every continent.",
+    "s": [
+     "history"
+    ]
+   },
+   {
+    "h": "OverlySarcasticProductions",
+    "n": "Overly Sarcastic Productions",
+    "d": "Myths, classics and history with jokes.",
+    "s": [
+     "history",
+     "literature"
+    ]
+   },
+   {
+    "h": "FallofCivilizations",
+    "n": "Fall of Civilizations",
+    "d": "Long, careful films on lost societies.",
+    "s": [
+     "history"
+    ]
+   },
+   {
+    "h": "WirelessPhilosophy",
+    "n": "Wireless Philosophy",
+    "d": "Short lessons by working philosophers.",
+    "s": [
+     "philosophy"
+    ]
+   },
+   {
+    "h": "theschooloflifetv",
+    "n": "The School of Life",
+    "d": "Philosophy and psychology for daily life.",
+    "s": [
+     "philosophy",
+     "psychology"
+    ]
+   },
+   {
+    "h": "SciShowPsych",
+    "n": "SciShow Psych",
+    "d": "What research says about the mind.",
+    "s": [
+     "psychology"
+    ]
+   },
+   {
+    "h": "yalecourses",
+    "n": "YaleCourses",
+    "d": "Full Yale courses in the humanities and sciences.",
+    "s": [
+     "philosophy"
+    ],
+    "w": 1
+   },
+   {
+    "h": "RobWords",
+    "n": "RobWords",
+    "d": "Where English words come from.",
+    "s": [
+     "literature"
+    ]
+   },
+   {
+    "h": "Langfocus",
+    "n": "Langfocus",
+    "d": "How the world's languages work.",
+    "s": [
+     "literature"
+    ]
+   },
+   {
+    "h": "Nerdwriter1",
+    "n": "Nerdwriter1",
+    "d": "Close looks at art, film and writing.",
+    "s": [
+     "arts"
+    ]
+   },
+   {
+    "h": "DavidBennettPiano",
+    "n": "David Bennett Piano",
+    "d": "Music theory through songs you know.",
+    "s": [
+     "arts"
+    ]
+   },
+   {
+    "h": "metmuseum",
+    "n": "The Met",
+    "d": "Art explained by the museum's curators.",
+    "s": [
+     "arts"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Money, law, politics and climate",
+  "id": "society",
+  "channels": [
+   {
+    "h": "ThePlainBagel",
+    "n": "The Plain Bagel",
+    "d": "Investing explained without the hype.",
+    "s": [
+     "finance"
+    ]
+   },
+   {
+    "h": "BenFelixCSI",
+    "n": "Ben Felix",
+    "d": "What finance research says about investing.",
+    "s": [
+     "finance"
+    ]
+   },
+   {
+    "h": "marginalrevolutionuniversity",
+    "n": "Marginal Revolution University",
+    "d": "A free economics degree in short videos.",
+    "s": [
+     "economics"
+    ]
+   },
+   {
+    "h": "LegalEagle",
+    "n": "LegalEagle",
+    "d": "A lawyer on the news and on films.",
+    "s": [
+     "law"
+    ]
+   },
+   {
+    "h": "cfr",
+    "n": "Council on Foreign Relations",
+    "d": "Talks and explainers on world affairs.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "CaspianReport",
+    "n": "CaspianReport",
+    "d": "Geopolitics, region by region.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "PBSTerra",
+    "n": "PBS Terra",
+    "d": "Weather, climate and the living planet.",
+    "s": [
+     "environment"
+    ]
+   },
+   {
+    "h": "JustHaveaThink",
+    "n": "Just Have a Think",
+    "d": "Climate science and clean energy, weekly.",
+    "s": [
+     "environment"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Exams in India",
+  "id": "exams",
+  "channels": [
+   {
+    "h": "PhysicsWallah",
+    "n": "Physics Wallah",
+    "d": "JEE and NEET lessons, mostly in Hindi.",
+    "x": [
+     "iit-jee",
+     "neet"
+    ]
+   },
+   {
+    "h": "GateSmashers",
+    "n": "Gate Smashers",
+    "d": "GATE and university computer science in Hindi.",
+    "x": [
+     "gate"
+    ]
+   },
+   {
+    "h": "GOClassesforGATECS",
+    "n": "GO Classes for GATE CS",
+    "d": "GATE computer science in depth.",
+    "x": [
+     "gate"
+    ]
+   },
+   {
+    "h": "MohitTyagi",
+    "n": "Mohit Tyagi",
+    "d": "Full JEE maths, physics and chemistry courses.",
+    "x": [
+     "iit-jee"
+    ]
+   },
+   {
+    "h": "mitocw",
+    "n": "MIT OpenCourseWare",
+    "d": "Real MIT courses, useful well beyond the exam.",
+    "w": 1,
+    "x": [
+     "iit-jam"
+    ]
+   },
+   {
+    "h": "iit",
+    "n": "NPTEL",
+    "d": "Lecture courses from the IITs and IISc.",
+    "w": 1,
+    "x": [
+     "gate",
+     "iit-jam"
+    ]
+   }
+  ]
+ }
 ]

@@ -1,0 +1,60 @@
+# Adds a YouTube channel or a feed to the subject pages. Two ways to use it:
+#   1. Actions tab, Add a source, Run workflow, fill in the form.
+#   2. Open an issue with the "Add a source" form. The owner's issues are added at once.
+#      Anyone else's are checked, then wait until the owner puts the label "approved" on them.
+name: Add a source
+on:
+  workflow_dispatch:
+    inputs:
+      address: { description: "YouTube channel or feed address", required: true }
+      name: { description: "Name", required: true }
+      subject:
+        description: "Subject"
+        required: true
+        type: choice
+        options: [ai, machine-learning, data-science, cryptography, technology, medicine, biology, psychology, mathematics, physics, science, chemistry, astronomy, environment, finance, history, politics, economics, law, philosophy, literature, arts]
+      about: { description: "What is it good for? One short sentence", required: false }
+  issues:
+    types: [opened, labeled]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: add-source
+jobs:
+  add:
+    if: endsWith(github.repository, '.github.io') && (github.event_name == 'workflow_dispatch' || (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'source')) || (github.event.action == 'labeled' && github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'source')))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # What people typed reaches the script only as text in the environment, never as part of a command.
+      ADDRESS: ${{ inputs.address }}
+      NAME: ${{ inputs.name }}
+      SUBJECT: ${{ inputs.subject }}
+      ABOUT: ${{ inputs.about }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE: ${{ github.event.issue.number }}
+      # Only the owner, or the owner's "approved" label, can change the site.
+      MAY_ADD: ${{ github.event_name == 'workflow_dispatch' || github.event.action == 'labeled' || github.event.issue.user.login == github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - id: add
+        run: node scripts/add-source.mjs
+      - if: steps.add.outputs.added == 'yes'
+        run: |
+          git config user.name "polymath-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/channels.json src/data/sources.json
+          git commit -m "Add a source to the subject pages"
+          git pull --rebase origin main && git push
+          gh workflow run deploy.yml --ref main
+      - if: always() && env.ISSUE != ''
+        run: |
+          [ -f result.txt ] || echo "The check didn't finish. Look at the run in the Actions tab." > result.txt
+          gh issue comment "$ISSUE" --body-file result.txt
+          if [ "${{ steps.add.outputs.added }}" = "yes" ]; then gh issue close "$ISSUE"; fi
