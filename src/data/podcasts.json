@@ -8,7 +8,6 @@
  {"n": "Song Exploder", "u": "https://feed.songexploder.net/songexploder", "s": ["arts"]},
  {"n": "Philosophy Bites", "u": "https://philosophybites.libsyn.com/rss", "s": ["philosophy"]},
  {"n": "Astronomy Cast", "u": "https://astronomycast.libsyn.com/rss", "s": ["astronomy"]},
- {"n": "StarTalk", "u": "https://feeds.simplecast.com/4T39_jAj", "s": ["astronomy", "physics"]},
  {"n": "NASA's Curious Universe", "u": "https://www.nasa.gov/feeds/podcasts/curious-universe", "s": ["astronomy"]},
  {"n": "Houston We Have a Podcast", "u": "https://www.nasa.gov/feeds/podcasts/houston-we-have-a-podcast", "s": ["astronomy"]},
  {"n": "TWIML AI Podcast", "u": "https://feeds.megaphone.fm/MLN2155636147", "s": ["ai", "machine-learning"]},

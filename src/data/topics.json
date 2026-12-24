@@ -142,7 +142,7 @@
   {"id": "pollution", "name": "Pollution and waste", "wiki": "Pollution", "words": "pollut|plastic|waste|recycl|air quality|smog|toxic|\\bPFAS\\b|chemical|landfill|microplastic"}
  ],
  "finance": [
-  {"id": "investing", "name": "Investing", "wiki": "Investment", "words": "invest|portfolio|diversif|index fund|\\bETFs?\\b|returns?\\b|stock|equit|asset|dividend|factor|value premium|vanguard|retire", "q": "investments"},
+  {"id": "investing", "name": "Investing", "wiki": "Investment", "words": "invest(?!ig)|portfolio|diversif|index fund|\\bETFs?\\b|returns?\\b|stock|equit|asset|dividend|factor|value premium|vanguard|retire", "q": "investments"},
   {"id": "personal-finance", "name": "Personal finance", "wiki": "Personal finance", "words": "budget|\\bsav(e|ing)s?\\b|debt|mortgage|credit|retire|insurance|\\bhome\\b|\\brent|salary|spend|\\btax|pension|wealth|financial (plan|advi)"},
   {"id": "markets", "name": "Markets", "wiki": "Financial market", "words": "\\bmarkets?\\b|trad(e|er|ing)|\\bprices?\\b|volatil|crash|bubble|rally|wall street|hedge fund|momentum|liquidity|\\bIPO\\b|sell.?off", "q": "finance theory"},
   {"id": "banking-and-money", "name": "Banking and money", "wiki": "Bank", "words": "\\bbank|\\bmoney\\b|currenc|central bank|federal reserve|\\bthe fed\\b|interest rate|payment|stablecoin|lending|\\bloan|deposit|monetary|\\bRBI\\b"},
