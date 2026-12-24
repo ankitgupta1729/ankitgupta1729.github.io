@@ -254,14 +254,6 @@
     "s": [
      "cryptography"
     ]
-   },
-   {
-    "h": "tryexponent",
-    "n": "Exponent",
-    "d": "Mock interviews for technology and data roles.",
-    "x": [
-     "interview"
-    ]
    }
   ]
  },

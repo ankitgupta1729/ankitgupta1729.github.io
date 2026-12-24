@@ -18,7 +18,7 @@
   {"id": "machine-learning-in-practice", "name": "Machine learning in practice", "wiki": "MLOps", "words": "deploy|production|pipeline|MLOps|serving|inference|benchmark|evaluat|dataset|feature (engineer|store)|monitor|python|scikit|pytorch|tensorflow|SHAP|imbalanced"}
  ],
  "data-science": [
-  {"id": "statistics", "name": "Statistics", "wiki": "Statistics", "words": "statistic|hypothesis|p.values?|confidence interval|significan|sampling|\\bmean\\b|variance|distribution|t.test|ANOVA|causal|correlat|estimat|inference"},
+  {"id": "statistics", "name": "Statistics", "wiki": "Statistics", "words": "statistic|hypothesis|p.values?|confidence interval|significan|sampling|\\bmean\\b|variance|distribution|t.test|ANOVA|causal|correlat|estimat|inference", "not": "statistical (mechanics|physics)|quantum statistics"},
   {"id": "probability", "name": "Probability", "wiki": "Probability theory", "words": "probabilit|bayes|random|stochastic|markov|likelihood|\\bodds\\b|monte carlo|uncertaint"},
   {"id": "data-visualisation", "name": "Data visualisation", "wiki": "Data and information visualization", "words": "visuali[sz]|charts?\\b|graphs?\\b|\\bmaps?\\b|plot|dashboard|tableau|power bi|d3\\b|infographic|colou?r", "q": "visualization data"},
   {"id": "data-analysis", "name": "Data analysis with Python and SQL", "wiki": "Data analysis", "words": "python|pandas|\\bSQL\\b|excel|\\bR\\b|data analy|spreadsheet|query|polars|duckdb|jupyter|notebook|clean", "q": "computational thinking data science"},
@@ -86,7 +86,7 @@
   {"id": "geometry-and-topology", "name": "Geometry and topology", "wiki": "Geometry", "words": "geometr|topolog|triangle|circle|\\bcurve|manifold|\\bknots?\\b|polygon|tiling|\\bshapes?\\b|sphere|\\bpi\\b|trigonom|angle|surface", "q": "geometry"},
   {"id": "number-theory", "name": "Number theory", "wiki": "Number theory", "words": "number theory|\\bprimes?\\b|integers?\\b|riemann|diophant|modular|fermat|divisib|fibonacci|\\bdigits?\\b|collatz|\\bnumbers?\\b|zeta"},
   {"id": "combinatorics-and-graphs", "name": "Combinatorics and graph theory", "wiki": "Combinatorics", "words": "combinator|\\bgraphs?\\b|count(ing)?\\b|permutation|ramsey|erd[oő]s|puzzle|\\bnetworks?\\b|colou?ring|pigeonhole|cayley|trees?\\b", "q": "combinatorics"},
-  {"id": "probability-and-statistics", "name": "Probability and statistics", "wiki": "Probability and statistics", "words": "probabilit|statistic|random|stochastic|bayes|expected value|markov|\\bdice\\b|\\bcoin"},
+  {"id": "probability-and-statistics", "name": "Probability and statistics", "wiki": "Probability and statistics", "words": "probabilit|statistic|random|stochastic|bayes|expected value|markov|\\bdice\\b|\\bcoin", "not": "statistical (mechanics|physics)"},
   {"id": "logic-and-proof", "name": "Logic and proof", "wiki": "Mathematical logic", "words": "\\blogic|proofs?\\b|\\bprov(e|ing)\\b|g[oö]del|axiom|\\bset theory|infinit|paradox|theorem prover|\\blean\\b|conjecture|theorem", "q": "mathematics for computer science"},
   {"id": "differential-equations", "name": "Differential equations", "wiki": "Differential equation", "words": "differential equation|\\bODEs?\\b|\\bPDEs?\\b|dynamical|chaos|fluid|navier|laplace|fourier"}
  ],

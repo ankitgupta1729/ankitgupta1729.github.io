@@ -463,6 +463,6 @@ dialog::backdrop { background: rgb(13 17 48 / 0.6); }
 .vid-pick[aria-current="true"] { outline: 3px solid #ff6f52; outline-offset: 2px; }
 
 /* The podcast player: a bar at the foot of the page, with the Ask Poly button lifted above it. */
-#listen { position: fixed; inset: auto 0 0; z-index: 39; background: #11163a; box-shadow: 0 -8px 30px rgb(8 10 34 / 0.3); padding-bottom: env(safe-area-inset-bottom); } #listen[hidden] { display: none; }
-body.listening { padding-bottom: var(--bar, 9rem); } body.listening #ai-fab { bottom: calc(var(--bar, 9rem) + 0.75rem); } @media (min-width: 80rem) { body.listening #ai-fab { bottom: 1.25rem; } } @media print { #listen { display: none; } }
+#pod { position: fixed; inset: auto 0 0; z-index: 39; background: #11163a; box-shadow: 0 -8px 30px rgb(8 10 34 / 0.3); padding-bottom: env(safe-area-inset-bottom); } #pod[hidden] { display: none; }
+body.pod-on { padding-bottom: var(--bar, 9rem); } body.pod-on #ai-fab { bottom: calc(var(--bar, 9rem) + 0.75rem); } @media (min-width: 80rem) { body.pod-on #ai-fab { bottom: 1.25rem; } } @media print { #pod { display: none; } }
 .fresh-kind.l { background: #f1e4fb; color: #5b2394; } .dark .fresh-kind.l { background: rgb(255 255 255 / 0.14); color: #fff; }

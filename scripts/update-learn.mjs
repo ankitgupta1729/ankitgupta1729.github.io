@@ -8,6 +8,7 @@ import { XMLParser } from "fast-xml-parser";
 import { readFileSync, writeFileSync } from "node:fs";
 import { TOPICS } from "./topics.mjs";
 import { plain } from "./update-videos.mjs";
+const V = 2; // raise this to have every topic looked up again
 const FILE = "src/data/learn.json", now = Date.now(), DAY = 864e5, WEEK = 7 * DAY, UA = "PolymathLearn/1.0 (+https://ankitgupta1729.github.io/; ankitgupta1729@gmail.com)", LIMIT = +(process.env.LEARN_LIMIT ?? 0), END = now + 200e3;
 const read = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return d; } }, arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]), wait = (ms) => new Promise((f) => setTimeout(f, ms));
 const old = read(FILE, {}), out = { topics: old.topics ?? {}, lists: old.lists ?? {}, books: old.books ?? {}, at: old.at ?? {}, failing: {} };
@@ -23,7 +24,9 @@ export async function intro(title) {
 const MIT = "https://api.learn.mit.edu/api/v1/learning_resources_search/?";
 export async function courses(t) {
   const j = await get(MIT + new URLSearchParams({ q: t.q ?? t.name, resource_type: "course", platform: "ocw", limit: "12" })), seen = new Set();
-  const fit = arr(j.results).map((x) => ({ t: tidy(x.title), u: x.url, n: x.views ?? 0, y: +(/(20\d\d|19\d\d)\/?$/.exec(x.url)?.[1] ?? 0), fit: (t.re.test(x.title) ? 2 : 0) + (t.re.test(tidy(x.description).slice(0, 400)) ? 1 : 0) })).filter((x) => /^https:\/\/ocw\.mit\.edu\/courses\//.test(x.u) && x.fit && x.t.length < 140);
+  // The title has to fit. Failing that, a course counts only if it came near the top and its description uses several of the topic's words.
+  const said = (s) => new Set((s.match(new RegExp(t.words, "gi")) ?? []).map((x) => x.toLowerCase())).size;
+  const fit = arr(j.results).map((x, i) => ({ t: tidy(x.title), u: x.url, n: x.views ?? 0, y: +(/(20\d\d|19\d\d)\/?$/.exec(x.url)?.[1] ?? 0), fit: t.re.test(x.title) ? 2 : i < 4 && said(tidy(x.description).slice(0, 600)) > 2 ? 1 : 0 })).filter((x) => /^https:\/\/ocw\.mit\.edu\/courses\//.test(x.u) && x.fit && x.t.length < 140);
   return fit.sort((a, b) => b.fit - a.fit || b.n - a.n).filter((x) => { const k = plain(x.t); return seen.has(k) ? false : seen.add(k); }).slice(0, 4).map(({ t, u, y }) => ({ t, u, ...(y && { y }) }));
 }
 export async function lectures(t) {
@@ -46,9 +49,9 @@ if (process.argv[1]?.endsWith("update-learn.mjs")) {
   const mine = read("src/data/courses.json", []), check = async (p, by, word) => { const was = out.lists[p]; if (was && now - was.at < WEEK) return; try { const f = await playlist(p); if (by && !plain(f.by).includes(plain(by)) && !plain(by).includes(plain(f.by) || "-")) throw new Error(`belongs to ${f.by}, not ${by}`); if (word && !f.t.toLowerCase().includes(word.toLowerCase())) throw new Error(`is called "${f.t}"`); out.lists[p] = { ...was, ...f, n: Math.max(f.n, was?.n ?? 0), at: now }; } catch (e) { fail(p, e); if (!/HTTP 5|timeout|fetch/i.test(e.message)) delete out.lists[p]; } };
   for (let i = 0; i < mine.length; i += 4) await Promise.all(mine.slice(i, i + 4).map((c) => check(c.p, c.by, c.word)));
   // First the topics that have nothing, then the oldest. After the first round about a seventh is renewed each day.
-  const todo = TOPICS.map((t) => [t, out.topics[t.key]?.at ?? 0]).filter(([, at]) => now - at > WEEK).sort((a, b) => a[1] - b[1]).map(([t]) => t), fresh = todo.filter((t) => !out.topics[t.key]).length, queue = todo.slice(0, LIMIT || Math.max(fresh, 16)); let done = 0;
+  const todo = TOPICS.map((t) => [t, out.topics[t.key]?.v === V ? out.topics[t.key].at : 0]).filter(([, at]) => now - at > WEEK).sort((a, b) => a[1] - b[1]).map(([t]) => t), fresh = todo.filter((t) => out.topics[t.key]?.v !== V).length, queue = todo.slice(0, LIMIT || Math.max(fresh, 16)); let done = 0;
   const one = async (t) => {
-    const was = out.topics[t.key] ?? {}, x = { at: now, intro: was.intro, courses: was.courses ?? [], lists: was.lists ?? [] }; let good = 0;
+    const was = out.topics[t.key] ?? {}, x = { at: now, v: V, intro: was.intro, courses: was.courses ?? [], lists: was.lists ?? [] }; let good = 0;
     try { x.intro = await intro(t.wiki); good++; } catch (e) { fail("Wikipedia: " + t.wiki, e); }
     try { x.courses = await courses(t); good++; } catch (e) { fail("MIT courses: " + t.key, e); }
     try { const l = await lectures(t); for (const p of l) { await check(p.p, p.by); if (out.lists[p.p]) Object.assign(out.lists[p.p], { t: p.t, n: p.n }); } x.lists = l.filter((p) => out.lists[p.p]).map((p) => p.p); good++; } catch (e) { fail("MIT lectures: " + t.key, e); }
