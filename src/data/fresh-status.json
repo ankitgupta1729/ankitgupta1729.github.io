@@ -1,1 +1,350 @@
-{}
+{
+ "1000-Word Philosophy": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Aeon": {
+  "ok": "2026-12-24",
+  "n": 17
+ },
+ "Ahead of AI": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Alpha Architect": {
+  "ok": "2026-12-24",
+  "n": 5
+ },
+ "Association for Psychological Science": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "BAIR": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "BIS": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "CEPR": {
+  "ok": "2026-12-24",
+  "n": 50
+ },
+ "CERN": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "Chalkdust": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Cloudflare": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Colossal": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Compound Interest": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Cryptography Engineering": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Daily Nous": {
+  "ok": "2026-12-24",
+  "n": 8
+ },
+ "EFF": {
+  "ok": "2026-12-24",
+  "n": 50
+ },
+ "Europe PMC for biology": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Europe PMC for medicine": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Europe PMC for psychology": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Europe PMC for science": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "FRED Blog": {
+  "ok": "2026-12-24",
+  "n": 50
+ },
+ "Federal Reserve": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "FlowingData": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Google Research": {
+  "ok": "2026-12-24",
+  "n": 100
+ },
+ "Harvard Law Review": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "History Today": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Hugging Face": {
+  "ok": "2026-12-24",
+  "n": 100
+ },
+ "IACR ePrint": {
+  "ok": "2026-12-24",
+  "n": 100
+ },
+ "Import AI": {
+  "bad": "2026-12-24",
+  "why": "HTTP 403"
+ },
+ "In the Pipeline": {
+  "ok": "2026-12-24",
+  "n": 98
+ },
+ "JSTOR Daily": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "John D. Cook": {
+  "ok": "2026-12-24",
+  "n": 28
+ },
+ "KDnuggets": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Knowable": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Language Log": {
+  "ok": "2026-12-24",
+  "n": 11
+ },
+ "Lawfare": {
+  "bad": "2026-12-24",
+  "why": "no dated items"
+ },
+ "Liberty Street Economics": {
+  "ok": "2026-12-24",
+  "n": 100
+ },
+ "Lilian Weng": {
+  "ok": "2026-12-24",
+  "n": 51
+ },
+ "Literary Hub": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Machine Learning Mastery": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Medical Xpress": {
+  "bad": "2026-12-24",
+  "why": "HTTP 404"
+ },
+ "NASA Earth Observatory": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "NBER": {
+  "bad": "2026-12-24",
+  "why": "no dated items"
+ },
+ "NIH": {
+  "bad": "2026-12-24",
+  "why": "HTTP 403"
+ },
+ "Open Culture": {
+  "ok": "2026-12-24",
+  "n": 15
+ },
+ "Our World in Data": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Pew Research Center": {
+  "ok": "2026-12-24",
+  "n": 90
+ },
+ "Philosophy Now": {
+  "ok": "2026-12-24",
+  "n": 27
+ },
+ "Planetary Society": {
+  "ok": "2026-12-24",
+  "n": 48
+ },
+ "PsyPost": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Quanta Magazine": {
+  "ok": "2026-12-24",
+  "n": 5
+ },
+ "RBI": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "RealClimate": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "SCOTUSblog": {
+  "ok": "2026-12-24",
+  "n": 25
+ },
+ "SEBI": {
+  "bad": "2026-12-24",
+  "why": "no dated items"
+ },
+ "Schneier on Security": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Science News": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Sky & Telescope": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "Smithsonian": {
+  "ok": "2026-12-24",
+  "n": 11
+ },
+ "Stanford Encyclopedia of Philosophy": {
+  "ok": "2026-12-24",
+  "n": 13
+ },
+ "Statistical Modeling": {
+  "ok": "2026-12-24",
+  "n": 48
+ },
+ "Symmetry": {
+  "bad": "2026-12-24",
+  "why": "HTTP 403"
+ },
+ "Terence Tao": {
+  "ok": "2026-12-24",
+  "n": 9
+ },
+ "The Conversation": {
+  "ok": "2026-12-24",
+  "n": 25
+ },
+ "The Gradient": {
+  "ok": "2026-12-24",
+  "n": 15
+ },
+ "The Guardian": {
+  "ok": "2026-12-24",
+  "n": 23
+ },
+ "The Paris Review": {
+  "ok": "2026-12-24",
+  "n": 10
+ },
+ "The Public Domain Review": {
+  "ok": "2026-12-24",
+  "n": 100
+ },
+ "The Scientist": {
+  "ok": "2026-12-24",
+  "n": 100
+ },
+ "Universe Today": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Verfassungsblog": {
+  "ok": "2026-12-24",
+  "n": 25
+ },
+ "WHO": {
+  "ok": "2026-12-24",
+  "n": 83
+ },
+ "World History Encyclopedia": {
+  "ok": "2026-12-24",
+  "n": 20
+ },
+ "Yale E360": {
+  "ok": "2026-12-24",
+  "n": 100
+ },
+ "arXiv for ai": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for astronomy": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for chemistry": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for cryptography": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for data-science": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for economics": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for environment": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for finance": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for machine-learning": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for mathematics": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for physics": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "arXiv for technology": {
+  "ok": "2026-12-24",
+  "n": 12
+ },
+ "eLife digests": {
+  "ok": "2026-12-24",
+  "n": 99
+ }
+}
