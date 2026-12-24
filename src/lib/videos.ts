@@ -1,7 +1,7 @@
 import groups from "../data/channels.json";
 import feed from "../data/news/videos.json";
 /** Learning channels and their newest videos. The list is kept by hand; scripts/update-videos.mjs fills in the videos through the day. */
-export interface Video { v: string; t: string; d: number; by: string; h: string; group: string }
+export interface Video { v: string; t: string; d: number; by: string; h: string; group: string; pick?: 1 }
 const data = feed as unknown as { updated?: string; channels: Record<string, { id: string; name: string; videos: { v: string; t: string; d: number }[] }> };
 export const VIDEOS_UPDATED = data.updated;
 export const CHANNELS = groups.map((g) => ({ ...g, channels: g.channels.map((c) => ({ ...c, url: `https://www.youtube.com/@${c.h}`, videos: (data.channels[c.h]?.videos ?? []).map((v): Video => ({ ...v, by: c.n, h: c.h, group: g.id })) })) }));

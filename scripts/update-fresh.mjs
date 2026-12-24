@@ -36,7 +36,7 @@ for (const [id, c] of Object.entries(sources)) {
   for (const k of ["w", "r", "s"]) {
     const seen = new Set(), per = {}, max = k === "s" ? 99 : k === "w" ? 3 : 5; // no single source fills a subject
     // Items gathered before are kept until they are old, so a page grows instead of starting again each time.
-    kinds[k] = [...now3[k], ...(was[k] ?? [])].filter((x) => /^https?:\/\//.test(x.u) && x.t.length > 7 && english(x.t) && (x.pick || now - x.d < AGE[k] * DAY)).sort((a, b) => b.d - a.d).filter((x) => { const a = key(x.t); if (seen.has(a) || seen.has(x.u) || (!x.pick && (per[x.s] ?? 0) >= max)) return false; seen.add(a); seen.add(x.u); per[x.s] = (per[x.s] ?? 0) + 1; return true; }).filter((x, i, l) => x.pick || i < LIMIT[k] - l.filter((y) => y.pick).length).map(({ t, u, s, d }) => ({ t: t.slice(0, 220), u, s, d }));
+    kinds[k] = [...now3[k], ...(was[k] ?? []).filter((x) => !x.pick)].filter((x) => /^https?:\/\//.test(x.u) && x.t.length > 7 && english(x.t) && (x.pick || now - x.d < AGE[k] * DAY)).sort((a, b) => b.d - a.d).filter((x) => { const a = key(x.t); if (seen.has(a) || seen.has(x.u) || (!x.pick && (per[x.s] ?? 0) >= max)) return false; seen.add(a); seen.add(x.u); per[x.s] = (per[x.s] ?? 0) + 1; return true; }).filter((x, i, l) => x.pick || i < LIMIT[k] - l.filter((y) => y.pick).length).map(({ t, u, s, d, pick }) => ({ t: t.slice(0, 220), u, s, d, ...(pick && { pick }) }));
   }
   out.subjects[id] = kinds;
 }
