@@ -1,6 +1,5 @@
 [
  "FAIL biology Nature Biotechnology HTTP 503",
- "FAIL space NASA HTTP 429",
  "ok   ai Ars Technica 14",
  "ok   ai Berkeley AI Research 10",
  "ok   ai IEEE Spectrum 30",
@@ -103,6 +102,7 @@
  "ok   software Rust 10",
  "ok   space ESA 15",
  "ok   space ESO 10",
+ "ok   space NASA 10",
  "ok   space Phys.org 30",
  "ok   space ScienceDaily 60",
  "ok   technology Ars Technica 20",
