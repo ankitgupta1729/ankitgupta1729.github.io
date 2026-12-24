@@ -23,6 +23,7 @@ const live = !!(SUPABASE.url && SUPABASE.anonKey);
             <textarea id="pr-bio-input" rows="2" maxlength="200" placeholder="Add a short bio…" class="w-full rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm dark:border-white/15"></textarea>
             <button id="pr-bio-save" class="mt-2 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700">Save bio</button>
           </div>
+          <a id="pr-msg" class="btn btn-primary mt-3 hidden">Send a message</a>
           <button id="pr-bio-toggle" class="mt-2 hidden text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300">✎ Edit your bio</button>
         </div>
       </div>
@@ -82,6 +83,8 @@ const live = !!(SUPABASE.url && SUPABASE.anonKey);
         document.getElementById("pr-points").textContent = pts + " pts";
         document.getElementById("pr-joined").textContent = "Joined " + new Date(prof.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" });
         document.getElementById("pr-bio").textContent = prof.bio || "";
+        const msg = document.getElementById("pr-msg"); msg.href = polyUrl("chat/?to=" + encodeURIComponent(id));
+        window.PolyAuth.onChange((u) => msg.classList.toggle("hidden", !!u && u.id === id));
 
         // Achievements / badges
         const nPosts = (pp || []).length;

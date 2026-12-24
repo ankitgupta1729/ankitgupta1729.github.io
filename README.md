@@ -23,6 +23,8 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Code editor | [/code](https://ankitgupta1729.github.io/code/) | Python, SQL, MATLAB syntax, Octave, Go, C, C++, Java, R, JavaScript, TypeScript and Prolog, compiled and run in the browser, with 186 Python libraries, file tabs, a console, data files and formatting |
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
 | Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
+| 3D lab | [/3d](https://ankitgupta1729.github.io/3d/) | 51 models to turn, take apart and change |
+| Chat | [/chat](https://ankitgupta1729.github.io/chat/) | Seven community rooms and private messages |
 | How it is made | [/how-its-made](https://ankitgupta1729.github.io/how-its-made/) | Every language, tool and service, part by part |
 | Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
 
@@ -109,6 +111,18 @@ A: A model answer.
 Everything else (question bank, revision cards, tests, search, sheets) is built from these files.
 
 In a fork, set Settings, Pages, Source to **GitHub Actions**, and remove the `if:` line in `deploy.yml`. Links are made relative after each build by `scripts/relativize.mjs`, so the site works at any address.
+
+## Chat, and other parts of the database
+
+`/chat` is a React and TypeScript app in `src/chat`. Its tables, rules and functions are in [`supabase/chat.sql`](supabase/chat.sql). To set it up in your own project, paste that file into the Supabase SQL editor and run it. It is safe to run again. The browser can only read what the row-level security policies allow, and every change goes through a function that checks it. To make someone a moderator, run:
+
+```sql
+insert into chat_people (user_id, moderator) select id, true from auth.users where email = 'you@example.org' on conflict (user_id) do update set moderator = true;
+```
+
+## 3D lab
+
+`/3d` has 51 models in `src/lab3d`. Each file in `sims` exports one function that receives a stage and the control values, and returns `frame`, `read` and, if needed, `change` and `press`. Names, controls and explanations are in `meta.ts` and `meta-more.ts`. The pictures in `public/3d` are screenshots of the models.
 
 ## Database
 

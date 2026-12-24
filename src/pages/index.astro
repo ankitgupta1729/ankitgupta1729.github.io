@@ -9,6 +9,8 @@ import ProjectGrid from "../components/ProjectGrid.astro";
 import Avatar from "../components/Avatar.astro";
 import Orrery from "../components/Orrery.astro";
 import Icon from "../components/Icon.astro";
+import HomeLab from "../lab3d/HomeLab";
+import { SIMS, simById } from "../lab3d/meta";
 import GradientDescent from "../components/widgets/GradientDescent.astro";
 import { readingTime } from "../lib/utils";
 import { QUIZZES } from "../lib/quizzes";
@@ -69,6 +71,15 @@ const tools = [
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3"><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">Good things to read</h2><a href="/blog" class="link">All {posts.length} articles</a></div>
     <ArticleCard {...card(featured)} featured />
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{latest.map((p) => <ArticleCard {...card(p)} />)}</div>
+  </section>
+
+  <section class="wrap pt-20">
+    <div class="grid items-center gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">See it in 3D</h2><p class="mt-4 text-lg">Turn a black hole, train a neural network, take a gearbox apart. There are {SIMS.length} models, each with a plain explanation and things to try.</p>
+        <a href="/3d" class="btn btn-primary mt-6">Open the 3D lab</a></div>
+      <HomeLab client:visible base="/3d/" sims={["black-hole", "neural-network", "heart", "gearbox", "dna"].map((id) => { const { name, line, controls } = simById(id); return { id, name, line, controls }; })} />
+    </div>
+    <ul class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">{["solar-system", "robot-arm", "cell", "drone", "attention", "earth-inside", "waves", "pathfinding"].map((id) => <li><a href={`/3d/${id}`} class="card card-lift block h-full overflow-hidden"><img src={`/3d/${id}.webp`} alt="" width="640" height="400" loading="lazy" class="aspect-[8/5] w-full bg-[#11163a] object-cover" /><span class="block p-3 font-semibold text-gray-900 sm:p-4 sm:text-lg dark:text-white">{simById(id).name}</span></a></li>)}</ul>
   </section>
 
   <section class="wrap pt-20">

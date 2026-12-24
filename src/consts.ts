@@ -135,6 +135,7 @@ export const MENU = [
   ] },
   { name: "Explore", items: [
     { name: "World atlas", href: "/atlas", icon: "globe", desc: "Every country, mapped and compared" },
+    { name: "3D lab", href: "/3d", icon: "box", desc: "51 models to turn and take apart" },
     { name: "Simulation lab", href: "/labs", icon: "flask-conical", desc: "Interactive models to poke at" },
     { name: "Periodic table", href: "/elements", icon: "grid-3x3", desc: "All 118 elements" },
     { name: "Timeline", href: "/timeline", icon: "hourglass", desc: "The big moments, in order" },
@@ -168,6 +169,7 @@ export const MENU = [
     { name: "Revision sheets", href: "/interview/sheets", icon: "scroll-text", desc: "Every topic in one line" },
   ] },
   { name: "Community", items: [
+    { name: "Chat", href: "/chat", icon: "message-circle", desc: "Live rooms and private messages" },
     { name: "Doubts", href: "/doubts", icon: "circle-help", desc: "Ask, answer and vote" },
     { name: "Forum", href: "/forum", icon: "messages-square", desc: "Six discussion rooms" },
     { name: "Community posts", href: "/posts", icon: "newspaper", desc: "Articles by readers" },

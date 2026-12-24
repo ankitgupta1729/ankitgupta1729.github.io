@@ -1,0 +1,15 @@
+---
+import { existsSync } from "node:fs";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SIMS, SUBJECTS } from "../../lab3d/meta";
+---
+<BaseLayout title="3D lab" description={`${SIMS.length} models in three dimensions that you can turn, take apart and change: machines, physics, chemistry, biology, maths and AI.`}>
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">3D lab</h1><p class="mt-3 max-w-2xl text-lg">{SIMS.length} models to turn, take apart and change. For flat ones, see the <a class="underline" href="/labs">simulation lab</a>.</p></div></section>
+  <section class="wrap py-10">
+    <div id="lf" class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by subject">{SUBJECTS.map(([k, n], i) => <button type="button" class:list={["filter-chip", i === 0 && "active"]} aria-pressed={i === 0 ? "true" : "false"} data-t={k}>{n}</button>)}</div>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{SIMS.map((s) => <li data-lab={s.subject}><a href={`/3d/${s.id}`} class="card group block h-full overflow-hidden">{existsSync(`public/3d/${s.id}.webp`) && <img src={`/3d/${s.id}.webp`} alt="" width="640" height="400" loading="lazy" class="aspect-[8/5] w-full bg-[#11163a] object-cover transition duration-300 group-hover:scale-[1.03]" />}<span class="block p-5"><b class="block font-serif text-xl text-gray-900 dark:text-white">{s.name}</b><span class="mt-1 block leading-relaxed">{s.line}</span></span></a></li>)}</ul>
+  </section>
+  <script is:inline>
+    (function () { const bs = [...document.querySelectorAll("#lf button")]; bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); document.querySelectorAll("[data-lab]").forEach((l) => (l.hidden = b.dataset.t !== "all" && l.dataset.lab !== b.dataset.t)); })); })();
+  </script>
+</BaseLayout>

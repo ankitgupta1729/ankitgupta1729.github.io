@@ -8,6 +8,7 @@ import { FORMULAS } from "../data/formulas";
 import { QUIZZES } from "../lib/quizzes";
 import { PRACTICE } from "../data/practice";
 import { TOOLS } from "../data/tools";
+import { SIMS } from "../lab3d/meta";
 import { rawTracks } from "../lib/learn";
 import { COUNTRIES, MEASURES, value, fmt } from "../lib/atlas";
 import ELEMENTS from "../data/elements.json";
@@ -50,6 +51,7 @@ export const GET: APIRoute = async () => {
   for (const q of QUIZZES) rows.push([q.title, "", `quiz/?id=${q.slug}`, "Mock test", `${q.subject}, ${q.difficulty}, ${q.questions.length} questions in ${q.minutes} minutes.`]);
   for (const p of PRACTICE) rows.push([p.title, "", `practice/#${p.id}`, "Practice", `${p.q}\n\n${p.a}`, `${p.subject} ${p.topic}`]);
   for (const t of TOOLS) rows.push([t.title, "", `playground/${t.slug}/`, "Tool", `${t.blurb} ${t.how.join(" ")}`, t.tags]);
+  for (const s of SIMS) rows.push([`${s.name} in 3D`, "", `3d/${s.id}/`, "3D model", `${s.line} ${s.idea.join(" ")} ${s.tries.join(" ")}`, "3d simulation interactive model visualisation animation"]);
   for (const c of COUNTRIES) rows.push([c.name, "", `atlas/${c.slug}/`, "Country", `${c.capital ? `The capital of ${c.name} is ${c.capital}. ` : ""}It is in ${c.sub || c.region}. ${c.langs.length ? `Languages: ${c.langs.join(", ")}. ` : ""}${c.money.length ? `Currency: ${c.money.join(", ")}. ` : ""}${MEASURES.filter((m) => ["pop", "life", "ppp"].includes(m.k) && value(c, m.k) != null).map((m) => `${m.name}: ${fmt(value(c, m.k), m.f)}.`).join(" ")}`, "country capital population currency"]);
   for (const e of ELEMENTS as any[]) rows.push([e[2], "", "elements/", "Element", `${e[2]} (${e[1]}) is element ${e[0]}. ${e[4] === "Unknown" ? "" : `Family: ${e[4].toLowerCase()}. `}${e[3] ? `Atomic mass ${e[3]}. ` : ""}${e[17]}.`, `chemical element ${e[1]}`]);
   for (const t of TIMELINE as any[]) rows.push([t[2], "", "timeline/", "Timeline", `${t[0] < -11999 ? "" : t[0] < 0 ? -t[0] + " BCE. " : t[0] + ". "}${t[3]}`]);

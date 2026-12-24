@@ -1,0 +1,19 @@
+import * as T from "three"; import { Stage, C, mat, metal, mesh, TAU, fix, Arrow, Trail, V, rad } from "../stage"; import type { Get, Sim } from "../types";
+const G = 9.81;
+export default function (st: Stage, get: Get): Sim {
+  st.view(4.6, 3.4, 5.4, 0, 1.7, 0, 3, 16); st.floor(0, 6); const g = st.root; mesh(new T.CylinderGeometry(0.5, 0.75, 0.18, 48), mat(C.dark), g, 0, 0.09); mesh(new T.CylinderGeometry(0.05, 0.13, 1.6, 24), metal(), g, 0, 0.95); mesh(new T.SphereGeometry(0.09, 20, 14), metal(C.gold), g, 0, 1.78);
+  const piv = new T.Group(), spin = new T.Group(); piv.position.y = 1.78; g.add(piv); piv.add(spin); mesh(new T.CylinderGeometry(0.035, 0.035, 2.5, 16), metal(), spin, 0, 1.25); let wheel = mesh(new T.TorusGeometry(0.85, 0.13, 20, 72), metal(C.coral), spin, 0, 1.5); wheel.rotation.x = Math.PI / 2; for (let i = 0; i < 6; i++) { const s = mesh(new T.CylinderGeometry(0.03, 0.03, 0.8, 10), metal(), spin, Math.cos((i / 6) * TAU) * 0.42, 1.5, Math.sin((i / 6) * TAU) * 0.42); s.rotation.set(Math.PI / 2, 0, (i / 6) * TAU - Math.PI / 2); } mesh(new T.SphereGeometry(0.09, 14, 10), mat(C.white), spin, 0.85, 1.64);
+  const aL = new Arrow(C.blue, 0.05, g), aT = new Arrow(C.green, 0.045, g), aW = new Arrow(C.gold, 0.045, g), tr = new Trail(900, C.sky, g), P = V(), D = V(), piv0 = V(0, 1.78, 0); const mk = () => { const o = new T.Object3D(); g.add(o); return o; }, l1 = mk(), l2 = mk(), l3 = mk(), on = () => get<boolean>("arrows"); st.label("Spin", l1, on); st.label("Turning effect of gravity", l2, on); st.label("Weight", l3, on);
+  // Full motion of a symmetric top: tilt th, precession ph, spin. Units: metres, kilograms, seconds, for a 0.5 kg wheel of radius 0.1 m on a 0.12 m arm.
+  const m = 0.5, R = 0.1; let th = 1, ph = 0, vt = 0, vp = 0, ps = 0, run = 0; const I3 = m * R * R, arm = () => get("arm") / 100, I1 = () => (m * R * R) / 2 + m * arm() ** 2, w3 = () => (get("spin") / 60) * TAU;
+  const steady = () => (m * G * arm()) / (I3 * w3()); const start = () => { th = get("tilt") * rad; vt = 0; vp = get<string>("start") === "steady" && get("spin") >= 300 ? steady() : 0; ph = 0; tr.wipe(); run = 0; }; start();
+  const acc = (t: number, p: number, q: number) => { const s = Math.max(0.02, Math.sin(t)), c = Math.cos(t), a = I1(), L = I3 * w3(); return [(a * q * q * s * c - L * q * s + m * G * arm() * s) / a, (L * p - 2 * a * p * q * c) / (a * s)]; };
+  return {
+    frame(dt) {
+      const n = Math.ceil(dt / 0.0005), h = n ? (dt * get("slow")) / n : 0; for (let i = 0; i < n; i++) { const [a1, b1] = acc(th, vt, vp), t2 = th + (vt * h) / 2, p2 = vt + (a1 * h) / 2, q2 = vp + (b1 * h) / 2, [a2, b2] = acc(t2, p2, q2); th += p2 * h; vt += a2 * h; vp += b2 * h; ph += q2 * h; if (th > 1.95) { th = 1.95; vt = 0; vp *= 0.9; } if (th < 0.02) { th = 0.02; vt = Math.abs(vt); } } run += dt * get("slow"); ps += w3() * dt * get("slow");
+      D.set(Math.sin(th) * Math.cos(ph), Math.cos(th), -Math.sin(th) * Math.sin(ph)); piv.quaternion.setFromUnitVectors(V(0, 1, 0), D); spin.rotation.y = ps; P.copy(piv0).addScaledVector(D, 2.5); if (dt) tr.add(P); const c = piv0.clone().addScaledVector(D, 1.5), o = on(); aL.set(P, D.clone().multiplyScalar(0.35 + get("spin") / 6000)); aW.set(c, V(0, -0.9, 0)); aT.set(c, V(-Math.sin(ph), 0, -Math.cos(ph)).multiplyScalar(0.9 * Math.sin(th))); aL.visible &&= o; aW.visible &&= o; aT.visible &&= o; l1.position.copy(P).addScaledVector(D, 0.75); l3.position.copy(c).y -= 1.05; l2.position.copy(c).add(V(-Math.sin(ph), 0, -Math.cos(ph)).multiplyScalar(1.05));
+    },
+    read() { return [["Tilt from upright", fix(th / rad, 0) + "°"], ["One slow circle takes", get("spin") < 300 ? "It just falls" : fix(TAU / steady(), 1) + " s"], ["Circles completed", fix(Math.abs(ph) / TAU, 1)], ["Spin", fix(get("spin"), 0) + " rpm"]]; },
+    change(id) { if (id !== "slow" && id !== "arrows") start(); }, press() { start(); },
+  };
+}

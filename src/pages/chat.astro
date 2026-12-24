@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Chat from "../chat/Chat";
+---
+<BaseLayout title="Chat" description="Talk with the Polymath community in open rooms, or send a private message to another reader.">
+  <section class="wrap pb-6 pt-5">
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-1"><h1 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Chat</h1><p><span class="max-sm:hidden">Be kind, stay on topic, and never share passwords or personal details. </span><a class="link" href="/chat-rules">Rules and privacy</a></p></div>
+    <Chat client:only="react"><div slot="fallback" class="chat-frame grid place-items-center"><p class="text-lg">Opening the chat…</p></div></Chat>
+  </section>
+</BaseLayout>
+<style is:global>#ai-fab { display: none !important; }</style>

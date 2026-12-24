@@ -11,9 +11,10 @@ const hasSocial = providers.length > 0;
   <button id="auth-signin-btn" type="button" class="btn btn-primary max-sm:!hidden !min-h-11 whitespace-nowrap !px-4">
     Sign in
   </button>
-  <button id="auth-user-btn" type="button" aria-label="Your account" aria-haspopup="true" class="min-h-11 hidden items-center gap-2 rounded-full border border-gray-200 py-1 pl-1 pr-3 text-sm font-semibold text-gray-700 transition hover:border-brand-400 dark:border-white/15 dark:text-gray-200">
+  <button id="auth-user-btn" type="button" aria-haspopup="true" class="relative min-h-11 hidden items-center gap-2 max-sm:!border-0 max-sm:!px-1.5 rounded-full border border-gray-200 py-1 pl-1 pr-3 text-sm font-semibold text-gray-700 transition hover:border-brand-400 dark:border-white/15 dark:text-gray-200">
     <img id="auth-user-avatar" src="data:," alt="" width="28" height="28" class="h-7 w-7 rounded-full bg-gray-100 dark:bg-white/10" />
-    <span id="auth-user-name" class="max-sm:hidden">You</span>
+    <span class="sr-only">Your account:</span><span id="auth-user-name" class="max-sm:sr-only">You</span>
+    <span id="auth-dot" class="absolute -right-0.5 -top-0.5 hidden h-3.5 w-3.5 rounded-full border-2 border-white bg-[#ff6f52] dark:border-[#0f1330]"><span class="sr-only">Unread messages</span></span>
   </button>
 
   <!-- Dropdown -->
@@ -23,6 +24,7 @@ const hasSocial = providers.length > 0;
       <p id="auth-menu-email" class="truncate text-[13px] text-gray-400"></p>
     </div>
     <a id="auth-menu-profile" href="/profile" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"><Icon e="👤" /> My profile</a>
+    <a href="/chat" class="flex items-center justify-between px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"><span><Icon name="message-circle" /> Messages</span><span id="auth-unread" class="hidden rounded-full bg-[#2a3bd1] px-2 font-bold text-white"></span></a>
     <a href="/write" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"><Icon e="✍️" /> Write an article</a>
     <a href="/my-posts" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"><Icon e="📝" /> My posts</a>
     <a href="/progress" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5"><Icon e="📈" /> My progress</a>
@@ -152,6 +154,13 @@ const hasSocial = providers.length > 0;
       } catch (e) {}
     }
 
+    // Unread private messages. If chat isn't set up in the database, nothing shows.
+    async function unread(u) {
+      const show = (n) => { $("auth-dot").classList.toggle("hidden", !n); const b = $("auth-unread"); b.classList.toggle("hidden", !n); b.textContent = n > 99 ? "99+" : n; };
+      if (!u || !u.id || u.id === "local" || !supabase) return show(0);
+      try { const { data } = await supabase.rpc("chat_inbox"); show((data || []).reduce((a, i) => a + Number(i.unread), 0)); } catch (e) { show(0); }
+    }
+
     async function initSupabase() {
       try {
         supabase = await window.polyDB();
@@ -159,11 +168,11 @@ const hasSocial = providers.length > 0;
         const { data } = await supabase.auth.getSession();
         const u = normalize(data.session && data.session.user);
         setUser(u);
-        upsertProfile(u);
+        upsertProfile(u); unread(u);
         supabase.auth.onAuthStateChange((_e, session) => {
           const nu = normalize(session && session.user);
           setUser(nu);
-          upsertProfile(nu);
+          if (_e === "SIGNED_IN" || _e === "SIGNED_OUT") { upsertProfile(nu); setTimeout(() => unread(nu), 0); }
         });
       } catch (e) { console.warn("Supabase auth unavailable", e); }
     }
