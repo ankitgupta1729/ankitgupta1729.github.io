@@ -169,13 +169,11 @@
  },
  "Philosophy Now": {
   "ok": "2026-12-25",
-  "n": 27,
-  "bad": "2026-12-25",
-  "why": "fetch failed"
+  "n": 27
  },
  "Planetary Society": {
   "ok": "2026-12-25",
-  "n": 48
+  "n": 47
  },
  "Podcast: 99% Invisible": {
   "ok": "2026-12-25",
@@ -203,7 +201,7 @@
  },
  "Podcast: Freakonomics Radio": {
   "ok": "2026-12-25",
-  "n": 87
+  "n": 86
  },
  "Podcast: Hidden Brain": {
   "ok": "2026-12-25",
