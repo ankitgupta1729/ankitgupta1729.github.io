@@ -169,7 +169,9 @@
  },
  "Philosophy Now": {
   "ok": "2026-12-25",
-  "n": 27
+  "n": 27,
+  "bad": "2026-12-25",
+  "why": "fetch failed"
  },
  "Planetary Society": {
   "ok": "2026-12-25",
