@@ -1,5 +1,5 @@
 [
- "FAIL chemistry Nature Materials HTTP 503",
+ "FAIL biology Nature Biotechnology HTTP 503",
  "ok   ai Ars Technica 14",
  "ok   ai Berkeley AI Research 10",
  "ok   ai IEEE Spectrum 30",
@@ -22,7 +22,6 @@
  "ok   ailabs OpenAI 1363",
  "ok   biology EMBL 10",
  "ok   biology MIT News 50",
- "ok   biology Nature Biotechnology 6",
  "ok   biology PLOS Biology 28",
  "ok   biology Phys.org 30",
  "ok   biology Quanta Magazine 5",
@@ -30,6 +29,7 @@
  "ok   biology eLife 99",
  "ok   chemistry C&EN 399",
  "ok   chemistry MIT News 50",
+ "ok   chemistry Nature Materials 8",
  "ok   chemistry Phys.org 30",
  "ok   chemistry ScienceDaily 60",
  "ok   culture Aeon 17",
