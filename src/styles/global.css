@@ -721,7 +721,7 @@ body.pod-on { padding-bottom: var(--bar, 9rem); } body.pod-on #ai-fab { bottom: 
 .les-body blockquote { border-left-color: #ff6f52; background: #fff7f4; padding: 0.6rem 1rem; border-radius: 0 0.6rem 0.6rem 0; font-style: normal; } .dark .les-body blockquote { background: rgb(255 111 82 / 0.08); }
 .lfig { margin: 1.8rem 0; text-align: center; } .lfig svg { max-width: 100%; height: auto; margin-inline: auto; } .lfig figcaption { margin-top: 0.6rem; font-size: 0.92rem; color: var(--color-gray-600); } .dark .lfig figcaption { color: #b8bdd6; }
 .lfig svg text { font-family: inherit; } .dark .lfig svg { filter: invert(0.9) hue-rotate(180deg); }
-.sv-title { font-family: var(--font-serif, serif); font-size: 1.4rem; font-weight: 700; } .sv-note { font-weight: 600; color: #ffb3a3; }
+.sv-title { font-family: var(--font-serif, serif); font-size: 1.4rem; font-weight: 700; } .sv-tryit { font-weight: 600; color: #ffb3a3; }
 .lw { margin: 1.8rem 0; padding: 1.1rem; border-radius: 1rem; border: 1px solid #dfe3f6; background: #f7f8fe; font-size: 0.95rem; line-height: 1.5; } .dark .lw { background: rgb(255 255 255 / 0.04); border-color: rgb(255 255 255 / 0.12); }
 .lw .lw-h { margin: 0 0 0.6rem; font-size: 1.02rem; font-weight: 700; color: #1b2160; } .dark .lw .lw-h { color: #fff; } .lw .lw-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
 .lw button, .lw select, .lw input { min-height: 2.5rem; border-radius: 0.6rem; border: 1px solid #c9cfe8; background: #fff; padding: 0 0.75rem; font: inherit; color: #1b2160; } .dark .lw button, .dark .lw select, .dark .lw input { background: #1a1f45; color: #fff; border-color: rgb(255 255 255 / 0.2); }

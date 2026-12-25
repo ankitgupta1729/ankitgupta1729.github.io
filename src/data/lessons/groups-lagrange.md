@@ -7,7 +7,6 @@ exams: tifr, isi-cmi, cmi, gate
 level: Beginner to exam level
 summary: What a group really is, through symmetries and clock arithmetic, and why the size of a subgroup must divide the size of the group, with the consequences (orders of elements, Fermat's little theorem) that exam questions are built on.
 refs:
-  - NPTEL: Introduction to Abstract Group Theory | https://nptel.ac.in/courses/111106113
   - MIT OpenCourseWare 18.701: Algebra I (Michael Artin) | https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/
   - Judson, Abstract Algebra: Theory and Applications (free textbook), chapter 6 | http://abstract.ups.edu/aata/cosets-section.html
   - Wikipedia: Lagrange's theorem (group theory) | https://en.wikipedia.org/wiki/Lagrange%27s_theorem_(group_theory)

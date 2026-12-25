@@ -30,7 +30,7 @@ function walkthrough(title: string, summary: string, body: string): Step[] {
     if (h) out.push({ show: `<h3 class="sv-title">${md(h[1]).replace(/^<p>|<\/p>\s*$/g, "")}</h3>`, say: speak(h[1]) + "." });
     const chunks = rest.replace(/```widget[\s\S]*?```/g, "\n\n@@WIDGET@@\n\n").split(/\n\s*\n/).map((c) => c.trim()).filter(Boolean);
     for (const c of chunks) {
-      if (c === "@@WIDGET@@") { out.push({ show: `<p class="sv-note">▶ Try the simulator at this point in the lesson.</p>`, say: "At this point in the lesson there's a simulator. Pause me, try it out, and come back." }); continue; }
+      if (c === "@@WIDGET@@") { out.push({ show: `<p class="sv-tryit">▶ Try the simulator at this point in the lesson.</p>`, say: "At this point in the lesson there's a simulator. Pause me, try it out, and come back." }); continue; }
       const fig = c.match(/^```figure (.*)\n([\s\S]*?)```$/);
       if (fig) { out.push({ show: `<figure class="lfig">${fig[2].trim()}<figcaption>${md(fig[1]).replace(/^<p>|<\/p>\s*$/g, "")}</figcaption></figure>`, say: "Have a look at this picture. " + speak(fig[1]) }); continue; }
       if (/^```/.test(c)) { out.push({ show: md(c), say: "Here's the code. Read it line by line; the lesson explains each part." }); continue; }

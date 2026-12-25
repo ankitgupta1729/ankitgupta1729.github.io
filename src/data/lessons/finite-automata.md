@@ -8,7 +8,6 @@ level: Beginner to exam level
 summary: How a machine with no memory but its current state can still recognise patterns, how to design DFAs step by step, why NFAs are no stronger, and how the pumping lemma proves a language is not regular.
 refs:
   - MIT OpenCourseWare 18.404J: Theory of Computation (Michael Sipser), lectures 1 to 3 | https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/
-  - NPTEL: Theory of Computation | https://nptel.ac.in/courses/106104148
   - Stanford CS103: Mathematical Foundations of Computing | https://web.stanford.edu/class/cs103/
   - Wikipedia: Deterministic finite automaton | https://en.wikipedia.org/wiki/Deterministic_finite_automaton
   - Wikipedia: Pumping lemma for regular languages | https://en.wikipedia.org/wiki/Pumping_lemma_for_regular_languages

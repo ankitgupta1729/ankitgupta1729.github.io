@@ -178,6 +178,24 @@ Every question on the site, in past papers, practice, tests (after you submit) a
 
 Solutions are signed by **Poly ✓**, the site's solutions account (`/poly`). It is a byline, not a database user, and the page says plainly that the solutions are written with AI help and checked.
 
+## Syllabus lessons
+
+`src/data/syllabus.ts` maps each exam's official syllabus (GATE CS and DA, TIFR, ISI, CMI, IIIT Hyderabad, JEST, CAT, UPSC, JEE) as subjects → units → topics. A topic links to a lesson (`lesson:slug`), an article or interview lesson, or a site search, and each unit names a free course (NPTEL, MIT OpenCourseWare, NCERT, OSTEP). Pages: `/syllabus` and `/syllabus/<exam>`.
+
+Lessons are Markdown files in `src/data/lessons/*.md` (parsed by `src/lib/lessons.ts`), shown at `/lessons/<slug>` with three tabs: **Read**, **Watch with narration** (each paragraph, equation and figure becomes a narrated step in the Poly player) and **Sources**. Besides Markdown and maths, a lesson can use a `figure` block (hand-written SVG with a caption) and a `widget` block (an interactive simulator from `public/lesson-widgets.js`: `turing`, `dfa`, `subnet`, `pipeline`, `cache`, `eigen`, `box`, `clt`, `trains`, `cosets`, `tcp`, `bill`). Frontmatter `sims:` links to 3D lab models. Every lesson ends with questions whose answers stay hidden until opened.
+
+## Past-paper archive
+
+`src/data/pyq-archive.ts` lists every official TIFR GS paper since 2010 and the official archive page for each other exam (GATE papers since 2007 with keys from 2021, CMI papers with solutions, UPSC, JEST, NBHM, JEE Advanced). `/pyq#archive` shows them; papers solved here are marked and open on Polymath. Solved so far: TIFR GS 2026 Mathematics (40 questions) and TIFR GS 2026 Computer Science and LIDS (45 questions).
+
+## Daily content report
+
+`.github/workflows/daily-report.yml` runs at 08:37 India time. `scripts/daily-report.mjs` counts what the pipeline added in the last 24 hours (videos, articles, podcasts and papers per subject, exam-page items, channel videos, headlines, new articles, rebuilds), saves it to `src/data/updates.json` (shown at `/updates` and in `/updates.xml`), and comments it on the **Daily content report** issue, mentioning the owner, so GitHub emails it. Unsubscribe from that issue to stop the emails; `/updates` also offers the feed by email through Blogtrottr.
+
+## App updates
+
+`/version.json` (from `src/lib/appVersion.ts`) holds the site's version: the last commit that changed the site itself, not its automatic content. `src/lib/app-update.ts` checks it when an installed app opens or comes back to the foreground; if it changed, a notice lists what is new. Readers can turn on update alerts on `/install#updates`: on Android and in Chrome or Edge, `public/sw.js` registers periodic background sync and shows a notification when the version changes, even with the app closed. On iPhone, iPad and Safari the notice appears on opening, because those browsers don't offer background checks. The desktop apps load the live site, so they always run the newest version.
+
 ## Writing editor
 
 `public/editor.js` turns any `<textarea data-md>` into the site's editor; `site.js` loads it when such a box appears. Options: `data-md="compact"` or `"chat"`, `data-md-upload="cloud|local|none"`, `data-md-draft="key"`, `data-md-view="write|split|preview"`. React pages put the textarea alone inside an element with `data-md-wrap`. It has a toolbar, Write / Split / Preview, shortcuts, list continuation, undo and redo, tables, checklists, callouts (`> [!TIP]`), fold-away sections, a formula builder, pictures, video and audio by upload, paste or drop (uploads go to the public `post-images` bucket for signed-in readers, or to IndexedDB as `media:<id>` for local notes), YouTube from a chosen moment, timestamps, drafts and full screen.

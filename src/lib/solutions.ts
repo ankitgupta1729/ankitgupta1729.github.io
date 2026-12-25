@@ -49,7 +49,7 @@ export function parsePaper(raw: string): Paper {
     const methods: Method[] = [], refs: [string, string][] = []; let code = "", plot = null;
     for (const p of parts.slice(1)) {
       const [title, ...lines] = p.split("\n"), content = lines.join("\n").trim();
-      if (/^Sources/.test(title)) for (const m of content.matchAll(/^- \[(.+?)\]\((https?:[^)\s]+)\)/gm)) refs.push([m[1], m[2]]);
+      if (/^Sources/.test(title)) for (const m of content.matchAll(/^- \[(.+?)\]\(((?:https?:|\/)[^)\s]+)\)/gm)) refs.push([m[1], m[2]]);
       else if (/^Check it/.test(title)) code = content.replace(/^```\w*\n?|```$/g, "").trim();
       else if (/^Plot/.test(title)) plot = JSON.parse(content);
       else methods.push({ name: title.trim(), body: content });

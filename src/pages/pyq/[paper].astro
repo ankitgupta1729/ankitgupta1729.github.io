@@ -13,7 +13,7 @@ const topics = [...new Set(p.questions.map((q) => q.topic.split("·")[0].trim())
 const parts = [...new Set(p.questions.map((q) => q.part))];
 const partName: Record<string, string> = { A: "Part A", B: "Part B", C: "Part C" };
 const kindName = { mcq: "Multiple choice", tf: "True or false", num: "Numerical answer", long: "Long answer" };
-const letters = "abcd";
+const letters = "abcdefgh";
 ---
 <BaseLayout title={`${p.title}: every question solved`} description={`${p.title}: all ${p.questions.length} questions with step-by-step solutions, shortcut methods first, narrated video solutions and sources, by Poly. Checked against the official answer key.`} article>
   <section class="aurora"><div class="wrap py-12">

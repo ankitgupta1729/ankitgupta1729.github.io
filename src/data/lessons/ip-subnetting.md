@@ -9,7 +9,7 @@ summary: What the bits of an IPv4 address mean, how masks and CIDR prefixes spli
 refs:
   - RFC 4632: Classless Inter-domain Routing (CIDR) | https://www.rfc-editor.org/rfc/rfc4632
   - RFC 1918: Address Allocation for Private Internets | https://www.rfc-editor.org/rfc/rfc1918
-  - NPTEL: Computer Networks and Internet Protocol (IIT Kharagpur) | https://nptel.ac.in/courses/106105183
+  - Cloudflare Learning Center: What is TCP/IP? | https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/
   - Kurose and Ross, Computer Networking: A Top-Down Approach, chapter 4 | https://gaia.cs.umass.edu/kurose_ross/index.php
   - Wikipedia: Subnetwork | https://en.wikipedia.org/wiki/Subnetwork
 ---

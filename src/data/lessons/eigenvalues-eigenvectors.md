@@ -9,7 +9,6 @@ summary: What a matrix does to space, which directions it leaves pointing the sa
 refs:
   - MIT OpenCourseWare 18.06: Linear Algebra (Gilbert Strang), lecture 21 | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
   - 3Blue1Brown: Eigenvectors and eigenvalues (Essence of Linear Algebra) | https://www.3blue1brown.com/lessons/eigenvalues
-  - NPTEL: Linear Algebra (IIT Madras) | https://nptel.ac.in/courses/111106051
   - Wikipedia: Eigenvalues and eigenvectors | https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors
 sims:
   - matrix | What a matrix does, in 3D

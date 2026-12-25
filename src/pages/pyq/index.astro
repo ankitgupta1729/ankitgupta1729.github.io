@@ -6,7 +6,10 @@ import { PAPERS } from "../../lib/solutions";
 import { EXAMS } from "../../consts";
 import { PRACTICE } from "../../data/practice";
 import { QUIZZES } from "../../lib/quizzes";
-const official: Record<string, string> = { "iit-jee": "https://jeeadv.ac.in/", neet: "https://neet.nta.nic.in/", gate: "https://gate2027.iitm.ac.in/", cat: "https://iimcat.ac.in/", "isi-cmi": "https://www.isical.ac.in/admission", cmi: "https://www.cmi.ac.in/admissions/syllabus.php", tifr: "https://www.tifr.res.in/academics/past_question_papers.php", imsc: "https://www.imsc.res.in/~nbhm/qp/", jest: "https://www.jest.org.in/", "iit-jam": "https://jam.iitkgp.ac.in/", "iiser-nest": "https://www.nestexam.in/", upsc: "https://upsc.gov.in/examinations/previous-question-papers" };
+import { TIFR_PAPERS, TIFR_BASE, ARCHIVES } from "../../data/pyq-archive";
+const solvedBy = (url: string) => PAPERS.find((p) => p.paper === url);
+const years = [...new Set(TIFR_PAPERS.map((r) => r[0]))];
+const official: Record<string, string> = { "iit-jee": "https://jeeadv.ac.in/", neet: "https://neet.nta.nic.in/", gate: "https://gate2027.iitm.ac.in/", cat: "https://iimcat.ac.in/", "isi-cmi": "https://admission.isical.ac.in/", cmi: "https://www.cmi.ac.in/admissions/syllabus.php", tifr: "https://www.tifr.res.in/academics/past_question_papers.php", imsc: "https://www.imsc.res.in/~nbhm/qp/", jest: "https://www.jest.org.in/", "iit-jam": "https://jam.iitkgp.ac.in/", "iiser-nest": "https://www.nestexam.in/", upsc: "https://upsc.gov.in/examinations/previous-question-papers" };
 const nq = PAPERS.reduce((a, p) => a + p.questions.length, 0), tq = QUIZZES.reduce((a, q) => a + q.questions.length, 0);
 ---
 <BaseLayout title="Past papers, solved step by step" description="Previous-year exam papers solved question by question by Poly: the quickest method first, then others, with a narrated video solution and reliable sources for every answer.">
@@ -21,10 +24,18 @@ const nq = PAPERS.reduce((a, p) => a + p.questions.length, 0), tq = QUIZZES.redu
     <ul class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{PAPERS.map((p) => (
       <li><a href={`/pyq/${p.id}`} class="card group flex h-full flex-col gap-2 p-6"><span class="pyq-tag self-start">{EXAMS.find((e) => e.slug === p.exam)?.name} · {p.year}</span><b class="font-serif text-xl text-gray-900 group-hover:underline dark:text-white">{p.title}</b><span>{p.questions.length} questions · every one solved, with video and sources</span><span class="text-sm text-gray-600 dark:text-gray-300">{p.marking}</span><span class="mt-auto pt-2 font-semibold text-brand-700 dark:text-brand-300">Practise this paper <Icon name="arrow-right" /></span></a></li>))}</ul>
     <h2 class="mt-14 font-serif text-3xl font-bold text-gray-900 dark:text-white">Every exam</h2>
-    <p class="mt-2 max-w-3xl">Each paper is added only once every answer has been checked against the official key. Until an exam's papers are here, its practice problems and tests (also solved by Poly) and its official archive are the place to go.</p>
+    <p class="mt-2 max-w-3xl">Papers are added here, solved, one at a time, each checked against the official key where there is one. For every other paper, the official archive below links straight to the source, and each exam's practice problems and tests are solved by Poly too.</p>
     <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{EXAMS.map((e) => { const mine = PAPERS.filter((p) => p.exam === e.slug); return (
-      <li class="card flex flex-col gap-2 p-5"><b class="font-serif text-lg text-gray-900 dark:text-white">{e.icon} {e.name}</b>
+      <li class="card flex flex-col gap-2 p-5"><b class="flex items-center gap-2 font-serif text-lg text-gray-900 dark:text-white"><Icon e={e.icon} />{e.name}</b>
         {mine.length ? <ul class="grid gap-1">{mine.map((p) => <li><a class="link" href={`/pyq/${p.id}`}>{p.title}</a></li>)}</ul> : <span class="text-gray-600 dark:text-gray-300">No paper here yet.</span>}
-        <span class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm"><a class="link" href={`/practice?exam=${e.slug}`}>Practice</a><a class="link" href={`/exams/${e.slug}#tests`}>Tests</a>{official[e.slug] && <a class="link" href={official[e.slug]} target="_blank" rel="noopener">Official papers ↗</a>}</span></li>); })}</ul>
+        <span class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm"><a class="link" href={`/practice?exam=${e.slug}`}>Practice</a><a class="link" href={`/exams/${e.slug}#tests`}>Tests</a>{(ARCHIVES[e.slug] || official[e.slug]) && <a class="link" href={ARCHIVES[e.slug]?.[1] ?? official[e.slug]} target="_blank" rel="noopener">Official papers ↗</a>}</span></li>); })}</ul>
+  </section>
+  <section id="archive" class="wrap scroll-mt-24 pb-14">
+    <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">The official archive</h2>
+    <p class="mt-2 max-w-3xl">Where each exam publishes its own past papers. TIFR lists {TIFR_PAPERS.length} papers since 2010, linked one by one below; papers already solved here open on Polymath.</p>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">{Object.entries(ARCHIVES).map(([slug, [label, url, what]]) => <li class="card p-5"><span class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{EXAMS.find((e) => e.slug === slug)?.name ?? slug}</span><a class="mt-1 block font-semibold text-brand-700 hover:underline dark:text-brand-300" href={url} target="_blank" rel="noopener">{label} ↗</a><p class="mt-1 text-sm text-gray-600 dark:text-gray-300">{what}</p></li>)}</ul>
+    <h3 class="mt-10 font-serif text-2xl font-bold text-gray-900 dark:text-white">Every TIFR GS paper</h3>
+    <div class="mt-4 grid gap-3">{years.map((y, i) => <details class="card p-4" open={i < 2}><summary class="cursor-pointer font-semibold text-gray-900 dark:text-white">GS {y} <span class="font-normal text-gray-500 dark:text-gray-400">· {TIFR_PAPERS.filter((r) => r[0] === y).length} papers</span></summary>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{TIFR_PAPERS.filter((r) => r[0] === y).map(([, sub, f]) => { const sp = solvedBy(TIFR_BASE + f); return <li class="flex flex-wrap items-baseline gap-x-2">{sp ? <a class="link font-semibold" href={`/pyq/${sp.id}`}>{sub}</a> : <a class="link" href={TIFR_BASE + f} target="_blank" rel="noopener">{sub} ↗</a>}{sp && <span class="rounded-full bg-[#dcfce7] px-2 text-xs font-bold text-[#14532d]">Solved here</span>}</li>; })}</ul></details>)}</div>
   </section>
 </BaseLayout>

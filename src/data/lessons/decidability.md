@@ -9,7 +9,6 @@ summary: Why some yes-or-no questions can never be answered by any program, how 
 refs:
   - Michael Sipser, Introduction to the Theory of Computation, chapters 4 and 5 (MIT OCW 18.404J) | https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/
   - Stanford Encyclopedia of Philosophy: Computability and Complexity | https://plato.stanford.edu/entries/computability/
-  - NPTEL: Theory of Computation | https://nptel.ac.in/courses/106104148
   - Wikipedia: Halting problem | https://en.wikipedia.org/wiki/Halting_problem
   - Wikipedia: Rice's theorem | https://en.wikipedia.org/wiki/Rice%27s_theorem
 ---

@@ -8,7 +8,7 @@ level: Beginner to exam level
 summary: What really happens when you open a web page, explained through the layers of the internet, with packets, addresses, TCP's handshake and sliding windows, and the delay and throughput formulas GATE asks about.
 refs:
   - Kurose and Ross, Computer Networking: A Top-Down Approach (authors' site, free lectures and videos) | https://gaia.cs.umass.edu/kurose_ross/index.php
-  - NPTEL: Computer Networks and Internet Protocol (IIT Kharagpur) | https://nptel.ac.in/courses/106105183
+  - Cloudflare Learning Center: What is TCP/IP? | https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/
   - RFC 9293: Transmission Control Protocol (the TCP standard) | https://www.rfc-editor.org/rfc/rfc9293
   - Cloudflare Learning Center: What is the OSI model? | https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/
   - Wikipedia: Sliding window protocol | https://en.wikipedia.org/wiki/Sliding_window_protocol

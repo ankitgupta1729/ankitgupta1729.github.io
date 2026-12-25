@@ -16,7 +16,7 @@ const LINALG: Unit = { name: "Linear algebra", free: OCW("Linear Algebra (Gilber
 const CALCULUS: Unit = { name: "Calculus", free: OCW("Single Variable Calculus", "18-01sc-single-variable-calculus-fall-2010"), topics: ["Limits, continuity, differentiability", "Maxima and minima", "Mean value theorem", "Integration, definite integrals", "Taylor series"] };
 const PROB: Unit = { name: "Probability and statistics", free: OCW("Introduction to Probability", "res-6-012-introduction-to-probability-spring-2018"), topics: ["Random variables, distributions: uniform, normal, exponential, Poisson, binomial", ["Mean, median, mode, standard deviation, expectation", "/blog/isi-expected-value"], "Conditional probability and Bayes' theorem", ["The central limit theorem", "lesson:central-limit-theorem"], "Hypothesis testing and confidence intervals"] };
 const REALAN: Unit = { name: "Real analysis", free: OCW("Real Analysis", "18-100a-real-analysis-fall-2020"), topics: ["Sequences and series, convergence tests", "Limits, continuity, uniform continuity", "Differentiability, mean value theorems", "Riemann integration", "Sequences and series of functions, uniform convergence", "Metric spaces, compactness, connectedness"] };
-const ALGEBRA: Unit = { name: "Algebra", free: NPTEL("Introduction to Abstract Group Theory", "111106113"), topics: [["Groups, subgroups, Lagrange's theorem", "lesson:groups-lagrange"], "Normal subgroups, quotients, homomorphisms", "Permutation groups, cyclic groups", "Rings, ideals, fields", "Polynomials"] };
+const ALGEBRA: Unit = { name: "Algebra", free: OCW("Algebra I (Michael Artin)", "18-701-algebra-i-fall-2010"), topics: [["Groups, subgroups, Lagrange's theorem", "lesson:groups-lagrange"], "Normal subgroups, quotients, homomorphisms", "Permutation groups, cyclic groups", "Rings, ideals, fields", "Polynomials"] };
 
 export const SYLLABI: Syllabus[] = [
   {
@@ -25,21 +25,21 @@ export const SYLLABI: Syllabus[] = [
     subjects: [
       { name: "Engineering mathematics", units: [DISCRETE, LINALG, CALCULUS, PROB] },
       { name: "Digital logic and computer organisation", units: [
-        { name: "Digital logic", free: NPTEL("Digital Circuits", "108105132"), topics: ["Boolean algebra, minimisation (K-maps)", "Combinational circuits: adders, multiplexers, decoders", "Sequential circuits: flip-flops, counters", "Number representation, two's complement, floating point"] },
+        { name: "Digital logic", free: OCW("Computation Structures", "6-004-computation-structures-spring-2017"), topics: ["Boolean algebra, minimisation (K-maps)", "Combinational circuits: adders, multiplexers, decoders", "Sequential circuits: flip-flops, counters", "Number representation, two's complement, floating point"] },
         { name: "Computer organisation and architecture", free: NPTEL("Computer Architecture and Organization", "106105163"), topics: ["Machine instructions and addressing modes", "ALU, data path and control unit", ["Instruction pipelining and hazards", "lesson:pipelining-hazards"], ["Memory hierarchy: cache, main memory, secondary storage", "lesson:cache-memory"], "I/O interface: interrupts and DMA"] },
       ] },
       { name: "Programming, data structures and algorithms", units: [
-        { name: "Programming and data structures", free: NPTEL("Programming, Data Structures and Algorithms using Python", "106106145"), topics: ["Programming in C, recursion", "Arrays, stacks, queues, linked lists", "Trees, binary search trees, binary heaps", "Graphs", "Hashing"] },
+        { name: "Programming and data structures", free: OCW("Introduction to Computer Science and Programming in Python", "6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016"), topics: ["Programming in C, recursion", "Arrays, stacks, queues, linked lists", "Trees, binary search trees, binary heaps", "Graphs", "Hashing"] },
         { name: "Algorithms", free: OCW("Introduction to Algorithms", "6-006-introduction-to-algorithms-spring-2020"), topics: ["Searching, sorting", ["Asymptotic worst-case time and space complexity", "/blog/gate-big-o-complexity"], "Greedy, divide and conquer, dynamic programming", "Graph traversals, minimum spanning trees, shortest paths"] },
       ] },
       { name: "Theory of computation and compilers", units: [
-        { name: "Theory of computation", free: NPTEL("Theory of Computation", "106104148"), topics: [["Regular expressions and finite automata", "lesson:finite-automata"], "Context-free grammars and pushdown automata", "Regular and context-free languages, pumping lemma", ["Turing machines", "lesson:turing-machines"], ["Decidability and undecidability", "lesson:decidability"]] },
-        { name: "Compiler design", free: NPTEL("Compiler Design", "106105190"), topics: ["Lexical analysis, parsing, syntax-directed translation", "Runtime environments", "Intermediate code generation", "Local optimisation, data flow analyses"] },
+        { name: "Theory of computation", free: OCW("Theory of Computation (Michael Sipser)", "18-404j-theory-of-computation-fall-2020"), topics: [["Regular expressions and finite automata", "lesson:finite-automata"], "Context-free grammars and pushdown automata", "Regular and context-free languages, pumping lemma", ["Turing machines", "lesson:turing-machines"], ["Decidability and undecidability", "lesson:decidability"]] },
+        { name: "Compiler design", free: ["Crafting Interpreters (free book)", "https://craftinginterpreters.com/"], topics: ["Lexical analysis, parsing, syntax-directed translation", "Runtime environments", "Intermediate code generation", "Local optimisation, data flow analyses"] },
       ] },
       { name: "Systems", units: [
         { name: "Operating systems", free: ["OSTEP: Operating Systems, Three Easy Pieces (free book)", "https://pages.cs.wisc.edu/~remzi/OSTEP/"], topics: ["System calls, processes, threads", "Inter-process communication, concurrency and synchronisation", "Deadlock", "CPU and I/O scheduling", ["Memory management and virtual memory", "/blog/gate-virtual-memory"], "File systems"] },
-        { name: "Databases", free: NPTEL("Database Management System", "106105175"), topics: ["ER model", "Relational model: relational algebra, tuple calculus, SQL", "Integrity constraints, normal forms", "File organisation, indexing (B and B+ trees)", "Transactions and concurrency control"] },
-        { name: "Computer networks", free: NPTEL("Computer Networks and Internet Protocol", "106105183"), topics: [["Layering: OSI and TCP/IP", "lesson:computer-networks"], "Basics of packet, circuit and virtual circuit switching", "Data link layer: framing, error detection, MAC, Ethernet bridging", ["IP addressing, subnetting, CIDR, routing (shortest path, flooding, distance vector, link state)", "lesson:ip-subnetting"], "Fragmentation, IPv4, ARP, DHCP, ICMP, NAT", ["Transport layer: flow control and congestion control, UDP, TCP, sockets", "lesson:computer-networks"], "Application layer: DNS, SMTP, HTTP, FTP, email"] },
+        { name: "Databases", free: ["CMU 15-445: Database Systems (free lectures)", "https://15445.courses.cs.cmu.edu/"], topics: ["ER model", "Relational model: relational algebra, tuple calculus, SQL", "Integrity constraints, normal forms", "File organisation, indexing (B and B+ trees)", "Transactions and concurrency control"] },
+        { name: "Computer networks", free: ["Kurose and Ross: Computer Networking (free lectures)", "https://gaia.cs.umass.edu/kurose_ross/index.php"], topics: [["Layering: OSI and TCP/IP", "lesson:computer-networks"], "Basics of packet, circuit and virtual circuit switching", "Data link layer: framing, error detection, MAC, Ethernet bridging", ["IP addressing, subnetting, CIDR, routing (shortest path, flooding, distance vector, link state)", "lesson:ip-subnetting"], "Fragmentation, IPv4, ARP, DHCP, ICMP, NAT", ["Transport layer: flow control and congestion control, UDP, TCP, sockets", "lesson:computer-networks"], "Application layer: DNS, SMTP, HTTP, FTP, email"] },
       ] },
       { name: "General aptitude", units: [{ name: "Aptitude", topics: ["Verbal: grammar, vocabulary, reading", ["Quantitative: data interpretation, ratios, percentages", "/blog/cat-percentages-tricks"], "Analytical and spatial reasoning"] }] },
     ],
@@ -48,7 +48,7 @@ export const SYLLABI: Syllabus[] = [
     exam: "tifr", name: "TIFR GS", icon: "🔬", for: "Ph.D. and Integrated Ph.D.", official: "https://www.tifr.res.in/academics/syllabus.php",
     pattern: "Maths: 3 hours, multiple choice and true/false, with negative marks. CS: 3 hours, multiple choice with negative marks. Physics: 3 hours, multiple choice and numerical.",
     subjects: [
-      { name: "Mathematics", units: [REALAN, LINALG, ALGEBRA, { name: "Topology and complex analysis", free: NPTEL("Introduction to Topology", "111106054"), topics: ["Topological spaces, continuity, compactness, connectedness", "Analytic functions, Cauchy's theorem, residues"] }, { name: "Combinatorics and number theory", topics: [["Counting, pigeonhole principle", "/blog/isi-pigeonhole-principle"], "Divisibility, congruences, primes"] }] },
+      { name: "Mathematics", units: [REALAN, LINALG, ALGEBRA, { name: "Topology and complex analysis", free: OCW("Introduction to Topology", "18-901-introduction-to-topology-fall-2004"), topics: ["Topological spaces, continuity, compactness, connectedness", "Analytic functions, Cauchy's theorem, residues"] }, { name: "Combinatorics and number theory", topics: [["Counting, pigeonhole principle", "/blog/isi-pigeonhole-principle"], "Divisibility, congruences, primes"] }] },
       { name: "Computer science", units: [
         { name: "Theory", topics: [["Automata and formal languages", "lesson:finite-automata"], ["Turing machines and computability", "lesson:turing-machines"], ["Decidability", "lesson:decidability"], "Complexity: P, NP, NP-completeness"] },
         { name: "Algorithms and discrete maths", topics: ["Data structures and algorithms", ["Algorithm analysis", "/blog/gate-big-o-complexity"], "Graph theory", "Probability", "Combinatorics"] },
@@ -60,7 +60,7 @@ export const SYLLABI: Syllabus[] = [
     ],
   },
   {
-    exam: "isi-cmi", name: "ISI", icon: "📐", for: "B.Stat, B.Math, M.Stat, M.Math", official: "https://www.isical.ac.in/admission",
+    exam: "isi-cmi", name: "ISI", icon: "📐", for: "B.Stat, B.Math, M.Stat, M.Math", official: "https://admission.isical.ac.in/",
     pattern: "UGA/PMA: 2 hours, 30 multiple-choice questions. UGB/PMB: 2 hours, 8 to 10 descriptive questions.",
     subjects: [
       { name: "Mathematics (B.Stat, B.Math)", units: [{ name: "School mathematics, deeper", topics: ["Algebra: polynomials, inequalities, complex numbers", "Number theory", ["Combinatorics", "/blog/isi-pigeonhole-principle"], "Coordinate geometry", "Calculus"] }] },

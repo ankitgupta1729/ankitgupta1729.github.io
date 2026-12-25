@@ -9,7 +9,6 @@ summary: What a Turing machine is, why such a simple machine can compute anythin
 refs:
   - Stanford Encyclopedia of Philosophy: Turing Machines | https://plato.stanford.edu/entries/turing-machine/
   - MIT OpenCourseWare 18.404J: Theory of Computation (Michael Sipser) | https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/
-  - NPTEL: Theory of Computation | https://nptel.ac.in/courses/106104148
   - Alan Turing (1936), On Computable Numbers (original paper) | https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf
   - Wikipedia: Turing machine | https://en.wikipedia.org/wiki/Turing_machine
 ---

@@ -27,7 +27,7 @@ const tid = `sol-${id}`;
   </div>
   <div class="sol-panel" role="tabpanel" id={`${tid}-p2`} aria-labelledby={`${tid}-t2`} tabindex="0" hidden><div class="sv" data-video></div><script type="application/json" data-steps set:html={JSON.stringify(video).replace(/</g, "\\u003c")} /></div>
   <div class="sol-panel" role="tabpanel" id={`${tid}-p3`} aria-labelledby={`${tid}-t3`} tabindex="0" hidden>
-    <ul class="sol-refs">{official && <li><a href={official[1]} target="_blank" rel="noopener"><b>{official[0]}</b></a></li>}{refs.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener">{t}</a><span>{new URL(u).hostname.replace(/^www\./, "")}</span></li>)}</ul>
+    <ul class="sol-refs">{official && <li><a href={official[1]} target="_blank" rel="noopener"><b>{official[0]}</b></a></li>}{refs.map(([t, u]) => <li>{u.startsWith("/") ? <a href={u}>{t}</a> : <a href={u} target="_blank" rel="noopener">{t}</a>}<span>{u.startsWith("/") ? "Polymath" : new URL(u).hostname.replace(/^www\./, "")}</span></li>)}</ul>
     <p class="sol-small">Written by Poly and checked against the official answer key where there is one, with the numbers re-checked by computer. Spotted a mistake? <a class="link" href="/feedback">Tell us</a>.</p>
   </div>
 </div>
