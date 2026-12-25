@@ -619,13 +619,14 @@ body.pod-on { padding-bottom: var(--bar, 9rem); } body.pod-on #ai-fab { bottom: 
 .sol-ans { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; padding: 0.3rem 0.75rem; border-radius: 0.6rem; background: #e9f7f2; color: #06615e; }
 .sol-ans > span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .sol-ans b { color: #04403e; } .dark .sol-ans { background: rgb(8 128 124 / 0.22); color: #9de3d4; } .dark .sol-ans b { color: #d8fff6; }
-.sol-tabs { display: flex; gap: 0.25rem; padding: 0.45rem 0.6rem 0; border-bottom: 1px solid var(--color-gray-200); overflow-x: auto; }
+.sol-tabs { display: flex; gap: 0.25rem; padding: 0.45rem 0.6rem 0; border-bottom: 1px solid var(--color-gray-200); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .dark .sol-tabs { border-color: rgb(255 255 255 / 0.1); }
 .sol-tabs button { position: relative; min-height: 2.6rem; padding: 0 0.9rem; border-radius: 0.6rem 0.6rem 0 0; font-weight: 650; color: var(--color-gray-600); white-space: nowrap; }
 .dark .sol-tabs button { color: #b8bdd6; }
 .sol-tabs button:hover { color: #1c2787; background: #eef1fe; } .dark .sol-tabs button:hover { color: #fff; background: rgb(255 255 255 / 0.06); }
 .sol-tabs button[aria-selected="true"] { color: #1c2787; } .dark .sol-tabs button[aria-selected="true"] { color: #fff; }
-.sol-tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0.6rem; right: 0.6rem; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: #ff6f52; }
+.sol-tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: #ff6f52; }
+@media (max-width: 480px) { .sol-tabs button { flex: 1 1 0; padding: 0.2rem 0.3rem; font-size: 0.88rem; line-height: 1.15; white-space: normal; } .sol-tabs { gap: 0; padding-inline: 0.2rem; } }
 .sol-panel { padding: 1rem 1.1rem 1.2rem; overflow-x: auto; }
 .sol-panel:focus-visible { outline: 2px solid #4d5fe0; outline-offset: -2px; }
 .sol-method + .sol-method { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px dashed var(--color-gray-300); }
