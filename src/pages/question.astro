@@ -66,7 +66,7 @@ import { EXAMS } from "../consts";
         '<div id="ans-list" class="space-y-4"></div>' +
         '<div class="mt-8 rounded-2xl border border-gray-200 bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">' +
           '<h3 class="mb-2 font-bold text-gray-900 dark:text-white">Your answer</h3>' +
-          '<textarea id="ans-body" aria-label="Your answer" rows="5" placeholder="Explain clearly. Markdown + LaTeX supported." class="w-full resize-y rounded-lg border border-gray-300 bg-transparent px-3 py-2 font-mono text-sm outline-none focus:border-brand-500 dark:border-white/15"></textarea>' +
+          '<textarea id="ans-body" data-md data-md-draft="answer" aria-label="Your answer" rows="5" placeholder="Explain clearly. Markdown + LaTeX supported." class="w-full resize-y rounded-lg border border-gray-300 bg-transparent px-3 py-2 font-mono text-sm outline-none focus:border-brand-500 dark:border-white/15"></textarea>' +
           '<div class="mt-2 flex items-center justify-between"><input id="ans-name" aria-label="Your name" placeholder="Your name" class="w-40 rounded-lg border border-gray-300 bg-transparent px-2 py-1.5 text-sm dark:border-white/15"/><button id="ans-post" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Post answer</button></div>' +
         '</div>';
       wrap.innerHTML = html;

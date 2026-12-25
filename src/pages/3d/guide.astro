@@ -1,0 +1,149 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+// A plain-language guide to 3D models and 3D printers, tied to the 3D lab: every model there can be saved as STL, GLB or OBJ.
+const h2 = "font-serif text-3xl font-bold text-gray-900 dark:text-white";
+const toc: [string, string][] = [["model", "What a 3D model is"], ["formats", "File formats"], ["make", "Making a model"], ["kinds", "Kinds of 3D printer"], ["parts", "Inside an FDM printer"], ["materials", "Materials"], ["slicer", "Slicer settings"], ["design", "Designing for printing"], ["fix", "When a print goes wrong"], ["choose", "Choosing a printer"], ["safety", "Safety"], ["find", "Free models to download"], ["words", "Words to know"]];
+const formats: [string, string, string, string][] = [
+  ["STL", "Triangles only: no colour, no units", "3D printing. Every slicer reads it.", "Choose millimetres when you open it, because the file doesn't say."],
+  ["3MF", "Triangles, colours, materials, units and print settings", "3D printing, the modern choice", "Slicers save whole projects as 3MF, with several parts and colours."],
+  ["OBJ", "Triangles or polygons, with a separate .mtl file for colours and textures", "Swapping models between programs", "Old, simple and read almost everywhere."],
+  ["glTF / GLB", "Meshes, materials, textures, animation, whole scenes", "The web, AR, games, viewers", "GLB is one binary file. Often called the JPEG of 3D."],
+  ["STEP", "Exact curved surfaces (B-rep), not triangles", "Engineering CAD: Fusion, FreeCAD, SolidWorks", "Keep it for parts you may change; convert to STL or 3MF to print."],
+  ["FBX", "Meshes, rigs and animation", "Film and game pipelines", "Closed format owned by Autodesk."],
+  ["PLY", "Points or triangles, often with a colour per point", "3D scans", "Typical output of scanners and photogrammetry."],
+  ["USDZ", "Scenes with materials", "AR on iPhone and iPad", "Built on Pixar's USD."],
+  ["G-code", "Not a model: the printer's moves, line by line (G1 X10 Y20 E0.5)", "The printer itself", "Made by a slicer for one printer, one material and one set of settings."],
+];
+const printers: [string, string, string, string, string][] = [
+  ["FDM / FFF", "Melts a plastic thread and draws each layer with a hot nozzle", "PLA, PETG, ABS, ASA, TPU, nylon, composites", "0.1–0.3 mm layers; visible lines", "Most home printers. Cheap to run, strong parts, big sizes."],
+  ["Resin (SLA, MSLA, DLP)", "UV light hardens liquid resin one layer at a time", "Standard, tough, flexible, castable, dental resins", "0.02–0.05 mm layers; very fine detail", "Miniatures, jewellery, dental models. Messy: resin must be washed and cured."],
+  ["SLS", "A laser fuses nylon powder; loose powder holds the part up", "Nylon 11 and 12, TPU", "About 0.1 mm; matte, slightly rough", "Strong working parts with no supports. Industrial and costly."],
+  ["MJF", "Inkjet heads print a fusing agent onto powder, then heat fuses it", "Nylon, TPU", "About 0.08 mm", "Batches of strong parts; common at print services."],
+  ["Metal (SLM / DMLS)", "A laser melts metal powder", "Steel, titanium, aluminium, Inconel", "20–60 µm", "Rockets, implants, moulds. Very expensive."],
+  ["Material jetting (PolyJet)", "Jets droplets of resin, like an inkjet printer, then cures them", "Many resins, mixed in one part, in full colour", "About 16 µm", "Realistic prototypes and medical models."],
+  ["Binder jetting", "Glues powder together, layer by layer", "Sand, metal, gypsum", "Varies", "Casting moulds, full-colour figurines, metal parts that are sintered later."],
+];
+const materials: [string, string, string, string][] = [
+  ["PLA", "190–220 °C, bed 50–60 °C", "Easiest to print, stiff, little smell; softens above about 55 °C", "Models, prototypes, toys, most first prints"],
+  ["PETG", "220–250 °C, bed 70–85 °C", "Tougher and more heat-proof than PLA, a little stringy", "Brackets, containers, outdoor parts"],
+  ["ABS", "230–260 °C, bed 90–110 °C", "Heat-resistant, can warp and smell; needs an enclosure", "Car parts, enclosures, things that get warm"],
+  ["ASA", "240–260 °C, bed 90–110 °C", "Like ABS but stands up to sunlight", "Outdoor parts"],
+  ["TPU", "210–235 °C, bed 40–60 °C", "Rubbery and flexible; print slowly", "Phone cases, tyres, seals, grips"],
+  ["Nylon (PA)", "240–280 °C, bed 70–90 °C", "Very tough, slippery, soaks up water from the air", "Gears, hinges, working parts"],
+  ["PC", "260–310 °C, bed 100–120 °C", "Strong and heat-proof; hard to print", "Engineering parts"],
+  ["Carbon or glass-filled", "As the base plastic", "Stiffer and lighter-looking; wears brass nozzles, so use hardened steel", "Jigs, drone frames, tools"],
+  ["Resin", "Room temperature, cured by UV", "Very fine detail; brittle unless 'tough'; irritates skin until cured", "Miniatures, jewellery, dental"],
+];
+const settings: [string, string][] = [
+  ["Layer height", "0.2 mm is the usual balance with a 0.4 mm nozzle. 0.1 mm looks smoother and takes twice as long; 0.28 mm is quick drafts. Keep it below 75% of the nozzle width."],
+  ["Walls (perimeters)", "How many outlines each layer gets. Two or three walls give most of a part's strength, more than infill does."],
+  ["Top and bottom layers", "Solid layers that close the part. About 0.8–1 mm in total stops gaps showing on top."],
+  ["Infill", "The inside pattern and how full it is. 10–20% for looks, 25–50% for working parts. Gyroid and cubic are strong in every direction."],
+  ["Supports", "Scaffolding under overhangs steeper than about 45°, removed afterwards. Tree supports use less plastic and come off more cleanly."],
+  ["Brim, skirt and raft", "A brim is a thin rim round the first layer that stops corners lifting. A skirt just primes the nozzle. A raft is a whole base, rarely needed now."],
+  ["Temperature", "Hotter flows better and bonds layers more strongly; too hot strings and droops. Print a temperature tower to find the sweet spot for each spool."],
+  ["Speed and acceleration", "Modern printers run at 150–300 mm/s and more, but outer walls look best slower. Speed is limited by how fast the hotend can melt plastic."],
+  ["Cooling", "The part fan sets each layer quickly. Full fan for PLA, less for PETG, little or none for ABS and ASA."],
+  ["Retraction", "Pulling the filament back a little before a travel move, to stop strings. Direct-drive extruders need about 0.5–1 mm, Bowden ones 4–6 mm."],
+  ["Seam", "Where each layer starts and ends. Hide it on a sharp corner or at the back."],
+  ["Orientation", "Turn the part so that the forces run along the layers, not across them, and so that big flat faces sit on the bed."],
+];
+const rules: [string, string][] = [
+  ["Overhangs", "Up to about 45° from upright prints without support. A chamfer under a hole or ledge beats a flat roof."],
+  ["Bridges", "Straight spans between two supports print well up to about 20–50 mm."],
+  ["Walls", "Make walls at least two nozzle widths thick: 0.8 mm, better 1.2 mm with a 0.4 mm nozzle."],
+  ["Fit", "Leave 0.2–0.3 mm of gap between parts that must slide or snap together; 0.1 mm for a tight press fit. Print a test piece first."],
+  ["Holes", "Printed holes come out slightly small. Make them 0.1–0.2 mm bigger, or drill them afterwards. Vertical holes are rounder than horizontal ones."],
+  ["Strength", "Layers are the weak direction: a hook printed lying down is far stronger than one printed standing up."],
+  ["Corners", "Round inside corners (fillets) spread stress; a small chamfer at the bottom edge hides the squashed first layer ('elephant's foot')."],
+  ["Text and detail", "Raised text at least 0.6 mm tall and 0.4 mm wide stays readable with a 0.4 mm nozzle."],
+  ["Watertight meshes", "A printable model must be closed (manifold): no holes, no flipped faces, no parts that only touch at an edge. Slicers and Blender's 3D Print tools can repair most problems."],
+];
+const fixes: [string, string, string][] = [
+  ["First layer won't stick", "Bed too far, dirty or cold", "Clean the plate with soap and water or alcohol, level the bed or redo the Z offset, slow the first layer, add a brim."],
+  ["Corners curl up (warping)", "Plastic shrinks as it cools", "Raise the bed temperature, use a brim, avoid draughts, use an enclosure for ABS and ASA."],
+  ["Strings and hairs", "Plastic oozes during travel moves", "Lower the temperature 5–10 °C, tune retraction, dry the filament."],
+  ["Gaps and thin layers (under-extrusion)", "Not enough plastic coming out", "Check for a partial clog, a slipping extruder or wet filament; slow down; check the flow rate."],
+  ["Layers shifted sideways", "The head lost steps or hit something", "Tighten belts, lower speed or acceleration, check for curled-up plastic the nozzle can catch."],
+  ["Bulging first layer (elephant's foot)", "Nozzle too close or bed too hot", "Raise the Z offset a little, lower the bed temperature, add a chamfer."],
+  ["Spaghetti", "The part came loose and the printer kept going", "Improve adhesion, add supports, watch the first layers; many printers can now spot this with a camera."],
+  ["Crackling, bubbles, rough surface", "Wet filament", "Dry it (PLA about 50 °C, PETG 65 °C for several hours) and store it with desiccant."],
+  ["Blobs and zits", "Pressure left at the start or end of a layer", "Hide the seam on a corner, tune retraction and pressure advance."],
+];
+const libraries: [string, string, string][] = [
+  ["Printables", "https://www.printables.com/", "Run by Prusa Research. Well-documented models, with print profiles and contests."],
+  ["MakerWorld", "https://makerworld.com/", "Run by Bambu Lab. Many models come with ready 3MF print profiles."],
+  ["Thingiverse", "https://www.thingiverse.com/", "One of the oldest and largest libraries."],
+  ["Thangs and Yeggi", "https://thangs.com/", "Search engines that look across many libraries at once (Yeggi: yeggi.com)."],
+  ["GrabCAD", "https://grabcad.com/library", "Engineering CAD models, often as STEP, from engineers and companies."],
+  ["NIH 3D", "https://3d.nih.gov/", "Science and medicine: proteins, anatomy, lab equipment."],
+  ["NASA 3D Resources", "https://science.nasa.gov/3d-resources/", "Spacecraft, rovers, asteroids and planets."],
+  ["Smithsonian 3D", "https://3d.si.edu/", "Scans of museum objects, many free to reuse."],
+];
+const software: [string, string, string][] = [
+  ["Tinkercad", "Free, in the browser", "Build from boxes, cylinders and holes. The gentlest start, and good for schools."],
+  ["Fusion (personal use)", "Free for qualifying non-commercial use", "Parametric CAD: sketch, extrude, fillet, then change a number and the whole part updates."],
+  ["Onshape", "Free plan, in the browser", "Professional parametric CAD that runs on any computer, even a Chromebook."],
+  ["FreeCAD", "Free and open source", "Parametric CAD for Windows, Mac and Linux, with no account needed."],
+  ["OpenSCAD", "Free and open source", "Write code to describe a part; good for shapes made of numbers and repeats."],
+  ["Blender", "Free and open source", "Sculpting, organic shapes, mesh repair, rendering and animation."],
+  ["Slicers", "UltiMaker Cura, PrusaSlicer, OrcaSlicer, Bambu Studio: all free", "Turn a model into G-code for your printer and material."],
+];
+const words: [string, string][] = [
+  ["Mesh", "A surface made of flat triangles joined at their corners (vertices)."], ["Normal", "The direction a face points outwards. Flipped normals confuse slicers."], ["Manifold", "A closed, watertight mesh with a clear inside and outside."],
+  ["Parametric", "A model built from steps and numbers that you can change later."], ["Slicer", "Software that cuts a model into layers and writes the printer's moves."], ["G-code", "The list of moves and temperatures a printer follows."],
+  ["Hotend", "The heated part that melts the plastic, ending in the nozzle."], ["Extruder", "The motor and gears that push filament into the hotend. Direct drive sits on the head; Bowden pushes through a tube."],
+  ["Z offset", "The tiny gap between nozzle and bed at the first layer."], ["Infill", "The pattern inside a part."], ["Perimeter", "An outline wall of a layer."], ["Overhang", "Part of a model that leans out over empty space."],
+  ["CoreXY", "A frame where two motors share the work of moving the head in X and Y, so the bed only moves down. Fast and steady."], ["Bed-slinger", "A printer whose bed moves back and forth (the Y axis)."], ["Klipper", "Printer firmware that does the heavy maths on a small computer, allowing high speeds."],
+  ["AMS / MMU", "Units that feed several spools in turn, for prints in several colours or materials."], ["Photogrammetry", "Making a 3D model from many photos taken all round an object."], ["Voxel", "A tiny cube, like a 3D pixel."],
+];
+const th = "border-b border-gray-200 py-2 pr-4 text-left align-bottom font-semibold text-gray-900 dark:border-white/15 dark:text-white";
+const td = "border-b border-gray-200 py-3 pr-4 align-top dark:border-white/10";
+---
+<BaseLayout title="3D models and 3D printers: a guide" description="What a 3D model is, the file formats (STL, 3MF, OBJ, GLB, STEP, G-code), free software, the kinds of 3D printer, materials, slicer settings, design rules, fixing failed prints, safety and where to find free models.">
+  <section class="aurora"><div class="wrap py-12"><a class="underline" href="/3d">3D lab</a><h1 class="mt-1 font-serif text-4xl font-bold sm:text-[2.9rem]">3D models and 3D printers</h1>
+    <p class="mt-3 max-w-3xl text-lg">From a mesh of triangles to a part in your hand: formats, software, printers, plastics, settings and fixes, in plain words. Every model in the 3D lab can be saved as an STL to print or a GLB to open in Blender, and you can open your own files in the <a class="underline" href="/3d/viewer">model viewer</a>.</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="/3d/printer">Watch a printer at work</a><a class="btn btn-line" href="/3d/viewer">Open your own STL, OBJ or GLB</a><a class="btn btn-line" href="/3d">All 3D models</a></div></div></section>
+  <div class="wrap grid grid-cols-[minmax(0,1fr)] gap-10 py-12 lg:grid-cols-[14rem_minmax(0,1fr)]">
+    <nav aria-label="On this page" class="self-start lg:sticky lg:top-24"><p class="font-semibold text-gray-900 dark:text-white">On this page</p><ol class="mt-2 grid gap-1 text-[15px]">{toc.map(([id, t]) => <li><a class="link" href={`#${id}`}>{t}</a></li>)}</ol></nav>
+    <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-16">
+      <section id="model" class="scroll-mt-24"><h2 class={h2}>What a 3D model is</h2>
+        <div class="mt-4 grid gap-6 md:grid-cols-2"><div class="space-y-3 leading-relaxed"><p>Most 3D models are <b>meshes</b>: a surface made of thousands of flat triangles that share corners, called vertices. A smooth-looking sphere is just enough small triangles. Each face has a <b>normal</b>, the direction it faces outwards, which tells renderers how light hits it and tells slicers which side is solid.</p><p>Engineering programs store something richer: exact curves and surfaces built by a list of steps (sketch, extrude, fillet). Change one number and the part rebuilds. This is <b>parametric CAD</b>, saved as STEP or the program's own file, and turned into triangles only at the end.</p><p>For printing, a mesh must be <b>watertight</b>: closed, with a clear inside and outside, and no holes or faces pointing the wrong way.</p></div>
+          <div class="card p-5"><p class="font-semibold text-gray-900 dark:text-white">See it in the lab</p><ul class="mt-2 grid gap-2"><li>Open any model and press <b>Wireframe</b> to see its triangles, and <b>Model facts</b> to count them.</li><li>Press <b>3D file → STL</b> to save it, 50 mm across, ready for a slicer.</li><li>Choose <b>GLB</b> to keep the colours, for Blender, PowerPoint or a web page.</li></ul><p class="mt-4"><a class="link" href="/3d/solids">Perfect solids</a> · <a class="link" href="/3d/surfaces">Strange surfaces</a> · <a class="link" href="/3d/gearbox">Planetary gearbox</a></p></div></div>
+      </section>
+      <section id="formats" class="scroll-mt-24"><h2 class={h2}>File formats</h2><p class="mt-2 max-w-3xl">Pick the format by where the model is going. For printing: 3MF or STL. For other programs and the web: GLB. For parts you will keep editing: STEP.</p>
+        <div class="mt-5 overflow-x-auto" tabindex="0" role="region" aria-label="File formats"><table class="w-full min-w-[42rem] text-[15px]"><thead><tr><th class={th}>Format</th><th class={th}>What it keeps</th><th class={th}>Used for</th><th class={th}>Good to know</th></tr></thead><tbody>{formats.map(([a, b, c, d]) => <tr><td class={td}><b class="text-gray-900 dark:text-white">{a}</b></td><td class={td}>{b}</td><td class={td}>{c}</td><td class={td}>{d}</td></tr>)}</tbody></table></div>
+      </section>
+      <section id="make" class="scroll-mt-24"><h2 class={h2}>Making a model</h2><p class="mt-2 max-w-3xl">You can design one, download one, scan a real object, or ask an AI tool to draft one from words or a photo (useful for figures; less so for parts that must fit). Free software covers almost everything:</p>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2">{software.map(([n, f, d]) => <li class="card p-4"><b class="text-gray-900 dark:text-white">{n}</b><span class="ml-2 text-sm text-brand-700 dark:text-brand-300">{f}</span><p class="mt-1">{d}</p></li>)}</ul>
+        <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Free plans change from time to time; check each program's own page for its current terms, especially if you plan to sell what you make.</p>
+      </section>
+      <section id="kinds" class="scroll-mt-24"><h2 class={h2}>Kinds of 3D printer</h2><p class="mt-2 max-w-3xl">All of them build a part from thin slices, bottom to top (additive manufacturing). They differ in how a slice is made solid.</p>
+        <div class="mt-5 overflow-x-auto" tabindex="0" role="region" aria-label="Kinds of 3D printer"><table class="w-full min-w-[46rem] text-[15px]"><thead><tr><th class={th}>Kind</th><th class={th}>How it works</th><th class={th}>Materials</th><th class={th}>Detail</th><th class={th}>Best for</th></tr></thead><tbody>{printers.map(([a, b, c, d, e]) => <tr><td class={td}><b class="text-gray-900 dark:text-white">{a}</b></td><td class={td}>{b}</td><td class={td}>{c}</td><td class={td}>{d}</td><td class={td}>{e}</td></tr>)}</tbody></table></div>
+      </section>
+      <section id="parts" class="scroll-mt-24"><h2 class={h2}>Inside an FDM printer</h2>
+        <div class="mt-4 grid gap-6 md:grid-cols-2"><ul class="grid gap-3 leading-relaxed">{[["Frame and motion", "Stepper motors pull belts to move the head in X and Y and the bed or gantry in Z. Common layouts: bed-slinger (the bed moves front to back), CoreXY (the head flies, the bed only drops) and delta (three arms)."], ["Extruder", "Gears grip the filament and push it, millimetre by millimetre. Direct drive sits on the head and handles flexible plastics; Bowden pushes through a tube and keeps the head light."], ["Hotend and nozzle", "A heater and a temperature sensor melt the plastic at 190–300 °C. Nozzles are usually 0.4 mm brass; hardened steel lasts with abrasive filaments."], ["Bed", "A heated plate, often with a removable PEI spring-steel sheet, keeps the first layer flat and stuck. Probes measure the bed and correct for dips (auto bed levelling)."], ["Fans", "One keeps the top of the hotend cool so plastic only melts at the tip; the part fan cools each fresh layer."], ["Brain", "A control board runs firmware such as Marlin or Klipper, reads G-code and drives the motors and heaters. Many printers add a camera, Wi-Fi and filament sensors."]].map(([t, d]) => <li><b class="text-gray-900 dark:text-white">{t}.</b> {d}</li>)}</ul>
+          <a href="/3d/printer" class="card group block overflow-hidden self-start"><img src="/3d/printer.webp" alt="A 3D printer in the lab printing a vase" width="640" height="400" loading="lazy" class="aspect-[8/5] w-full object-cover transition group-hover:scale-[1.02]" /><span class="block p-4"><b class="font-serif text-lg text-gray-900 group-hover:underline dark:text-white">3D printer at work</b><span class="block">Change layer height, infill and speed, and see the time and plastic each setting costs.</span></span></a></div>
+      </section>
+      <section id="materials" class="scroll-mt-24"><h2 class={h2}>Materials</h2><p class="mt-2 max-w-3xl">Temperatures are typical starting points; the label on each spool gives the maker's range.</p>
+        <div class="mt-5 overflow-x-auto" tabindex="0" role="region" aria-label="Printing materials"><table class="w-full min-w-[40rem] text-[15px]"><thead><tr><th class={th}>Material</th><th class={th}>Nozzle and bed</th><th class={th}>What it's like</th><th class={th}>Good for</th></tr></thead><tbody>{materials.map(([a, b, c, d]) => <tr><td class={td}><b class="text-gray-900 dark:text-white">{a}</b></td><td class={td}>{b}</td><td class={td}>{c}</td><td class={td}>{d}</td></tr>)}</tbody></table></div>
+      </section>
+      <section id="slicer" class="scroll-mt-24"><h2 class={h2}>Slicer settings that matter</h2><dl class="mt-5 grid gap-x-10 gap-y-5 md:grid-cols-2">{settings.map(([t, d]) => <div><dt class="font-semibold text-gray-900 dark:text-white">{t}</dt><dd class="mt-1">{d}</dd></div>)}</dl>
+        <p class="mt-5 rounded-xl bg-brand-50 p-4 dark:bg-white/5"><b>A rough rule for time:</b> print time ≈ total path length ÷ speed. Halving the layer height doubles the layers, and so roughly doubles the time. Plastic used ≈ path length × line width × layer height. The <a class="link" href="/3d/printer">printer model</a> works these out as you change the settings.</p>
+      </section>
+      <section id="design" class="scroll-mt-24"><h2 class={h2}>Designing for printing</h2><ul class="mt-5 grid gap-4 md:grid-cols-2">{rules.map(([t, d]) => <li class="card p-4"><b class="text-gray-900 dark:text-white">{t}</b><p class="mt-1">{d}</p></li>)}</ul></section>
+      <section id="fix" class="scroll-mt-24"><h2 class={h2}>When a print goes wrong</h2>
+        <div class="mt-5 overflow-x-auto" tabindex="0" role="region" aria-label="Print problems and fixes"><table class="w-full min-w-[40rem] text-[15px]"><thead><tr><th class={th}>What you see</th><th class={th}>Usual cause</th><th class={th}>What to try</th></tr></thead><tbody>{fixes.map(([a, b, c]) => <tr><td class={td}><b class="text-gray-900 dark:text-white">{a}</b></td><td class={td}>{b}</td><td class={td}>{c}</td></tr>)}</tbody></table></div>
+      </section>
+      <section id="choose" class="scroll-mt-24"><h2 class={h2}>Choosing a printer</h2><ul class="mt-4 grid gap-3 leading-relaxed">{[["What will you make?", "Working parts and big objects: FDM. Tiny detailed figures or jewellery: resin."], ["Ease", "Auto bed levelling, a flexible PEI sheet and a well-known slicer profile save hours of tuning for a beginner."], ["Speed and frame", "CoreXY printers with Klipper-style firmware are much faster than older bed-slingers, and steadier at speed."], ["Enclosure", "Needed for ABS, ASA, nylon and PC, and it keeps fumes and curious hands in check."], ["Colours", "A multi-spool feeder (AMS, MMU and similar) prints several colours or materials in one part, at the cost of purged plastic and time."], ["Openness", "Check whether it takes any filament, any slicer and spare parts from others, and whether it works without an online account."], ["Size", "A build area of about 220 × 220 × 250 mm covers most things; bigger parts can be split and glued."]].map(([t, d]) => <li><b class="text-gray-900 dark:text-white">{t}.</b> {d}</li>)}</ul></section>
+      <section id="safety" class="scroll-mt-24"><h2 class={h2}>Safety</h2>
+        <div class="mt-4 rounded-2xl border-l-4 border-[#cc3a2a] bg-[#fdeeec] p-5 leading-relaxed dark:bg-white/5"><ul class="grid gap-2"><li><b>Fumes and fine particles.</b> Melting plastic gives off tiny particles and gases (more from ABS and ASA than PLA). Print in a ventilated room, not a bedroom, or use an enclosure with a filter.</li><li><b>Resin.</b> Uncured resin irritates skin and can cause allergies. Wear nitrile gloves and glasses, ventilate, and cure waste in sunlight before throwing it away. Washing alcohol is flammable.</li><li><b>Heat and moving parts.</b> The nozzle runs at over 200 °C and the bed at up to 110 °C. Keep fingers and children away while it prints.</li><li><b>Fire.</b> Watch the first layers and use a printer with thermal-runaway protection. Don't leave a new printer running unattended for long.</li><li><b>What you print.</b> Printed parts are weaker than moulded ones. Don't rely on them where failure could hurt someone, and don't use ordinary prints for food or drink: the layer lines trap germs.</li></ul></div>
+      </section>
+      <section id="find" class="scroll-mt-24"><h2 class={h2}>Free models to download</h2><p class="mt-2 max-w-3xl">Most free models are free for personal use. Read each model's licence before you sell prints of it.</p>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{libraries.map(([n, u, d]) => <li><a href={u} target="_blank" rel="noopener" class="card group flex h-full gap-3 p-4"><Icon name="external-link" size="1.2rem" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span><b class="text-gray-900 group-hover:underline dark:text-white">{n}</b><span class="block">{d}</span></span></a></li>)}</ul>
+      </section>
+      <section id="words" class="scroll-mt-24"><h2 class={h2}>Words to know</h2><dl class="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">{words.map(([t, d]) => <div><dt class="font-semibold text-gray-900 dark:text-white">{t}</dt><dd class="mt-0.5">{d}</dd></div>)}</dl></section>
+    </div>
+  </div>
+</BaseLayout>

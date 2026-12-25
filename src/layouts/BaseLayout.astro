@@ -208,13 +208,14 @@ const ogImage = SITE.url.replace(/\/$/, "") + image;
         window.addEventListener("load", () => { navigator.serviceWorker.register(polyUrl("sw.js")).catch(() => {}); });
       }
 
-      // "Install app" button — shown only when the browser offers installation
+      // Installing the site as an app. The browser's offer is kept so that any button (the footer, the install page) can use it.
       (function () {
-        let deferred = null;
-        const btn = document.getElementById("install-app");
-        window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; if (btn) { btn.classList.remove("hidden"); btn.classList.add("inline-flex"); } });
-        btn?.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.classList.add("hidden"); });
-        window.addEventListener("appinstalled", () => btn && btn.classList.add("hidden"));
+        let deferred = null; const btn = document.getElementById("install-app");
+        const tell = () => { if (btn) { btn.classList.toggle("hidden", !deferred); btn.classList.toggle("inline-flex", !!deferred); } document.dispatchEvent(new Event("polyinstall")); };
+        window.PolyInstall = { get ready() { return !!deferred; }, get installed() { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }, async prompt() { if (!deferred) return "unavailable"; deferred.prompt(); const r = await deferred.userChoice; deferred = null; tell(); return r.outcome; } };
+        window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; if (btn) { btn.classList.remove("hidden"); btn.classList.add("inline-flex"); } tell(); });
+        btn?.addEventListener("click", async () => { if (!deferred) { location.href = polyUrl("install/"); return; } await window.PolyInstall.prompt(); btn.classList.add("hidden"); });
+        window.addEventListener("appinstalled", () => { deferred = null; btn && btn.classList.add("hidden"); window.Poly && Poly.toast("Polymath is installed. Find it with your other apps."); tell(); });
       })();
     </script>
     <Player />

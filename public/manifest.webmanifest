@@ -1,12 +1,39 @@
 {
-  "name": "Polymath", "short_name": "Polymath",
-  "description": "Free explainers, simulations and exam practice.",
-  "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
-  "background_color": "#ffffff", "theme_color": "#2333bd", "categories": ["education"],
+  "name": "Polymath",
+  "short_name": "Polymath",
+  "description": "Learn how things work: explainers in 22 subjects, 3D models, exam and interview practice, daily news, a notebook and a code editor. Free, with no ads.",
+  "id": "./",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "background_color": "#2333bd",
+  "theme_color": "#2333bd",
+  "categories": ["education", "books", "productivity"],
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "shortcuts": [ { "name": "Mock tests", "url": "./mock-tests/" }, { "name": "Flashcards", "url": "./flashcards/" }, { "name": "Ask Poly", "url": "./assistant/" } ]
+  "screenshots": [
+    { "src": "./app/wide-home.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Polymath: understand how things work, from atoms to algorithms" },
+    { "src": "./app/wide-3d.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "3D lab: a 3D printer at work, with run, stop, speed and STL export" },
+    { "src": "./app/wide-practice.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Interview prep for data, ML and AI roles" },
+    { "src": "./app/narrow-home.jpg", "sizes": "824x1830", "type": "image/jpeg", "form_factor": "narrow", "label": "Explainers in 22 subjects" },
+    { "src": "./app/narrow-exams.jpg", "sizes": "824x1830", "type": "image/jpeg", "form_factor": "narrow", "label": "Exam dates, tests and practice" },
+    { "src": "./app/narrow-notebook.jpg", "sizes": "824x1830", "type": "image/jpeg", "form_factor": "narrow", "label": "Write with maths, pictures and YouTube videos from a chosen moment" }
+  ],
+  "shortcuts": [
+    { "name": "Ask Poly", "url": "./assistant/", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mock tests", "url": "./mock-tests/" },
+    { "name": "Flashcards", "url": "./flashcards/" },
+    { "name": "Notebook", "url": "./notebook/" },
+    { "name": "3D lab", "url": "./3d/" },
+    { "name": "Today's news", "url": "./news/" }
+  ]
 }

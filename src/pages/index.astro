@@ -52,19 +52,36 @@ const hot = busy(7);
 ---
 
 <BaseLayout>
-  <section class="aurora on-lapis overflow-hidden">
-    <div class="wrap grid items-center gap-x-6 gap-y-8 py-10 lg:min-h-[41rem] lg:grid-cols-[1fr_1.12fr] lg:py-6">
+  <section class="aurora on-lapis home-hero overflow-hidden">
+    <div class="home-mesh" aria-hidden="true"></div>
+    <div class="wrap relative grid items-center gap-x-6 gap-y-8 py-10 lg:min-h-[41rem] lg:grid-cols-[1fr_1.12fr] lg:py-6">
       <div class="relative z-10">
-        <h1 class="max-w-xl font-serif text-[2.6rem] font-bold leading-[1.05] sm:text-[3.25rem]">Understand how things work, from atoms to algorithms</h1>
-        <p class="mt-5 max-w-lg text-lg leading-relaxed">Mathematics, physics, AI, medicine and eighteen more subjects, explained clearly. With daily news, a world atlas, models to play with and free exam practice.</p>
-        <form id="ask" class="mt-7 flex max-w-lg gap-2 rounded-xl bg-white p-1.5" role="search">
+        <p class="home-chip"><span class="home-dot" aria-hidden="true"></span>Free · no ads · no sign-up needed</p>
+        <h1 class="mt-5 max-w-xl font-serif text-[2.6rem] font-bold leading-[1.04] tracking-[-0.01em] sm:text-[3.4rem]">Understand how things work, <span class="home-grad">from atoms to algorithms</span></h1>
+        <p class="mt-5 max-w-lg text-lg leading-relaxed">Mathematics, physics, AI, medicine and eighteen more subjects, explained clearly. With 3D models you can take apart, daily news, and free exam and interview practice.</p>
+        <form id="ask" class="home-ask mt-7 flex max-w-lg gap-2 rounded-2xl bg-white p-1.5" role="search">
           <label class="sr-only" for="ask-in">Ask a question</label>
           <input id="ask-in" name="q" autocomplete="off" placeholder="Why is the sky blue?" class="min-w-0 flex-1 rounded-lg bg-transparent px-3 text-[#14173a] placeholder:text-[#5a5e7e]" />
           <button class="btn btn-coral">Ask Poly</button>
         </form>
-        <div class="mt-5 flex flex-wrap gap-3"><a href="/start-here" class="btn btn-line">Follow a learning path</a><a href="/guide" class="btn btn-line">How to use this site</a></div>
+        <div class="mt-5 flex flex-wrap gap-2" aria-label="Popular places">{[["Exam prep", "/exams", "graduation-cap"], ["Interviews", "/interview", "briefcase"], ["3D lab", "/3d", "box"], ["Today's news", "/news", "newspaper"], ["Get the app", "/install", "download"]].map(([t, u, i]) => <a href={u} class="home-pill"><Icon name={i} />{t}</a>)}</div>
       </div>
       <div class="-mx-1 sm:mx-0"><Orrery /></div>
+    </div>
+    <div class="wrap relative pb-10 lg:pb-12">
+      <ul class="home-stats">{[[posts.length, "articles"], [SIMS.length, "3D models"], [PRACTICE.length + nq, "practice questions"], [QUIZZES.length, "timed tests"], [191, "interview lessons"], [TOOLS.length, "AI tools to try"]].map(([n, t]) => <li><b data-count={n}>{(n as number).toLocaleString("en")}</b><span>{t}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap pt-14" data-rise>
+    <div class="max-w-2xl"><p class="text-sm font-semibold uppercase tracking-[0.12em] text-brand-600 dark:text-brand-300">One place to learn</p><h2 class="mt-2 font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">Read it, see it, practise it, remember it</h2></div>
+    <div class="bento mt-8">
+      <a href="/blog" class="bento-card bento-read"><span class="bento-k">Read</span><b>{posts.length} explainers in 22 subjects</b><span>From how vaccines train the immune system to why transformers work. Short, clear and checked.</span><span class="bento-go">Browse articles <Icon name="arrow-right" /></span></a>
+      <a href="/3d" class="bento-card bento-3d"><img src="/3d/printer.webp" alt="" width="640" height="400" loading="lazy" /><span class="bento-k">See</span><b>{SIMS.length} 3D models you can take apart</b><span>Run, stop, slow down, wireframe, and save as STL to 3D print.</span><span class="bento-go">Open the 3D lab <Icon name="arrow-right" /></span></a>
+      <a href="/exams" class="bento-card bento-exam"><span class="bento-k">Practise</span><b>Exams: GATE, JEE, NEET, ISI, CMI, TIFR…</b><span>{PRACTICE.length} solved problems, {QUIZZES.length} timed tests, formula sheets and a study planner.</span><span class="bento-go">Start practising <Icon name="arrow-right" /></span></a>
+      <a href="/interview" class="bento-card bento-iv"><span class="bento-k">Prepare</span><b>Interviews for data, ML and AI</b><span>191 lessons, 415 questions with model answers, a coding lab and mock interviews.</span><span class="bento-go">Plan your prep <Icon name="arrow-right" /></span></a>
+      <a href="/news" class="bento-card bento-news"><span class="bento-k">Stay current</span><b>Today's news, gently</b><span>Twenty sections from reliable sources, and a free morning email.</span><span class="bento-go">Read today's issue <Icon name="arrow-right" /></span></a>
+      <a href="/notebook" class="bento-card bento-make"><span class="bento-k">Make</span><b>Notebook, whiteboard and code</b><span>Write with maths, pictures and YouTube videos from a chosen moment; run 13 languages in the browser.</span><span class="bento-go">Open the notebook <Icon name="arrow-right" /></span></a>
     </div>
   </section>
 
@@ -72,7 +89,7 @@ const hot = busy(7);
     <a id="resume-a" href="/blog" class="panel flex flex-wrap items-center gap-x-4 gap-y-1 px-6 py-4"><span>Pick up where you left off:</span><b id="resume-t" class="font-serif text-lg text-gray-900 dark:text-white"></b><Icon name="arrow-right" class="ml-auto" /></a>
   </section>
 
-  <section class="wrap pt-16">
+  <section class="wrap pt-20" data-rise>
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3"><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">Good things to read</h2><a href="/blog" class="link">All {posts.length} articles</a></div>
     <ArticleCard {...card(featured)} featured />
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{latest.map((p) => <ArticleCard {...card(p)} />)}</div>
@@ -80,9 +97,9 @@ const hot = busy(7);
 
   <section class="wrap pt-20">
     <div class="grid items-center gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <div><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">See it in 3D</h2><p class="mt-4 text-lg">Turn a black hole, train a neural network, take a gearbox apart. There are {SIMS.length} models, each with a plain explanation and things to try.</p>
-        <a href="/3d" class="btn btn-primary mt-6">Open the 3D lab</a></div>
-      <HomeLab client:visible base="/3d/" sims={["black-hole", "neural-network", "heart", "gearbox", "dna"].map((id) => { const { name, line, controls } = simById(id); return { id, name, line, controls }; })} />
+      <div><h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">See it in 3D</h2><p class="mt-4 text-lg">Turn a black hole, train a neural network, take a gearbox apart, watch a 3D printer at work. There are {SIMS.length} models, each with a plain explanation and things to try. Run or stop them, slow them down, and save them as a photo, a video or an STL file.</p>
+        <div class="mt-6 flex flex-wrap gap-3"><a href="/3d" class="btn btn-primary">Open the 3D lab</a><a href="/3d/guide" class="btn btn-line">3D printing guide</a></div></div>
+      <HomeLab client:visible base="/3d/" sims={["black-hole", "printer", "neural-network", "heart", "gearbox"].map((id) => { const { name, line, controls } = simById(id); return { id, name, line, controls }; })} />
     </div>
     <ul class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">{["solar-system", "robot-arm", "cell", "drone", "attention", "earth-inside", "waves", "pathfinding"].map((id) => <li><a href={`/3d/${id}`} class="card card-lift block h-full overflow-hidden"><img src={`/3d/${id}.webp`} alt="" width="640" height="400" loading="lazy" class="aspect-[8/5] w-full bg-[#11163a] object-cover" /><span class="block p-3 font-semibold text-gray-900 sm:p-4 sm:text-lg dark:text-white">{simById(id).name}</span></a></li>)}</ul>
   </section>
@@ -151,6 +168,11 @@ const hot = busy(7);
         <div class="mt-5 flex flex-wrap gap-3"><a class="btn btn-primary" href="/about">About me and this site</a><a class="btn btn-line" href={CREATOR.links[0].href} target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-line" href={CREATOR.links[1].href} target="_blank" rel="noopener">GitHub</a></div></div></div>
   </section>
 
+  <section class="wrap pt-20" data-rise>
+    <div class="home-app"><div class="min-w-0"><p class="text-sm font-semibold uppercase tracking-[0.12em] text-[#ffb3a3]">Get the app</p><h2 class="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">Polymath on your phone and computer</h2><p class="mt-3 max-w-xl text-lg text-[#dfe4fc]">Its own window and icon, offline reading, and shortcuts to tests, flashcards and the notebook. Windows, macOS, Linux, Android, iPhone and iPad.</p><div class="mt-6 flex flex-wrap gap-3"><a href="/install" class="btn btn-coral"><Icon name="download" />Install Polymath</a><a href="/install#how" class="btn btn-line !border-white/40 !text-white">See the steps</a></div></div>
+      <div class="home-app-shot" aria-hidden="true"><img src="/app/narrow-home.jpg" alt="" width="824" height="1830" loading="lazy" /></div></div>
+  </section>
+
   <section class="wrap pt-20"><Newsletter variant="card" /></section>
 
   <script is:inline define:vars={{ upcoming }}>
@@ -161,6 +183,17 @@ const hot = busy(7);
       const at = (d) => new Date(d + "T00:00:00").getTime(), today = new Date().setHours(0, 0, 0, 0);
       const next = upcoming.filter((e) => at(e.end) >= today).sort((a, b) => at(a.date) - at(b.date)).slice(0, 4);
       if (next.length) document.getElementById("next").innerHTML = next.map((e) => { const d = Math.round((at(e.date) - today) / 864e5); return '<li class="flex items-baseline justify-between gap-4 py-4"><span><b class="block text-white">' + Poly.esc(e.name) + "</b>" + Poly.esc(e.when) + '</span><b class="shrink-0 text-[#ff8a71]">' + (d > 0 ? d + (d === 1 ? " day" : " days") : "Under way") + "</b></li>"; }).join("");
+    })();
+  </script>
+  <script is:inline>
+    // Sections below the fold rise gently into view, and the numbers count up once. Both are skipped for reduced motion.
+    (function () {
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll("[data-rise]").forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); io.observe(el); } });
+      const nums = [...document.querySelectorAll(".home-stats b[data-count]")], fmt = (n) => Math.round(n).toLocaleString("en");
+      const go = () => { const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); nums.forEach((b) => (b.textContent = fmt(+b.dataset.count * e))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+      const s = document.querySelector(".home-stats"); if (s) { const o = new IntersectionObserver((es) => { if (es[0].isIntersecting) { o.disconnect(); go(); } }); o.observe(s); }
     })();
   </script>
 </BaseLayout>

@@ -11,12 +11,13 @@
 <script is:inline>
   (function () {
     const $ = (i) => document.getElementById(i), d = $("player"), box = $("player-box"); let last = null, now = "";
-    const read = (h) => { try { const u = new URL(h), v = /(^|\.)youtube\.com$/.test(u.hostname) && u.pathname.slice(1) === "watch" ? u.searchParams.get("v") : u.hostname === "youtu.be" ? u.pathname.slice(1) : ""; if (!/^[\w-]{11}$/.test(v || "")) return null; const l = u.searchParams.get("list"), t = parseInt(u.searchParams.get("t") || "0", 10); return { v, l: /^[\w-]{10,64}$/.test(l || "") ? l : "", t: t > 0 ? t : 0 }; } catch (e) { return null; } };
+    // Any YouTube address: watch, youtu.be, shorts, embed or live, with a start time (t=90, t=1m30s, start=) and a playlist
+    const read = (h) => (window.Poly && Poly.youtube ? Poly.youtube(h) : null);
     const frame = (x, title) => { const f = document.createElement("iframe"); f.title = title || "Video"; f.className = "absolute inset-0 h-full w-full"; f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"; f.allowFullscreen = true;
       f.referrerPolicy = "strict-origin-when-cross-origin"; // YouTube refuses to play (error 153) if it isn't told which site is asking
       f.src = "https://www.youtube-nocookie.com/embed/" + x.v + "?autoplay=1&rel=0&playsinline=1" + (x.l ? "&list=" + x.l : "") + (x.t ? "&start=" + x.t : ""); return f; };
     // The page's other videos, in order, so that Next can go through them
-    const others = () => { const s = new Set(), o = []; document.querySelectorAll('main a[href*="youtube.com/watch"], main a[href*="youtu.be/"]').forEach((a) => { const x = read(a.href); if (x && !a.closest("dialog") && !s.has(x.v)) { s.add(x.v); o.push(a); } }); return o; };
+    const others = () => { const s = new Set(), o = []; document.querySelectorAll('main a[href*="youtube.com/"], main a[href*="youtu.be/"]').forEach((a) => { const x = read(a.href); if (x && !a.closest("dialog") && !s.has(x.v)) { s.add(x.v); o.push(a); } }); return o; };
     const name = (a) => (a.dataset.title || (a.querySelector("b") || a).textContent).trim(), by = (a) => a.dataset.by || "";
     function open(a) { const x = read(a.href); if (!x) return; now = x.v; $("player-t").textContent = name(a); $("player-by").textContent = by(a); $("player-by").hidden = !by(a); $("player-yt").href = a.href; $("player-lib").href = polyUrl("watch/?v=" + x.v); $("player-lib").hidden = !!x.l; $("player-next").hidden = others().length < 2; box.replaceChildren(frame(x, name(a))); if (!d.open) { last = a; d.showModal(); } }
     d.addEventListener("close", () => { box.replaceChildren(); if (last && last.isConnected) last.focus(); });

@@ -17,13 +17,16 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
 | Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 191 lessons, 415 questions with answers, 382 quiz questions, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
 | PDF notes | [/library](https://ankitgupta1729.github.io/library/) | 102 sets of revision notes with a reader: contents, search, highlights, bookmarks, notes, night mode and spaced revision |
-| Notebook | [/notebook](https://ankitgupta1729.github.io/notebook/) | Markdown notes with maths, checklists, tags, templates and export |
+| Notebook | [/notebook](https://ankitgupta1729.github.io/notebook/) | Markdown notes with maths, checklists, tags, templates and export; pictures and videos kept in the browser, YouTube from a chosen moment |
+| Writing editor | everywhere you write | One Markdown and maths editor for posts, answers, comments, the board, chat, feedback and quick notes. See below |
 | Whiteboard | [/whiteboard](https://ankitgupta1729.github.io/whiteboard/) | Endless board with pen, shapes, text, sticky notes and pictures |
 | Bookmarks, backup | [/reading-list](https://ankitgupta1729.github.io/reading-list/), [/saved](https://ankitgupta1729.github.io/saved/) | Saved pages; backup and restore of everything kept in the browser |
 | Code editor | [/code](https://ankitgupta1729.github.io/code/) | Python, SQL, MATLAB syntax, Octave, Go, C, C++, Java, R, JavaScript, TypeScript and Prolog, compiled and run in the browser, with 186 Python libraries, file tabs, a console, data files and formatting |
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
 | Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
-| 3D lab | [/3d](https://ankitgupta1729.github.io/3d/) | 51 models to turn, take apart and change |
+| 3D lab | [/3d](https://ankitgupta1729.github.io/3d/) | 56 models to turn, take apart and change: run, stop, step and speed, views, wireframe, photo, video, and STL, GLB or OBJ files |
+| 3D viewer and printing guide | [/3d/viewer](https://ankitgupta1729.github.io/3d/viewer/), [/3d/guide](https://ankitgupta1729.github.io/3d/guide/) | Open your own STL, OBJ, GLB, PLY or 3MF file: measure, check, slice, estimate filament, convert. A guide to 3D models and printers |
+| Get the app | [/install](https://ankitgupta1729.github.io/install/) | Install on Windows, macOS, Linux, Android, iPhone, iPad and ChromeOS, as a web app or a desktop app |
 | Topics | [/categories](https://ankitgupta1729.github.io/categories/) | 178 topics in the 22 subjects. Each page fills itself with an introduction, complete video courses, MIT courses, free textbooks, and new videos, podcasts, articles and papers |
 | What's new | [/fresh](https://ankitgupta1729.github.io/fresh/) | New videos, podcasts, articles and papers for all 22 subjects, gathered by a pipeline, and the busiest topics of the week, with filters and a feed for each subject |
 | Video library | [/watch](https://ankitgupta1729.github.io/watch/) | Every video, with search. Videos play inside the site on every page |
@@ -64,6 +67,7 @@ The site as it was before December 2026 is kept in the `old-site` branch (source
 | `keep-awake.yml` | Twice a day | Reads the free database so it isn't paused |
 | `links.yml` | Weekly | Reports outside links that have died |
 | `mirror.yml` | Daily, in `polymath` only | Copies the code and data across |
+| `desktop.yml` | When `desktop/` changes, or by hand | Builds the Windows, macOS and Linux apps with Pake and puts them on the `desktop-v1` release |
 
 GitHub Actions and Pages are free for public repositories. GitHub switches off schedules after 60 days without a commit, and the news commits prevent that.
 
@@ -162,7 +166,19 @@ insert into chat_people (user_id, moderator) select id, true from auth.users whe
 
 ## 3D lab
 
-`/3d` has 51 models in `src/lab3d`. Each file in `sims` exports one function that receives a stage and the control values, and returns `frame`, `read` and, if needed, `change` and `press`. Names, controls and explanations are in `meta.ts` and `meta-more.ts`. The pictures in `public/3d` are screenshots of the models.
+`/3d` has 56 models in `src/lab3d`. Each file in `sims` exports one function that receives a stage and the control values, and returns `frame`, `read` and, if needed, `change` and `press`. Names, controls and explanations are in `meta.ts` and `meta-more.ts`. The pictures in `public/3d` are screenshots of the models.
+
+Every model gets the same tools from `Lab.tsx` and `tools.ts`: Run / Stop, Step, Speed (0.25× to 4×, done in small steps so the physics stays accurate), Reset view, Reset all, Full screen; Front, Side and Top views, Turn by itself, Wireframe, Grid and Model facts (frame rate, parts, triangles, size); a photo (PNG), an 8-second video (WebM) and a 3D file: STL (50 mm, Z up, for slicers), GLB with colours, or OBJ. Copy link puts the settings in the address (`#s=…`). Keys on the model: Space, `.`, R, 1 2 3, A, W, G, F and the arrows. `/3d/viewer` opens a visitor's own STL, OBJ, GLB, glTF, PLY or 3MF file in the browser, and `/3d/guide` is the guide to 3D models and printers.
+
+## Writing editor
+
+`public/editor.js` turns any `<textarea data-md>` into the site's editor; `site.js` loads it when such a box appears. Options: `data-md="compact"` or `"chat"`, `data-md-upload="cloud|local|none"`, `data-md-draft="key"`, `data-md-view="write|split|preview"`. React pages put the textarea alone inside an element with `data-md-wrap`. It has a toolbar, Write / Split / Preview, shortcuts, list continuation, undo and redo, tables, checklists, callouts (`> [!TIP]`), fold-away sections, a formula builder, pictures, video and audio by upload, paste or drop (uploads go to the public `post-images` bucket for signed-in readers, or to IndexedDB as `media:<id>` for local notes), YouTube from a chosen moment, timestamps, drafts and full screen.
+
+`Poly.markdown()` in `site.js` renders it all: KaTeX for formulas, with MathJax (`public/vendor/mathjax.js`) for anything KaTeX can't draw or for everything if the reader picks it; YouTube and Vimeo links on their own line become players (YouTube's no-cookie address, nothing loads until play); times like 2:15 seek the post's video; `.mp4`, `.webm`, `.mp3` and `.m4a` links play in the page; and other lone links become cards. Everything is sanitised with DOMPurify first, and players are added afterwards from checked addresses only.
+
+## The app
+
+`public/manifest.webmanifest` (icons, maskable icons, screenshots in `public/app/`, shortcuts) and `public/sw.js` make the site installable and readable offline. `/install` detects the device, offers the browser's own install button where there is one, and gives the steps for every system. `.github/workflows/desktop.yml` wraps the live site with Pake (Tauri) into `Polymath-Windows-x64.msi`, `Polymath-macOS.dmg`, `Polymath-Linux-x86_64.AppImage` and `Polymath-Linux-amd64.deb`; the apps load the site, so they never need updating. They are not code-signed, so `/install` explains the first-run step on each system.
 
 ## Database
 

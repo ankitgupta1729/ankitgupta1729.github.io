@@ -13,6 +13,7 @@ const files = {
   "@supabase/supabase-js/dist/umd/supabase.js": "supabase.js",
   "@highlightjs/cdn-assets/highlight.min.js": "highlight.js",
   "@highlightjs/cdn-assets/styles/github-dark.min.css": "highlight.css",
+  "mathjax/es5/tex-svg-full.js": "mathjax.js",
   "sql.js/dist/sql-wasm.js": "sql-wasm.js",
   "sql.js/dist/sql-wasm.wasm": "sql-wasm.wasm",
 };

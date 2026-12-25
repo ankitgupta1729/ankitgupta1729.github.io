@@ -12,7 +12,7 @@ const a = "inline-flex min-h-9 items-center text-[#dbe0ff] hover:text-white hove
       <p class="mt-4 max-w-sm">Free explainers, exam practice and interactive models for people who'd rather understand than memorise.</p>
       <a href="/about#creator" class="mt-6 inline-flex items-center gap-3 text-white hover:underline"><Avatar size={44} /><span><b class="block">{CREATOR.name}</b><span class="text-[#dbe0ff]">{CREATOR.almaShort} alumnus</span></span></a>
       <div class="mt-6"><SocialLinks /></div>
-      <button id="install-app" type="button" class="btn btn-line mt-6 hidden">Install as an app</button>
+      <div class="mt-6 flex flex-wrap gap-3"><button id="install-app" type="button" class="btn btn-line hidden">Install as an app</button><a class="btn btn-line" href="/install">Get the app: Windows, Mac, Linux, Android, iPhone</a></div>
     </div>
     {MENU.map((m) => <nav aria-label={m.name}><h2 class="font-semibold text-white">{m.name}</h2><ul class="mt-2">{m.items.map((x) => <li><a class={a} href={x.href}>{x.name}</a></li>)}</ul></nav>)}
     <nav aria-label="Apps and site"><h2 class="font-semibold text-white">Live apps</h2>

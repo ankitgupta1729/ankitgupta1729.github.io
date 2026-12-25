@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+// Polymath as an app. The web app installs from the browser on every system and updates itself; the desktop apps are
+// built by .github/workflows/desktop.yml and published on GitHub Releases.
+const REL = "https://github.com/ankitgupta1729/ankitgupta1729.github.io/releases/download/desktop-v1/";
+const PAGE = "https://github.com/ankitgupta1729/ankitgupta1729.github.io/releases/tag/desktop-v1";
+const DESKTOP = true; // set to false if the desktop builds are ever unavailable
+const platforms = [
+  { id: "windows", name: "Windows", icon: "monitor", web: ["Open this site in Microsoft Edge or Google Chrome.", "Press the Install button on this page, or the install icon at the right of the address bar (a screen with a down arrow).", "Polymath appears in the Start menu, and you can pin it to the taskbar."], extra: "In Firefox on Windows, recent versions can also add a site to the taskbar as a web app.", files: [["Polymath-Windows-x64.msi", "Installer (.msi, 4 MB)"]], first: "Windows may say it protected your PC, because the app isn't signed with a paid certificate. Choose More info, then Run anyway." },
+  { id: "mac", name: "macOS", icon: "laptop", web: ["In Safari (macOS 14 Sonoma or later): choose File, then Add to Dock.", "In Chrome or Edge: press Install on this page, or the install icon in the address bar.", "Polymath opens in its own window from the Dock and Launchpad."], extra: "", files: [["Polymath-macOS.dmg", "Disk image (.dmg, 10 MB), Apple silicon and Intel"]], first: "Open the .dmg and drag Polymath to Applications. The first time, Control-click (right-click) the app and choose Open, then Open again, because it isn't notarised by Apple. If macOS still refuses, go to System Settings → Privacy & Security and press Open Anyway." },
+  { id: "linux", name: "Linux", icon: "terminal", web: ["Open this site in Chrome, Chromium, Edge or Brave.", "Press Install on this page, or the install icon in the address bar.", "Polymath is added to your applications menu."], extra: "", files: [["Polymath-Linux-x86_64.AppImage", "AppImage, any distribution (85 MB)"], ["Polymath-Linux-amd64.deb", "Debian, Ubuntu and Mint (.deb, 6 MB)"]], first: "AppImage: make it runnable with chmod +x Polymath-Linux-x86_64.AppImage, then open it. Deb: sudo apt install ./Polymath-Linux-amd64.deb" },
+  { id: "android", name: "Android", icon: "smartphone", web: ["Open this site in Chrome.", "Press Install on this page, or open the ⋮ menu and choose Install app (or Add to Home screen).", "Polymath appears in your app drawer and home screen, and opens full screen like any app."], extra: "Samsung Internet: open the menu, then Add page to → Home screen. Firefox: ⋮ menu → Install.", files: [], first: "" },
+  { id: "ios", name: "iPhone and iPad", icon: "tablet-smartphone", web: ["Open this site in Safari (on recent iOS, Chrome and Edge work too).", "Tap the Share button (a square with an arrow pointing up).", "Scroll down and tap Add to Home Screen, then Add."], extra: "Polymath then opens full screen from its icon, without Safari's bars, and keeps working for pages you have read when you're offline.", files: [], first: "" },
+  { id: "chromeos", name: "ChromeOS", icon: "laptop-minimal", web: ["Press Install on this page, or the install icon in the address bar.", "Polymath joins your launcher and shelf, and can open in its own window."], extra: "", files: [], first: "" },
+];
+const perks: [string, string, string][] = [
+  ["app-window", "Its own window and icon", "Opens from your dock, taskbar, Start menu or home screen, away from your browser tabs."],
+  ["wifi-off", "Works offline", "Pages you have opened, your notes, flashcards, notebook and saved progress keep working without a connection."],
+  ["refresh-cw", "Always up to date", "There is nothing to update: every time you open it you get today's site, news and videos."],
+  ["zap", "Small and quick", "The web app takes less than a megabyte. The desktop apps are 4–10 MB on Windows and macOS (they use the system's own web view); the Linux AppImage is larger, about 85 MB, because it carries its own."],
+  ["shield-check", "Private", "No account, no ads and no trackers. Your notes stay on your device unless you sign in to share."],
+  ["mouse-pointer-click", "Shortcuts", "Right-click or long-press the icon to jump to Ask Poly, mock tests, flashcards, the notebook, the 3D lab or today's news."],
+];
+---
+<BaseLayout title="Get the Polymath app: Windows, Mac, Linux, Android, iPhone" description="Install Polymath as an app on Windows, macOS, Linux, Android, iPhone, iPad and ChromeOS. It opens in its own window, works offline for pages you have read, and updates itself.">
+  <section class="relative overflow-hidden bg-[#0e1445] text-white">
+    <div class="ins-glow" aria-hidden="true"></div>
+    <div class="wrap relative grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:py-20">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-[#cdd3ff] ring-1 ring-white/15"><Icon name="download" />Free on every device</p>
+        <h1 class="mt-4 font-serif text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-[3.6rem]">Polymath, <span class="ins-grad">as an app</span></h1>
+        <p class="mt-4 max-w-xl text-lg text-[#dfe4fc]">Everything on the site, in its own window: lessons, 3D models, practice, news and your notes. One tap from your home screen or desktop, and it keeps working offline.</p>
+        <div id="ins-here" class="mt-7 rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/15" aria-live="polite">
+          <p id="ins-what" class="font-semibold">Checking your device…</p>
+          <div class="mt-4 flex flex-wrap gap-3"><button id="ins-go" type="button" class="btn btn-coral" hidden><Icon name="download" />Install Polymath</button><a id="ins-steps" class="btn btn-line !border-white/40 !text-white" href="#how">Show me how</a><a id="ins-file" class="btn btn-line !border-white/40 !text-white" hidden>Download the desktop app</a></div>
+          <p id="ins-done" class="mt-3 text-[#b8f0d2]" hidden>You're already using Polymath as an app.</p>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[#cdd3ff]">{platforms.map((p) => <li><a class="inline-flex min-h-9 items-center gap-1.5 hover:text-white" href={`#${p.id}`}><Icon name={p.icon} />{p.name}</a></li>)}</ul>
+      </div>
+      <div class="relative mx-auto w-full max-w-2xl" aria-hidden="true">
+        <div class="ins-laptop"><div class="ins-screen"><img src="/app/wide-home.jpg" alt="" width="1280" height="800" loading="eager" /></div><div class="ins-base"></div></div>
+        <div class="ins-phone"><div class="ins-notch"></div><img src="/app/narrow-home.jpg" alt="" width="824" height="1830" loading="eager" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-14">
+    <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Why install it</h2>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{perks.map(([i, t, d]) => <li class="card p-5"><span class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-white/10 dark:text-brand-200"><Icon name={i} size="1.4rem" /></span><h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">{t}</h3><p class="mt-1">{d}</p></li>)}</ul>
+  </section>
+
+  <section id="how" class="scroll-mt-20 bg-gray-50 py-14 dark:bg-white/[0.03]">
+    <div class="wrap">
+      <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">How to install, step by step</h2>
+      <p class="mt-2 max-w-3xl">Two ways: the <b>web app</b>, installed from your browser on any system (recommended: it is tiny and updates itself), or the <b>desktop app</b> for Windows, macOS and Linux, a small program that opens the site in its own window.</p>
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">{platforms.map((p) => (
+        <article id={p.id} class="card scroll-mt-24 p-6" data-os={p.id}>
+          <h3 class="flex items-center gap-3 font-serif text-2xl font-bold text-gray-900 dark:text-white"><span class="grid size-11 place-items-center rounded-xl bg-brand-600 text-white"><Icon name={p.icon} size="1.35rem" /></span>{p.name}<span class="ins-you ml-auto hidden rounded-full bg-[#ff6f52] px-2.5 py-0.5 font-sans text-sm font-semibold text-[#14173a]">Your device</span></h3>
+          <p class="mt-4 font-semibold text-gray-900 dark:text-white">Web app</p>
+          <ol class="mt-2 grid gap-2">{p.web.map((s, i) => <li class="flex gap-3"><b class="grid size-7 shrink-0 place-items-center rounded-full bg-brand-50 text-sm text-brand-700 dark:bg-white/10 dark:text-brand-200">{i + 1}</b><span>{s}</span></li>)}</ol>
+          {p.extra && <p class="mt-3 text-gray-600 dark:text-gray-300">{p.extra}</p>}
+          {DESKTOP && p.files.length > 0 && <><p class="mt-5 font-semibold text-gray-900 dark:text-white">Desktop app</p><div class="mt-2 flex flex-wrap gap-3">{p.files.map(([f, l]) => <a class="btn btn-primary" href={REL + f} data-ext data-file={f}><Icon name="download" />{l}</a>)}</div><p class="mt-3 text-sm text-gray-600 dark:text-gray-300"><b>First time:</b> {p.first}</p></>}
+        </article>))}</div>
+      {DESKTOP && <p class="mt-6 text-gray-600 dark:text-gray-300">All desktop files, with their SHA-256 checksums, are on the <a class="link" href={PAGE} data-ext target="_blank" rel="noopener">GitHub release page</a>. They are built in the open by GitHub Actions from this site's code.</p>}
+    </div>
+  </section>
+
+  <section class="wrap grid gap-10 py-14 lg:grid-cols-2">
+    <div><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Questions</h2>
+      <div class="mt-5 grid gap-3">{[
+        ["Is there an app in the App Store or Google Play?", "Not yet. The web app installs straight from the browser and works the same way, without a store account, and Android makes it a real app in the app drawer."],
+        ["Web app or desktop app?", "The web app is smaller and installs in one click from Chrome, Edge or Safari. The desktop app suits computers where you'd rather not use those browsers, or want a file to install."],
+        ["Why does my computer warn me about the desktop app?", "Code-signing certificates cost money every year, and this site is free. The apps are built openly on GitHub, and each file's checksum is listed on the release page."],
+        ["Does it work offline?", "Pages you have opened, the notebook, flashcards, whiteboard and your progress work offline. New articles, news, videos and shared posts need a connection."],
+        ["How do I remove it?", "Like any other app: uninstall it from Settings or the Start menu, drag it to the Bin on a Mac, or long-press the icon on a phone. In Chrome or Edge you can also open the app's ⋮ menu and choose Uninstall."],
+        ["Are my notes kept if I uninstall?", "Notes kept in the browser live with that browser's site data. Use Saved data → Download a backup first if you want to move them."],
+      ].map(([q, a]) => <details class="card p-4"><summary class="cursor-pointer font-semibold text-gray-900 dark:text-white">{q}</summary><p class="mt-2">{a}</p></details>)}</div></div>
+    <div class="self-start rounded-3xl bg-gradient-to-br from-brand-600 to-[#7440c4] p-8 text-white"><Icon name="sparkles" size="2rem" /><h2 class="mt-3 font-serif text-3xl font-bold">Make it yours</h2><p class="mt-2 text-[#eef1fe]">After installing, try the shortcuts on the app icon, pin your exam page, and open the notebook from the top bar on any page.</p><div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="/guide">How to use this site</a><a class="btn btn-line !border-white/50 !text-white" href="/saved">Back up your data</a></div></div>
+  </section>
+
+  <style is:global>
+    .ins-glow { position: absolute; inset: -20% -10% auto auto; width: 70rem; height: 50rem; background: radial-gradient(closest-side, rgb(77 95 224 / 0.55), transparent 70%), radial-gradient(closest-side at 30% 70%, rgb(255 111 82 / 0.28), transparent 70%); filter: blur(10px); pointer-events: none; }
+    .ins-grad { background: linear-gradient(90deg, #ffb3a3, #ff6f52 40%, #c3ccf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ins-laptop { position: relative; width: 88%; }
+    .ins-screen { border-radius: 1rem 1rem 0.35rem 0.35rem; padding: 2.2% 2.2% 2.8%; background: linear-gradient(#2b3152, #1a1f3d); box-shadow: 0 40px 80px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+    .ins-screen img { display: block; width: 100%; height: auto; border-radius: 0.35rem; }
+    .ins-base { height: 0.9rem; margin: 0 -6%; border-radius: 0 0 1.2rem 1.2rem; background: linear-gradient(#c9cee6, #8e95b8); box-shadow: 0 18px 30px rgb(0 0 0 / 0.35); }
+    .ins-phone { position: absolute; right: 0; bottom: -6%; width: 27%; padding: 2.2%; border-radius: 1.6rem; background: #0b0f2c; box-shadow: 0 30px 70px rgb(0 0 0 / 0.55), inset 0 0 0 2px rgb(255 255 255 / 0.12); }
+    .ins-phone img { display: block; width: 100%; height: auto; border-radius: 1.15rem; }
+    .ins-notch { position: absolute; left: 50%; top: 3.2%; width: 30%; height: 3.2%; transform: translateX(-50%); border-radius: 999px; background: #0b0f2c; z-index: 1; }
+    @media (prefers-reduced-motion: no-preference) { .ins-phone { animation: ins-float 7s ease-in-out infinite; } @keyframes ins-float { 50% { transform: translateY(-10px); } } }
+    [data-os].ins-mine { box-shadow: 0 0 0 2px #ff6f52; } [data-os].ins-mine .ins-you { display: inline-block; }
+  </style>
+  <script is:inline>
+    (function () {
+      const ua = navigator.userAgent, $ = (i) => document.getElementById(i);
+      const os = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(ua) ? "android" : /CrOS/.test(ua) ? "chromeos" : /Windows/.test(ua) ? "windows" : /Mac/.test(ua) ? "mac" : /Linux/.test(ua) ? "linux" : "";
+      const names = { ios: "iPhone or iPad", android: "Android", chromeos: "ChromeOS", windows: "Windows", mac: "Mac", linux: "Linux" };
+      const card = os && document.querySelector('[data-os="' + os + '"]'); if (card) card.classList.add("ins-mine");
+      if (card) $("ins-steps").href = "#" + os;
+      const file = card && card.querySelector("[data-file]"); if (file) { $("ins-file").href = file.href; $("ins-file").hidden = false; $("ins-file").textContent = "Download for " + names[os]; }
+      function paint() {
+        const P = window.PolyInstall; // defined at the end of the page, after this script
+        if (P && P.installed) { $("ins-what").textContent = "Polymath is installed on this device."; $("ins-done").hidden = false; $("ins-go").hidden = true; return; }
+        if (P && P.ready) { $("ins-what").textContent = "Your browser can install Polymath right now" + (os ? " on " + names[os] : "") + "."; $("ins-go").hidden = false; return; }
+        $("ins-go").hidden = true;
+        $("ins-what").textContent = os === "ios" ? "On " + names[os] + ": tap Share, then Add to Home Screen." : os === "mac" && /Safari/.test(ua) && !/Chrome|Edg/.test(ua) ? "In Safari: choose File, then Add to Dock." : os ? "On " + names[os] + ": follow the steps below, or download the desktop app." : "Follow the steps for your device below.";
+      }
+      document.addEventListener("polyinstall", paint); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint); else paint(); addEventListener("load", paint);
+      $("ins-go").addEventListener("click", async () => { const P = window.PolyInstall, r = P && (await P.prompt()); if (r === "accepted") Poly.toast("Installing Polymath…"); paint(); });
+    })();
+  </script>
+</BaseLayout>

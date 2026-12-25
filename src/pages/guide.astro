@@ -55,12 +55,14 @@ const tips: [string, string, string][] = [
   ["download", "Put it on your phone", "Use your browser's “Add to Home screen” or “Install”. Pages you have opened can work without a connection."],
   ["calendar-days", "A good daily half hour", "Ten minutes of flashcards, one practice problem written out in full, then today's issue."],
 ];
+// The writing demo: maths, a YouTube video from one minute in, a timestamp, a tip box and a checklist
+const DEMO = "## Try the editor\n\nEuler: $e^{i\\pi} + 1 = 0$, and on its own line:\n\n$$\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}$$\n\n[Watch from 1:00](https://youtu.be/aircAruvnKk?t=60)\n\nThe key picture is at 3:10.\n\n> [!TIP]\n> Press Split to see both sides.\n\n- [x] Formulas\n- [ ] Your own video";
 ---
 <BaseLayout title="How to use this site" description="A short guide to Polymath: where to start for exams, interviews or plain curiosity, a map of every section, and tips to get more out of it.">
   <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">How to use this site</h1>
     <p class="mt-3 max-w-2xl text-lg">Polymath has {articles} articles, {PRACTICE.length} solved problems, {QUIZZES.length} tests, {FORMULAS.length} formulas and a lot more. It is free, with no ads. Start from what you want to do.</p>
-    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="#start">Where to start</a><a class="btn btn-line" href="#exams">Exams</a><a class="btn btn-line" href="#map">Every section</a><a class="btn btn-line" href="#tips">Tips</a></div></div></section>
-  <div class="wrap grid gap-16 py-12">
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="#start">Where to start</a><a class="btn btn-line" href="#exams">Exams</a><a class="btn btn-line" href="#map">Every section</a><a class="btn btn-line" href="#writing">Writing and maths</a><a class="btn btn-line" href="#tips">Tips</a></div></div></section>
+  <div class="wrap grid grid-cols-[minmax(0,1fr)] gap-16 py-12">
     <section id="start" class="scroll-mt-24"><h2 class={h2}>Where to start</h2>
       <div class="mt-6 grid gap-6 md:grid-cols-2">{goals.map((g) => (
         <article class="card p-6"><h3 class="flex items-center gap-3 font-serif text-xl font-bold text-gray-900 dark:text-white"><Icon name={g.icon} size="1.5rem" class="text-brand-600 dark:text-brand-300" />{g.title}</h3>
@@ -74,6 +76,21 @@ const tips: [string, string, string][] = [
         {MENU.map((m) => <div><h3 class="text-lg font-bold text-gray-900 dark:text-white">{m.name}</h3><ul class="mt-2">{m.items.filter((x) => x.href !== "/guide").map((x) => <li class="py-1.5"><a class="link font-semibold" href={x.href}>{x.name}</a><span class="block text-gray-600 dark:text-gray-300">{x.desc}</span></li>)}</ul></div>)}
         <div><h3 class="text-lg font-bold text-gray-900 dark:text-white">News and apps</h3><ul class="mt-2"><li class="py-1.5"><a class="link font-semibold" href="/news">News</a><span class="block text-gray-600 dark:text-gray-300">Twenty sections, each headline with its source</span></li>{PROJECTS.filter((p) => !p.self).map((p) => <li class="py-1.5"><a class="link font-semibold" href={`/projects/${p.slug}`}>{p.name}</a><span class="block text-gray-600 dark:text-gray-300">{p.tagline}</span></li>)}</ul></div>
         <div><h3 class="text-lg font-bold text-gray-900 dark:text-white">Your things</h3><ul class="mt-2">{[["Ask Poly", "/assistant", "The site's assistant"], ["My progress", "/progress", "Scores and weak topics"], ["Saved data and backup", "/saved", "See what this browser keeps, and move it to another device"], ["Search", "/search", "Across the whole site"], ["Contact", "/contact", "Report a mistake or say hello"]].map(([n, u, d]) => <li class="py-1.5"><a class="link font-semibold" href={u}>{n}</a><span class="block text-gray-600 dark:text-gray-300">{d}</span></li>)}</ul></div>
+      </div>
+    </section>
+    <section id="writing" class="scroll-mt-24"><h2 class={h2}>Writing, maths, pictures and videos</h2>
+      <p class="mt-2 max-w-3xl">Every place where you write (posts, answers, comments, the board, chat, the notebook, feedback and quick notes) has the same editor. Press <b>Split</b> to see the result as you type, or <b>?</b> for this list.</p>
+      <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2">
+        <ul class="grid min-w-0 gap-3">{[
+          ["Formulas", "Write $x^2$ in a line or $$\\int_0^1 x\\,dx$$ on its own. The ƒ(x) button opens a builder with symbols and a live preview. KaTeX draws them fast; anything it can't draw is drawn by MathJax, and you can choose MathJax for everything in the builder."],
+          ["Pictures", "Drop, paste or upload them, or give an address. Big photos are made smaller first. In shared posts they're uploaded when you're signed in; in the notebook and quick notes they stay in this browser."],
+          ["Videos and audio", "Upload one (up to 50 MB) or paste a link. A YouTube or Vimeo link, or an .mp4, .webm, .mp3 or .m4a file, on a line of its own becomes a player."],
+          ["YouTube from a moment", "Use ▶ YT and type the start time, or paste a link with ?t=90. Times you write afterwards, like 2:15, and the ⏱ button's timestamps jump the video to that moment."],
+          ["Everything else", "Headings, lists that carry on when you press Enter, checklists, tables, code with colours, note / tip / warning boxes, fold-away answers, undo and redo, full screen, and drafts kept until you send."],
+          ["Shortcuts", "Ctrl+B bold, Ctrl+I italic, Ctrl+K link, Ctrl+E code, Ctrl+M formula, Ctrl+Shift+P preview, Tab to indent a list, Esc to leave full screen."],
+        ].map(([t, d]) => <li class="card p-4"><b class="text-gray-900 dark:text-white">{t}</b><p class="mt-1 text-gray-700 dark:text-gray-300">{d}</p></li>)}</ul>
+        <div class="min-w-0"><label for="try-md" class="font-semibold text-gray-900 dark:text-white">Try it here (nothing is sent)</label>
+          <textarea id="try-md" class="field mt-2" data-md data-md-view="split" data-md-upload="local" rows="12" set:text={DEMO}></textarea></div>
       </div>
     </section>
     <section id="tips" class="scroll-mt-24"><h2 class={h2}>Get more out of it</h2>

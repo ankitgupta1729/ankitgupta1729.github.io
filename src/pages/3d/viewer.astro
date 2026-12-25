@@ -1,0 +1,136 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+// Opens a 3D file from the visitor's own device: STL, OBJ, GLB/glTF, PLY or 3MF. Nothing is uploaded.
+---
+<BaseLayout title="3D model viewer: open STL, OBJ, GLB, PLY and 3MF files" description="Open a 3D model from your device to turn it, measure it, check it is watertight, slice through it layer by layer, estimate filament for printing, and convert it to STL or GLB. Nothing is uploaded.">
+  <section class="wrap pb-14 pt-8">
+    <a class="link" href="/3d">3D lab</a><span class="text-gray-600 dark:text-gray-300"> · <a class="link" href="/3d/guide">Guide to 3D models and printers</a></span>
+    <h1 class="mt-1 font-serif text-4xl font-bold text-gray-900 sm:text-[2.6rem] dark:text-white">3D model viewer</h1>
+    <p class="mb-6 mt-2 max-w-3xl text-lg">Open an STL, OBJ, GLB, glTF, PLY or 3MF file to turn it, measure it, check that it will print, and see each layer. The file stays on your device: nothing is uploaded.</p>
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div class="min-w-0">
+        <div id="vw-shell" class="lab-shell">
+          <div id="vw" class="lab-stage" tabindex="0" role="region" aria-label="3D view: drag to turn, scroll to zoom, keys 1 2 3 for views">
+            <label id="vw-drop" class="absolute inset-0 grid cursor-pointer place-items-center p-6 text-center">
+              <span><b class="block font-serif text-2xl">Drop a 3D file here</b><span class="mt-2 block text-[#cdd3ff]">or press to choose one · STL, OBJ, GLB, glTF, PLY, 3MF · up to 200 MB</span><span class="btn btn-coral mt-5">Choose a file</span></span>
+              <input id="vw-file" type="file" class="sr-only" accept=".stl,.obj,.glb,.gltf,.ply,.3mf,model/stl,model/obj,model/gltf-binary,model/3mf" />
+            </label>
+          </div>
+          <div class="lab-bar" role="group" aria-label="View">
+            <button type="button" id="vw-turn" aria-pressed="false">Turn by itself</button><button type="button" id="vw-wire" aria-pressed="false">Wireframe</button><button type="button" id="vw-grid" aria-pressed="true">Grid</button>
+            <button type="button" data-look="front">Front</button><button type="button" data-look="side">Side</button><button type="button" data-look="top">Top</button><button type="button" id="vw-fit">Fit</button>
+            <button type="button" id="vw-full">Full screen</button>
+          </div>
+          <div class="lab-bar lab-tools" role="group" aria-label="Slice and save">
+            <label class="lab-sel" for="vw-cut">Slice at</label><input id="vw-cut" type="range" min="0" max="1000" value="1000" class="w-40 accent-[#ff6f52]" aria-describedby="vw-cutv" /><output id="vw-cutv" class="min-w-24 tabular-nums">top</output>
+            <label class="lab-sel">Colour <input id="vw-col" type="color" value="#ff7a59" class="h-8 w-10 cursor-pointer rounded border-0 bg-transparent" /></label>
+            <span class="lab-k">Save</span><button type="button" id="vw-png">Photo</button><button type="button" data-save="stl">STL</button><button type="button" data-save="glb">GLB</button>
+            <button type="button" id="vw-open">Open a file</button><button type="button" id="vw-sample">Try a sample</button>
+          </div>
+          <p id="vw-note" class="lab-note" role="status" hidden></p>
+        </div>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Drag to turn, scroll or pinch to zoom, right-drag to move. STL and 3MF are read in millimetres. The slider cuts the model at a height, as a printer sees it layer by layer.</p>
+      </div>
+      <div class="card flex flex-col gap-4 self-start p-6">
+        <h2 class="font-serif text-xl font-bold text-gray-900 dark:text-white">About this model</h2>
+        <dl id="vw-facts" class="grid gap-3"><div><dt class="text-gray-600 dark:text-gray-300">File</dt><dd class="font-semibold">None yet</dd></div></dl>
+        <div class="border-t border-gray-200 pt-4 dark:border-white/15"><h3 class="font-semibold text-gray-900 dark:text-white">Printing estimate</h3>
+          <label class="mt-3 block"><span class="flex justify-between font-semibold">Infill <output id="vw-infv">20%</output></span><input id="vw-inf" type="range" min="0" max="100" step="5" value="20" class="mt-1 w-full accent-[#2a3bd1]" /></label>
+          <label class="mt-3 block font-semibold">Material <select id="vw-mat" class="field mt-1"><option value="1.24">PLA (1.24 g/cm³)</option><option value="1.27">PETG (1.27 g/cm³)</option><option value="1.04">ABS (1.04 g/cm³)</option><option value="1.21">TPU (1.21 g/cm³)</option><option value="1.14">Nylon (1.14 g/cm³)</option><option value="1.15">Resin (≈1.15 g/cm³, solid)</option></select></label>
+          <p id="vw-est" class="mt-3 text-gray-700 dark:text-gray-300">Open a model to estimate the plastic it needs.</p>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">A rough guide: 1.2 mm walls plus the infill you choose. Your slicer gives the exact figure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    import * as T from "three";
+    import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+    import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+    const $ = (i: string) => document.getElementById(i)!;
+    const host = $("vw"), note = $("vw-note");
+    const say = (s: string) => { note.textContent = s; note.hidden = !s; };
+    const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.localClippingEnabled = true; r.toneMapping = T.NeutralToneMapping;
+    let ok = true; try { if (!r.getContext()) ok = false; } catch { ok = false; }
+    const cv = r.domElement; cv.style.cssText = "display:block;width:100%;height:100%;touch-action:none"; host.prepend(cv);
+    const scene = new T.Scene(); scene.background = new T.Color(0x11163a); const pm = new T.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5;
+    const cam = new T.PerspectiveCamera(40, 1, 0.1, 1e5), orbit = new OrbitControls(cam, cv); orbit.enableDamping = true;
+    const sun = new T.DirectionalLight(0xffffff, 2); sun.position.set(1, 2, 1.5); scene.add(sun, new T.HemisphereLight(0xcdd6ff, 0x20264f, 0.6));
+    const grid = new T.GridHelper(1, 20, 0x8ea0ff, 0x3a4380); scene.add(grid);
+    const plane = new T.Plane(new T.Vector3(0, -1, 0), 1e9), capMat = new T.MeshBasicMaterial({ color: 0xffd166, side: T.BackSide, clippingPlanes: [plane] });
+    let model: T.Group | null = null, name = "", size = new T.Vector3(), unit = "mm", minY = 0;
+    const fit = () => { const w = host.clientWidth || 1, h = host.clientHeight || 1; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    new ResizeObserver(fit).observe(host); fit();
+    const frame = () => { if (!model) return; const d = Math.max(size.x, size.y, size.z) || 1; orbit.target.set(0, size.y / 2, 0); cam.position.set(d * 1.3, d * 0.95, d * 1.6); cam.near = d / 1000; cam.far = d * 100; cam.updateProjectionMatrix(); orbit.update(); };
+    const look = (k: string) => { const t = orbit.target, d = cam.position.distanceTo(t); cam.position.copy(t).add(k === "front" ? new T.Vector3(0, 0, d) : k === "side" ? new T.Vector3(d, 0, 0) : new T.Vector3(0, d, 0.001)); orbit.update(); };
+    function stats(g: T.Group) { // triangles, volume (signed tetrahedra), surface area, and whether every edge is shared by exactly two faces
+      let tris = 0, vol = 0, area = 0, open = 0; const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), e = new Map<string, number>(), k = (p: T.Vector3) => p.x.toFixed(4) + "," + p.y.toFixed(4) + "," + p.z.toFixed(4); let check = true;
+      g.updateMatrixWorld(true); g.traverse((o) => { const m = o as T.Mesh; if (!m.isMesh) return; const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count; tris += n / 3; if (tris > 1.5e6) check = false;
+        for (let i = 0; i < n; i += 3) { const i0 = ix ? ix.getX(i) : i, i1 = ix ? ix.getX(i + 1) : i + 1, i2 = ix ? ix.getX(i + 2) : i + 2; a.fromBufferAttribute(p, i0).applyMatrix4(m.matrixWorld); b.fromBufferAttribute(p, i1).applyMatrix4(m.matrixWorld); c.fromBufferAttribute(p, i2).applyMatrix4(m.matrixWorld); vol += a.dot(b.clone().cross(c)) / 6; area += b.clone().sub(a).cross(c.clone().sub(a)).length() / 2;
+          if (check) { const ka = k(a), kb = k(b), kc = k(c); for (const [x, y] of [[ka, kb], [kb, kc], [kc, ka]]) { const key = x < y ? x + "|" + y : y + "|" + x; e.set(key, (e.get(key) || 0) + 1); } } } });
+      if (check) for (const v of e.values()) if (v !== 2) open++;
+      return { tris: Math.round(tris), vol: Math.abs(vol), area, open: check ? open : -1 };
+    }
+    let facts = { tris: 0, vol: 0, area: 0, open: 0 };
+    const nf = (x: number, d = 1) => x.toLocaleString("en", { maximumFractionDigits: d });
+    function estimate() { if (!model) return; const inf = +( $("vw-inf") as HTMLInputElement).value / 100, rho = +($("vw-mat") as HTMLSelectElement).value; $("vw-infv").textContent = Math.round(inf * 100) + "%";
+      const shell = Math.min(facts.vol, facts.area * 1.2), inner = Math.max(0, facts.vol - shell), cm3 = (shell + inner * inf) / 1000, g = cm3 * rho, m = (cm3 / (Math.PI * 0.0875 ** 2)) / 100;
+      $("vw-est").innerHTML = unit === "mm" ? `About <b>${nf(g, 0)} g</b> of plastic (${nf(cm3, 1)} cm³), or <b>${nf(m, 1)} m</b> of 1.75 mm filament.` : "Sizes in this file aren't in millimetres, so a weight can't be estimated."; }
+    function show(g: T.Group, file: string) {
+      if (model) { model.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); }); scene.remove(model); }
+      // stand it on the grid, centred
+      const box = new T.Box3().setFromObject(g), c = box.getCenter(new T.Vector3()); g.position.sub(new T.Vector3(c.x, box.min.y, c.z)); const holder = new T.Group(); holder.add(g); model = holder; scene.add(model);
+      box.setFromObject(model); size = box.getSize(new T.Vector3()); minY = box.min.y; name = file; const d = Math.max(size.x, size.y, size.z); grid.scale.setScalar(Math.max(d * 1.6, 1)); grid.position.y = 0;
+      facts = stats(g);
+      const meshes: T.Mesh[] = []; model.traverse((o) => { if ((o as T.Mesh).isMesh) meshes.push(o as T.Mesh); });
+      for (const m of meshes) { m.castShadow = true; for (const k of [m.material].flat()) { (k as T.Material).clippingPlanes = [plane]; (k as T.Material).side = T.DoubleSide; } m.add(new T.Mesh(m.geometry, capMat)); } // the cap shows the cut face where the model is sliced
+      frame(); applyCut(); applyWire(); $("vw-drop").hidden = true;
+      const fmt = (x: number) => nf(x, x < 10 ? 2 : 1) + " " + unit;
+      const rows: [string, string][] = [["File", file], ["Size (W × D × H)", `${fmt(size.x)} × ${fmt(size.z)} × ${fmt(size.y)}`], ["Triangles", nf(facts.tris, 0)], ["Volume", unit === "mm" ? nf(facts.vol / 1000, 2) + " cm³" : nf(facts.vol, 2) + " units³"], ["Surface area", unit === "mm" ? nf(facts.area / 100, 1) + " cm²" : nf(facts.area, 2) + " units²"], ["Watertight", facts.open < 0 ? "Too big to check here" : facts.open === 0 ? "Yes: closed, ready to slice" : `No: ${nf(facts.open, 0)} open or shared edges. A slicer or Blender can repair it.`], ["Fits a 220 × 220 × 250 mm printer", unit !== "mm" ? "Unknown units" : size.x <= 220 && size.z <= 220 && size.y <= 250 ? "Yes" : "No: scale it down or split it"]];
+      $("vw-facts").innerHTML = rows.map(([k, v]) => `<div><dt class="text-gray-600 dark:text-gray-300">${k}</dt><dd class="break-words font-semibold text-gray-900 dark:text-white">${v.replace(/[<>&]/g, (ch) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[ch]!)}</dd></div>`).join("");
+      estimate(); say("");
+    }
+    async function open(f: File) {
+      const ext = f.name.split(".").pop()!.toLowerCase(); if (f.size > 200e6) return say("That file is over 200 MB, too big to open here.");
+      say("Opening " + f.name + "…"); const buf = await f.arrayBuffer(); const mat = () => new T.MeshStandardMaterial({ color: ($("vw-col") as HTMLInputElement).value, roughness: 0.5, metalness: 0.05 });
+      try {
+        let g = new T.Group(); unit = "mm";
+        if (ext === "stl") { const { STLLoader } = await import("three/examples/jsm/loaders/STLLoader.js"); const geo = new STLLoader().parse(buf); geo.computeVertexNormals(); geo.rotateX(-Math.PI / 2); g.add(new T.Mesh(geo, mat())); }
+        else if (ext === "obj") { const { OBJLoader } = await import("three/examples/jsm/loaders/OBJLoader.js"); g = new OBJLoader().parse(new TextDecoder().decode(buf)); g.traverse((o) => { const m = o as T.Mesh; if (m.isMesh) m.material = mat(); }); unit = "units"; }
+        else if (ext === "ply") { const { PLYLoader } = await import("three/examples/jsm/loaders/PLYLoader.js"); const geo = new PLYLoader().parse(buf); geo.computeVertexNormals(); const m = mat(); if (geo.attributes.color) { m.vertexColors = true; m.color.set(0xffffff); } g.add(new T.Mesh(geo, m)); unit = "units"; }
+        else if (ext === "3mf") { const { ThreeMFLoader } = await import("three/examples/jsm/loaders/3MFLoader.js"); g = new ThreeMFLoader().parse(buf); g.rotation.set(-Math.PI / 2, 0, 0); g.updateMatrixWorld(true); const w = new T.Group(); w.add(g); g = w; }
+        else if (ext === "glb" || ext === "gltf") { const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js"); const gl = await new GLTFLoader().parseAsync(ext === "glb" ? buf : new TextDecoder().decode(buf), ""); g = gl.scene; unit = "m"; }
+        else return say("That kind of file can't be opened here. Try STL, OBJ, GLB, glTF, PLY or 3MF.");
+        show(g, f.name);
+      } catch (e) { console.warn(e); say("That file couldn't be read. It may be damaged, or a glTF that needs separate files: try saving it as GLB."); }
+    }
+    const pick = $("vw-file") as HTMLInputElement; $("vw-open").onclick = () => pick.click(); pick.onchange = () => { if (pick.files?.[0]) open(pick.files[0]); pick.value = ""; };
+    host.addEventListener("dragover", (e) => { e.preventDefault(); host.classList.add("mde-drop"); }); host.addEventListener("dragleave", () => host.classList.remove("mde-drop"));
+    host.addEventListener("drop", (e) => { e.preventDefault(); host.classList.remove("mde-drop"); const f = e.dataTransfer?.files[0]; if (f) open(f); });
+    // A sample: a 40 mm gear with a hole, made here
+    $("vw-sample").onclick = () => { const s = new T.Shape(); for (let i = 0; i <= 240; i++) { const a = (i / 240) * Math.PI * 2, rr = ((i * 16) / 240) % 1 < 0.5 ? 20 : 16.5; i ? s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } const h = new T.Path(); h.absarc(0, 0, 5, 0, Math.PI * 2, true); s.holes.push(h); const geo = new T.ExtrudeGeometry(s, { depth: 8, bevelEnabled: true, bevelSize: 0.6, bevelThickness: 0.6, bevelSegments: 2, curveSegments: 24 }); geo.rotateX(-Math.PI / 2); const g = new T.Group(); g.add(new T.Mesh(geo, new T.MeshStandardMaterial({ color: ($("vw-col") as HTMLInputElement).value, roughness: 0.5 }))); unit = "mm"; show(g, "sample-gear (made here)"); };
+    // Slicing plane
+    const cut = $("vw-cut") as HTMLInputElement;
+    function applyCut() { const f = +cut.value / 1000; plane.constant = f >= 1 ? 1e9 : minY + size.y * f; $("vw-cutv").textContent = f >= 1 ? "top" : (size.y * f).toLocaleString("en", { maximumFractionDigits: 1 }) + " " + unit; capMat.visible = f < 1; }
+    cut.oninput = applyCut;
+    // View buttons
+    let wire = false; const applyWire = () => model?.traverse((o) => { const m = o as T.Mesh; if (m.isMesh && m.material !== capMat) for (const k of [m.material].flat()) (k as T.MeshStandardMaterial).wireframe = wire; });
+    const tog = (id: string, f: (on: boolean) => void) => { const b = $(id); b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); f(on); }; };
+    tog("vw-turn", (on) => { orbit.autoRotate = on; orbit.autoRotateSpeed = 1.6; }); tog("vw-wire", (on) => { wire = on; applyWire(); }); tog("vw-grid", (on) => (grid.visible = on));
+    document.querySelectorAll<HTMLButtonElement>("[data-look]").forEach((b) => (b.onclick = () => look(b.dataset.look!))); $("vw-fit").onclick = frame;
+    $("vw-full").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : $("vw-shell").requestFullscreen());
+    ($("vw-col") as HTMLInputElement).oninput = (e) => model?.traverse((o) => { const m = o as T.Mesh; if (m.isMesh && m.material !== capMat) for (const k of [m.material].flat()) (k as T.MeshStandardMaterial).color?.set((e.target as HTMLInputElement).value); });
+    $("vw-inf").oninput = estimate; $("vw-mat").onchange = estimate;
+    const save = (b: Blob, n: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    const base = () => (name || "model").replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-");
+    $("vw-png").onclick = () => { r.render(scene, cam); cv.toBlob((b) => b && save(b, base() + ".png")); };
+    document.querySelectorAll<HTMLButtonElement>("[data-save]").forEach((b) => (b.onclick = async () => { if (!model) return say("Open a model first."); const copy = new T.Group(); model.updateMatrixWorld(true); model.traverse((o) => { const m = o as T.Mesh; if (m.isMesh && m.material !== capMat) copy.add(new T.Mesh(m.geometry.clone().applyMatrix4(m.matrixWorld), (([m.material].flat()[0]) as T.Material).clone())); });
+      if (b.dataset.save === "stl") { copy.traverse((o) => (o as T.Mesh).geometry?.rotateX(Math.PI / 2)); const { STLExporter } = await import("three/examples/jsm/exporters/STLExporter.js"); const dv = new STLExporter().parse(copy, { binary: true }) as DataView; save(new Blob([dv.buffer as ArrayBuffer]), base() + ".stl"); }
+      else { const { GLTFExporter } = await import("three/examples/jsm/exporters/GLTFExporter.js"); copy.traverse((o) => (o as T.Mesh).material && ((o as T.Mesh).material as T.Material).clippingPlanes && (((o as T.Mesh).material as T.Material).clippingPlanes = null)); const out = (await new GLTFExporter().parseAsync(copy, { binary: true })) as ArrayBuffer; save(new Blob([out]), base() + ".glb"); }
+      say("Saved to your downloads."); }));
+    host.addEventListener("keydown", (e) => { const m: Record<string, () => void> = { "1": () => look("front"), "2": () => look("side"), "3": () => look("top"), f: frame, w: () => $("vw-wire").click(), a: () => $("vw-turn").click(), g: () => $("vw-grid").click() }; if (m[e.key]) { e.preventDefault(); m[e.key](); } });
+    if (!ok) say("This viewer needs WebGL, which is off or missing in this browser.");
+    const loop = () => { requestAnimationFrame(loop); if (document.hidden) return; orbit.update(); r.render(scene, cam); }; loop();
+    (window as any).__viewer = { open, show };
+  </script>
+</BaseLayout>

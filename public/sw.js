@@ -1,6 +1,6 @@
 // Offline reading. Pages are network-first with a cached copy; hashed assets are
 // cache-first. Works at any path, because everything is relative to the scope.
-const CACHE = "polymath-r7", SCOPE = new URL(self.registration.scope), at = (p) => new URL(p, SCOPE).href;
+const CACHE = "polymath-r8", SCOPE = new URL(self.registration.scope), at = (p) => new URL(p, SCOPE).href;
 // Other projects published on the same domain look after themselves.
 const OTHER = /^(madrigal-influence-|items-income-tax-system|IncomeTaxEvaluationSystem|polymath\/|vidyorbit\/)/;
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "offline.html", "site.js", "favicon.png", "logo-atom.webp"].map(at))).then(() => self.skipWaiting())));
