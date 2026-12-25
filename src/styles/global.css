@@ -585,9 +585,12 @@ body.pod-on { padding-bottom: var(--bar, 9rem); } body.pod-on #ai-fab { bottom: 
 .bento-read { background: linear-gradient(135deg, #eef1fe, #fff 60%); }
 .dark .bento-read { background: linear-gradient(135deg, rgb(77 95 224 / 0.22), rgb(255 255 255 / 0.03) 60%); }
 .bento-3d { background: #11163a; color: #fff; padding: 0; }
-.bento-3d img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.6s; }
-.bento-3d:hover img { transform: scale(1.04); }
-.bento-3d > :not(img) { margin-inline: 1.5rem; } .bento-3d > .bento-k { margin-top: 1.2rem; background: rgb(255 255 255 / 0.12); color: #dfe4fc; } .bento-3d > .bento-go { margin-bottom: 1.5rem; color: #ffb3a3; }
+.bento-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #11163a; }
+.bento-tile { position: relative; overflow: hidden; display: block; }
+.bento-tile img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.6s; }
+.bento-3d:hover .bento-tile img { transform: scale(1.05); }
+.bento-tile i { position: absolute; left: 0.6rem; bottom: 0.55rem; font-style: normal; font-size: 0.85rem; font-weight: 650; color: #fff; background: rgb(10 14 40 / 0.72); padding: 0.2rem 0.55rem; border-radius: 999px; backdrop-filter: blur(4px); }
+.bento-3d > :not(.bento-mosaic) { margin-inline: 1.5rem; } .bento-3d > .bento-k { margin-top: 1.2rem; background: rgb(255 255 255 / 0.12); color: #dfe4fc; } .bento-3d > .bento-go { margin-bottom: 1.5rem; color: #ffb3a3; }
 .bento-3d b, .dark .bento-3d b { color: #fff; } .bento-3d > span:not(.bento-k):not(.bento-go), .dark .bento-3d > span:not(.bento-k):not(.bento-go) { color: #cdd3ff; }
 .bento-exam .bento-k { background: #fff1ed; color: #a33119; } .bento-iv .bento-k { background: #f3edfd; color: #5b2fa3; } .bento-news .bento-k { background: #e9f7f2; color: #06615e; } .bento-make .bento-k { background: #fff6e5; color: #7d4800; }
 .dark .bento-exam .bento-k, .dark .bento-iv .bento-k, .dark .bento-news .bento-k, .dark .bento-make .bento-k { background: rgb(255 255 255 / 0.1); color: #e6e8f5; }
@@ -695,3 +698,11 @@ body.pod-on { padding-bottom: var(--bar, 9rem); } body.pod-on #ai-fab { bottom: 
 .pyq-bar { backdrop-filter: blur(8px); background: rgb(255 255 255 / 0.92); } .dark .pyq-bar { background: rgb(14 20 69 / 0.92); }
 @media (max-width: 47.99rem) { .pyq-bar { position: static; } }
 .sol-wrap .sol-c { display: none; } .sol-wrap[open] > summary .sol-o { display: none; } .sol-wrap[open] > summary .sol-c { display: inline; }
+
+/* The notice an installed app shows when the site has a new version (src/lib/app-update.ts). */
+.app-update { position: fixed; inset-inline: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 80; display: flex; justify-content: center; pointer-events: none; }
+.app-update-in { pointer-events: auto; position: relative; width: min(34rem, 100%); padding: 1rem 1.2rem; border-radius: 1.1rem; background: #141a4a; color: #fff; box-shadow: 0 18px 50px -12px rgb(10 14 40 / 0.55); animation: rise 0.35s ease-out; }
+.app-update-in b { font-size: 1.05rem; } .app-update-in ul { margin: 0.4rem 0 0.8rem; padding-left: 1.1rem; list-style: disc; color: #cdd3ff; font-size: 0.93rem; }
+.app-update-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; } .app-update-btns .btn-line { color: #fff; border-color: rgb(255 255 255 / 0.35); }
+.app-update-x { position: absolute; top: 0.35rem; right: 0.45rem; width: 2.4rem; height: 2.4rem; font-size: 1.5rem; color: #cdd3ff; border-radius: 999px; } .app-update-x:hover { background: rgb(255 255 255 / 0.1); }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } }

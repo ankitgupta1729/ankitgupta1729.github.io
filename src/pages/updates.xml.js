@@ -1,0 +1,5 @@
+import rss from "@astrojs/rss"; import { REPORTS, total, summary } from "../lib/updates";
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const body = (r) => `<p>${esc(summary(r))}.</p>` + (r.posts.length ? `<p><b>New articles:</b> ${r.posts.map((p) => `<a href="${esc(p.u)}">${esc(p.t)}</a>`).join(", ")}</p>` : "") + r.subjects.map((s) => `<p><b>${esc(s.slug)}</b> (${s.n}): ${s.top.map((x) => `<a href="${esc(x.u)}">${esc(x.t)}</a>`).join(" · ")}</p>`).join("") + `<p>The site was rebuilt ${r.builds} times. <a href="https://ankitgupta1729.github.io/fresh">See everything new</a>.</p>`;
+export const GET = (c) => rss({ title: "Polymath site updates", description: "One item a day: what the automatic pipeline added to Polymath in the last 24 hours.", site: c.site, customData: "<language>en</language>",
+  items: REPORTS.map((r) => ({ title: `${total(r)} new things on Polymath, ${r.date}`, link: `${c.site}updates/#d-${r.date}`, pubDate: new Date(r.at), description: summary(r), content: body(r) })) });

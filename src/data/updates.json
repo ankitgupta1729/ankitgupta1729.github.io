@@ -1,0 +1,273 @@
+[
+ {
+  "date": "2026-12-25",
+  "at": "2026-12-25T13:53:16.382Z",
+  "totals": {
+   "w": 9,
+   "r": 154,
+   "s": 1,
+   "l": 7
+  },
+  "examItems": 25,
+  "headlines": 175,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 25,
+  "builds": 64,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "technology",
+    "n": 26,
+    "top": [
+     {
+      "t": "Commit45 New Year Challenge | Strivers SDE Sheet Challenge | Prizes worth 3.5L+",
+      "u": "https://www.youtube.com/watch?v=5rbdWqCZ2xw",
+      "k": "w"
+     },
+     {
+      "t": "Stack Data Structure in One Shot | Operations, Implementation & Applications",
+      "u": "https://www.youtube.com/watch?v=gqsTfgsYL7k",
+      "k": "w"
+     },
+     {
+      "t": "I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good",
+      "u": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "politics",
+    "n": 24,
+    "top": [
+     {
+      "t": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
+      "u": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo",
+      "k": "r"
+     },
+     {
+      "t": "‘I missed out, lots of dads do’: Neil Kinnock joins push for longer paid paternity leave",
+      "u": "https://www.theguardian.com/money/2026/dec/25/uk-nordic-model-longer-parental-leave-neil-kinnock",
+      "k": "r"
+     },
+     {
+      "t": "Finnish president: Object shot down in Finnish airspace ‘highly likely’ Russian cruise missile",
+      "u": "https://thehill.com/homenews/6302150-finland-shoots-down-russian-missile/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 15,
+    "top": [
+     {
+      "t": "Floating drones use UV light to clear US lakes of dangerous algae",
+      "u": "https://www.theguardian.com/environment/2026/dec/25/great-lakes-algae-drones",
+      "k": "r"
+     },
+     {
+      "t": "In 2026, tigers grab headlines among big cats in Nepal",
+      "u": "https://news.mongabay.com/2026/12/in-2026-tigers-grab-headlines-among-big-cats-in-nepal/",
+      "k": "r"
+     },
+     {
+      "t": "‘Open the window afterwards’: how festive candles and incense could be a health risk",
+      "u": "https://www.theguardian.com/lifeandstyle/2026/dec/25/christmas-candles-incense-oil-diffusers-air-pollution-health-risk",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 14,
+    "top": [
+     {
+      "t": "Get the most out of GPT-6.3 Astra",
+      "u": "https://www.youtube.com/watch?v=0R96QvzoPfI",
+      "k": "w"
+     },
+     {
+      "t": "AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL",
+      "u": "https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/",
+      "k": "r"
+     },
+     {
+      "t": "Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage",
+      "u": "https://www.infoq.com/news/2026/12/java-parquet-writer/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 14,
+    "top": [
+     {
+      "t": "CRISPR gene editing delivers years of relief from severe sickle cell crises",
+      "u": "https://medicalxpress.com/news/2026-12-crispr-gene-years-relief-severe.html",
+      "k": "r"
+     },
+     {
+      "t": "China shares lab findings on MERS cases: WHO",
+      "u": "https://medicalxpress.com/news/2026-12-china-lab-mers-cases.html",
+      "k": "r"
+     },
+     {
+      "t": "Cases of flu, COVID and RSV are rising. What you need to know",
+      "u": "https://www.npr.org/2026/12/25/nx-s1-6091298/cases-of-flu-covid-and-rsv-are-rising-what-you-need-to-know",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 14,
+    "top": [
+     {
+      "t": "AI could be the smartphone of the new era, says Anand Mahindra",
+      "u": "https://www.thehindu.com/business/Industry/ai-could-be-the-smartphone-of-the-new-era-says-anand-mahindra/article71856385.ece",
+      "k": "r"
+     },
+     {
+      "t": "How AI companies can avoid paying their fair share",
+      "u": "https://www.npr.org/sections/planet-money/2026/12/25/nx-s1-6090043/how-ai-companies-can-avoid-paying-their-fair-share",
+      "k": "r"
+     },
+     {
+      "t": "No turkey and a dip in the hot tub - living off-grid over the festive season",
+      "u": "https://www.bbc.co.uk/news/articles/cq2d96w5jrldo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 11,
+    "top": [
+     {
+      "t": "Stars (part 1) | Earth and space science | Khan Academy",
+      "u": "https://www.youtube.com/watch?v=GueLOnkCsDU",
+      "k": "w"
+     },
+     {
+      "t": "U.S. Spacewalk 102",
+      "u": "https://www.youtube.com/watch?v=0ZozwjqRTt4",
+      "k": "w"
+     },
+     {
+      "t": "How to Start with Your New Telescope",
+      "u": "https://skyandtelescope.org/astronomy-news/how-to-start-with-your-new-telescope/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 10,
+    "top": [
+     {
+      "t": "Mary Creighton's Very Suspicious Eggnog",
+      "u": "https://www.youtube.com/watch?v=gOwDSyKlN0g",
+      "k": "w"
+     },
+     {
+      "t": "Expert study says Venezuela's twin quakes may have killed almost 35,000",
+      "u": "https://phys.org/news/2026-12-expert-venezuela-twin-quakes.html",
+      "k": "r"
+     },
+     {
+      "t": "Australia's Sydney shivers through coldest Christmas in years",
+      "u": "https://phys.org/news/2026-12-australia-sydney-coldest-christmas-years.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "biology",
+    "n": 7,
+    "top": [
+     {
+      "t": "Wish You Were Here: Postcards from the Microbial World",
+      "u": "https://www.the-scientist.com/wish-you-were-here-postcards-from-the-microbial-world-75410",
+      "k": "r"
+     },
+     {
+      "t": "How a parasite rewrites the rules of protein production",
+      "u": "https://phys.org/news/2026-12-parasite-rewrites-protein-production.html",
+      "k": "r"
+     },
+     {
+      "t": "Why do some mammals have vertical pupils? A study of over 700 species challenges old explanations",
+      "u": "https://phys.org/news/2026-12-mammals-vertical-pupils-species-explanations.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "data-science",
+    "n": 5,
+    "top": [
+     {
+      "t": "Databricks Genie Tutorial For Beginners",
+      "u": "https://www.youtube.com/watch?v=jqD4BjmndAU",
+      "k": "w"
+     },
+     {
+      "t": "#Declaude is trying to take down Anthropic",
+      "u": "https://www.youtube.com/watch?v=90murynq-Qc",
+      "k": "w"
+     },
+     {
+      "t": "High prices for the Christmas roast",
+      "u": "https://flowingdata.com/2026/12/24/high-prices-for-the-christmas-roast/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "psychology",
+    "n": 5,
+    "top": [
+     {
+      "t": "Real-time dopamine measurements in awake patients challenge how scientists think the brain tracks time",
+      "u": "https://www.psypost.org/real-time-dopamine-measurements-in-awake-patients-challenge-how-scientists-think-the-brain-tracks-time/",
+      "k": "r"
+     },
+     {
+      "t": "Scientists put Bluetooth beacons on pet cats and found an intriguing hormone link with their owners",
+      "u": "https://www.psypost.org/scientists-put-bluetooth-beacons-on-pet-cats-and-found-an-intriguing-hormone-link-with-their-owners/",
+      "k": "r"
+     },
+     {
+      "t": "The surprising reason “for girls” programs can make people think an activity is really for boys",
+      "u": "https://www.psypost.org/the-surprising-reason-for-girls-programs-can-make-people-think-an-activity-is-really-for-boys/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "physics",
+    "n": 5,
+    "top": [
+     {
+      "t": "Which molecular properties allow us to detect smells? It depends on the smell",
+      "u": "https://phys.org/news/2026-12-molecular-properties.html",
+      "k": "r"
+     },
+     {
+      "t": "Custom protein scaffolds guide crystal growth with atomic precision",
+      "u": "https://phys.org/news/2026-12-custom-protein-scaffolds-crystal-growth.html",
+      "k": "r"
+     },
+     {
+      "t": "Changing laser color redirects electrons from a single molecule without moving the beam",
+      "u": "https://phys.org/news/2026-12-laser-redirects-electrons-molecule.html",
+      "k": "r"
+     }
+    ]
+   }
+  ]
+ }
+]

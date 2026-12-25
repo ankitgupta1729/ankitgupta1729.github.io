@@ -1,0 +1,47 @@
+# Once a day, tells the owner by email what the content pipeline added in the last 24 hours.
+# It saves the report to src/data/updates.json (shown at /updates and in /updates.xml) and comments it on the
+# "Daily content report" issue, mentioning the owner, so GitHub emails it to the owner's address.
+name: Daily content report
+on:
+  schedule:
+    - cron: "7 3 * * *" # 08:37 in India
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: daily-report
+jobs:
+  report:
+    if: endsWith(github.repository, '.github.io')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Write the report
+        run: node scripts/daily-report.mjs > report.md && cat report.md
+      - name: Save it to the site
+        run: |
+          git config user.name "polymath-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/updates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Daily content report, $(TZ=Asia/Kolkata date '+%d %b %Y')"
+            git pull --rebase origin main && git push || echo "::warning::Couldn't save the report. The email still goes out."
+          fi
+      - name: Email it to the owner
+        run: |
+          gh label create daily-report --color 2563eb --description "Daily content report" 2>/dev/null || true
+          n=$(gh issue list --label daily-report --state open --limit 1 --json number -q '.[0].number')
+          if [ -z "$n" ]; then
+            n=$(gh issue create --title "Daily content report" --label daily-report --body "Each morning the site comments here with what was added in the last 24 hours, and GitHub emails it to @$OWNER. Unsubscribe from this issue to stop the emails." | grep -o '[0-9]*$')
+          fi
+          { echo "@$OWNER"; echo; cat report.md; } > body.md
+          gh issue comment "$n" --body-file body.md
