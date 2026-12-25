@@ -1,32 +1,28 @@
-# Looks at the live site a few times a day. If the news is getting old, it starts a new update.
-# If it stays old for a day, it opens one issue, so the owner gets an email from GitHub.
+# Watches the live site. GitHub often delays or skips scheduled runs, so this small check is scheduled every quarter of an hour:
+# whichever runs do happen start an update if the news is over 2 hours old, or if the morning's newsletter isn't out.
+# If the trouble lasts, it opens one issue, so the owner gets an email from GitHub.
 name: Keep the news fresh
 on:
   schedule:
-    - cron: "11 1,5,9,13,17,21 * * *"
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
   actions: write
   issues: write
+concurrency:
+  group: freshness
 jobs:
   check:
     if: endsWith(github.repository, '.github.io')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      SITE: https://${{ github.repository_owner }}.github.io
     steps:
-      - run: |
-          # GitHub pauses schedules in quiet repositories after 60 days. Enabling them again resets that clock.
-          for w in deploy.yml keep-awake.yml freshness.yml links.yml; do gh api -X PUT "repos/$GH_REPO/actions/workflows/$w/enable" --silent || true; done
-          updated=$(curl -fsS --retry 3 --max-time 30 "https://$GH_REPO_HOST/news/updated.json?t=$(date +%s)" | jq -r '.updated // empty' || true)
-          age=$(( ( $(date +%s) - $(date -d "${updated:-1970-01-01}" +%s) ) / 3600 ))
-          [ -n "$updated" ] || age=6 # the site didn't answer: try an update, but don't raise an alarm over one failed look
-          echo "Last update: ${updated:-unknown}, $age hours ago"
-          open=$(gh issue list --state open --search "in:title \"The news has stopped updating\"" --json number -q '.[0].number')
-          if [ "$age" -ge 5 ]; then echo "Starting an update"; gh workflow run deploy.yml --ref main; fi
-          if [ "$age" -ge 24 ] && [ -z "$open" ]; then gh issue create --title "The news has stopped updating" --body "The live site's headlines are more than a day old, and restarting the update hasn't helped. Open the Actions tab and look at the latest run of **Publish the site**. This issue closes by itself once the news is fresh again."; fi
-          if [ "$age" -lt 5 ] && [ -n "$open" ]; then gh issue close "$open" --comment "The news is updating again."; fi
-        env:
-          GH_REPO_HOST: ${{ github.repository_owner }}.github.io
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+      - run: bash scripts/freshness.sh

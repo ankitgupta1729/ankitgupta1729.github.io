@@ -41,15 +41,15 @@ writeFileSync(DIR + "/news/latest.json", JSON.stringify(out, null, 0));
 // Which feeds answered, for whoever looks after the list in feeds.mjs.
 writeFileSync(DIR + "/news/status.json", JSON.stringify(report.sort(), null, 1));
 
-// One digest a day, dated in Indian time and made after 5 in the morning. Later runs on the same day leave it alone.
+// One digest a day, dated in Indian time and made by the first run after 3 in the morning. Later runs on the same day leave it alone.
 const today = new Date(now + 5.5 * 36e5).toISOString().slice(0, 10), file = `${DIR}/daily/${today}.json`;
-if ((!existsSync(file) && new Date(now + 5.5 * 36e5).getUTCHours() >= 5) || process.env.FORCE) {
+if ((!existsSync(file) && new Date(now + 5.5 * 36e5).getUTCHours() >= 3) || process.env.FORCE) {
   const [y, m, dd] = today.split("-"); let w = {};
   try { w = await get(`https://en.wikipedia.org/api/rest_v1/feed/featured/${y}/${m}/${dd}`, true); } catch (e) { console.log("wiki", e.message); }
   let otd = arr(w.onthisday); if (!otd.length) try { otd = arr((await get(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/${m}/${dd}`, true)).selected); } catch (e) { console.log("onthisday", e.message); }
   const link = (p) => p?.content_urls?.desktop?.page || "", img = w.image;
   writeFileSync(file, JSON.stringify({
-    date: today,
+    date: today, made: new Date(now).toISOString(),
     news: Object.fromEntries(Object.entries(out.sections).filter(([id]) => !["software", "security", "engineering"].includes(id)).map(([id, s]) => { const used = new Set(); return [id, s.items.filter((x) => !used.has(x.s) && used.add(x.s)).slice(0, ["world", "india", "ailabs"].includes(id) ? 3 : 2)]; })),
     history: otd.filter((x) => x.year && x.text).slice(0, 6).map((x) => ({ y: x.year, t: text(x.text), u: link(arr(x.pages)[0]) })).sort((a, b) => a.y - b.y),
     picture: img?.thumbnail?.source ? { src: img.thumbnail.source.split("?")[0], w: img.thumbnail.width, h: img.thumbnail.height, alt: text(img.description?.text).slice(0, 400), by: text(img.artist?.text || img.credit?.text).slice(0, 120), licence: text(img.license?.type), page: img.file_page || "" } : null,

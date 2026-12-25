@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "41 */2 * * *" # GitHub may delay or skip a run; the next one, or freshness.yml, catches up
+    # GitHub may delay or skip any of these. The next one, or freshness.yml, catches up. The second line adds tries before breakfast in India.
+    - cron: "41 */2 * * *"
+    - cron: "13,43 22,23,0,1 * * *"
   workflow_dispatch:
 permissions:
   contents: write

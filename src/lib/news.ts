@@ -2,7 +2,7 @@ import latest from "../data/news/latest.json";
 import { GLOSSARY } from "../data/glossary";
 import { QUIZZES } from "../lib/quizzes";
 export interface Item { t: string; u: string; s: string; d: number; o?: 1 }
-export interface Digest { date: string; news: Record<string, Item[]>; history: { y: number; t: string; u: string }[]; picture: null | { src: string; w: number; h: number; alt: string; by: string; licence: string; page: string }; featured: null | { t: string; d: string; u: string } }
+export interface Digest { date: string; made?: string; news: Record<string, Item[]>; history: { y: number; t: string; u: string }[]; picture: null | { src: string; w: number; h: number; alt: string; by: string; licence: string; page: string }; featured: null | { t: string; d: string; u: string } }
 const raw = latest as unknown as { updated: string; sections: Record<string, { name: string; items: Item[] }> };
 const ORDER = ["ailabs", "ai", "technology", "software", "security", "science", "maths", "physics", "space", "biology", "chemistry", "engineering", "health", "world", "india", "politics", "economy", "environment", "education", "culture"];
 export const NEWS = { ...raw, sections: Object.fromEntries([...ORDER, ...Object.keys(raw.sections)].filter((k, i, a) => raw.sections[k] && a.indexOf(k) === i).map((k) => [k, raw.sections[k]])) };

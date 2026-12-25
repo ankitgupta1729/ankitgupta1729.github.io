@@ -60,7 +60,7 @@ The site as it was before December 2026 is kept in the `old-site` branch (source
 |---|---|---|
 | `deploy.yml` | Every push, and every two hours | Fetches headlines, videos, podcasts, articles, papers and courses, makes the day's digest, builds and publishes |
 | `add-source.yml` | When you send the form | Checks a video, article, paper, channel or feed, adds it, and publishes |
-| `freshness.yml` | Six times a day | Checks the live site; restarts the update if the news is over 5 hours old, and opens an issue if it stays old for a day |
+| `freshness.yml` | Every 15 minutes, as far as GitHub allows | Checks the live site; starts an update if the news is over 2 hours old or the morning's newsletter is missing, and opens an issue (GitHub emails you) if it stays that way |
 | `keep-awake.yml` | Twice a day | Reads the free database so it isn't paused |
 | `links.yml` | Weekly | Reports outside links that have died |
 | `mirror.yml` | Daily, in `polymath` only | Copies the code and data across |
