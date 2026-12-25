@@ -13,7 +13,7 @@ export const SECTION_NAMES = Object.fromEntries(Object.entries(NEWS.sections).ma
 export const SECTION_ICONS: Record<string, string> = { world: "globe", india: "map-pin", politics: "vote", science: "flask-conical", health: "stethoscope", technology: "cpu", ailabs: "sparkles", ai: "brain-circuit", software: "code-xml", security: "shield-check", maths: "sigma", physics: "atom", space: "telescope", biology: "dna", chemistry: "test-tubes", engineering: "bot", environment: "trees", economy: "hand-coins", education: "graduation-cap", culture: "palette" };
 const questions = QUIZZES.flatMap((q) => q.questions).filter((q) => q.q.length < 260);
 /** Front-page picks skip the most distressing stories. They still appear in full on the News page. */
-export const gentle = (t: string) => !/suicid|\brap(e|ed|ist)\b|murder|kill|stab|massacre|abuse|assault|dead|death|died|dies|miscarr|stillb|wrapped blanket|terror|hijack|jihad|qaeda|hostage|gunm[ae]n|shooting|genocid|lynch|tortur|claims? (the )?li[fv]es?|claims \w+ of|blaze|arrested|bomb|coup|crash|execut/i.test(t);
+export const gentle = (t: string) => !/suicid|detonat|explosives?\b|firearms?\b|cartridges?;|pistol|weapons? (seiz|haul)|seiz\w* .*(gun|weapon|drug)|crime branch|criminal plot|\brap(e|ed|ist)\b|murder|kill|stab|massacre|abuse|assault|dead|death|died|dies|miscarr|stillb|wrapped blanket|terror|hijack|jihad|qaeda|hostage|gunm[ae]n|shooting|genocid|lynch|tortur|claims? (the )?li[fv]es?|claims \w+ of|blaze|arrested|bomb|coup|crash|execut/i.test(t);
 
 /** The same idea and question for everyone on a given day. */
 export function pick(date: string) {
