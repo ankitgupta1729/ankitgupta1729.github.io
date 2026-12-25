@@ -66,7 +66,7 @@ function python(text, err) {
     try { execFileSync("python3", ["-c", m[1]], { timeout: 30000, stdio: "pipe" }); } catch (e) { err(`python block ${i} fails: ${String(e.stderr || e.message).trim().split("\n").pop().slice(0, 160)}`); }
   }
 }
-const wordsOf = (t) => t.replace(/```[\s\S]*?```/g, "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+const wordsOf = (t) => t.replace(/```[\s\S]*?```/g, "").replace(/<\/?[a-z][^>]*>/gi, " ").split(/\s+/).filter(Boolean).length;
 
 function lesson(file, raw, err, warn) {
   const f = front(raw); if (!f) return err("no frontmatter");
