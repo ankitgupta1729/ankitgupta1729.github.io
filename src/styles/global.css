@@ -689,6 +689,8 @@ body.pod-on { padding-bottom: var(--bar, 9rem); } body.pod-on #ai-fab { bottom: 
 .dark .pyq-opt { border-color: rgb(255 255 255 / 0.15); }
 .pyq-opt:hover { border-color: #7484ea; background: #f5f7ff; } .dark .pyq-opt:hover { background: rgb(255 255 255 / 0.05); }
 .pyq-opt b { color: #2230ab; } .dark .pyq-opt b { color: #a3b0f5; }
+.pyq-opt.picked { border-color: #4a5bd8; background: #eef0ff; } .dark .pyq-opt.picked { background: rgb(116 132 234 / 0.2); }
+.pyq-unver { background: #fff1c2 !important; color: #6b4500 !important; } .dark .pyq-unver { background: rgb(242 184 75 / 0.18) !important; color: #ffd98a !important; }
 .pyq-opt.right { border-color: #08807c; background: #e9f7f2; } .pyq-opt.right b { color: #06615e; }
 .pyq-opt.wrong { border-color: #cc3a2a; background: #fdeeec; } .pyq-opt.wrong b { color: #a32a1c; }
 .dark .pyq-opt.right { background: rgb(8 128 124 / 0.2); } .dark .pyq-opt.wrong { background: rgb(204 58 42 / 0.2); } .dark .pyq-opt.right b, .dark .pyq-opt.wrong b { color: #fff; }

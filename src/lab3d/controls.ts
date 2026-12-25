@@ -1,0 +1,3 @@
+import type { Control } from "./types";
+/** Short ways to describe a slider (R), a choice (P), a switch (T), a button (B) and a text box (X). */
+export const R = (id: string, label: string, min: number, max: number, step: number, value: number, unit?: string): Control => ({ id, label, kind: "range", min, max, step, value, unit }), P = (id: string, label: string, options: [string, string][], value = options[0][0]): Control => ({ id, label, kind: "choice", options, value }), T = (id: string, label: string, value = true): Control => ({ id, label, kind: "toggle", value }), B = (id: string, label: string): Control => ({ id, label, kind: "button" }), X = (id: string, label: string, value: string): Control => ({ id, label, kind: "text", value });

@@ -10,6 +10,7 @@ const { s } = Astro.props;
 const lessons = LESSONS.filter((l) => l.exams.includes(s.exam));
 const papers = PAPERS.filter((p) => p.exam === s.exam);
 const hasExamPage = !["iiith"].includes(s.exam);
+const known = new Set(LESSONS.map((l) => l.slug)), linkOf = (t: Parameters<typeof topicLink>[0]) => { const l = topicLink(t); return l.startsWith("/lessons/") && !known.has(l.slice(9)) ? "" : l; };
 const q = (t: string) => `/search?q=${encodeURIComponent(t.split(/[:,(]/)[0].trim())}`;
 ---
 <BaseLayout title={`${s.name} syllabus, with lessons`} description={`The ${s.name} syllabus as a map, with in-depth lessons, diagrams, simulators and narrated walkthroughs for the hardest topics.`}>
@@ -24,7 +25,7 @@ const q = (t: string) => `/search?q=${encodeURIComponent(t.split(/[:,(]/)[0].tri
       <p class="text-gray-600 dark:text-gray-300">Topics with <span class="syl-dot syl-les"></span> have a full lesson, <span class="syl-dot syl-art"></span> an article or interview lesson. For the rest, search the site or use the free course listed under each unit.</p>
       {s.subjects.map((sub) => <section class="mt-10"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">{sub.name}</h2>
         <div class="mt-5 grid gap-5 md:grid-cols-2">{sub.units.map((u) => <article class="card p-5"><h3 class="font-serif text-xl font-bold text-gray-900 dark:text-white">{u.name}</h3>
-          <ul class="mt-3 grid gap-1.5">{u.topics.map((t) => { const link = topicLink(t); const les = link.startsWith("/lessons/"); return <li class="syl-t">{link ? <a class="syl-a" href={link}><span class={`syl-dot ${les ? "syl-les" : "syl-art"}`}></span><span>{topicName(t)}</span>{les && <b class="syl-tag">Lesson</b>}</a> : <a class="syl-a syl-none" href={q(topicName(t))}><span class="syl-dot"></span><span>{topicName(t)}</span></a>}</li>; })}</ul>
+          <ul class="mt-3 grid gap-1.5">{u.topics.map((t) => { const link = linkOf(t); const les = link.startsWith("/lessons/"); return <li class="syl-t">{link ? <a class="syl-a" href={link}><span class={`syl-dot ${les ? "syl-les" : "syl-art"}`}></span><span>{topicName(t)}</span>{les && <b class="syl-tag">Lesson</b>}</a> : <a class="syl-a syl-none" href={q(topicName(t))}><span class="syl-dot"></span><span>{topicName(t)}</span></a>}</li>; })}</ul>
           {u.free && <p class="mt-4 border-t border-gray-100 pt-3 text-sm dark:border-white/10"><Icon name="graduation-cap" /> <a class="link" href={u.free[1]} target="_blank" rel="noopener">{u.free[0]}</a></p>}</article>)}</div></section>)}
     </div>
     <aside class="self-start lg:sticky lg:top-24"><div class="card p-5"><h2 class="font-serif text-xl font-bold text-gray-900 dark:text-white">Lessons for {s.name}</h2>

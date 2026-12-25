@@ -6,6 +6,7 @@
 // Each "## " section becomes a chapter in the contents and scenes in the narrated walkthrough.
 import { md, type Step } from "./solutions";
 import { speak } from "./speech.js";
+import { SYLLABI, examsFor } from "../data/syllabus";
 
 export interface Lesson {
   slug: string; title: string; subject: string; unit: string; exams: string[]; level: string; summary: string;
@@ -66,5 +67,5 @@ export function parseLesson(raw: string): Lesson {
 }
 
 const files = import.meta.glob("../data/lessons/*.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
-export const LESSONS: Lesson[] = Object.values(files).map(parseLesson).sort((a, b) => a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title));
+export const LESSONS: Lesson[] = Object.values(files).map(parseLesson).map((l) => ({ ...l, exams: [...new Set([...l.exams, ...examsFor(l.slug)])].filter((e) => SYLLABI.some((s) => s.exam === e)) })).sort((a, b) => a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title));
 export const lessonBySlug = (s: string) => LESSONS.find((l) => l.slug === s);
