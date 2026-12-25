@@ -1,19 +1,19 @@
 [
  {
   "date": "2026-12-25",
-  "at": "2026-12-25T13:53:16.382Z",
+  "at": "2026-12-25T14:00:03.221Z",
   "totals": {
    "w": 9,
-   "r": 154,
+   "r": 153,
    "s": 1,
    "l": 7
   },
   "examItems": 25,
-  "headlines": 175,
+  "headlines": 174,
   "sections": 20,
   "digest": true,
   "channelVideos": 25,
-  "builds": 64,
+  "builds": 67,
   "posts": [],
   "subjects": [
    {
@@ -52,8 +52,8 @@
       "k": "r"
      },
      {
-      "t": "Finnish president: Object shot down in Finnish airspace ‘highly likely’ Russian cruise missile",
-      "u": "https://thehill.com/homenews/6302150-finland-shoots-down-russian-missile/",
+      "t": "Merry Federal Holiday!",
+      "u": "https://thehill.com/opinion/congress-blog/religious-rights/6300339-christmas-secularization-pew-study/",
       "k": "r"
      }
     ]
@@ -63,6 +63,11 @@
     "n": 15,
     "top": [
      {
+      "t": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+      "u": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+      "k": "r"
+     },
+     {
       "t": "Floating drones use UV light to clear US lakes of dangerous algae",
       "u": "https://www.theguardian.com/environment/2026/dec/25/great-lakes-algae-drones",
       "k": "r"
@@ -70,11 +75,6 @@
      {
       "t": "In 2026, tigers grab headlines among big cats in Nepal",
       "u": "https://news.mongabay.com/2026/12/in-2026-tigers-grab-headlines-among-big-cats-in-nepal/",
-      "k": "r"
-     },
-     {
-      "t": "‘Open the window afterwards’: how festive candles and incense could be a health risk",
-      "u": "https://www.theguardian.com/lifeandstyle/2026/dec/25/christmas-candles-incense-oil-diffusers-air-pollution-health-risk",
       "k": "r"
      }
     ]
