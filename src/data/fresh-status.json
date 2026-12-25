@@ -45,9 +45,7 @@
  },
  "Compound Interest": {
   "ok": "2026-12-25",
-  "n": 10,
-  "bad": "2026-12-25",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Cryptography Engineering": {
   "ok": "2026-12-25",
@@ -103,9 +101,7 @@
  },
  "History Today": {
   "ok": "2026-12-25",
-  "n": 10,
-  "bad": "2026-12-25",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Hugging Face": {
   "ok": "2026-12-25",
@@ -129,7 +125,9 @@
  },
  "KDnuggets": {
   "ok": "2026-12-25",
-  "n": 10
+  "n": 10,
+  "bad": "2026-12-25",
+  "why": "HTTP 403"
  },
  "Knowable": {
   "ok": "2026-12-25",
@@ -393,7 +391,9 @@
  },
  "Verfassungsblog": {
   "ok": "2026-12-25",
-  "n": 25
+  "n": 25,
+  "bad": "2026-12-25",
+  "why": "no dated items"
  },
  "WHO": {
   "ok": "2026-12-25",
