@@ -1,0 +1,45 @@
+---
+// One exam-preparation lesson: read it, watch Poly explain it aloud step by step, or check the sources.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { LESSONS } from "../../lib/lessons";
+import { SYLLABI } from "../../data/syllabus";
+export function getStaticPaths() { return LESSONS.map((l) => ({ params: { slug: l.slug }, props: { l } })); }
+const { l } = Astro.props;
+const same = LESSONS.filter((x) => x.subject === l.subject && x.slug !== l.slug).slice(0, 6);
+const examName = (s: string) => SYLLABI.find((x) => x.exam === s)?.name ?? s.toUpperCase();
+const mins = Math.max(3, Math.round(l.words / 200));
+const tid = `les-${l.slug}`;
+---
+<BaseLayout article title={`${l.title}: a lesson for ${l.exams.map(examName).slice(0, 3).join(", ")}`} description={l.summary}>
+  <section class="aurora"><div class="wrap py-11">
+    <p class="text-sm text-[#dfe4fc]"><a class="underline" href="/syllabus">Syllabus lessons</a> · {l.subject}{l.unit && ` · ${l.unit}`}</p>
+    <h1 class="mt-2 max-w-4xl font-serif text-4xl font-bold sm:text-5xl">{l.title}</h1>
+    <p class="mt-3 max-w-3xl text-lg text-[#dfe4fc]">{l.summary}</p>
+    <div class="mt-5 flex flex-wrap items-center gap-2 text-sm">{l.exams.map((e) => <a class="rounded-full bg-white/15 px-3 py-1 font-semibold hover:bg-white/25" href={`/syllabus/${e}`}>{examName(e)}</a>)}<span class="ml-1 text-[#dfe4fc]">{mins} min read · {l.steps.length} narrated steps{l.level && ` · ${l.level}`}</span></div>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="#lesson" data-watch><Icon name="circle-play" />Watch Poly explain it</a>{l.sims.map(([id, label]) => <a class="btn btn-line" href={`/3d/${id}`}><Icon name="box" />{label}</a>)}</div>
+  </div></section>
+
+  <div class="wrap grid gap-10 py-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <nav class="les-toc hidden lg:block" aria-label="In this lesson"><p class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">In this lesson</p>
+      <ol class="mt-3 grid gap-1">{l.toc.map((t, i) => <li><a href={`#${t.id}`} class="les-toc-a"><span>{i + 1}</span>{t.t}</a></li>)}</ol></nav>
+    <div id="lesson" class="min-w-0 scroll-mt-24">
+      <div class="sol les" data-sol id={tid}>
+        <div class="sol-head"><a class="sol-by" href="/poly"><img src="/poly-avatar.svg" alt="" width="32" height="32" /><span><b>Poly</b> <span class="sol-tick" title="Polymath's solutions account" aria-label="verified">✓</span><small>Polymath lessons</small></span></a></div>
+        <div class="sol-tabs" role="tablist" aria-label="Lesson"><button type="button" role="tab" id={`${tid}-t1`} aria-controls={`${tid}-p1`} aria-selected="true">Read</button><button type="button" role="tab" id={`${tid}-t2`} aria-controls={`${tid}-p2`} aria-selected="false" tabindex="-1">Watch with narration</button><button type="button" role="tab" id={`${tid}-t3`} aria-controls={`${tid}-p3`} aria-selected="false" tabindex="-1">Sources</button></div>
+        <div class="sol-panel" role="tabpanel" id={`${tid}-p1`} aria-labelledby={`${tid}-t1`} tabindex="0"><article class="prose les-body max-w-none dark:prose-invert" set:html={l.html} /></div>
+        <div class="sol-panel" role="tabpanel" id={`${tid}-p2`} aria-labelledby={`${tid}-t2`} tabindex="0" hidden><div class="sv" data-video></div><script type="application/json" data-steps set:html={JSON.stringify(l.steps).replace(/</g, "\\u003c")} /></div>
+        <div class="sol-panel" role="tabpanel" id={`${tid}-p3`} aria-labelledby={`${tid}-t3`} tabindex="0" hidden>
+          <ul class="sol-refs">{l.refs.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener">{t}</a><span>{new URL(u).hostname.replace(/^www\./, "")}</span></li>)}</ul>
+          <p class="sol-small">Written by Poly with the help of AI and checked against these sources. Spotted a mistake? <a class="link" href="/feedback">Tell us</a>.</p>
+        </div>
+      </div>
+      {same.length > 0 && <section class="mt-12"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">More {l.subject} lessons</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2">{same.map((x) => <li><a href={`/lessons/${x.slug}`} class="card card-lift block h-full p-5"><b class="font-serif text-lg text-gray-900 dark:text-white">{x.title}</b><p class="mt-1 text-sm text-gray-600 dark:text-gray-300">{x.summary}</p></a></li>)}</ul></section>}
+    </div>
+  </div>
+  <script src="/lesson-widgets.js" defer is:inline></script>
+  <script>
+    document.querySelector("[data-watch]")?.addEventListener("click", () => setTimeout(() => (document.querySelector<HTMLButtonElement>('.les [role=tab][id$="-t2"]'))?.click(), 50));
+  </script>
+</BaseLayout>

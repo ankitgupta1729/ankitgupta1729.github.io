@@ -6,6 +6,8 @@ import ArticleCard from "../../components/ArticleCard.astro";
 import { readingTime } from "../../lib/utils";
 import { EXAMS, examBySlug } from "../../consts";
 import { QUIZZES } from "../../lib/quizzes";
+import { SYLLABI } from "../../data/syllabus";
+import { LESSONS } from "../../lib/lessons";
 import { PAPERS } from "../../lib/solutions";
 import { PRACTICE } from "../../data/practice";
 import { SHEETS } from "../../data/formulas";
@@ -72,6 +74,7 @@ const tools = [
       </section>
     )}
 
+    {SYLLABI.some((x) => x.exam === exam.slug) && <section id="syllabus-lessons" class="scroll-mt-24"><h2 class={h2}>Learn the syllabus</h2><p class="mt-2">The whole {exam.name} syllabus as a map, with in-depth lessons on the hardest topics: diagrams, simulators and a narrated walkthrough by Poly.</p><div class="mt-4 flex flex-wrap gap-3"><a class="btn btn-primary" href={`/syllabus/${exam.slug}`}>Open the {exam.name} syllabus</a>{LESSONS.filter((l) => l.exams.includes(exam.slug)).slice(0, 4).map((l) => <a class="btn btn-line" href={`/lessons/${l.slug}`}>{l.title}</a>)}</div></section>}
     {PAPERS.some((x) => x.exam === exam.slug) && <section id="solved" class="scroll-mt-24"><h2 class={h2}>Past papers, solved by Poly</h2><p class="mt-2">Real past papers, every question solved step by step, with a narrated video and sources.</p>
         <ul class="mt-5 grid gap-4 md:grid-cols-2">{PAPERS.filter((x) => x.exam === exam.slug).map((x) => <li><a class="card group flex items-center gap-4 p-5" href={`/pyq/${x.id}`}><img src="/poly-avatar.svg" alt="" width="44" height="44" class="size-11" /><span><b class="font-serif text-lg text-gray-900 group-hover:underline dark:text-white">{x.title}</b><span class="block">{x.questions.length} questions solved</span></span></a></li>)}</ul></section>}
 

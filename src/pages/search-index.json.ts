@@ -8,6 +8,8 @@ import { FORMULAS } from "../data/formulas";
 import { QUIZZES } from "../lib/quizzes";
 import { PRACTICE } from "../data/practice";
 import { PAPERS } from "../lib/solutions";
+import { LESSONS } from "../lib/lessons";
+import { SYLLABI } from "../data/syllabus";
 import { TOOLS } from "../data/tools";
 import { SIMS } from "../lab3d/meta";
 import { rawTracks } from "../lib/learn";
@@ -52,6 +54,8 @@ export const GET: APIRoute = async () => {
   for (const p of PROJECTS.filter((p) => !p.self)) rows.push([p.name, "", `projects/${p.slug}/`, "App", `${p.tagline}. ${p.description} ${p.highlights.join(". ")}. Built with ${p.tech.join(", ")}.`]);
   for (const e of EXAMS) rows.push([`${e.name} preparation`, "", `exams/${e.slug}/`, "Exam", `${e.blurb} Subjects: ${e.subjects.join(", ")}.`]);
   for (const q of QUIZZES) rows.push([q.title, "", `quiz/?id=${q.slug}`, "Mock test", `${q.subject}, ${q.difficulty}, ${q.questions.length} questions in ${q.minutes} minutes.`]);
+  for (const l of LESSONS) rows.push([l.title, "", `lessons/${l.slug}/`, "Lesson", `${l.summary}\n\n${l.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 4000)}`, `${l.subject} ${l.unit} ${l.exams.join(" ")}`]);
+  for (const x of SYLLABI) rows.push([`${x.name} syllabus`, "", `syllabus/${x.exam}/`, "Syllabus", x.pattern, x.subjects.map((s) => s.name).join(" ")]);
   for (const p of PAPERS) { rows.push([p.title + ", solved", "", `pyq/${p.id}/`, "Past paper", p.marking, p.subject]); for (const q of p.questions) rows.push([`${p.title} ${q.n}: ${q.topic}`, "", `pyq/${p.id}/#${q.id}`, "Past paper", `${q.q}\n\n${q.methods[0]?.body ?? ""}`, `${p.subject} ${q.topic}`]); }
   for (const p of PRACTICE) rows.push([p.title, "", `practice/#${p.id}`, "Practice", `${p.q}\n\n${p.a}`, `${p.subject} ${p.topic}`]);
   for (const t of TOOLS) rows.push([t.title, "", `playground/${t.slug}/`, "Tool", `${t.blurb} ${t.how.join(" ")}`, t.tags]);

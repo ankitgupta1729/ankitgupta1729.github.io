@@ -153,6 +153,7 @@ export const MENU = [
   ] },
   { name: "Exam prep", items: [
     { name: "Exam hub", href: "/exams", icon: "graduation-cap", desc: "GATE, ISI, CMI, TIFR, JEE, NEET and more" },
+    { name: "Syllabus lessons", href: "/syllabus", icon: "map", desc: "Every topic mapped, hard ones explained" },
     { name: "Solved past papers", href: "/pyq", icon: "file-check", desc: "Every question solved, with video" },
     { name: "Practice questions", href: "/practice", icon: "pencil-ruler", desc: "Each with a worked solution" },
     { name: "Mock tests", href: "/mock-tests", icon: "clipboard-check", desc: "Timed, scored and explained" },

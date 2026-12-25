@@ -1,0 +1,29 @@
+---
+// Syllabus lessons: every exam's official syllabus as a map, each topic linked to a lesson or article.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { SYLLABI, topicLink } from "../../data/syllabus";
+import { LESSONS } from "../../lib/lessons";
+const count = (s: (typeof SYLLABI)[number]) => { let all = 0, linked = 0; for (const sub of s.subjects) for (const u of sub.units) for (const t of u.topics) { all++; if (topicLink(t)) linked++; } return { all, linked }; };
+const subjects = [...new Set(LESSONS.map((l) => l.subject))];
+---
+<BaseLayout title="Syllabus lessons for GATE, TIFR, ISI, CMI, IIIT-H, JEST, CAT, UPSC and JEE" description="Each exam's official syllabus as a map, with in-depth lessons on the hardest topics: read them, or watch Poly explain them step by step, with diagrams and simulators.">
+  <section class="aurora"><div class="wrap py-12">
+    <h1 class="font-serif text-4xl font-bold sm:text-5xl">Syllabus lessons</h1>
+    <p class="mt-3 max-w-3xl text-lg text-[#dfe4fc]">Pick your exam to see its whole syllabus as a map. The hardest topics have full lessons: plain words, step by step, with diagrams, simulators you can play with, and a narrated walkthrough by Poly.</p>
+    <p class="mt-4 text-[#dfe4fc]"><b class="text-white">{LESSONS.length}</b> in-depth lessons · <b class="text-white">{SYLLABI.length}</b> exams mapped</p>
+  </div></section>
+  <section class="wrap py-12">
+    <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Choose your exam</h2>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{SYLLABI.map((s) => { const c = count(s); return (
+      <li><a href={`/syllabus/${s.exam}`} class="card card-lift flex h-full flex-col p-6"><span class="flex items-center gap-3"><span class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-white/10 dark:text-brand-200"><Icon e={s.icon} size="1.4rem" /></span><b class="font-serif text-xl text-gray-900 dark:text-white">{s.name}</b></span>
+        <span class="mt-2 text-sm text-gray-600 dark:text-gray-300">{s.for}</span>
+        <span class="mt-4 h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10"><span class="block h-full rounded-full bg-gradient-to-r from-brand-500 to-[#ff6f52]" style={`width:${Math.round((100 * c.linked) / c.all)}%`}></span></span>
+        <span class="mt-2 text-xs text-gray-500 dark:text-gray-400">{c.all} topics · {c.linked} with a lesson or article here</span></a></li>); })}</ul>
+  </section>
+  <section class="wrap pb-14">
+    <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">All lessons</h2>
+    {subjects.map((sub) => <><h3 class="mt-8 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{sub}</h3>
+      <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{LESSONS.filter((l) => l.subject === sub).map((l) => <li><a href={`/lessons/${l.slug}`} class="card card-lift block h-full p-5"><b class="font-serif text-lg text-gray-900 dark:text-white">{l.title}</b><p class="mt-1 text-sm text-gray-600 dark:text-gray-300">{l.summary}</p><p class="mt-3 flex flex-wrap gap-1.5">{l.exams.map((e) => <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 dark:bg-white/10 dark:text-gray-200">{SYLLABI.find((x) => x.exam === e)?.name ?? e}</span>)}</p></a></li>)}</ul></>)}
+  </section>
+</BaseLayout>
