@@ -45,9 +45,7 @@
  },
  "Compound Interest": {
   "ok": "2026-12-25",
-  "n": 10,
-  "bad": "2026-12-25",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Cryptography Engineering": {
   "ok": "2026-12-25",
@@ -103,9 +101,7 @@
  },
  "History Today": {
   "ok": "2026-12-25",
-  "n": 10,
-  "bad": "2026-12-25",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Hugging Face": {
   "ok": "2026-12-25",
@@ -357,7 +353,9 @@
  },
  "Statistical Modeling": {
   "ok": "2026-12-25",
-  "n": 48
+  "n": 48,
+  "bad": "2026-12-25",
+  "why": "The operation was aborted due to timeout"
  },
  "Terence Tao": {
   "ok": "2026-12-25",
