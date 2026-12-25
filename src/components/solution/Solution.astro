@@ -1,0 +1,8 @@
+---
+// A solution in three tabs: Text solution, Video solution (narrated by Poly, built on first open) and Sources.
+// Rendered at build time; src/lib/solution-client.ts adds the tabs, the narrated player and the plots.
+import SolBody from "./SolBody.astro";
+interface Props { id: string; answer: string; methods: { name: string; body: string }[]; question?: string; refs?: [string, string][]; code?: string; plot?: any; official?: [string, string]; hidden?: boolean; open?: string }
+const { hidden = false, open = "Show solution", ...rest } = Astro.props;
+---
+{hidden ? <details class="sol-wrap" data-sol-wrap><summary class="btn btn-line sol-open"><span class="sol-o">{open}</span><span class="sol-c">Hide solution</span></summary><SolBody {...rest} /></details> : <SolBody {...rest} />}

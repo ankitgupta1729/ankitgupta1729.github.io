@@ -1,0 +1,33 @@
+---
+// The inside of a solution (see Solution.astro): Text solution, Video solution (narrated by Poly, built on first open) and Sources.
+// Everything is rendered at build time; src/lib/solution-client.ts adds the tabs, the narrated player and the plots.
+import { md, steps as makeSteps, type Step } from "../../lib/solutions";
+interface Props {
+  id: string;
+  answer: string; // HTML, shown at the top: "(b) …" or "True"
+  methods: { name: string; body: string }[]; // Markdown
+  question?: string; // Markdown, used to open the video
+  refs?: [string, string][];
+  code?: string;
+  plot?: any;
+  official?: [string, string]; // [label, url] of the official paper or key
+}
+const { id, answer, methods, question = "", refs = [], code = "", plot = null, official } = Astro.props;
+const seed = [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
+const video: Step[] = methods.length ? makeSteps(question, methods[0].body, answer, seed) : [];
+const tid = `sol-${id}`;
+---
+  <div class="sol" data-sol id={tid}>
+  <div class="sol-head"><a class="sol-by" href="/poly"><img src="/poly-avatar.svg" alt="" width="32" height="32" /><span><b>Poly</b> <span class="sol-tick" title="Polymath's solutions account" aria-label="verified">✓</span><small>Polymath solutions</small></span></a>{answer && <p class="sol-ans"><span>Answer</span> <b set:html={md(answer).replace(/^<p>|<\/p>\s*$/g, "")} /></p>}</div>
+  <div class="sol-tabs" role="tablist" aria-label="Solution"><button type="button" role="tab" id={`${tid}-t1`} aria-controls={`${tid}-p1`} aria-selected="true">Text solution</button><button type="button" role="tab" id={`${tid}-t2`} aria-controls={`${tid}-p2`} aria-selected="false" tabindex="-1">Video solution</button><button type="button" role="tab" id={`${tid}-t3`} aria-controls={`${tid}-p3`} aria-selected="false" tabindex="-1">Sources</button></div>
+  <div class="sol-panel" role="tabpanel" id={`${tid}-p1`} aria-labelledby={`${tid}-t1`} tabindex="0">
+    {methods.map((m, i) => <section class="sol-method"><h3 class="sol-h"><span class="sol-mi">{i === 0 && methods.length > 1 ? "Fastest" : `Method ${i + 1}`}</span><span set:html={md(m.name.replace(/^Method \d+:\s*/, "")).replace(/^<p>|<\/p>\s*$/g, "")} /></h3><div class="prose max-w-none dark:prose-invert" set:html={md(m.body)} /></section>)}
+    {plot && <figure class="sol-plot" data-plot={JSON.stringify(plot)}><figcaption>{plot.note}</figcaption></figure>}
+    {code && <section class="sol-method"><h3 class="sol-h"><span class="sol-mi">Check</span>Check it by computer</h3><div class="prose max-w-none dark:prose-invert" set:html={md("```python\n" + code + "\n```")} /><p class="sol-small">Paste it into the <a class="link" href="/code">code editor</a> (Python) and run it.</p></section>}
+  </div>
+  <div class="sol-panel" role="tabpanel" id={`${tid}-p2`} aria-labelledby={`${tid}-t2`} tabindex="0" hidden><div class="sv" data-video></div><script type="application/json" data-steps set:html={JSON.stringify(video).replace(/</g, "\\u003c")} /></div>
+  <div class="sol-panel" role="tabpanel" id={`${tid}-p3`} aria-labelledby={`${tid}-t3`} tabindex="0" hidden>
+    <ul class="sol-refs">{official && <li><a href={official[1]} target="_blank" rel="noopener"><b>{official[0]}</b></a></li>}{refs.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener">{t}</a><span>{new URL(u).hostname.replace(/^www\./, "")}</span></li>)}</ul>
+    <p class="sol-small">Written by Poly and checked against the official answer key where there is one, with the numbers re-checked by computer. Spotted a mistake? <a class="link" href="/feedback">Tell us</a>.</p>
+  </div>
+</div>

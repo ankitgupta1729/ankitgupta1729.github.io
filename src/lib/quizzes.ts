@@ -5,6 +5,7 @@ export interface QQ {
   options: string[];
   answer: number;
   explain: string;
+  why?: string; // a fuller step-by-step explanation, shown in the solution after the short one
   topic: string;
 }
 export interface Quiz {

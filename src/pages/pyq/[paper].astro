@@ -1,0 +1,78 @@
+---
+// One past paper, fully solved by Poly. Practise mode hides the solutions until you answer or press Show;
+// read mode opens them all. Answers are checked in the browser and kept on this device.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import Solution from "../../components/solution/Solution.astro";
+import { PAPERS, md } from "../../lib/solutions";
+import { examBySlug } from "../../consts";
+export function getStaticPaths() { return PAPERS.map((p) => ({ params: { paper: p.id }, props: { p } })); }
+const { p } = Astro.props;
+const exam = examBySlug(p.exam);
+const topics = [...new Set(p.questions.map((q) => q.topic.split("·")[0].trim()))];
+const parts = [...new Set(p.questions.map((q) => q.part))];
+const partName: Record<string, string> = { A: "Part A", B: "Part B", C: "Part C" };
+const kindName = { mcq: "Multiple choice", tf: "True or false", num: "Numerical answer", long: "Long answer" };
+const letters = "abcd";
+---
+<BaseLayout title={`${p.title}: every question solved`} description={`${p.title}: all ${p.questions.length} questions with step-by-step solutions, shortcut methods first, narrated video solutions and sources, by Poly. Checked against the official answer key.`} article>
+  <section class="aurora"><div class="wrap py-12">
+    <p><a class="underline" href="/pyq">Past papers</a> · <a class="underline" href={`/exams/${p.exam}`}>{exam?.name ?? p.exam.toUpperCase()}</a></p>
+    <h1 class="mt-1 font-serif text-4xl font-bold sm:text-[2.8rem]">{p.title}</h1>
+    <p class="mt-3 max-w-3xl text-lg">All {p.questions.length} questions, solved step by step by <b>Poly</b>, with the quickest method first, a narrated video solution and sources for each. {p.key}</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="#q-list">Start practising</a><a class="btn btn-line" href={p.paper} target="_blank" rel="noopener"><Icon name="file-text" />Official question paper</a></div>
+    <dl class="mt-6 grid max-w-3xl gap-x-8 gap-y-2 sm:grid-cols-2"><div><dt class="text-sm uppercase tracking-wider opacity-80">Pattern</dt><dd>{p.marking}</dd></div>{p.notes && <div><dt class="text-sm uppercase tracking-wider opacity-80">Conventions in this paper</dt><dd>{p.notes}</dd></div>}</dl>
+  </div></section>
+
+  <section class="wrap py-10" id="q-list">
+    <div class="pyq-bar card sticky top-16 z-20 flex flex-wrap items-center gap-3 p-3" role="region" aria-label="Your progress and options">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Mode"><button type="button" class="filter-chip active" data-mode="practise" aria-pressed="true">Practise</button><button type="button" class="filter-chip" data-mode="read" aria-pressed="false">Read all solutions</button></div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Part">{["all", ...parts].map((x) => <button type="button" class:list={["filter-chip", { active: x === "all" }]} data-part={x} aria-pressed={x === "all" ? "true" : "false"}>{x === "all" ? "All" : partName[x] ?? x}</button>)}</div>
+      <label class="sr-only" for="pyq-topic">Topic</label><select id="pyq-topic" class="field max-w-[14rem] py-2"><option value="">Every topic</option>{topics.map((t) => <option>{t}</option>)}</select>
+      <p class="ml-auto font-semibold" aria-live="polite"><span id="pyq-score">0 right of 0 tried</span> · <span id="pyq-marks">0 marks</span></p>
+      <button type="button" id="pyq-reset" class="btn btn-line py-2">Start again</button>
+    </div>
+    <nav aria-label="Jump to a question" class="mt-4 flex flex-wrap gap-1.5">{p.questions.map((q) => <a href={`#${q.id}`} class="pyq-dot" data-dot={q.id}>{q.n}</a>)}</nav>
+
+    <ol class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6">
+      {p.questions.map((q) => (
+        <li id={q.id} class="card pyq-q min-w-0 scroll-mt-40 p-5 sm:p-6" data-part={q.part} data-topic={q.topic.split("·")[0].trim()} data-kind={q.kind} data-key={q.kind === "tf" ? (q.answer === "True" ? "T" : "F") : q.answer.slice(1, 2)}>
+          <h2 class="sr-only">Question {q.n}</h2><div class="flex flex-wrap items-center gap-2 text-sm"><b class="pyq-n" aria-hidden="true">{q.n}</b><span class="pyq-tag">{kindName[q.kind]}</span><span class="pyq-tag pyq-topic">{q.topic}</span></div>
+          <div class="prose mt-3 max-w-none text-[1.05rem] dark:prose-invert" set:html={md(q.q)} />
+          {q.kind === "mcq" && <div class="pyq-opts mt-4 grid gap-2" role="group" aria-label={`Choices for ${q.n}`}>{q.options.map((o, i) => <button type="button" class="pyq-opt" data-pick={letters[i]}><b>({letters[i]})</b><span set:html={md(o).replace(/^<p>|<\/p>\s*$/g, "")} /></button>)}</div>}
+          {q.kind === "tf" && <div class="pyq-opts mt-4 flex gap-2" role="group" aria-label={`True or false for ${q.n}`}><button type="button" class="pyq-opt" data-pick="T"><b>True</b></button><button type="button" class="pyq-opt" data-pick="F"><b>False</b></button></div>}
+          <p class="pyq-verdict mt-3 font-semibold" role="status"></p>
+          <div class="mt-4"><Solution id={`${p.id}-${q.id}`} hidden open="Show solution" answer={q.answer} question={q.q + (q.options.length ? "\n\n" + q.options.map((o, i) => `(${letters[i]}) ${o}`).join("\n\n") : "")} methods={q.methods} refs={q.refs} code={q.code} plot={q.plot} official={["Official question paper (PDF)", p.paper]} /></div>
+        </li>))}
+    </ol>
+    <p class="mt-10 text-gray-600 dark:text-gray-300">The questions are put in our own words; the <a class="link" href={p.paper} target="_blank" rel="noopener">official paper</a> has the exact wording. Solutions are by Poly, <a class="link" href="/poly">Polymath's solutions account</a>.</p>
+  </section>
+
+  <script is:inline define:vars={{ pid: p.id, marking: p.marking }}>
+    (function () {
+      const KEY = "pyq:" + pid, store = JSON.parse(localStorage.getItem(KEY) || "{}"), qs = [...document.querySelectorAll(".pyq-q")];
+      // marks from the pattern line, e.g. "+2 or −1" for MCQ and "+2 or −2" for true/false
+      const nums = (k) => { const m = marking.match(k === "tf" ? /true-or-false[^.]*?\+(\d+)[^−-]*[−-](\d+)/i : /multiple-choice[^.]*?\+(\d+)[^−-]*[−-](\d+)/i); return m ? [+m[1], +m[2]] : [1, 0]; };
+      const paint = () => {
+        let tried = 0, right = 0, marks = 0;
+        qs.forEach((q) => { const got = store[q.id], key = q.dataset.key, dot = document.querySelector('[data-dot="' + q.id + '"]');
+          q.querySelectorAll(".pyq-opt").forEach((b) => { b.classList.toggle("right", !!got && b.dataset.pick === key); b.classList.toggle("wrong", !!got && b.dataset.pick === got && got !== key); b.setAttribute("aria-pressed", String(b.dataset.pick === got)); });
+          const v = q.querySelector(".pyq-verdict"); dot && dot.classList.remove("right", "wrong");
+          if (got) { tried++; const ok = got === key, [plus, minus] = nums(q.dataset.kind); if (ok) { right++; marks += plus; } else marks -= minus; v.textContent = ok ? "Right. Open the solution to see the quickest way." : "Not this one. Open the solution to see why."; v.className = "pyq-verdict mt-3 font-semibold " + (ok ? "text-green-700 dark:text-green-300" : "text-red-700 dark:text-red-300"); dot && dot.classList.add(ok ? "right" : "wrong"); }
+          else v.textContent = ""; });
+        document.getElementById("pyq-score").textContent = right + " right of " + tried + " tried";
+        document.getElementById("pyq-marks").textContent = marks + (marks === 1 || marks === -1 ? " mark" : " marks");
+      };
+      qs.forEach((q) => q.querySelectorAll(".pyq-opt").forEach((b) => b.addEventListener("click", () => { if (store[q.id]) return; store[q.id] = b.dataset.pick; localStorage.setItem(KEY, JSON.stringify(store)); paint(); })));
+      document.getElementById("pyq-reset").onclick = () => { Object.keys(store).forEach((k) => delete store[k]); localStorage.removeItem(KEY); paint(); };
+      // modes and filters
+      const mode = (m) => { document.querySelectorAll("[data-mode]").forEach((b) => { const on = b.dataset.mode === m; b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); }); document.querySelectorAll("details[data-sol-wrap]").forEach((d) => (d.open = m === "read")); };
+      document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => mode(b.dataset.mode)));
+      let part = "all"; const topic = document.getElementById("pyq-topic");
+      const filter = () => qs.forEach((q) => (q.hidden = (part !== "all" && q.dataset.part !== part) || (!!topic.value && q.dataset.topic !== topic.value)));
+      document.querySelectorAll("[data-part]").forEach((b) => b.tagName === "BUTTON" && (b.onclick = () => { part = b.dataset.part; document.querySelectorAll("button[data-part]").forEach((x) => { const on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-pressed", String(on)); }); filter(); }));
+      topic.onchange = filter;
+      paint();
+    })();
+  </script>
+</BaseLayout>

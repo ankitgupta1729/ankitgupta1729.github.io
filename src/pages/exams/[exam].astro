@@ -6,6 +6,7 @@ import ArticleCard from "../../components/ArticleCard.astro";
 import { readingTime } from "../../lib/utils";
 import { EXAMS, examBySlug } from "../../consts";
 import { QUIZZES } from "../../lib/quizzes";
+import { PAPERS } from "../../lib/solutions";
 import { PRACTICE } from "../../data/practice";
 import { SHEETS } from "../../data/formulas";
 import { resourcesFor } from "../../lib/resources";
@@ -70,6 +71,9 @@ const tools = [
         <ul class="mt-5 grid gap-5 md:grid-cols-2">{g.papers.map((p) => <li class="card p-6"><h3 class="font-serif text-xl font-bold text-gray-900 dark:text-white">{p.name}</h3><p class="mt-2">{p.format}.</p><p class="mt-3 text-gray-600 dark:text-gray-300"><b class="text-gray-900 dark:text-white">Topics:</b> {p.topics}.</p></li>)}</ul>
       </section>
     )}
+
+    {PAPERS.some((x) => x.exam === exam.slug) && <section id="solved" class="scroll-mt-24"><h2 class={h2}>Past papers, solved by Poly</h2><p class="mt-2">Real past papers, every question solved step by step, with a narrated video and sources.</p>
+        <ul class="mt-5 grid gap-4 md:grid-cols-2">{PAPERS.filter((x) => x.exam === exam.slug).map((x) => <li><a class="card group flex items-center gap-4 p-5" href={`/pyq/${x.id}`}><img src="/poly-avatar.svg" alt="" width="44" height="44" class="size-11" /><span><b class="font-serif text-lg text-gray-900 group-hover:underline dark:text-white">{x.title}</b><span class="block">{x.questions.length} questions solved</span></span></a></li>)}</ul></section>}
 
     {quizzes.length > 0 && (
       <section id="tests" class="scroll-mt-24"><h2 class={h2}>Tests</h2><p class="mt-2">Timed, marked and explained. The questions are original, in the style of the exam.</p>

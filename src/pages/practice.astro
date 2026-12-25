@@ -4,6 +4,9 @@ import katex from "katex";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import { PRACTICE } from "../data/practice";
+import SolBody from "../components/solution/SolBody.astro";
+import { refsFor } from "../lib/solutions";
+import { SOLVED } from "../data/practice-solutions";
 import { EXAMS, examBySlug } from "../consts";
 // Maths is rendered at build time, so the page needs no library to show it.
 const md = (s: string) => {
@@ -26,15 +29,15 @@ const archives = [["JEE Main", "https://jeemain.nta.nic.in/"], ["JEE Advanced", 
           <div class="flex items-start justify-between gap-3"><p class="pt-2 text-[0.95rem] text-gray-600 dark:text-gray-300">{examBySlug(p.exam)?.name} · {p.subject}{p.topic && p.topic !== p.subject ? ` · ${p.topic}` : ""}<b data-s class="ml-2 text-brand-600 dark:text-brand-300"></b></p><button type="button" data-star aria-pressed="false" aria-label={`Save: ${p.title}`} class="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-gray-600 hover:bg-gray-100 aria-pressed:text-[#d9482c] aria-pressed:[&_svg]:fill-current dark:text-gray-200 dark:hover:bg-white/10"><Icon name="star" /></button></div>
           <h2 class="font-serif text-lg font-bold text-gray-900 dark:text-white">{p.title}</h2>
           <div class="prose mt-2 max-w-none overflow-x-auto overflow-y-hidden dark:prose-invert" set:html={md(p.q)} />
-          <details class="mt-auto pt-4"><summary class="btn btn-line w-full cursor-pointer list-none">Show solution</summary>
-            <div class="prose mt-4 max-w-none overflow-x-auto overflow-y-hidden border-t border-gray-200 pt-4 dark:prose-invert dark:border-white/15" set:html={md(p.a)} />
+          <details class="sol-wrap mt-auto pt-4" data-sol-wrap><summary class="btn btn-line w-full cursor-pointer list-none"><span class="sol-o">Show solution</span><span class="sol-c">Hide solution</span></summary>
+            <SolBody id={`pr-${p.id}`} answer={SOLVED[p.id]?.answer ?? ""} question={p.q} methods={SOLVED[p.id]?.methods ?? [{ name: "Step by step", body: p.a }]} refs={SOLVED[p.id]?.refs ?? refsFor(p.subject, p.topic, p.title)} code={SOLVED[p.id]?.code} />
             <div class="mt-4 flex flex-wrap gap-2"><button type="button" data-g="1" class="btn btn-primary">I got it</button><button type="button" data-g="0" class="btn btn-line">I missed it</button></div>
           </details>
         </li>
       ))}
     </ul>
     <p id="px" hidden class="py-10 text-lg">Nothing matches. Clear the search or choose another filter.</p>
-    <section class="panel mt-14 p-7"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Official papers</h2><p class="mt-2 max-w-2xl">These questions are for practice and aren't copied from official papers. For real past papers, use each exam's own site.</p><ul class="mt-4 flex flex-wrap gap-2">{archives.map(([n, h]) => <li><a class="btn btn-line" href={h} target="_blank" rel="noopener">{n} <Icon name="external-link" /></a></li>)}</ul></section>
+    <section class="panel mt-14 p-7"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Official papers</h2><p class="mt-2 max-w-2xl">These questions are for practice and aren't copied from official papers. <a class="link" href="/pyq">Solved past papers</a> are here; for every other year, use each exam's own site.</p><ul class="mt-4 flex flex-wrap gap-2">{archives.map(([n, h]) => <li><a class="btn btn-line" href={h} target="_blank" rel="noopener">{n} <Icon name="external-link" /></a></li>)}</ul></section>
   </section>
   <script is:inline>
     (function () {

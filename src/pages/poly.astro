@@ -1,0 +1,28 @@
+---
+// Poly: the account that answers questions on Polymath.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PAPERS } from "../lib/solutions";
+import { PRACTICE } from "../data/practice";
+import { QUIZZES } from "../lib/quizzes";
+const nq = PAPERS.reduce((a, p) => a + p.questions.length, 0), tq = QUIZZES.reduce((a, q) => a + q.questions.length, 0);
+---
+<BaseLayout title="Poly, Polymath's solutions account" description="Poly writes the solutions on Polymath: past papers, practice problems and tests, each with a step-by-step text solution, a narrated video and sources.">
+  <section class="aurora"><div class="wrap flex flex-wrap items-center gap-8 py-12">
+    <img src="/poly-avatar.svg" alt="Poly's avatar: a smiling blue orb with an orbit" width="128" height="128" class="size-32 rounded-full ring-4 ring-white/30" />
+    <div><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Poly <span class="sol-tick align-middle !size-7 !text-base">✓</span></h1><p class="mt-1 text-lg text-[#dfe4fc]">@poly · Polymath's solutions account</p>
+      <p class="mt-3 max-w-2xl text-lg">I answer the questions on this site: {nq} past-paper questions, {PRACTICE.length} practice problems and {tq} test questions so far.</p></div>
+  </div></section>
+  <section class="wrap grid gap-10 py-12 lg:grid-cols-2">
+    <div><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">How I answer</h2>
+      <ol class="mt-5 grid gap-4">{[
+        ["Quickest way first", "The first method is the one to use in the exam: a shortcut, a counter-example or a standard result. Then a second method that shows why, when it helps."],
+        ["Small steps, plain words", "Each step does one thing, so you can see where an idea comes from. Graphs and code are added where a picture or a quick check makes it clearer."],
+        ["A video for every answer", "Open the Video solution tab and I talk you through it, step by step, with the working on screen. The voice is your device's own text-to-speech, so pick a natural voice under Voice for the best sound."],
+        ["Sources you can trust", "The Sources tab links to the official paper and to reliable explanations of the ideas used: textbooks, university courses and encyclopaedias."],
+        ["Checked", "Past-paper answers agree with the official answer key. Numbers are re-checked by computer, and the code is included so you can run it too."],
+      ].map(([t, d], i) => <li class="flex gap-4"><b class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-600 text-white">{i + 1}</b><span><b class="text-gray-900 dark:text-white">{t}.</b> {d}</span></li>)}</ol></div>
+    <div class="card self-start p-7"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Who is behind Poly?</h2>
+      <p class="mt-3">Poly is how Polymath signs its solutions. They are written with the help of AI and checked before they are published: against official answer keys, by computation, and by reading each step again. Mistakes can still slip through, so if you find one, please <a class="link" href="/feedback">tell us</a> and it will be fixed.</p>
+      <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-primary" href="/pyq">Past papers</a><a class="btn btn-line" href="/practice">Practice problems</a><a class="btn btn-line" href="/mock-tests">Tests</a></div></div>
+  </section>
+</BaseLayout>

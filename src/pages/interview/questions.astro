@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Nav from "../../components/interview/Nav.astro";
 import { getTracks, LEVELS } from "../../lib/learn";
+import { refsFor } from "../../lib/solutions";
 const tracks = await getTracks(), n = tracks.reduce((s, t) => s + t.lessons.reduce((a, l) => a + l.qa.length, 0), 0);
 ---
 <BaseLayout title="Interview questions and answers" description={`${n} data science, machine learning, AI, SQL, Python and system design interview questions with model answers you can say aloud.`} image="/og/interview.png" article>
@@ -10,7 +11,7 @@ const tracks = await getTracks(), n = tracks.reduce((s, t) => s + t.lessons.redu
   <div class="wrap py-8">
     <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_16rem_12rem]"><div><label for="qs" class="font-semibold">Search</label><input id="qs" type="search" class="field mt-1" placeholder="For example: overfitting, window function, RAG" /></div><div><label for="qt" class="font-semibold">Topic</label><select id="qt" class="field mt-1"><option value="">All topics</option>{tracks.map((t) => <option value={t.slug}>{t.title}</option>)}</select></div><div><label for="ql" class="font-semibold">Level</label><select id="ql" class="field mt-1"><option value="">All levels</option>{[1, 2, 3].map((k) => <option value={k}>{LEVELS[k as 1]}</option>)}</select></div></div>
     <div class="mt-4 flex flex-wrap items-center justify-between gap-3"><p id="qc" role="status" class="text-gray-600 dark:text-gray-300">{n} questions</p><button type="button" id="qr" class="btn btn-line">Ask me a random one</button></div>
-    {tracks.map((t) => <section class="lazy mt-10" data-t={t.slug}><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">{t.title}</h2><div class="mt-3 max-w-4xl">{t.lessons.flatMap((l) => l.qa.map((x) => <details class="qa" data-l={l.level} id={x.id.replace(/\//g, "-")}><summary><span set:html={x.qh} /></summary><div class="qa-a text-gray-700 dark:text-gray-200"><div set:html={x.ah} /><p><a class="link" href={l.url}>Lesson: {l.title}</a></p></div></details>))}</div></section>)}
+    {tracks.map((t) => <section class="lazy mt-10" data-t={t.slug} data-refs={JSON.stringify(refsFor(t.title, t.slug))}><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">{t.title}</h2><div class="mt-3 max-w-4xl">{t.lessons.flatMap((l) => l.qa.map((x) => <details class="qa" data-l={l.level} id={x.id.replace(/\//g, "-")}><summary><span set:html={x.qh} /></summary><div class="qa-a text-gray-700 dark:text-gray-200" data-lesson={l.url} data-ltitle={l.title}><div set:html={x.ah} /><p><a class="link" href={l.url}>Lesson: {l.title}</a></p></div></details>))}</div></section>)}
     <p id="qn" hidden class="mt-10 text-lg">No question matches. Try a shorter word, or choose all topics.</p>
   </div>
   <script is:inline>
@@ -22,4 +23,15 @@ const tracks = await getTracks(), n = tracks.reduce((s, t) => s + t.lessons.redu
       const p = new URLSearchParams(location.search); if (p.get("q")) $("qs").value = p.get("q"); if (p.get("topic")) $("qt").value = p.get("topic"); run();
     })();
   </script>
+<script is:inline>
+  // Poly's answer in three tabs (text, a narrated video and sources), built the first time a question is opened
+  document.addEventListener("toggle", async (e) => {
+    const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.classList.contains("qa") || !d.open || d.dataset.built || !window.PolySolution) return;
+    d.dataset.built = "1";
+    const box = d.querySelector(".qa-a"), ans = box.firstElementChild, refs = JSON.parse(d.closest("section").dataset.refs || "[]");
+    const lesson = [["Polymath lesson: " + box.dataset.ltitle, new URL(box.dataset.lesson, location.href).href]];
+    const html = await PolySolution.html({ question: d.querySelector("summary").textContent.trim(), answer: "", label: "A model answer", explain: ans.innerText, textHtml: ans.innerHTML, refs: lesson.concat(refs) });
+    box.innerHTML = html; PolySolution.mount(box);
+  }, true);
+</script>
 </BaseLayout>
