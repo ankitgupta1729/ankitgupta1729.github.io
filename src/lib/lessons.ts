@@ -11,6 +11,7 @@ export interface Lesson {
   slug: string; title: string; subject: string; unit: string; exams: string[]; level: string; summary: string;
   refs: [string, string][]; sims: [string, string][]; html: string; toc: { id: string; t: string }[]; steps: Step[]; words: number;
 }
+const unesc = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>|\$[^$]*\$/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
@@ -55,7 +56,7 @@ export function parseLesson(raw: string): Lesson {
   const keep: string[] = [];
   const toc: { id: string; t: string }[] = [];
   let html = restore(md(blocks(body, keep)), keep).replace(/<table>/g, '<table tabindex="0">');
-  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const id = slugify(t) || `s${toc.length}`; toc.push({ id, t: t.replace(/<[^>]+>/g, "") }); return `<h2 id="${id}">${t}</h2>`; });
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const plain = unesc(t.replace(/<[^>]+>/g, "")); const id = slugify(plain) || `s${toc.length}`; toc.push({ id, t: plain }); return `<h2 id="${id}">${t}</h2>`; });
   const pair = (s: string) => { const [a, b] = s.split(" | "); return [a.trim(), (b || "").trim()] as [string, string]; };
   return {
     slug: meta.slug, title: meta.title, subject: meta.subject, unit: meta.unit || "", exams: (meta.exams || "").split(",").map((s) => s.trim()).filter(Boolean),
