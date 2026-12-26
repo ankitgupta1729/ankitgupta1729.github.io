@@ -1,0 +1,63 @@
+import * as T from "three"; import { Stage, C, mesh, TAU, fix, V } from "../stage"; import type { Get, Sim } from "../types";
+// A star's life from standard scaling laws. Main sequence: L from the mass-luminosity relation, R from mass, T from L = 4πR²σT⁴.
+// Lifetimes come from a table of stellar-model results, read on a log scale. Colour is the black body's: Planck's law weighed by
+// the CIE 1931 colour-matching curves (Wyman's fit), turned into sRGB.
+const LIFE: [number, number][] = [[0.1, 6000], [0.2, 1000], [0.5, 60], [0.8, 20], [1, 10], [1.5, 2.7], [2, 1.2], [3, 0.35], [5, 0.1], [10, 0.025], [15, 0.013], [20, 0.009], [40, 0.0047]];
+export const lifeGyr = (m: number) => { for (let i = 1; i < LIFE.length; i++) if (m <= LIFE[i][0] || i === LIFE.length - 1) { const [a, b] = LIFE[i - 1], [c, d] = LIFE[i], f = Math.log(m / a) / Math.log(c / a); return Math.exp(Math.log(b) + f * Math.log(d / b)); } return 10; };
+const lumMS = (m: number) => (m < 0.43 ? 0.23 * m ** 2.3 : m < 2 ? m ** 4 : m < 20 ? 1.4 * m ** 3.5 : 50088 * (m / 20) ** 2.3), radMS = (m: number) => (m < 1 ? m ** 0.8 : m ** 0.57), tOf = (L: number, R: number) => 5772 * (L / (R * R)) ** 0.25;
+const g = (l: number, m: number, a: number, b: number) => Math.exp(-0.5 * ((l - m) / (l < m ? a : b)) ** 2);
+export function blackbody(t: number, out: T.Color) { let X = 0, Y = 0, Z = 0; for (let l = 380; l <= 780; l += 5) { const n = l * 1e-9, p = 1 / (n ** 5 * (Math.exp(0.014388 / (n * t)) - 1)); X += p * (1.056 * g(l, 599.8, 37.9, 31) + 0.362 * g(l, 442, 16, 26.7) - 0.065 * g(l, 501.1, 20.4, 26.2)); Y += p * (0.821 * g(l, 568.8, 46.9, 40.5) + 0.286 * g(l, 530.9, 16.3, 31.1)); Z += p * (1.217 * g(l, 437, 11.8, 36) + 0.681 * g(l, 459, 26, 13.8)); } const r = Math.max(0, 3.2406 * X - 1.5372 * Y - 0.4986 * Z), gg = Math.max(0, -0.9689 * X + 1.8758 * Y + 0.0415 * Z), b = Math.max(0, 0.0557 * X - 0.204 * Y + 1.057 * Z), k = Math.max(r, gg, b) || 1; return out.setRGB(r / k, gg / k, b / k); }
+const FS = `uniform vec3 col; uniform float t, spots; varying vec3 vN, vO, vV;
+float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);} float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){ float mu=max(dot(normalize(vN),normalize(vV)),0.); float s=n3(vO*9.+t*.3)*.6+n3(vO*23.-t*.5)*.4; vec3 c=col*(.38+.62*pow(mu,.55))*(1.-spots*.35+spots*.55*s); gl_FragColor=vec4(c*1.08,1.); }`;
+const VS = `varying vec3 vN, vO, vV; void main(){ vO=normalize(position); vN=normalMatrix*normal; vec4 mv=modelViewMatrix*vec4(position,1.); vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`;
+const disp = (R: number) => 0.75 * R ** 0.22; // squashed size scale so that 12 km and 1,000 Suns fit in one picture
+export default function (st: Stage, get: Get): Sim {
+  st.view(0.9, 0.6, 12.5, 0.9, 0.3, 0, 4, 30); const gr = st.root; st.scene.background = new T.Color(0x05061a); st.sun.intensity = 0.4;
+  const sky = new T.BufferGeometry(), sp = new Float32Array(3000); for (let i = 0; i < 1000; i++) V().randomDirection().multiplyScalar(70 + Math.random() * 40).toArray(sp, i * 3); sky.setAttribute("position", new T.BufferAttribute(sp, 3)); gr.add(new T.Points(sky, new T.PointsMaterial({ color: 0x9aa2cc, size: 0.22 })));
+  const SX = -2.4, u = { col: { value: new T.Color() }, t: { value: 0 }, spots: { value: 1 } }, star = mesh(new T.SphereGeometry(1, 72, 48), new T.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS }), gr, SX, 0.3, 0); star.castShadow = false;
+  const gtex = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 128; const x = cv.getContext("2d")!, q = x.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,255,255,1)"); q.addColorStop(0.35, "rgba(255,255,255,.35)"); q.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = q; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(cv); })();
+  const glow = new T.Sprite(new T.SpriteMaterial({ map: gtex, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.55 })); glow.position.copy(star.position); gr.add(glow);
+  const ref = mesh(new T.SphereGeometry(disp(1), 40, 28), new T.ShaderMaterial({ uniforms: { col: { value: blackbody(5772, new T.Color()) }, t: u.t, spots: { value: 1 } }, vertexShader: VS, fragmentShader: FS }), gr); ref.castShadow = false;
+  const shell = mesh(new T.SphereGeometry(1, 48, 32), new T.ShaderMaterial({ uniforms: { col: { value: new T.Color() }, o: { value: 0 } }, vertexShader: "varying vec3 vN,vV;varying vec3 vO;void main(){vO=position;vN=normalMatrix*normal;vec4 m=modelViewMatrix*vec4(position,1.);vV=-m.xyz;gl_Position=projectionMatrix*m;}", fragmentShader: "uniform vec3 col;uniform float o;varying vec3 vN,vV,vO;void main(){float r=1.-abs(dot(normalize(vN),normalize(vV)));float w=.6+.4*sin(vO.x*13.+sin(vO.y*9.)*2.)*sin(vO.z*11.);gl_FragColor=vec4(col*pow(r,2.)*o*w*1.6,1.);}", blending: T.AdditiveBlending, transparent: true, depthWrite: false }), gr, SX, 0.3, 0); shell.castShadow = false;
+  const beams = new T.Group(); beams.position.copy(star.position); gr.add(beams); for (const s of [1, -1]) { const b = mesh(new T.ConeGeometry(0.32, 3.2, 24, 1, true), new T.MeshBasicMaterial({ color: 0x9fd0ff, transparent: true, opacity: 0.32, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }), beams, 0, s * 1.6); b.rotation.x = s > 0 ? Math.PI : 0; b.castShadow = false; } beams.rotation.z = 0.5;
+  const halo = new T.Mesh(new T.TorusGeometry(1, 0.035, 10, 96), new T.MeshBasicMaterial({ color: 0xffb070 })); halo.position.copy(star.position); gr.add(halo);
+  // A Hertzsprung–Russell diagram: hotter to the left, brighter up. The main sequence is drawn from the same laws.
+  const HR = new T.Group(); HR.position.set(2.2, -1.7, 0); gr.add(HR); const W = 4.2, Hh = 4.2, hx = (t: number) => ((Math.log10(150000) - Math.log10(t)) / (Math.log10(150000) - Math.log10(2400))) * W, hy = (L: number) => ((Math.log10(L) + 5) / 11) * Hh;
+  const pane = new T.Mesh(new T.PlaneGeometry(W + 0.3, Hh + 0.3), new T.MeshBasicMaterial({ color: 0x141a46, transparent: true, opacity: 0.8 })); pane.position.set(W / 2, Hh / 2, -0.02); HR.add(pane);
+  const cc = new T.Color(), msP: number[] = [], msC: number[] = []; for (let m = 0.1; m <= 40; m *= 1.04) { const L = lumMS(m), t = tOf(L, radMS(m)); msP.push(hx(t), hy(L), 0); blackbody(t, cc); msC.push(cc.r, cc.g, cc.b); } const msg = new T.BufferGeometry(); msg.setAttribute("position", new T.Float32BufferAttribute(msP, 3)); msg.setAttribute("color", new T.Float32BufferAttribute(msC, 3)); HR.add(new T.Line(msg, new T.LineBasicMaterial({ vertexColors: true })));
+  const track = new T.Line(new T.BufferGeometry(), new T.LineDashedMaterial({ color: 0xffffff, dashSize: 0.08, gapSize: 0.06, transparent: true, opacity: 0.7 })); HR.add(track); const dot = mesh(new T.SphereGeometry(0.09, 16, 12), new T.MeshBasicMaterial({ color: 0xffffff }), HR); dot.castShadow = false;
+  const at = (x: number, y: number) => { const o = new T.Object3D(); o.position.set(x, y, 0); HR.add(o); return o; }, on = () => get<boolean>("labels");
+  st.label("Brighter", at(-0.05, Hh - 0.1), on, true); st.label("Hotter ← surface → cooler", at(W / 2, -0.05), on, true); st.label("White dwarfs", at(hx(40000), hy(0.003)), on); st.label("Main sequence", at(hx(9500), hy(30) + 0.2), on); const lsun = new T.Object3D(); gr.add(lsun); st.label("The Sun (sizes squashed)", lsun, () => on() && get<boolean>("sun")); const lst = new T.Object3D(); gr.add(lst); const sl = st.label("", lst, on);
+  let t = 0, age = 0;
+  // Where the star is in its life: 0 to 0.8 main sequence, to 0.9 giant, to 0.93 the end, then what is left.
+  const state = () => {
+    const M = get("mass"), f = get("life") / 100, tm = lifeGyr(M), big = M >= 8, L0 = lumMS(M), R0 = radMS(M), T0 = tOf(L0, R0);
+    if (f <= 0.8 || M < 0.5) { const x = M < 0.5 ? f : f / 0.8; return { name: M < 0.5 ? "Red dwarf, slowly burning hydrogen" : "Main sequence: burning hydrogen", L: L0 * (0.72 + 0.6 * x), R: R0 * (0.89 + 0.25 * x), age: tm * x, k: 0, M }; }
+    if (f <= 0.9) { const x = (f - 0.8) / 0.1, Rg = big ? Math.min(1200, 420 * Math.sqrt(M / 10)) : 160 * M ** 0.4, R = R0 + (Rg - R0) * x * x, Tt = T0 + ((big ? 3600 : 3200) - T0) * Math.sqrt(x); return { name: big ? "Red supergiant" : "Red giant", L: R * R * (Tt / 5772) ** 4, R, age: tm * (1 + 0.1 * x), k: 1, M }; }
+    if (f <= 0.93) { const x = (f - 0.9) / 0.03; return { name: big ? "Supernova!" : "Shedding its outer layers", L: 0, R: 0, age: tm * 1.1, k: 2, x, M }; }
+    const x = (f - 0.93) / 0.07; if (!big) { const Mw = Math.min(1.35, 0.109 * M + 0.394), R = 0.0126 * Mw ** (-1 / 3), Tt = 100000 * (1 - x) + 6000 * x; return { name: "White dwarf, cooling", L: R * R * (Tt / 5772) ** 4, R, age: tm * 1.1 + x * 10, k: 3, x, M, Mw, Tt }; }
+    if (M < 25) return { name: "Neutron star (a pulsar)", L: 0, R: 12 / 696000, age: tm * 1.1 + x, k: 4, x, M, Mw: 1.4, Tt: 1e6 };
+    const Mb = 0.25 * M; return { name: "Black hole", L: 0, R: (2.95 * Mb) / 696000, age: tm * 1.1 + x, k: 5, x, M, Mw: Mb };
+  };
+  let s = state();
+  const place = () => {
+    s = state(); const k = s.k, Tt = k === 3 ? s.Tt! : k === 0 || k === 1 ? tOf(s.L, s.R) : 0; age = s.age; let r = disp(s.R || 0.0001);
+    star.visible = k !== 2; glow.visible = k === 0 || k === 1 || k === 3; shell.visible = k === 2 || (k === 3 && s.x! < 0.4) || (k >= 4 && s.x! < 0.25); beams.visible = k === 4; halo.visible = k === 5;
+    if (k <= 1 || k === 3) { blackbody(Tt, u.col.value); (glow.material as T.SpriteMaterial).color.copy(u.col.value); u.spots.value = k === 3 ? 0.15 : 1; }
+    if (k === 4) { u.col.value.setRGB(0.75, 0.85, 1); u.spots.value = 0; r = 0.09; } if (k === 5) { u.col.value.setRGB(0, 0, 0); u.spots.value = 0; r = 0.13; halo.scale.setScalar(r * 2.6); }
+    star.scale.setScalar(r); glow.scale.setScalar(r * (k === 3 ? 9 : 3.3)); const ex = k === 2 ? s.x! : k === 3 ? 1 + s.x! * 2.5 : 1 + s.x! * 4;
+    const sm = shell.material as T.ShaderMaterial; sm.uniforms.col.value.set(k === 2 ? (s.M >= 8 ? 0xcfe2ff : 0x55e0c8) : s.M >= 8 ? 0xff7a50 : 0x55e0c8); sm.uniforms.o.value = k === 2 ? 1.4 - s.x! * 0.4 : Math.max(0, 1 - (ex - 1) / (k === 3 ? 1 : 1)); shell.scale.setScalar(k === 2 ? 0.6 + s.x! * 1.8 : 1.5 * Math.min(ex, 1.5));
+    ref.visible = get<boolean>("sun"); ref.position.set(SX - Math.max(r, 0.2) - 0.25 - disp(1), 0.3, 0); if (r > 1.3) ref.position.set(SX + r * 0.5, 0.3 - r * 0.5, r + 0.4); lsun.position.copy(ref.position).y += disp(1) * 0.3; lst.position.set(SX, 0.3 + Math.max(r, 0.3) + 0.15, 0); sl.textContent = s.name;
+    // The track on the diagram: the whole life so far, sampled.
+    const pts: T.Vector3[] = [], keep = get("life"); for (let i = 0; i <= 60; i++) { const v = (i / 60) * keep; vals.life = v; const q = state(); if (q.k === 0 || q.k === 1 || q.k === 3) { const tt = q.k === 3 ? q.Tt! : tOf(q.L, q.R); if (tt > 2400 && tt < 150000 && q.L > 1e-5) pts.push(V(hx(tt), hy(q.L), 0.01)); } } vals.life = keep; track.geometry.dispose(); track.geometry = new T.BufferGeometry().setFromPoints(pts); track.computeLineDistances();
+    const ok = (k <= 1 || k === 3) && Tt > 2400 && Tt < 150000 && s.L > 1e-5; dot.visible = ok; if (ok) dot.position.set(hx(Tt), hy(s.L), 0.02);
+  };
+  const vals: { life: number } = { life: 0 }; const oldGet = get; get = ((id: string) => (id === "life" && inner ? vals.life : oldGet(id))) as Get; let inner = false; const placeAll = () => { inner = false; vals.life = oldGet("life"); inner = true; place(); inner = false; }; placeAll();
+  return {
+    change() { placeAll(); },
+    frame(dt) { t += dt; u.t.value = t; star.rotation.y += dt * 0.05; beams.rotation.y += dt * 6; },
+    read() { const q = s, k = q.k, Tt = k === 3 ? q.Tt! : k <= 1 ? tOf(q.L, q.R) : k === 4 ? 1e6 : 0, yr = (g: number) => (g >= 1 ? fix(g, g < 10 ? 1 : 0) + " billion years" : fix(g * 1000, g < 0.01 ? 1 : 0) + " million years"), size = (R: number) => (R > 0.1 ? fix(R, R < 10 ? 2 : 0) + " × the Sun" : fix(R * 696000, 0) + " km"), r: [string, string][] = [["Stage", q.name], ["Age", yr(q.age)], ["Main sequence lasts", yr(lifeGyr(q.M))]];
+      if (k === 2) return r; if (k === 5) return [...r, ["Horizon radius", fix(q.R * 696000, 0) + " km"], ["Mass left", "about " + fix(q.Mw!, 0) + " Suns"]]; return [...r, ["Surface temperature", Tt >= 1e5 ? "about " + fix(Tt / 1e6, 1) + " million K" : fix(Math.round(Tt / 10) * 10, 0) + " K"], ["Radius", size(q.R)]]; },
+  };
+}

@@ -42,9 +42,9 @@ const FIRST: Meta[] = [
     idea: ["Principal component analysis, or PCA, looks for the direction in which the data is most spread out, then the next best at right angles to it, and so on.", "If a few directions hold most of the spread, you can drop the rest and lose little. That squeezes hundreds of columns into two or three that you can plot. The directions are the eigenvectors of the covariance matrix."], tries: ["Set your direction by eye, then show the answer. How close did you get?", "Keep the best 2 and look from the side. What was lost?", "Make all three spreads equal. Does PCA still help?"], formula: "\\Sigma\\,\\vec v_i = \\lambda_i\\,\\vec v_i", links: [["What a matrix does", "matrix"]] },
 ];
 import { MORE } from "./meta-more";
-import { LIFE } from "./meta-life"; import { MINDS } from "./meta-minds"; import { BODY } from "./meta-body"; import { SPACE } from "./meta-space"; import { BUILD } from "./meta-build";
+import { LIFE } from "./meta-life"; import { MINDS } from "./meta-minds"; import { BODY } from "./meta-body"; import { SPACE } from "./meta-space"; import { BUILD } from "./meta-build"; import { MYSTERY } from "./meta-mystery";
 /** The newer models, kept in one file per group. They come after the others, in the order of their files. */
-const NEW = [...LIFE, ...MINDS, ...BODY, ...SPACE, ...BUILD];
+const NEW = [...LIFE, ...MINDS, ...BODY, ...SPACE, ...BUILD, ...MYSTERY];
 const ORDER = "neural-network attention diffusion embeddings descent convolution clusters pathfinding qubit pca printer gearbox robot-arm drone motor engine wind computer piano-robot battery black-hole waves gyroscope double-pendulum pendulum-wave resonance magnet charge lens cannon solar-system orbits seasons moon earth-inside greenhouse orbitals molecules crystals gas heart cell neuron dna translation matrix plotter vectors conics revolution surfaces solids lorenz galton fourier options".split(" ").concat(NEW.map((s) => s.id));
 const EVERY = [...FIRST, ...MORE, ...NEW];
 export const SIMS: Meta[] = ORDER.map((id) => { const s = EVERY.find((x) => x.id === id); if (!s) throw new Error("No details for " + id); return s; });

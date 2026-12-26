@@ -34,8 +34,9 @@ function maths(text, err) {
   const t = text.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
   for (const m of t.matchAll(/\$\$([\s\S]+?)\$\$/g)) try { katex.renderToString(m[1], { displayMode: true, throwOnError: true, strict: false }); } catch (e) { err(`maths: ${e.message.split("\n")[0].slice(0, 140)} in $$${m[1].slice(0, 60)}$$`); }
   const inline = t.replace(/\$\$[\s\S]+?\$\$/g, "");
-  for (const m of inline.matchAll(/\$([^$\n]+?)\$/g)) try { katex.renderToString(m[1], { throwOnError: true, strict: false }); } catch (e) { err(`maths: ${e.message.split("\n")[0].slice(0, 140)} in $${m[1].slice(0, 60)}$`); }
-  const dollars = (inline.replace(/\$[^$\n]+?\$/g, "").match(/\$/g) || []).length;
+  const IN = /(?<!\\)\$((?:\\\$|[^$\n])+?)(?<!\\)\$/g;
+  for (const m of inline.matchAll(IN)) try { katex.renderToString(m[1], { throwOnError: true, strict: false }); } catch (e) { err(`maths: ${e.message.split("\n")[0].slice(0, 140)} in $${m[1].slice(0, 60)}$`); }
+  const dollars = (inline.replace(IN, "").replace(/\\\$/g, "").match(/\$/g) || []).length;
   if (dollars) err(`maths: ${dollars} unmatched $ (write \\$ or "Rs" for money)`);
 }
 function links(text, err, warn) {

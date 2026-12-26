@@ -9,7 +9,9 @@ export const md = (s: string) => {
   const t = String(s || "")
     .replace(/```[\s\S]*?```/g, (m) => hold(marked.parse(m) as string))
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => hold(katex.renderToString(x, { displayMode: true, throwOnError: false, strict: false })))
-    .replace(/\$([^$\n]+?)\$/g, (_, x) => hold(katex.renderToString(x, { throwOnError: false, strict: false })));
+    // \$ is a plain dollar sign (money, or a parser's end marker); inside $...$ it is KaTeX's own \$.
+    .replace(/(?<!\\)\$((?:\\\$|[^$\n])+?)(?<!\\)\$/g, (_, x) => hold(katex.renderToString(x, { throwOnError: false, strict: false })))
+    .replace(/\\\$/g, () => hold("$"));
   return (marked.parse(t) as string).replace(/@@(\d+)@@/g, (_, i) => keep[+i]).replace(/<pre>/g, '<pre tabindex="0">').replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http');
 };
 
