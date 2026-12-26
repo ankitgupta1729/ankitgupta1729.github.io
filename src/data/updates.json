@@ -1,5 +1,271 @@
 [
  {
+  "date": "2026-12-26",
+  "at": "2026-12-26T09:46:22.147Z",
+  "totals": {
+   "w": 7,
+   "r": 93,
+   "s": 0,
+   "l": 6
+  },
+  "examItems": 16,
+  "headlines": 121,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 19,
+  "builds": 25,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "politics",
+    "n": 25,
+    "top": [
+     {
+      "t": "Why Xi Jinping keeps purging China’s generals",
+      "u": "https://www.youtube.com/watch?v=JSLF-tfypsc",
+      "k": "w"
+     },
+     {
+      "t": "Dutch court bans sales of Meta smart glasses amid growing privacy concerns",
+      "u": "https://www.aljazeera.com/video/newsfeed/2026/12/26/dutch-court-bans-sales-of-meta-smart-glasses-amid-growing-privacy-concerns",
+      "k": "r"
+     },
+     {
+      "t": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+      "u": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "technology",
+    "n": 16,
+    "top": [
+     {
+      "t": "Commit45 New Year Challenge | Strivers SDE Sheet Challenge | Prizes worth 3.5L+",
+      "u": "https://www.youtube.com/watch?v=5rbdWqCZ2xw",
+      "k": "w"
+     },
+     {
+      "t": "Cloudflare Radar 2026: Bots Outnumber Humans, Claude Tops Agentic Requests, and PQ-TLS Reaches 73%",
+      "u": "https://www.infoq.com/news/2026/12/cloudflare-radar-2026/",
+      "k": "r"
+     },
+     {
+      "t": "AWS Introduces Usage-Based EBS Storage and Multi-AZ Volumes",
+      "u": "https://www.infoq.com/news/2026/12/aws-ebs-adaptive-volumes/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 9,
+    "top": [
+     {
+      "t": "The Most Poisonous Substances on Earth | SciShow Compilation",
+      "u": "https://www.youtube.com/watch?v=NcWLdg5Bg9w",
+      "k": "w"
+     },
+     {
+      "t": "Fossils reveal a tiny hoofed mammal that roamed India millions of years ago",
+      "u": "https://phys.org/news/2026-12-fossils-reveal-tiny-hoofed-mammal.html",
+      "k": "r"
+     },
+     {
+      "t": "Ancient bones suggest Neanderthals may not have been the cannibals we thought they were",
+      "u": "https://phys.org/news/2026-12-ancient-bones-neanderthals-cannibals-thought.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 9,
+    "top": [
+     {
+      "t": "Year in wildlife – in pictures",
+      "u": "https://www.theguardian.com/environment/gallery/2026/dec/26/year-in-wildlife-in-pictures",
+      "k": "r"
+     },
+     {
+      "t": "Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70",
+      "u": "https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru",
+      "k": "r"
+     },
+     {
+      "t": "How Italy’s Operation Red Deer is bringing a ‘special’ species back from the brink of extinction",
+      "u": "https://www.theguardian.com/environment/2026/dec/26/italy-how-operation-red-deer-bringing-back-endemic-species-rewilding-aoe",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 9,
+    "top": [
+     {
+      "t": "Are influencers changing the way we see car boot sales?",
+      "u": "https://www.bbc.co.uk/news/articles/c6n9rnnzx3eeo",
+      "k": "r"
+     },
+     {
+      "t": "At 100, Kirloskar Brothers commits to innovations, sustainability",
+      "u": "https://www.thehindu.com/business/at-100-kirloskar-brothers-commits-to-innovations-sustainability/article71856951.ece",
+      "k": "r"
+     },
+     {
+      "t": "LLMjacking: Hackers hijack AI access, leaving enterprises with crores in cloud bills",
+      "u": "https://www.thehindu.com/business/Industry/llmjacking-hackers-hijack-ai-access-leaving-enterprises-with-crores-in-cloud-bills/article71852959.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 7,
+    "top": [
+     {
+      "t": "Brighter night lights in the neighborhood linked to faster brain aging",
+      "u": "https://medicalxpress.com/news/2026-12-brighter-night-neighborhood-linked-faster.html",
+      "k": "r"
+     },
+     {
+      "t": "Disrupted TDP-43 protein interactions trigger ALS-like changes in mice",
+      "u": "https://medicalxpress.com/news/2026-12-disrupted-tdp-protein-interactions-trigger.html",
+      "k": "r"
+     },
+     {
+      "t": "CRISPR gene editing delivers years of relief from severe sickle cell crises",
+      "u": "https://medicalxpress.com/news/2026-12-crispr-gene-years-relief-severe.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 5,
+    "top": [
+     {
+      "t": "From AI crash to El Niño: five threats to the global economy in 2027",
+      "u": "https://www.theguardian.com/business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027",
+      "k": "r"
+     },
+     {
+      "t": "2026 was the year AI pace-quitting became a thing",
+      "u": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "k": "r"
+     },
+     {
+      "t": "The Guardian view on facing the challenges of AI: time for a new politics of the human | Editorial",
+      "u": "https://www.theguardian.com/commentisfree/2026/dec/25/the-guardian-view-on-facing-the-challenges-of-ai-time-for-a-new-politics-of-the-human",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "biology",
+    "n": 5,
+    "top": [
+     {
+      "t": "What Does Hemoglobin Sound Like?",
+      "u": "https://www.the-scientist.com/the-molecular-music-of-hemoglobin-75408",
+      "k": "r"
+     },
+     {
+      "t": "New mouse brain map offers a clearer picture of how mammalian brains are wired",
+      "u": "https://phys.org/news/2026-12-mouse-brain-clearer-picture-mammalian.html",
+      "k": "r"
+     },
+     {
+      "t": "16,000 whales have found an unexpected feeding paradise in the Arctic",
+      "u": "https://www.sciencedaily.com/releases/2026/12/261215225731.htm",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "psychology",
+    "n": 5,
+    "top": [
+     {
+      "t": "IQ scores started falling earlier than thought, but a surge in high school attendance hid the decline, study finds",
+      "u": "https://www.psypost.org/rising-high-school-attendance-temporarily-masked-an-earlier-decline-in-iq-scores/",
+      "k": "r"
+     },
+     {
+      "t": "Sex matters more, not less, to wives’ happiness when they do most of the housework, study finds",
+      "u": "https://www.psypost.org/sex-matters-more-not-less-to-wives-happiness-when-they-do-most-of-the-housework-study-finds/",
+      "k": "r"
+     },
+     {
+      "t": "When a malfunctioning robot begs not to be reset, ancient social instincts collide with modern tech, new psychology research suggests",
+      "u": "https://www.psypost.org/when-a-malfunctioning-robot-begs-not-to-be-reset-ancient-social-instincts-collide-with-modern-tech-new-psychology-research-suggests/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 4,
+    "top": [
+     {
+      "t": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
+      "u": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+      "k": "r"
+     },
+     {
+      "t": "Two intensely star-forming galaxies confirmed in the universe's first billion years",
+      "u": "https://phys.org/news/2026-12-intensely-star-galaxies-universe-billion.html",
+      "k": "r"
+     },
+     {
+      "t": "NASA’s Hubble spots a bizarre galaxy whose center spins sideways",
+      "u": "https://www.sciencedaily.com/releases/2026/12/261213035439.htm",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "data-science",
+    "n": 3,
+    "top": [
+     {
+      "t": "AI System Design Full Course | Build a RAG Chatbot from Scratch to Production",
+      "u": "https://www.youtube.com/watch?v=9yP8ti_fthg",
+      "k": "w"
+     },
+     {
+      "t": "Databricks Genie Tutorial For Beginners",
+      "u": "https://www.youtube.com/watch?v=jqD4BjmndAU",
+      "k": "w"
+     },
+     {
+      "t": "Freakonomics, Nudge, Ted, Sean Carroll, etc.: The “professional wrestling” of science promotion",
+      "u": "https://statmodeling.stat.columbia.edu/2026/12/25/freakonomics-nudge-etc-the-professional-wrestling-of-science/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "literature",
+    "n": 2,
+    "top": [
+     {
+      "t": "Legends Summarized: Journey to the West (Part XIV)",
+      "u": "https://www.youtube.com/watch?v=erOfXenWM9U",
+      "k": "w"
+     },
+     {
+      "t": "Children’s and teens roundup – the best new picture books and novels",
+      "u": "https://www.theguardian.com/books/2026/dec/25/childrens-and-teens-roundup-the-best-new-picture-books-and-novels",
+      "k": "r"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-25",
   "at": "2026-12-25T14:00:03.221Z",
   "totals": {
