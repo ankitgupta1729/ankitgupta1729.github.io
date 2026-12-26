@@ -1,6 +1,6 @@
 import * as T from "three"; import { Stage, mat, mesh, V, TAU } from "../stage"; import type { Get, Sim } from "../types"; import { BONE, Tube, boneGeo, place, placeAt, lerp, clamp, smooth, mix, skin } from "./fish-to-land";
 export const BIRD = [
-  { name: "Small feathered dinosaur, like Sinosauropteryx", when: "About 125 million years ago (its relatives lived much earlier too)", tail: "About 60 bones in a long tail", mouth: "Teeth", chest: "Wishbone yes, keel no", fly: "No: fluffy feathers for warmth and show" },
+  { name: "Small feathered dinosaur, like Sinosauropteryx", when: "About 125 million years ago (its relatives lived much earlier too)", tail: "About 60 bones in a long tail", mouth: "Teeth", chest: "Many such dinosaurs had a wishbone; no keel", fly: "No: fluffy feathers for warmth and show" },
   { name: "Archaeopteryx", when: "About 150 million years ago", tail: "About 22 bones in a long bony tail", mouth: "Teeth", chest: "Wishbone yes, keel no", fly: "Probably short flights; scientists still debate how well" },
   { name: "Modern bird (a pigeon)", when: "Today; this group goes back more than 66 million years", tail: "A few bones and a fused stub (pygostyle)", mouth: "Toothless beak", chest: "Wishbone and a deep keel for flight muscles", fly: "Yes: strong flapping flight" },
 ];
@@ -29,14 +29,16 @@ export default function (st: Stage, get: Get): Sim {
   const keel = mesh(new T.CircleGeometry(0.5, 30, Math.PI, Math.PI), new T.MeshStandardMaterial({ color: 0xf3ead2, side: T.DoubleSide, roughness: 0.5 }), g);
   const verts = new T.InstancedMesh(new T.SphereGeometry(1, 12, 8), mat(0xf3ead2), 32); g.add(verts);
   const O = new T.Object3D(), M4 = new T.Matrix4();
-  const tag = (t: string, on: () => boolean) => { const o = new T.Object3D(); g.add(o); st.label(t, o, () => get<boolean>("labels") && on()); return o; };
+  const els: Record<string, HTMLElement> = {}, tag = (t: string, on: () => boolean) => { const o = new T.Object3D(); g.add(o); els[t] = st.label(t, o, () => get<boolean>("labels") && on()); return o; };
   let k = K[0], hh = HH[0], ww = WW[0], m = -1, flap = 0, curve = new T.CatmullRomCurve3();
-  const L = { wish: tag("Wishbone", () => get<boolean>("xray")), keel: tag("Keel", () => get<boolean>("xray") && k[7] > 0.3), tail: tag("Bony tail", () => true), teeth: tag("Teeth", () => k[5] > 0.5), beak: tag("Beak", () => k[6] > 0.5), wing: tag("Flight feathers", () => k[3] > 0.3), claw: tag("Finger claws", () => k[9] > 0.5), hum: tag("Humerus", () => get<boolean>("xray")) };
+  const L = { wish: tag("Wishbone", () => get<boolean>("xray")), keel: tag("Keel", () => get<boolean>("xray") && k[7] > 0.3), tail: tag("Long bony tail", () => true), teeth: tag("Teeth", () => k[5] > 0.5), beak: tag("Beak", () => k[6] > 0.5), wing: tag("Flight feathers", () => k[3] > 0.3), claw: tag("Finger claws", () => k[9] > 0.5), hum: tag("Humerus", () => get<boolean>("xray")) };
   const at = (u: number) => curve.getPoint(clamp(u)), rIdx = (a: number[], u: number) => { const f = clamp(u) * (a.length - 1), i = Math.min(a.length - 2, Math.floor(f)), t = f - i; return lerp(a[i], a[i + 1], t * t * (3 - 2 * t)); };
   const put = (m: T.InstancedMesh, i: number, p: T.Vector3, d: T.Vector3, n: T.Vector3, len: number, w: number) => { const z = V().crossVectors(d, n).normalize(), y = V().crossVectors(z, d).normalize(); M4.makeBasis(d, y, z); O.quaternion.setFromRotationMatrix(M4); O.position.copy(p); O.scale.set(Math.max(len, 1e-4), Math.max(w * 0.12, 1e-4), Math.max(w, 1e-4)); O.updateMatrix(); m.setMatrixAt(i, O.matrix); };
   const update = () => {
-    const mm = get("time"); if (mm !== m) { m = mm; k = mix(K, m); hh = mix(HH, m); ww = mix(WW, m); const p = mix(PTS, m); curve = new T.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => V(p[i * 2], p[i * 2 + 1], 0))); const c = new T.Color(0xa0683e).lerp(new T.Color(0x7d6b5a), clamp(m)).lerp(new T.Color(0x8c93a6), clamp(m - 1)); bodyM.color.copy(c); fM.color.copy(new T.Color(0xc47a3e).lerp(new T.Color(0x9a8a74), clamp(m)).lerp(new T.Color(0xd9dde6), clamp(m - 1))); }
-    const xr = get<boolean>("xray"); bodyM.opacity = xr ? 0.35 : 1; bodyM.depthWrite = !xr; body.renderOrder = xr ? 2 : 0;
+    const mm = get("time"); if (mm !== m) { m = mm; k = mix(K, m); hh = mix(HH, m); ww = mix(WW, m); const p = mix(PTS, m); curve = new T.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => V(p[i * 2], p[i * 2 + 1], 0))); const c = new T.Color(0xa0683e).lerp(new T.Color(0x7d6b5a), clamp(m)).lerp(new T.Color(0x8c93a6), clamp(m - 1)); bodyM.color.copy(c); fM.color.copy(new T.Color(0xc47a3e).lerp(new T.Color(0x9a8a74), clamp(m)).lerp(new T.Color(0xaab1c2), clamp(m - 1))); }
+    const xr = get<boolean>("xray"), tt = m > 1.5 ? "Short tail stub (pygostyle)" : "Long bony tail"; if (els["Long bony tail"].textContent !== tt) els["Long bony tail"].textContent = tt;
+    arm.forEach((a) => a.forEach((o, j) => { const q = o.material as T.MeshStandardMaterial, c = [BONE.hum, BONE.rad, BONE.uln][j]; q.color.set(xr ? c : bodyM.color.getHex()); q.emissiveIntensity = xr ? 0.15 : 0; })); const hq = hand.material as T.MeshStandardMaterial; hq.color.set(xr ? BONE.dig : bodyM.color.getHex()); hq.emissiveIntensity = xr ? 0.15 : 0;
+    bodyM.opacity = xr ? 0.35 : 1; bodyM.depthWrite = !xr; body.renderOrder = xr ? 2 : 0;
     body.set((s, v) => v.copy(at(s)), (s) => rIdx(hh, s), (s) => rIdx(ww, s), (s) => 0.15 * clamp(1 - Math.abs(s - 0.4) * 4));
     const theta = Math.sin(flap * TAU) * 0.9 * k[4] * (get<boolean>("flap") ? 1 : 0);
     const chest = at(0.5), sh = V(chest.x - 0.02, chest.y + rIdx(hh, 0.5) * 0.35, 0);
@@ -59,7 +61,7 @@ export default function (st: Stage, get: Get): Sim {
     for (let i = 0; i < 16; i++) { const u = 0.93 + (i % 8) * 0.008, p = at(u), z = (i < 8 ? 1 : -1) * rIdx(ww, u) * 0.7; O.position.set(p.x, p.y - rIdx(hh, u) * 0.65, z); O.rotation.set(0, 0, Math.PI); O.scale.setScalar(k[5] * 0.035 + 1e-4); O.scale.x *= 0.6; O.scale.z *= 0.6; O.updateMatrix(); teeth.setMatrixAt(i, O.matrix); } teeth.instanceMatrix.needsUpdate = true;
     beak.position.copy(snout).addScaledVector(hd, 0.02); beak.quaternion.setFromUnitVectors(V(0, 1, 0), hd.clone().add(V(0, -0.35, 0)).normalize()); beak.scale.setScalar(k[6] + 1e-4);
     eyes.forEach((o, i) => o.position.set(head.x + 0.02, head.y + rIdx(hh, 0.9) * 0.35, (i ? -1 : 1) * rIdx(ww, 0.9) * 0.8));
-    const ch = at(0.53); wish.position.set(ch.x + 0.08, ch.y - 0.02, 0); wish.visible = keel.visible = verts.visible = xr; keel.position.set(ch.x - 0.02, ch.y - rIdx(hh, 0.5) * 0.35, 0); keel.scale.set(0.55 * k[7] + 0.15, 0.4 * k[7] + 0.02, 1);
+    const ch = at(0.53); wish.position.set(ch.x + 0.08, ch.y - 0.02, 0); wish.visible = keel.visible = verts.visible = xr; keel.position.set(ch.x - 0.02, ch.y - rIdx(hh, 0.5) * 0.35, 0); keel.scale.set(0.42 * k[7] + 0.1, 0.3 * k[7] + 0.02, 1);
     const nv = Math.round(k[8]); for (let i = 0; i < 32; i++) { const u = (i / 31) * 0.36, p = at(u), on = 31 - i < nv * 1.0 || (i === 31 - nv && k[7] > 0.5); const r = rIdx(hh, u) * 0.35 + 0.006, big = k[7] > 0.5 && i === 31 - nv + 1 ? 2.2 : 1; O.position.copy(p); O.rotation.set(0, 0, 0); O.scale.setScalar(on ? r * big : 1e-4); O.updateMatrix(); verts.setMatrixAt(i, O.matrix); } verts.instanceMatrix.needsUpdate = true;
     L.wish.position.copy(wish.position).y += 0.05; L.keel.position.copy(keel.position).y -= 0.12; L.tail.position.copy(at(0.12)); L.teeth.position.copy(at(0.96)); L.beak.position.copy(snout);
   };
