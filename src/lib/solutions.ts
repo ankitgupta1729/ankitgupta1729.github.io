@@ -4,6 +4,9 @@ import { marked } from "marked";
 import katex from "katex";
 import { speak } from "./speech.js";
 
+// Lessons that exist, so that a link to one not written yet shows as plain text rather than a broken link.
+const LESSON_FILES = new Set(Object.keys(import.meta.glob("../data/lessons/*.md")).map((k) => k.replace(/^.*\/|\.md$/g, "")));
+export const lessonExists = (href: string) => { const m = href.match(/^\/lessons\/([\w-]+)\/?(?:#.*)?$/); return !m || LESSON_FILES.has(m[1]); };
 export const md = (s: string) => {
   const keep: string[] = [], hold = (h: string) => `@@${keep.push(h) - 1}@@`;
   const t = String(s || "")
@@ -12,7 +15,7 @@ export const md = (s: string) => {
     // \$ is a plain dollar sign (money, or a parser's end marker); inside $...$ it is KaTeX's own \$.
     .replace(/(?<!\\)\$((?:\\\$|[^$\n])+?)(?<!\\)\$/g, (_, x) => hold(katex.renderToString(x, { throwOnError: false, strict: false })))
     .replace(/\\\$/g, () => hold("$"));
-  return (marked.parse(t) as string).replace(/@@(\d+)@@/g, (_, i) => keep[+i]).replace(/<pre>/g, '<pre tabindex="0">').replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http');
+  return (marked.parse(t) as string).replace(/@@(\d+)@@/g, (_, i) => keep[+i]).replace(/<pre>/g, '<pre tabindex="0">').replace(/<a href="(\/lessons\/[^"]*)">([\s\S]*?)<\/a>/g, (m, h, t) => (lessonExists(h) ? m : t)).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http');
 };
 
 export interface Step { show: string; say: string }
@@ -61,7 +64,7 @@ export function parsePaper(raw: string): Paper {
     const methods: Method[] = [], refs: [string, string][] = []; let code = "", plot = null;
     for (const p of parts.slice(1)) {
       const [title, ...lines] = p.split("\n"), content = lines.join("\n").trim();
-      if (/^Sources/.test(title)) for (const m of content.matchAll(/^- \[(.+?)\]\(((?:https?:|\/)[^)\s]+)\)/gm)) refs.push([m[1], m[2]]);
+      if (/^Sources/.test(title)) for (const m of content.matchAll(/^- \[(.+?)\]\(((?:https?:|\/)[^)\s]+)\)/gm)) { if (lessonExists(m[2])) refs.push([m[1], m[2]]); }
       else if (/^Check it/.test(title)) code = content.replace(/^```\w*\n?|```$/g, "").trim();
       else if (/^Plot/.test(title)) plot = JSON.parse(content);
       else methods.push({ name: title.trim(), body: content });

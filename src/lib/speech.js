@@ -32,7 +32,7 @@ export function tex(s) {
   while (i < s.length) {
     const c = s[i];
     if (c === "\\") {
-      const m = s.slice(i).match(/^\\([a-zA-Z]+|.)/), name = m[1]; i += m[0].length;
+      const m = s.slice(i).match(/^\\([a-zA-Z]+|.)/); if (!m) { i++; continue; } const name = m[1]; i += m[0].length;
       if (name === "frac" || name === "dfrac" || name === "tfrac") { const [a, j] = group(s, i); const [b, k] = group(s, j); i = k; out += " " + (a.trim() === "1" ? "one over " + tex(b) : tex(a) + " over " + tex(b)) + " "; continue; }
       if (name === "binom" || name === "dbinom") { const [a, j] = group(s, i); const [b, k] = group(s, j); i = k; out += " " + tex(a) + " choose " + tex(b) + " "; continue; }
       if (name === "sqrt") { let n = ""; if (s[i] === "[") { const e = s.indexOf("]", i); n = s.slice(i + 1, e); i = e + 1; } const [a, j] = group(s, i); i = j; out += (n === "3" ? " the cube root of " : n ? " the " + n + "th root of " : " the square root of ") + tex(a) + " "; continue; }

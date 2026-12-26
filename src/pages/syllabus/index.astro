@@ -7,10 +7,10 @@ import { LESSONS } from "../../lib/lessons";
 const count = (s: (typeof SYLLABI)[number]) => { let all = 0, linked = 0; for (const sub of s.subjects) for (const u of sub.units) for (const t of u.topics) { all++; if (topicLink(t)) linked++; } return { all, linked }; };
 const subjects = [...new Set(LESSONS.map((l) => l.subject))];
 ---
-<BaseLayout title="Syllabus lessons for GATE, TIFR, ISI, CMI, IIIT-H, JEST, CAT, UPSC and JEE" description="Each exam's official syllabus as a map, with in-depth lessons on the hardest topics: read them, or watch Poly explain them step by step, with diagrams and simulators.">
+<BaseLayout title="Syllabus lessons for JEE, NEET, GATE, TIFR, ISI, CMI, IIIT-H, JEST, IIT JAM, NBHM, IISER, CAT and UPSC" description="Each exam's official syllabus as a map, with in-depth lessons on the hardest topics: read them, or watch Poly explain them step by step, with diagrams and simulators.">
   <section class="aurora"><div class="wrap py-12">
     <h1 class="font-serif text-4xl font-bold sm:text-5xl">Syllabus lessons</h1>
-    <p class="mt-3 max-w-3xl text-lg text-[#dfe4fc]">Pick your exam to see its whole syllabus as a map. The hardest topics have full lessons: plain words, step by step, with diagrams, simulators you can play with, and a narrated walkthrough by Poly.</p>
+    <p class="mt-3 max-w-3xl text-lg text-[#dfe4fc]">Pick your exam to see its whole syllabus as a map. Every topic has a full lesson, or one is on its way: plain words, step by step, with diagrams, simulators you can play with, and a narrated walkthrough by Poly.</p>
     <p class="mt-4 text-[#dfe4fc]"><b class="text-white">{LESSONS.length}</b> in-depth lessons · <b class="text-white">{SYLLABI.length}</b> exams mapped</p>
   </div></section>
   <section class="wrap py-12">

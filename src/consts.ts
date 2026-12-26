@@ -141,7 +141,7 @@ export const MENU = [
     { name: "What's new", href: "/fresh", icon: "sparkles", desc: "New videos, podcasts, articles and papers" },
     { name: "Video library", href: "/watch", icon: "circle-play", desc: "Search and play videos in every subject" },
     { name: "World atlas", href: "/atlas", icon: "globe", desc: "Every country, mapped and compared" },
-    { name: "3D lab", href: "/3d", icon: "box", desc: "56 models, a 3D file viewer and a printing guide" },
+    { name: "3D lab", href: "/3d", icon: "box", desc: "84 models, a 3D file viewer and a printing guide" },
     { name: "Simulation lab", href: "/labs", icon: "flask-conical", desc: "Interactive models to poke at" },
     { name: "Periodic table", href: "/elements", icon: "grid-3x3", desc: "All 118 elements" },
     { name: "Timeline", href: "/timeline", icon: "hourglass", desc: "The big moments, in order" },

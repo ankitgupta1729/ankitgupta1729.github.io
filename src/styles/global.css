@@ -732,3 +732,6 @@ body.pod-on { padding-bottom: var(--bar, 9rem); } body.pod-on #ai-fab { bottom: 
 .lw .lw-tape { display: flex; gap: 2px; overflow-x: auto; padding: 0.5rem 0; } .lw .lw-cell { min-width: 2.2rem; height: 2.4rem; display: grid; place-items: center; border: 1px solid #c9cfe8; border-radius: 0.35rem; background: #fff; font-family: ui-monospace, monospace; font-weight: 700; color: #1b2160; } .dark .lw .lw-cell { background: #10143a; color: #fff; }
 .lw .lw-cell.hd { border-color: #ff6f52; box-shadow: 0 0 0 2px #ff6f52; } .lw .lw-ok { color: #15803d; font-weight: 700; } .lw .lw-bad { color: #b91c1c; font-weight: 700; } .dark .lw .lw-ok { color: #4ade80; } .dark .lw .lw-bad { color: #f87171; }
 .lw table { border-collapse: collapse; font-size: 0.88rem; } .lw td, .lw th { border: 1px solid #c9cfe8; padding: 0.25rem 0.5rem; text-align: center; } .lw td.hit { background: #dcfce7; color: #14532d; } .lw td.miss { background: #fee2e2; color: #7f1d1d; } .lw td.stall { background: #fef3c7; color: #78350f; }
+/* Long inline maths in an answer line scrolls instead of widening the page; drawings in solutions fit the column. */
+.sol-ans { max-width: 100%; min-width: 0; overflow-x: auto; } .sol-ans b { min-width: 0; } .sol-head { flex-wrap: wrap; min-width: 0; }
+.sol svg:not(.icon), .pyq-q .prose svg { max-width: 100%; height: auto; }

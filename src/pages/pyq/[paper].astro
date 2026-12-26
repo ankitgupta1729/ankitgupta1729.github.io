@@ -13,6 +13,7 @@ const topics = [...new Set(p.questions.map((q) => q.topic.split("·")[0].trim())
 const parts = [...new Set(p.questions.map((q) => q.part))];
 const partName: Record<string, string> = { A: "Part A", B: "Part B", C: "Part C", GA: "General aptitude", "": "All" };
 const kindName = { mcq: "Multiple choice", msq: "More than one answer", tf: "True or false", num: "Numerical answer", long: "Long answer" };
+const partLabel = (x: string) => (x === "all" ? "All" : partName[x] ?? (x.length > 2 ? x : `Part ${x}`));
 const unver = p.questions.filter((q) => !q.verified).length;
 const letters = "abcdefgh";
 ---
@@ -29,7 +30,7 @@ const letters = "abcdefgh";
   <section class="wrap py-10" id="q-list">
     <div class="pyq-bar card sticky top-16 z-20 flex flex-wrap items-center gap-3 p-3" role="region" aria-label="Your progress and options">
       <div class="flex flex-wrap gap-2" role="group" aria-label="Mode"><button type="button" class="filter-chip active" data-mode="practise" aria-pressed="true">Practise</button><button type="button" class="filter-chip" data-mode="read" aria-pressed="false">Read all solutions</button></div>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Part">{parts.length > 1 && ["all", ...parts].map((x) => <button type="button" class:list={["filter-chip", { active: x === "all" }]} data-part={x} aria-pressed={x === "all" ? "true" : "false"}>{x === "all" ? "All" : partName[x] ?? (x.length <= 2 ? `Part ${x}` : x)}</button>)}</div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Part">{parts.length > 1 && ["all", ...parts].map((x) => <button type="button" class:list={["filter-chip", { active: x === "all" }]} data-part={x} aria-pressed={x === "all" ? "true" : "false"}>{partLabel(x)}</button>)}</div>
       <label class="sr-only" for="pyq-topic">Topic</label><select id="pyq-topic" class="field max-w-[14rem] py-2"><option value="">Every topic</option>{topics.map((t) => <option>{t}</option>)}</select>
       <p class="ml-auto font-semibold" aria-live="polite"><span id="pyq-score">0 right of 0 tried</span> · <span id="pyq-marks">0 marks</span></p>
       <button type="button" id="pyq-reset" class="btn btn-line py-2">Start again</button>
@@ -42,7 +43,7 @@ const letters = "abcdefgh";
           <h2 class="sr-only">Question {q.n}</h2><div class="flex flex-wrap items-center gap-2 text-sm"><b class="pyq-n" aria-hidden="true">{q.n}</b><span class="pyq-tag">{kindName[q.kind]}</span><span class="pyq-tag pyq-topic">{q.topic}</span>{q.marks != null && <span class="pyq-tag">{q.marks} {q.marks === 1 ? "mark" : "marks"}</span>}{!q.verified && <span class="pyq-tag pyq-unver" title="There is no official key for this answer">Not verified</span>}</div>
           <div class="prose mt-3 max-w-none text-[1.05rem] dark:prose-invert" set:html={md(q.q)} />
           {q.kind === "mcq" && <div class="pyq-opts mt-4 grid gap-2" role="group" aria-label={`Choices for ${q.n}`}>{q.options.map((o, i) => <button type="button" class="pyq-opt" data-pick={letters[i]}><b>({letters[i]})</b><span set:html={md(o).replace(/^<p>|<\/p>\s*$/g, "")} /></button>)}</div>}
-          {q.kind === "msq" && <div class="pyq-opts mt-4 grid gap-2" role="group" aria-label={`Choices for ${q.n}: pick every right one`}>{q.options.map((o, i) => <button type="button" class="pyq-opt" data-pick={letters[i]} data-multi><b>({letters[i]})</b><span set:html={md(o).replace(/^<p>|<\/p>\s*$/g, "")} /></button>)}<button type="button" class="btn btn-line justify-self-start py-2" data-check>Check my choices</button></div>}
+          {q.kind === "msq" && <div class="pyq-opts mt-4 grid gap-2" role="group" aria-label={`Choices for ${q.n}: pick every right one`}>{q.options.map((o, i) => <button type="button" class="pyq-opt" data-pick={letters[i]} data-multi="1"><b>({letters[i]})</b><span set:html={md(o).replace(/^<p>|<\/p>\s*$/g, "")} /></button>)}<button type="button" class="btn btn-line justify-self-start py-2" data-check>Check my choices</button></div>}
           {q.kind === "num" && <div class="mt-4 flex flex-wrap items-center gap-2"><label class="sr-only" for={`num-${q.id}`}>Your answer to {q.n}</label><input id={`num-${q.id}`} class="field w-40 py-2" inputmode="decimal" autocomplete="off" placeholder="Your answer" data-num /><button type="button" class="btn btn-line py-2" data-check>Check</button></div>}
           {q.kind === "tf" && <div class="pyq-opts mt-4 flex gap-2" role="group" aria-label={`True or false for ${q.n}`}><button type="button" class="pyq-opt" data-pick="T"><b>True</b></button><button type="button" class="pyq-opt" data-pick="F"><b>False</b></button></div>}
           <p class="pyq-verdict mt-3 font-semibold" role="status"></p>

@@ -16,7 +16,7 @@ const more = [...(s.links ?? []), ...(s.links?.some((l) => l[1] === next.id) ? [
     <Lab client:load meta={s} />
     <div class="mt-12 grid gap-x-14 gap-y-10 lg:grid-cols-2">
       <section class="min-w-0"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">What is going on</h2>{s.idea.map((p) => <p class="mt-3 leading-relaxed">{p}</p>)}{math && <div class="mt-4 overflow-x-auto" tabindex="0" role="group" aria-label="Formula" set:html={math} />}</section>
-      <section class="min-w-0"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Try this</h2><ol class="mt-3 list-decimal space-y-3 pl-5 leading-relaxed">{s.tries.map((t) => <li>{t}</li>)}</ol><h2 class="mt-8 font-serif text-2xl font-bold text-gray-900 dark:text-white">Next</h2><p class="mt-2 flex flex-wrap gap-x-6 gap-y-2">{more.map(([n, h]) => <a class="link" href={`/3d/${h}`}>{n}</a>)}</p></section>
+      <section class="min-w-0"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Try this</h2><ol class="mt-3 list-decimal space-y-3 pl-5 leading-relaxed">{s.tries.map((t) => <li>{t}</li>)}</ol><h2 class="mt-8 font-serif text-2xl font-bold text-gray-900 dark:text-white">Next</h2><p class="mt-2 flex flex-wrap gap-x-6 gap-y-2">{more.map(([n, h]) => /^(https?:|\/)/.test(h) ? <a class="link" href={h} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{n}</a> : <a class="link" href={`/3d/${h}`}>{n}</a>)}</p></section>
     </div>
   </section>
 </BaseLayout>
