@@ -85,7 +85,9 @@
  },
  "Fermilab News": {
   "ok": "2026-12-27",
-  "n": 10
+  "n": 10,
+  "bad": "2026-12-27",
+  "why": "The operation was aborted due to timeout"
  },
  "FlowingData": {
   "ok": "2026-12-27",
