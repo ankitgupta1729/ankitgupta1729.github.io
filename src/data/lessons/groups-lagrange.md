@@ -8,7 +8,7 @@ level: Beginner to exam level
 summary: What a group really is, through symmetries and clock arithmetic, and why the size of a subgroup must divide the size of the group, with the consequences (orders of elements, Fermat's little theorem) that exam questions are built on.
 refs:
   - MIT OpenCourseWare 18.701: Algebra I (Michael Artin) | https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/
-  - Judson, Abstract Algebra: Theory and Applications (free textbook), chapter 6 | http://abstract.ups.edu/aata/cosets-section.html
+  - Judson, Abstract Algebra: Theory and Applications (free textbook), chapter 6: Cosets and Lagrange's theorem | https://judsonbooks.org/aata-files/aata-html/cosets.html
   - Wikipedia: Lagrange's theorem (group theory) | https://en.wikipedia.org/wiki/Lagrange%27s_theorem_(group_theory)
 ---
 
@@ -56,6 +56,50 @@ In $\mathbb{Z}_{12}$ with $H = \{0, 3, 6, 9\}$:
 - $2 + H = \{2, 5, 8, 11\}$
 - $3 + H = \{3, 6, 9, 0\} = H$ again.
 
+```figure The three cosets of H = {0, 3, 6, 9} in ℤ₁₂, one colour each. Every element lies in exactly one coset, and each coset is a copy of H shifted round the clock, so all have 4 elements.
+<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The twelve elements of Z12 on a clock face, coloured by the three cosets of the subgroup 0, 3, 6, 9; each coset is a square inscribed in the clock">
+<rect width="560" height="300" fill="#f7f8fe"/>
+<g font-family="sans-serif" font-size="14" fill="#1b2160">
+<circle cx="170" cy="150" r="105" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="170.0,45.0 275.0,150.0 170.0,255.0 65.0,150.0" fill="none" stroke="#2a3bd1" stroke-width="2"/>
+<polygon points="222.5,59.1 260.9,202.5 117.5,240.9 79.1,97.5" fill="none" stroke="#e8553a" stroke-width="2"/>
+<polygon points="260.9,97.5 222.5,240.9 79.1,202.5 117.5,59.1" fill="none" stroke="#15803d" stroke-width="2"/>
+<circle cx="170.0" cy="45.0" r="15" fill="#fff" stroke="#2a3bd1" stroke-width="2.5"/>
+<text x="170.0" y="50.0" text-anchor="middle" fill="#2a3bd1" font-weight="bold">0</text>
+<circle cx="222.5" cy="59.1" r="15" fill="#fff" stroke="#e8553a" stroke-width="2.5"/>
+<text x="222.5" y="64.1" text-anchor="middle" fill="#e8553a" font-weight="bold">1</text>
+<circle cx="260.9" cy="97.5" r="15" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+<text x="260.9" y="102.5" text-anchor="middle" fill="#15803d" font-weight="bold">2</text>
+<circle cx="275.0" cy="150.0" r="15" fill="#fff" stroke="#2a3bd1" stroke-width="2.5"/>
+<text x="275.0" y="155.0" text-anchor="middle" fill="#2a3bd1" font-weight="bold">3</text>
+<circle cx="260.9" cy="202.5" r="15" fill="#fff" stroke="#e8553a" stroke-width="2.5"/>
+<text x="260.9" y="207.5" text-anchor="middle" fill="#e8553a" font-weight="bold">4</text>
+<circle cx="222.5" cy="240.9" r="15" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+<text x="222.5" y="245.9" text-anchor="middle" fill="#15803d" font-weight="bold">5</text>
+<circle cx="170.0" cy="255.0" r="15" fill="#fff" stroke="#2a3bd1" stroke-width="2.5"/>
+<text x="170.0" y="260.0" text-anchor="middle" fill="#2a3bd1" font-weight="bold">6</text>
+<circle cx="117.5" cy="240.9" r="15" fill="#fff" stroke="#e8553a" stroke-width="2.5"/>
+<text x="117.5" y="245.9" text-anchor="middle" fill="#e8553a" font-weight="bold">7</text>
+<circle cx="79.1" cy="202.5" r="15" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+<text x="79.1" y="207.5" text-anchor="middle" fill="#15803d" font-weight="bold">8</text>
+<circle cx="65.0" cy="150.0" r="15" fill="#fff" stroke="#2a3bd1" stroke-width="2.5"/>
+<text x="65.0" y="155.0" text-anchor="middle" fill="#2a3bd1" font-weight="bold">9</text>
+<circle cx="79.1" cy="97.5" r="15" fill="#fff" stroke="#e8553a" stroke-width="2.5"/>
+<text x="79.1" y="102.5" text-anchor="middle" fill="#e8553a" font-weight="bold">10</text>
+<circle cx="117.5" cy="59.1" r="15" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+<text x="117.5" y="64.1" text-anchor="middle" fill="#15803d" font-weight="bold">11</text>
+<rect x="318" y="78" width="16" height="16" fill="#2a3bd1" fill-opacity="0.25" stroke="#2a3bd1" stroke-width="2"/>
+<text x="342" y="91" fill="#2a3bd1">H = 0 + H = {0, 3, 6, 9}</text>
+<rect x="318" y="120" width="16" height="16" fill="#e8553a" fill-opacity="0.25" stroke="#e8553a" stroke-width="2"/>
+<text x="342" y="133" fill="#e8553a">1 + H = {1, 4, 7, 10}</text>
+<rect x="318" y="162" width="16" height="16" fill="#15803d" fill-opacity="0.25" stroke="#15803d" stroke-width="2"/>
+<text x="342" y="175" fill="#15803d">2 + H = {2, 5, 8, 11}</text>
+<text x="318" y="230" font-size="13">3 cosets × 4 elements = 12</text>
+<text x="318" y="250" font-size="13">each coset is H turned by one step</text>
+</g>
+</svg>
+```
+
 Look at what happened: the cosets **don't overlap** and **all have the same size**, and together they cover the whole group. That is the entire idea behind Lagrange's theorem. Change $n$ and the generator below, and watch the colours split the clock into equal groups every time:
 
 ```widget cosets
@@ -98,6 +142,56 @@ Partial converses do exist and are worth knowing for TIFR and ISI:
 
 - **Cauchy's theorem:** if a prime $p$ divides $|G|$, then $G$ has an element of order $p$.
 - **Sylow's first theorem:** if $p^k$ is the highest power of $p$ dividing $|G|$, then $G$ has a subgroup of order $p^k$.
+
+## Worked examples
+
+**Example 1 (all subgroups of a cyclic group).** List every subgroup of $\mathbb{Z}_{12}$ and how they sit inside each other.
+
+By Lagrange, a subgroup has order 1, 2, 3, 4, 6 or 12. A subgroup of a cyclic group is cyclic, and in $\mathbb{Z}_{12}$ the subgroup of order $d$ is generated by $12/d$: $\langle 6 \rangle = \{0, 6\}$, $\langle 4 \rangle = \{0, 4, 8\}$, $\langle 3 \rangle = \{0, 3, 6, 9\}$, $\langle 2 \rangle$ (the even numbers), plus $\{0\}$ and $\mathbb{Z}_{12}$. **Six subgroups, one for each divisor of 12.** The subgroup of order $a$ lies inside the one of order $b$ exactly when $a \mid b$:
+
+```figure The subgroup lattice of ℤ₁₂. Each subgroup appears once, its order divides 12, and a line joins two subgroups when the lower one is contained in the upper one with nothing in between.
+<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Subgroup lattice of Z12: the trivial subgroup at the bottom, subgroups of orders 2 and 3 above it, orders 4 and 6 above those, and Z12 at the top, joined by lines for inclusion">
+<rect width="560" height="300" fill="#f7f8fe"/>
+<g font-family="sans-serif" font-size="14" fill="#1b2160">
+<line x1="280" y1="256" x2="150" y2="186" stroke="#64748b" stroke-width="2"/>
+<line x1="280" y1="256" x2="410" y2="186" stroke="#64748b" stroke-width="2"/>
+<line x1="150" y1="186" x2="150" y2="112" stroke="#64748b" stroke-width="2"/>
+<line x1="150" y1="186" x2="410" y2="112" stroke="#64748b" stroke-width="2"/>
+<line x1="410" y1="186" x2="410" y2="112" stroke="#64748b" stroke-width="2"/>
+<line x1="150" y1="112" x2="280" y2="42" stroke="#64748b" stroke-width="2"/>
+<line x1="410" y1="112" x2="280" y2="42" stroke="#64748b" stroke-width="2"/>
+<rect x="225.2" y="27" width="109.6" height="30" rx="8" fill="#fff" stroke="#2a3bd1" stroke-width="2"/>
+<text x="280" y="47" text-anchor="middle">ℤ₁₂, order 12</text>
+<rect x="297.6" y="97" width="224.8" height="30" rx="8" fill="#fff" stroke="#2a3bd1" stroke-width="2"/>
+<text x="410" y="117" text-anchor="middle">⟨2⟩ = {0,2,4,6,8,10}, order 6</text>
+<rect x="55.6" y="97" width="188.8" height="30" rx="8" fill="#fff" stroke="#2a3bd1" stroke-width="2"/>
+<text x="150" y="117" text-anchor="middle">⟨3⟩ = {0,3,6,9}, order 4</text>
+<rect x="322.8" y="171" width="174.4" height="30" rx="8" fill="#fff" stroke="#2a3bd1" stroke-width="2"/>
+<text x="410" y="191" text-anchor="middle">⟨4⟩ = {0,4,8}, order 3</text>
+<rect x="70.0" y="171" width="160.0" height="30" rx="8" fill="#fff" stroke="#2a3bd1" stroke-width="2"/>
+<text x="150" y="191" text-anchor="middle">⟨6⟩ = {0,6}, order 2</text>
+<rect x="228.8" y="241" width="102.4" height="30" rx="8" fill="#fff" stroke="#2a3bd1" stroke-width="2"/>
+<text x="280" y="261" text-anchor="middle">{0}, order 1</text>
+<text x="280" y="292" text-anchor="middle" font-size="13" fill="#64748b">one subgroup for each divisor of 12; a line means "contained in", order going up</text>
+</g>
+</svg>
+```
+
+**Example 2 (left and right cosets can differ).** In $S_3$, let $H = \{e, (1\,2)\}$. Compose right to left, so $(1\,3)(1\,2)$ means "do $(1\,2)$ first". Then $(1\,3)(1\,2)$ sends $1 \to 2$, $2 \to 1 \to 3$ and $3 \to 1$, so it is $(1\,2\,3)$. Working out the rest the same way:
+
+| | left cosets $gH$ | right cosets $Hg$ |
+|---|---|---|
+| $g = e$ | $\{e, (1\,2)\}$ | $\{e, (1\,2)\}$ |
+| $g = (1\,3)$ | $\{(1\,3), (1\,2\,3)\}$ | $\{(1\,3), (1\,3\,2)\}$ |
+| $g = (2\,3)$ | $\{(2\,3), (1\,3\,2)\}$ | $\{(2\,3), (1\,2\,3)\}$ |
+
+**The left and right cosets are different sets**, yet each family still cuts $S_3$ into 3 pieces of size 2, as Lagrange's proof promises. When left and right cosets always agree, $H$ is called *normal*; see [Normal subgroups and homomorphisms](/lessons/normal-subgroups-and-homomorphisms).
+
+**Example 3 (a group of order 4 is abelian).** By Lagrange, every element of a group $G$ of order 4 has order 1, 2 or 4. If some element has order 4, $G$ is cyclic, hence abelian. Otherwise every element satisfies $x^2 = e$, so $x = x^{-1}$. Then for any $a, b$: $ab = (ab)^{-1} = b^{-1}a^{-1} = ba$. **Abelian either way.** (The second case is the Klein four-group, $\mathbb{Z}_2 \times \mathbb{Z}_2$.)
+
+**Example 4 (orders without listing powers).** Find the order of 2 in the group of units mod 15. The units are the 8 numbers coprime to 15, so the order divides 8. Now $2^2 = 4$ and $2^4 = 16 \equiv 1$, so **the order is 4**. Checking only the divisors of $|G|$ is the time-saver. More of this, with Euler's theorem and primitive roots, is in [Number theory and congruences](/lessons/number-theory-congruences).
+
+**Example 5 (counting cosets).** How many cosets does $\langle (1\,2\,3) \rangle$ have in $S_4$? The subgroup has order 3 and $|S_4| = 24$, so the index is $24 / 3 = $ **8**.
 
 ## Test yourself
 

@@ -7,9 +7,9 @@ title: GATE 2026, Data Science and Artificial Intelligence (DA)
 paper: https://gate2026.iitg.ac.in/doc/download/2026/QPs/DA.pdf
 source: official
 status: verified
-key: Every answer was checked against the final answer key published by IIT Guwahati (https://gate2026.iitg.ac.in/doc/download/2026/Keys/DA_Keys.pdf, also at https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/DA_Keys.pdf); all 64 questions given here agree with it, and numerical answers carry the key's accepted range.
+key: Every answer was checked against the final answer key published by IIT Guwahati (https://gate2026.iitg.ac.in/doc/download/2026/Keys/DA_Keys.pdf, also at https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/DA_Keys.pdf); all 65 questions agree with it, and numerical answers carry the key's accepted range.
 marking: 65 questions for 100 marks in 3 hours. General Aptitude (Q1 to Q10) carries 15 marks and the DA subject part (Q11 to Q65) 85 marks. A wrong MCQ loses 1/3 of a mark (1-mark questions) or 2/3 (2-mark questions, shown here as 0.66); MSQ and numerical-answer questions have no negative marks and no partial credit.
-notes: Questions are restated in our own words; open the official paper for the exact wording and the figures. Options are listed in the paper's order, so (a) here is the paper's (A). Q41 (inserting key 3 into a B+ tree drawn in a figure; official answer (A), the root holds only 5) is left out because we could not read the figure reliably. The figures of Q30 and Q43 are described from public solutions that agree with the official key.
+notes: Questions are restated in our own words; open the official paper for the exact wording and the figures. Options are listed in the paper's order, so (a) here is the paper's (A). The B+ tree of Q41 is redrawn as a figure. The figures of Q30 and Q43 are described from public solutions that agree with the official key.
 ---
 
 ## Q1 | mcq | General aptitude · analogy | b | m=1 neg=0.33 part=GA
@@ -816,6 +816,60 @@ $G = (V, E)$ is a finite directed graph without self-loops (it may have cycles a
 ### Sources
 - [Lesson: Graph traversals](/lessons/graph-traversals)
 - [Transpose graph](https://en.wikipedia.org/wiki/Transpose_graph)
+
+## Q41 | mcq | Databases · B+ tree insertion | a | m=2 neg=0.66 part=DA
+A B+ tree allows at most 2 keys in a leaf and at most 3 child pointers in an internal node. The root holds the keys 5 and 8 and has three leaf children, linked left to right: [1, 5], [7, 8] and [9, 12]. (So a key equal to a separator sits in the left subtree: 5 is in the first leaf, 8 in the second.) After inserting the key 3, which key or keys does the root hold?
+- 5
+- 8
+- 3 and 5
+- 3, 5 and 8
+
+### Method 1: Shortcut, a full leaf under a full root makes the tree grow by one level
+1. The figure, redrawn:
+
+```figure The tree before inserting 3. Every node is full: each leaf has 2 keys and the root has 3 pointers, so any insertion splits a leaf and then the root.
+<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="B+ tree with root keys 5 and 8 and three leaves 1 5, 7 8 and 9 12 linked left to right">
+<rect width="560" height="220" fill="#f7f8fe"/>
+<rect x="230" y="25" width="100" height="36" fill="#ffffff" stroke="#1b2160" stroke-width="2"/>
+<line x1="280" y1="25" x2="280" y2="61" stroke="#1b2160" stroke-width="2"/>
+<text x="255" y="49" font-size="16" text-anchor="middle" fill="#1b2160">5</text>
+<text x="305" y="49" font-size="16" text-anchor="middle" fill="#1b2160">8</text>
+<line x1="240" y1="61" x2="110" y2="130" stroke="#2a3bd1" stroke-width="2"/>
+<line x1="280" y1="61" x2="280" y2="130" stroke="#2a3bd1" stroke-width="2"/>
+<line x1="320" y1="61" x2="450" y2="130" stroke="#2a3bd1" stroke-width="2"/>
+<rect x="60" y="130" width="100" height="36" fill="#ffffff" stroke="#1b2160" stroke-width="2"/>
+<line x1="110" y1="130" x2="110" y2="166" stroke="#1b2160" stroke-width="2"/>
+<text x="85" y="154" font-size="16" text-anchor="middle" fill="#1b2160">1</text>
+<text x="135" y="154" font-size="16" text-anchor="middle" fill="#1b2160">5</text>
+<rect x="230" y="130" width="100" height="36" fill="#ffffff" stroke="#1b2160" stroke-width="2"/>
+<line x1="280" y1="130" x2="280" y2="166" stroke="#1b2160" stroke-width="2"/>
+<text x="255" y="154" font-size="16" text-anchor="middle" fill="#1b2160">7</text>
+<text x="305" y="154" font-size="16" text-anchor="middle" fill="#1b2160">8</text>
+<rect x="400" y="130" width="100" height="36" fill="#ffffff" stroke="#1b2160" stroke-width="2"/>
+<line x1="450" y1="130" x2="450" y2="166" stroke="#1b2160" stroke-width="2"/>
+<text x="425" y="154" font-size="16" text-anchor="middle" fill="#1b2160">9</text>
+<text x="475" y="154" font-size="16" text-anchor="middle" fill="#1b2160">12</text>
+<line x1="160" y1="148" x2="226" y2="148" stroke="#e8553a" stroke-width="2"/>
+<polygon points="230,148 222,144 222,152" fill="#e8553a"/>
+<line x1="330" y1="148" x2="396" y2="148" stroke="#e8553a" stroke-width="2"/>
+<polygon points="400,148 392,144 392,152" fill="#e8553a"/>
+<text x="280" y="200" font-size="14" text-anchor="middle" fill="#64748b">leaf links (coral) run left to right; the last leaf points to NULL</text>
+</svg>
+```
+
+2. Since $3 \le 5$, key 3 goes to the first leaf, which becomes [1, 3, 5]: three keys, one too many. Split it into [1, 3] and [5] and send the separator 3 up to the root.
+3. The root would now hold 3, 5, 8 and need 4 pointers, but only 3 are allowed. Split it: [3] and [8] become two internal nodes, and the middle key 5 moves up into a brand-new root.
+4. The new root holds only 5. **Answer (a).**
+5. (c) is the root you get if you forget the root itself overflows; (d) keeps all three keys in a node that can hold only two. (b) would need 8 to move up, but 8 is the largest of the three, not the middle one.
+
+### Method 2: The same answer with the other split convention
+1. Some books split [1, 3, 5] as [1] and [3, 5] and copy 1 up instead of 3.
+2. The root would then hold 1, 5, 8, again too many, and splitting it still sends the middle key 5 up.
+3. Either way, the original separators 5 and 8 bracket the new key, so the middle of the three root keys is always 5. **Answer (a).**
+
+### Sources
+- [Lesson: Indexing and B+ trees](/lessons/indexing-b-plus-trees)
+- [B+ tree](https://en.wikipedia.org/wiki/B%2B_tree)
 
 ## Q42 | mcq | Databases · relational algebra | d | m=2 neg=0.66 part=DA
 $X(P, Q, R)$ = {(P1, Q1, R1), (P2, Q2, R2), (P3, Q3, R2)}; $Y(P, Q, S)$ = {(P1, Q1, 2), (P1, Q2, 5), (P2, Q1, 6), (P3, Q3, 1)}; $Z(P, T)$ = {(P1, T1), (P3, T2), (P4, T3), (P4, NULL)}. With $\bowtie$ the natural join, evaluate $\pi_{P,R,S}\big(\sigma_{Q = Q3 \vee R = R2}(X \bowtie Y) \bowtie \sigma_{S > 1}(Y \bowtie Z)\big)$.
