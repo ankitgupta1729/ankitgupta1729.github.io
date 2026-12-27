@@ -109,9 +109,7 @@
  },
  "IACR ePrint": {
   "ok": "2026-12-27",
-  "n": 100,
-  "bad": "2026-12-27",
-  "why": "no dated items"
+  "n": 100
  },
  "In the Pipeline": {
   "ok": "2026-12-27",
@@ -347,7 +345,7 @@
  },
  "Smithsonian": {
   "ok": "2026-12-27",
-  "n": 11
+  "n": 10
  },
  "Stanford Encyclopedia of Philosophy": {
   "ok": "2026-12-27",
@@ -457,6 +455,6 @@
  },
  "eLife digests": {
   "ok": "2026-12-27",
-  "n": 99
+  "n": 28
  }
 }
