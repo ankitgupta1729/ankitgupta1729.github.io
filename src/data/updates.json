@@ -1,5 +1,266 @@
 [
  {
+  "date": "2026-12-27",
+  "at": "2026-12-27T10:05:55.365Z",
+  "totals": {
+   "w": 6,
+   "r": 88,
+   "s": 0,
+   "l": 1
+  },
+  "examItems": 5,
+  "headlines": 114,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 9,
+  "builds": 12,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "politics",
+    "n": 24,
+    "top": [
+     {
+      "t": "Scores injured as Pro-Netanyahu protesters clash with Israeli police",
+      "u": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo",
+      "k": "r"
+     },
+     {
+      "t": "Serbia votes in presidential election in the wake of deadly factory blasts",
+      "u": "https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts",
+      "k": "r"
+     },
+     {
+      "t": "Nine people killed in crush at Cameroon stadium before Tiakola concert",
+      "u": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "technology",
+    "n": 10,
+    "top": [
+     {
+      "t": "Top 6 AI Agent Design Patterns",
+      "u": "https://www.youtube.com/watch?v=6dutPp422mE",
+      "k": "w"
+     },
+     {
+      "t": "Queue in One Shot | Circular Queue, Priority Queue, Deque & Implementation",
+      "u": "https://www.youtube.com/watch?v=Q7KPfIAAJwg",
+      "k": "w"
+     },
+     {
+      "t": "AI Engineer Roadmap 2027: Stop Learning ML First (6-Month Plan)",
+      "u": "https://www.youtube.com/watch?v=qi95XCEGgrA",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 9,
+    "top": [
+     {
+      "t": "The woman who went from bankruptcy to helping others with money woes",
+      "u": "https://www.bbc.co.uk/news/articles/ck9ddlx1gnz5o",
+      "k": "r"
+     },
+     {
+      "t": "The parkour coach helping children find their courage",
+      "u": "https://www.bbc.co.uk/news/articles/cqgllkrpj407o",
+      "k": "r"
+     },
+     {
+      "t": "Trust attracts capital, says SEBI Chairman Tuhin Kanta Pandey",
+      "u": "https://www.thehindu.com/business/trust-attracts-capital-says-sebi-chairman-tuhin-kanta-pandey/article71849823.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 7,
+    "top": [
+     {
+      "t": "It could be another bumpy year for the health service as 2027 approaches",
+      "u": "https://www.bbc.co.uk/news/articles/ckj05llp957ro",
+      "k": "r"
+     },
+     {
+      "t": "Ebola death toll in DR Congo tops 7,000",
+      "u": "https://medicalxpress.com/news/2026-12-ebola-death-toll-dr-congo.html",
+      "k": "r"
+     },
+     {
+      "t": "Your biological age could change by years between breakfast and bedtime",
+      "u": "https://medicalxpress.com/news/2026-12-biological-age-years-breakfast-bedtime.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 7,
+    "top": [
+     {
+      "t": "New Manx scheme could pay landowners to help nature",
+      "u": "https://www.bbc.co.uk/news/articles/cq62p2ryk2pko",
+      "k": "r"
+     },
+     {
+      "t": "Beavers and their baby create new wetland habitat",
+      "u": "https://www.bbc.co.uk/news/articles/c8n5056d7nkzo",
+      "k": "r"
+     },
+     {
+      "t": "Rise in rare bird sightings part of climate change",
+      "u": "https://www.bbc.co.uk/news/articles/cwlyyn0jermzo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 6,
+    "top": [
+     {
+      "t": "Brazil swelters under intense Christmas Day heat wave",
+      "u": "https://phys.org/news/2026-12-brazil-swelters-intense-christmas-day.html",
+      "k": "r"
+     },
+     {
+      "t": "El Niño–linked flooding, landslides kill 17 in Ecuador",
+      "u": "https://phys.org/news/2026-12-el-niolinked-landslides-ecuador.html",
+      "k": "r"
+     },
+     {
+      "t": "Antelope skull found by villager 30 years ago suggests two extinct species were actually one",
+      "u": "https://phys.org/news/2026-12-antelope-skull-villager-years-extinct.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 6,
+    "top": [
+     {
+      "t": "Stars (part 2) | Earth and space science | Khan Academy",
+      "u": "https://www.youtube.com/watch?v=Ty2HMuufCXA",
+      "k": "w"
+     },
+     {
+      "t": "APOD: 2026 December 27: Geminid Meteors over the Mangyu Waterfall",
+      "u": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
+      "k": "r"
+     },
+     {
+      "t": "Anatomy of a Mission Concept I: Venus Phantom",
+      "u": "https://www.universetoday.com/articles/anatomy-of-a-mission-concept-i-venus-phantom",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 5,
+    "top": [
+     {
+      "t": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "u": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "k": "r"
+     },
+     {
+      "t": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model",
+      "u": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/",
+      "k": "r"
+     },
+     {
+      "t": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "u": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "psychology",
+    "n": 5,
+    "top": [
+     {
+      "t": "Gentle parenting can be really hard on parents, according to psychology",
+      "u": "https://www.psypost.org/gentle-parenting-can-be-really-hard-on-parents-according-to-psychology/",
+      "k": "r"
+     },
+     {
+      "t": "Lower levels of a placental protein late in pregnancy linked to children’s ADHD diagnosis",
+      "u": "https://www.psypost.org/lower-levels-of-a-placental-protein-late-in-pregnancy-linked-to-childrens-adhd-diagnosis/",
+      "k": "r"
+     },
+     {
+      "t": "Educated women aren’t pricing themselves out of marriage. Three studies point to where the real shortage landed.",
+      "u": "https://www.psypost.org/__trashed-3/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "mathematics",
+    "n": 4,
+    "top": [
+     {
+      "t": "AI may have solved one of math’s greatest mysteries, but no human understands the proof",
+      "u": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
+      "k": "r"
+     },
+     {
+      "t": "Widest possible Möbius strip",
+      "u": "https://www.johndcook.com/blog/2026/12/26/widest-possible-mobius-strip/",
+      "k": "r"
+     },
+     {
+      "t": "Good Integers",
+      "u": "https://www.johndcook.com/blog/2026/12/26/good-integers/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "data-science",
+    "n": 2,
+    "top": [
+     {
+      "t": "“Those who offer the loudest or most soaring pronouncements often get the headlines and the news stories. . . . Still, we underrate the lawyerly virtues. They are a big part of what holds our nation, and our law, togethe",
+      "u": "https://statmodeling.stat.columbia.edu/2026/12/26/those-who-offer-the-loudest-or-most-soaring-pronouncements-often-get-the-headlines-and-the-news-stories-still-we-underrate-the-lawyerly-virtues-they-are-a-big-part-of-what-holds-our-nation/",
+      "k": "r"
+     },
+     {
+      "t": "12 New Python Libraries You Need to Try in 2027",
+      "u": "https://www.kdnuggets.com/12-new-python-libraries-you-need-to-try-in-2027",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "biology",
+    "n": 2,
+    "top": [
+     {
+      "t": "Postdoc Portrait: Misba Majood Studies Human Lactation",
+      "u": "https://www.the-scientist.com/postdoc-portrait-misba-majood-studies-human-lactation-75424",
+      "k": "r"
+     },
+     {
+      "t": "Honeybees maintain cooling behavior even when some workers are impaired",
+      "u": "https://phys.org/news/2026-12-honeybees-cooling-behavior-workers-impaired.html",
+      "k": "r"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-26",
   "at": "2026-12-26T09:46:22.147Z",
   "totals": {
