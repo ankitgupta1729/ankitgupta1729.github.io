@@ -60,19 +60,19 @@
   "n": 50
  },
  "Europe PMC for biology": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 20
  },
  "Europe PMC for medicine": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 20
  },
  "Europe PMC for psychology": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 20
  },
  "Europe PMC for science": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 20
  },
  "FRED Blog": {
@@ -109,7 +109,9 @@
  },
  "IACR ePrint": {
   "ok": "2026-12-27",
-  "n": 100
+  "n": 100,
+  "bad": "2026-12-27",
+  "why": "no dated items"
  },
  "In the Pipeline": {
   "ok": "2026-12-27",
@@ -209,9 +211,7 @@
  },
  "Podcast: Houston We Have a Podcast": {
   "ok": "2026-12-27",
-  "n": 267,
-  "bad": "2026-12-27",
-  "why": "HTTP 429"
+  "n": 267
  },
  "Podcast: Machine Learning Street Talk": {
   "ok": "2026-12-27",
@@ -408,55 +408,55 @@
   "n": 100
  },
  "arXiv for ai": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for astronomy": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for chemistry": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for cryptography": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for data-science": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for economics": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for environment": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for finance": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for machine-learning": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for mathematics": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for physics": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "arXiv for technology": {
-  "ok": "2026-12-26",
+  "ok": "2026-12-27",
   "n": 12
  },
  "eLife digests": {
   "ok": "2026-12-27",
-  "n": 28
+  "n": 99
  }
 }
