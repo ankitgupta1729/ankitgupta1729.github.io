@@ -133,5 +133,5 @@ export const ARCHIVES: Record<string, [string, string, string]> = {
   imsc: ["NBHM past question papers", "https://www.imsc.res.in/~nbhm/qp/", "NBHM written test papers."],
   upsc: ["UPSC previous question papers", "https://upsc.gov.in/examinations/previous-question-papers", "Prelims and Mains papers for every recent year."],
   "iit-jee": ["JEE Advanced archive", "https://jeeadv.ac.in/", "Past papers and answer keys (see the Archive section)."],
-  cat: ["CAT official site", "https://iimcat.ac.in/", "The IIMs don't publish past CAT papers; the official mock test is on this site."],
+  cat: ["CAT official site", "https://iimcat.ac.in/", "The IIMs show each year's paper and key only to candidates who sign in, so there is no public official archive. The official mock test is on this site."],
 };

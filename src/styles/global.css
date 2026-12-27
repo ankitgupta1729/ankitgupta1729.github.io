@@ -735,3 +735,6 @@ body.pod-on { padding-bottom: var(--bar, 9rem); } body.pod-on #ai-fab { bottom: 
 /* Long inline maths in an answer line scrolls instead of widening the page; drawings in solutions fit the column. */
 .sol-ans { max-width: 100%; min-width: 0; overflow-x: auto; } .sol-ans b { min-width: 0; } .sol-head { flex-wrap: wrap; min-width: 0; }
 .sol svg:not(.icon), .pyq-q .prose svg { max-width: 100%; height: auto; }
+/* On phones, a long formula in a question or lesson scrolls on its own rather than widening the page. */
+@media (max-width: 640px) { .pyq-q .katex, .les-body .katex, .sol .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: -0.3em; } .pyq-q .katex-display > .katex, .les-body .katex-display > .katex, .sol .katex-display > .katex { display: block; vertical-align: baseline; } }
+.pyq-q .prose, .les-body, .sol { overflow-wrap: break-word; }

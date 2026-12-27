@@ -10,6 +10,7 @@ const same = LESSONS.filter((x) => x.subject === l.subject && x.slug !== l.slug)
 const examName = (s: string) => SYLLABI.find((x) => x.exam === s)?.name ?? s.toUpperCase();
 const mins = Math.max(3, Math.round(l.words / 200));
 const tid = `les-${l.slug}`;
+import { SIMS } from "../../lab3d/meta";
 ---
 <BaseLayout article title={`${l.title}: a lesson for ${l.exams.map(examName).slice(0, 3).join(", ")}`} description={l.summary}>
   <section class="aurora"><div class="wrap py-11">
@@ -17,7 +18,7 @@ const tid = `les-${l.slug}`;
     <h1 class="mt-2 max-w-4xl font-serif text-4xl font-bold sm:text-5xl">{l.title}</h1>
     <p class="mt-3 max-w-3xl text-lg text-[#dfe4fc]">{l.summary}</p>
     <div class="mt-5 flex flex-wrap items-center gap-2 text-sm">{l.exams.map((e) => <a class="rounded-full bg-white/15 px-3 py-1 font-semibold hover:bg-white/25" href={`/syllabus/${e}`}>{examName(e)}</a>)}<span class="ml-1 text-[#dfe4fc]">{mins} min read · {l.steps.length} narrated steps{l.level && ` · ${l.level}`}</span></div>
-    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="#lesson" data-watch><Icon name="circle-play" />Watch Poly explain it</a>{l.sims.map(([id, label]) => <a class="btn btn-line" href={`/3d/${id}`}><Icon name="box" />{label}</a>)}</div>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="#lesson" data-watch><Icon name="circle-play" />Watch Poly explain it</a>{l.sims.filter(([id]) => SIMS.some((m) => m.id === id)).map(([id, label]) => <a class="btn btn-line" href={`/3d/${id}`}><Icon name="box" />{label}</a>)}</div>
   </div></section>
 
   <div class="wrap grid gap-10 py-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
