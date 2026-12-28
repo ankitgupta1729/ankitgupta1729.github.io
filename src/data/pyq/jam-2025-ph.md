@@ -106,6 +106,62 @@ A point charge $q$ sits at the centre of the square base of a pyramid (four iden
 - [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
 - [Gauss's law](https://en.wikipedia.org/wiki/Gauss%27s_law)
 
+## Q6 | mcq | Electrostatics · Poisson's equation | a | m=1 neg=0.33 part=A note="The official key gives (A). Solving Poisson's equation gives the negative of (A); (A) is the only option with the right size, see Method 1."
+Between the plates of a parallel-plate capacitor (plates at $x = 0$ and $x = d$, permittivity $\varepsilon_0$) there is a space charge of density $\rho(x) = \rho_0e^{-x}$, where $\rho_0$ is a constant of suitable dimensions. Both plates are held at $V = 0$. Find the potential $V(x)$ at a point P between the plates.
+- $\dfrac{\rho_0}{\varepsilon_0}\left[e^{-x} + \dfrac{1 - e^{-d}}{d}x - 1\right]$
+- $\dfrac{2\rho_0}{\varepsilon_0}\left[e^{-x} + \dfrac{1 - e^{-d}}{d}x - 1\right]$
+- $\dfrac{\rho_0}{2\varepsilon_0}\left[e^{-x} + \dfrac{1 - e^{-d}}{d}x - 1\right]$
+- $\dfrac{3\rho_0}{\varepsilon_0}\left[e^{-x} + \dfrac{1 - e^{-d}}{d}x - 1\right]$
+
+### Method 1: Shortcut, the bracket is fixed, only the prefactor is asked
+1. All four options share the bracket $g(x) = e^{-x} + \dfrac{1 - e^{-d}}{d}x - 1$, which already vanishes at $x = 0$ and $x = d$. So only the constant in front has to be found.
+2. $g''(x) = e^{-x}$. Poisson's equation in one dimension involves $\rho/\varepsilon_0 = (\rho_0/\varepsilon_0)e^{-x}$, so the prefactor must be $\rho_0/\varepsilon_0$ in size; 2, 1/2 or 3 times it would not satisfy the equation. **Answer (a).**
+3. A careful sign check: Poisson's equation is $V'' = -\rho/\varepsilon_0$, which gives $V(x) = \dfrac{\rho_0}{\varepsilon_0}\left[1 - e^{-x} - \dfrac{1 - e^{-d}}{d}x\right]$, the negative of option (a). For positive $\rho_0$ the potential between two earthed plates must be positive, and option (a) is negative there. The official key accepts (a) as the intended answer; none of the options has the correct sign.
+
+### Method 2: Solve Poisson's equation fully
+1. Integrate $V'' = -\dfrac{\rho_0}{\varepsilon_0}e^{-x}$ twice: $V = -\dfrac{\rho_0}{\varepsilon_0}e^{-x} + C_1x + C_2$.
+2. $V(0) = 0$ gives $C_2 = \rho_0/\varepsilon_0$; $V(d) = 0$ gives $C_1 = -\dfrac{\rho_0}{\varepsilon_0}\dfrac{1 - e^{-d}}{d}$.
+3. So $V = -\dfrac{\rho_0}{\varepsilon_0}\,g(x)$, matching (a) in magnitude and form.
+
+### Check it by computer
+```python
+import sympy as sp
+x, d, r, e = sp.symbols('x d rho0 epsilon0', positive=True)
+V = sp.Function('V')
+sol = sp.dsolve(sp.Eq(V(x).diff(x, 2), -r/e*sp.exp(-x)), V(x), ics={V(0): 0, V(d): 0}).rhs
+g = sp.exp(-x) + (1 - sp.exp(-d))/d*x - 1
+print(sp.simplify(sol / (r/e*g)))   # -1
+```
+
+### Sources
+- [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
+- [Poisson's equation](https://en.wikipedia.org/wiki/Poisson%27s_equation)
+
+## Q7 | mcq | Electrostatics · conductors and shells | a | m=1 neg=0.33 part=A
+A metal sphere of radius $a$ carrying charge $Q$ sits at the centre of a thin concentric spherical shell of radius $2a$, which also carries charge $Q$. Which graph shows the field magnitude $E$ against the distance $r$ from the centre? The options, in words:
+- $E = 0$ for $r < a$; at $r = a$ it jumps to a peak and falls as $1/r^2$; at $r = 2a$ it jumps up again, to about half the first peak, and then falls as $1/r^2$
+- Like (a), but at $r = 2a$ the field jumps all the way back up to the height of the first peak
+- $E$ rises linearly from zero at the centre to a peak at $r = a$, falls as $1/r^2$, and jumps up a little at $r = 2a$
+- $E = 0$ for $r < a$; at $r = a$ it jumps to a modest value and falls; at $r = 2a$ it jumps to a value higher than at $r = a$, then falls
+
+### Method 1: Shortcut, Gauss's law region by region
+1. Inside the metal ($r < a$) the field is zero; the charge $Q$ sits on its surface.
+2. For $a < r < 2a$ only $Q$ is enclosed: $E = \dfrac{kQ}{r^2}$, falling from $\dfrac{kQ}{a^2}$ to $\dfrac{kQ}{4a^2}$.
+3. For $r > 2a$ the enclosed charge is $2Q$: just outside the shell $E = \dfrac{2kQ}{4a^2} = \dfrac{kQ}{2a^2}$, half the first peak, and it falls as $1/r^2$ after that.
+4. So the field jumps at $2a$ from a quarter to a half of the first peak: graph (a). **Answer (a).**
+5. (c) puts a field inside the metal, which is impossible in electrostatics (it is the graph for a uniformly charged insulating ball); (b) and (d) make the field just outside $2a$ equal to or larger than the value at $r = a$, which would need an enclosed charge of $4Q$ or more.
+
+### Check it by computer
+```python
+k = Q = a = 1.0
+E = lambda r: 0 if r < a else (k*Q/r**2 if r < 2*a else 2*k*Q/r**2)
+print(E(0.5), E(1.0), E(1.999), E(2.0))   # 0, 1.0, ~0.25, 0.5
+```
+
+### Sources
+- [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
+- [Gauss's law](https://en.wikipedia.org/wiki/Gauss%27s_law)
+
 ## Q8 | mcq | Nuclear physics · radioactive chains | a | m=1 neg=0.33 part=A
 Nuclide A decays to B (decay constant $\lambda_A$) and B decays to C (decay constant $\lambda_B$), with B's half-life shorter than A's. Given $N_B(t) = \dfrac{\lambda_A}{\lambda_B - \lambda_A}(N_A)_0\left(e^{-\lambda_A t} - e^{-\lambda_B t}\right)$, find $N_B/N_A$ for $t \gg (T_{1/2})_A$.
 - $\dfrac{\lambda_A}{\lambda_B - \lambda_A}$
@@ -148,6 +204,79 @@ For a free non-relativistic particle, what is the ratio of its phase velocity to
 ### Sources
 - [Lesson: Particle in a box](/lessons/particle-in-a-box)
 - [Group velocity](https://en.wikipedia.org/wiki/Group_velocity)
+
+## Q10 | mcq | Electronics · op-amp integrator | d | m=1 neg=0.33 part=A
+A ramp voltage $V_{IN}$ (rising linearly from zero at $t = 0$) is applied through a resistor $R_{IN}$ to the inverting input of an ideal op-amp. A capacitor $C_F$ connects the output back to the inverting input, and the non-inverting input is earthed. Which graph shows $V_{OUT}$ against $t$? In words, the options are:
+- an upward-curving rise from zero (a parabola opening upward, above the axis)
+- a constant positive voltage
+- a constant negative voltage
+- a fall from zero that curves downward more and more steeply (a parabola below the axis)
+
+### Method 1: Shortcut, recognise the inverting integrator
+1. With $R$ at the input and $C$ in the feedback path, the circuit is an inverting integrator: $V_{OUT} = -\dfrac{1}{R_{IN}C_F}\displaystyle\int_0^t V_{IN}\,dt$.
+2. For a ramp $V_{IN} = kt$: $V_{OUT} = -\dfrac{k t^2}{2R_{IN}C_F}$, a downward parabola starting at zero. **Answer (d).**
+3. (a) forgets the inversion; (c) is what a differentiator (capacitor at the input, resistor in feedback) gives for a ramp, and (b) is a non-inverting version of that.
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Op-amp integrator](https://en.wikipedia.org/wiki/Op_amp_integrator)
+
+## Q11 | mcq | Electronics · AC bridge | c | m=2 neg=0.66 part=A
+An ac source $V_{IN}$ of angular frequency $\omega = 10^4$ rad/s feeds two branches in parallel. Branch 1: a 10 Ω resistor on top in series with a 1 mH inductor below, with node A between them. Branch 2: a 10 Ω resistor on top in series with a 10 μF capacitor below, with node B between them. By how much does the output $V_{AB} = V_A - V_B$ lead $V_{IN}$?
+- $0^\circ$
+- $45^\circ$
+- $90^\circ$
+- $-90^\circ$
+
+### Method 1: Shortcut, equal reactances make two mirror-image dividers
+1. At $\omega = 10^4$ rad/s: $X_L = \omega L = 10$ Ω and $X_C = 1/(\omega C) = 10$ Ω, both equal to $R$.
+2. Measured from the bottom rail, $V_A = V_{IN}\dfrac{j10}{10 + j10} = V_{IN}\dfrac{1 + j}{2}$ and $V_B = V_{IN}\dfrac{-j10}{10 - j10} = V_{IN}\dfrac{1 - j}{2}$.
+3. $V_{AB} = V_A - V_B = jV_{IN}$: same size as the input and $90^\circ$ ahead. **Answer (c).**
+4. Each node alone is $45^\circ$ ahead or behind, the trap behind (b); swapping A and B would give (d).
+
+### Check it by computer
+```python
+import cmath, math
+w, R, L, C = 1e4, 10, 1e-3, 10e-6
+ZL, ZC = 1j*w*L, 1/(1j*w*C)
+VA, VB = ZL/(R + ZL), ZC/(R + ZC)
+print(abs(VA - VB), math.degrees(cmath.phase(VA - VB)))   # 1.0 90.0
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Electrical impedance](https://en.wikipedia.org/wiki/Electrical_impedance)
+
+## Q12 | mcq | Mathematical methods · chain rule | d | m=2 neg=0.66 part=A
+Let $f(x, y) = \dfrac xa e^y + \dfrac yb e^x$ with $x = at$ and $y = bt$, where $a$ and $b$ are non-zero constants. Find $\dfrac{df}{dt}$ at $t = 0$.
+- $-1$
+- $0$
+- $1$
+- $2$
+
+### Method 1: Shortcut, substitute first
+1. With $x = at$ and $y = bt$: $f = t\,e^{bt} + t\,e^{at}$.
+2. $\dfrac{df}{dt} = e^{bt} + bt\,e^{bt} + e^{at} + at\,e^{at}$.
+3. At $t = 0$: $1 + 0 + 1 + 0 = 2$. **Answer (d).**
+4. (c) keeps only one of the two terms; (b) forgets that $x/a$ and $y/b$ both equal $t$.
+
+### Method 2: Chain rule
+1. $\dfrac{df}{dt} = f_x\dot x + f_y\dot y$ with $f_x = \dfrac{e^y}{a} + \dfrac yb e^x$ and $f_y = \dfrac xa e^y + \dfrac{e^x}{b}$.
+2. At $t = 0$, $x = y = 0$: $f_x = 1/a$, $f_y = 1/b$, and $\dot x = a$, $\dot y = b$.
+3. $\dfrac{df}{dt} = \dfrac1a\cdot a + \dfrac1b\cdot b = 2$.
+
+### Check it by computer
+```python
+import sympy as sp
+t, a, b = sp.symbols('t a b', nonzero=True)
+x, y = a*t, b*t
+f = x/a*sp.exp(y) + y/b*sp.exp(x)
+print(sp.diff(f, t).subs(t, 0))   # 2
+```
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [Chain rule](https://en.wikipedia.org/wiki/Chain_rule)
 
 ## Q13 | mcq | Mathematical methods · linear systems | b | m=2 neg=0.66 part=A
 The homogeneous system $x + my + az = 0$, $2x + ay + mz = 0$, $ax + 2y - z = 0$ (with $m$ and $a$ non-zero constants) has a non-trivial solution when
@@ -256,6 +385,31 @@ print(math.sqrt(F / (M*R)), math.sqrt(3*G*M/d**3))   # equal
 - [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
 - [Lagrange's equilateral solution of the three-body problem](https://en.wikipedia.org/wiki/Three-body_problem#Lagrangian_points)
 
+## Q17 | mcq | Classical mechanics · centre of mass | c | m=2 neg=0.66 part=A
+Masses $M_1$ and $M_2$ are joined by a light spring of constant $k$ on a frictionless floor, with $M_1$ resting against a rigid wall. $M_2$ is pushed towards $M_1$ by a distance $x$ from equilibrium and released. What is the speed of the centre of mass after $M_1$ leaves the wall?
+- $\sqrt{\dfrac{k}{M_2}}\,x$
+- $\sqrt{\dfrac{k}{M_1 + M_2}}\,x$
+- $\dfrac{\sqrt{kM_2}}{M_1 + M_2}\,x$
+- $\dfrac{\sqrt{kM_1}}{M_1 + M_2}\,x$
+
+### Method 1: Shortcut, momentum when the spring reaches its natural length
+1. While the spring is compressed, the wall pushes on $M_1$, so $M_1$ stays put. $M_1$ leaves the wall when the spring returns to its natural length.
+2. At that moment all the spring energy is in $M_2$: $\tfrac12kx^2 = \tfrac12M_2v^2$, so $v = x\sqrt{k/M_2}$, and the momentum is $M_2v = x\sqrt{kM_2}$.
+3. After that no horizontal external force acts, so $v_{cm} = \dfrac{M_2v}{M_1 + M_2} = \dfrac{\sqrt{kM_2}}{M_1 + M_2}\,x$. **Answer (c).**
+4. (a) is the speed of $M_2$ alone; (b) shares the energy, not the momentum; (d) uses the wrong mass in the momentum.
+
+### Check it by computer
+```python
+import math
+k, M1, M2, x = 50.0, 2.0, 3.0, 0.1
+v2 = x * math.sqrt(k / M2)
+print(M2*v2/(M1 + M2), math.sqrt(k*M2)/(M1 + M2)*x)   # equal
+```
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [Center of mass](https://en.wikipedia.org/wiki/Center_of_mass)
+
 ## Q18 | mcq | Classical mechanics · variable mass | a | m=2 neg=0.66 part=A
 A long chain of uniform mass per unit length $\rho$ lies on the ground. Its top end is pulled straight up at a constant speed $v$ by a force $F$. What is $F$ when the top end is at height $H$ ($g$ is the acceleration due to gravity)?
 - $\rho(gH + v^2)$
@@ -313,6 +467,34 @@ Two perpendicular simple harmonic motions, $y_1 = a\cos2\omega t$ and $y_2 = b\c
 - [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
 - [Lissajous curve](https://en.wikipedia.org/wiki/Lissajous_curve)
 
+## Q21 | mcq | Optics · Brewster angle | b | m=2 neg=0.66 part=A note="The key's answer treats the slab as passing only the in-plane component; strictly part of the other component also gets through, see step 4."
+Unpolarised light in air ($n_a = 1$) falls on a flat glass slab ($n_g = \sqrt3$) at $60^\circ$ to the normal. The plane of incidence is the $xy$-plane. The in-plane ($xy$) component of the electric field has amplitude 4 V/m and the out-of-plane ($z$) component has amplitude 3 V/m. What is the amplitude of the electric field (in V/m) after the light has passed through the slab?
+- 5
+- 4
+- 7
+- 3
+
+### Method 1: Shortcut, $60^\circ$ is Brewster's angle
+1. Brewster's angle for air to glass is $\tan^{-1}(n_g/n_a) = \tan^{-1}\sqrt3 = 60^\circ$, exactly the angle of incidence. Inside, the ray travels at $30^\circ$, which is Brewster's angle for glass to air, so the same holds at the back face.
+2. At Brewster's angle the component in the plane of incidence is not reflected at all, so the 4 V/m in-plane component passes both faces in full.
+3. The idea being tested is that the slab acts as a Brewster polariser: the out-of-plane part is the one that gets reflected, and the light that comes through carries the in-plane field of 4 V/m. **Answer (b).**
+4. Strictly, the Fresnel coefficients for the $z$ component are $t = 0.5$ at the front face and $1.5$ at the back face, so about 2.25 V/m of it also gets through and the full amplitude is about 4.6 V/m. That is not an option; the official key gives (b), the idealised answer.
+5. (a) is the incident amplitude $\sqrt{4^2 + 3^2}$, as if the slab changed nothing; (c) adds the amplitudes; (d) keeps the wrong component.
+
+### Check it by computer
+```python
+import math
+n, ti = math.sqrt(3), math.radians(60)
+tt = math.asin(math.sin(ti)/n)
+ts1 = 2*math.cos(ti)/(math.cos(ti) + n*math.cos(tt))
+ts2 = 2*n*math.cos(tt)/(n*math.cos(tt) + math.cos(ti))
+print(round(math.degrees(math.atan(n)), 1), round(ts1*ts2*3, 2), round(math.hypot(4, ts1*ts2*3), 2))   # 60.0 2.25 4.59
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Brewster's angle](https://en.wikipedia.org/wiki/Brewster%27s_angle)
+
 ## Q22 | mcq | Electromagnetism · displacement current | a | m=2 neg=0.66 part=A
 A parallel-plate capacitor has circular plates of area $A$ and separation $d$. It is charged slowly so that the field between the plates is $E = E_0\sin\omega t$. Neglecting fringing, find the magnitude of the magnetic field at the outer edge of the plates ($c$ is the speed of light).
 - $\dfrac{1}{2c^2}\sqrt{\dfrac A\pi}\,E_0\omega\cos\omega t$
@@ -369,6 +551,31 @@ print(np.cross(n, [0, 0, 1]) * np.sqrt(2))   # [ 1. -1.  0.]
 ### Sources
 - [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
 - [Electromagnetic wave equation](https://en.wikipedia.org/wiki/Electromagnetic_wave_equation)
+
+## Q25 | mcq | Thermodynamics · Maxwell relations | a | m=2 neg=0.66 part=A
+Using the Maxwell relation $\left(\dfrac{\partial S}{\partial V}\right)_T = \left(\dfrac{\partial P}{\partial T}\right)_V$, find how $\left(\dfrac{\partial C_V}{\partial V}\right)_T$ depends on temperature for a system with equation of state $P = \dfrac{AT}{V^2} + \dfrac{BT^3}{V}$, where $A$ and $B$ are constants.
+- $T^2$
+- $T$
+- $T^{-1}$
+- $T^3$
+
+### Method 1: Shortcut, $\left(\partial C_V/\partial V\right)_T = T\left(\partial^2P/\partial T^2\right)_V$
+1. $C_V = T\left(\dfrac{\partial S}{\partial T}\right)_V$, so $\left(\dfrac{\partial C_V}{\partial V}\right)_T = T\dfrac{\partial}{\partial T}\left(\dfrac{\partial S}{\partial V}\right)_T = T\left(\dfrac{\partial^2P}{\partial T^2}\right)_V$ by the Maxwell relation.
+2. The term $AT/V^2$ is linear in $T$, so its second derivative is zero. The term $BT^3/V$ gives $\dfrac{6BT}{V}$.
+3. $\left(\dfrac{\partial C_V}{\partial V}\right)_T = \dfrac{6BT^2}{V} \propto T^2$. **Answer (a).**
+4. (b) forgets the factor $T$ in front; (d) differentiates only once.
+
+### Check it by computer
+```python
+import sympy as sp
+T, V, A, B = sp.symbols('T V A B', positive=True)
+P = A*T/V**2 + B*T**3/V
+print(sp.simplify(T*sp.diff(P, T, 2)))   # 6*B*T**2/V
+```
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Maxwell relations](https://en.wikipedia.org/wiki/Maxwell_relations)
 
 ## Q26 | mcq | Special relativity · inelastic collision | a | m=2 neg=0.66 part=A
 A particle of rest mass $2m$ moving with speed $v$ along $x$ hits head-on a particle of rest mass $m$ moving with speed $v$ in the opposite direction. They stick together into one particle of rest mass $M$. With $\beta = v/c$, find $M$.
@@ -480,6 +687,34 @@ print(curl(curl(A)))   # (-2*b)*N.i, so J = curl B / mu0 = -2b/mu0 i
 ### Sources
 - [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
 - [Magnetic vector potential](https://en.wikipedia.org/wiki/Magnetic_vector_potential)
+
+## Q31 | msq | Electronics · logic gates | d | m=2 neg=0 part=B
+A logic circuit has three two-input NAND gates in a chain. Gate 1 takes P and Q. Gate 2 takes the output of gate 1 and Q. Gate 3 takes the output of gate 2 and Q, and gives Y. For which inputs is $Y = 0$?
+- $P = 0, Q = 0$
+- $P = 0, Q = 1$
+- $P = 1, Q = 0$
+- $P = 1, Q = 1$
+
+### Method 1: Shortcut, if $Q = 0$ every gate outputs 1
+1. A NAND gate with any input 0 gives 1. If $Q = 0$, gate 3 has an input 0, so $Y = 1$: (a) and (c) are out.
+2. With $Q = 1$ each gate is just a NOT of its other input: $Y = \overline{\overline{\overline{P}}} = \overline P$... more carefully, gate 1 gives $\overline P$, gate 2 gives $P$, gate 3 gives $\overline P$.
+3. So with $Q = 1$, $Y = 0$ exactly when $P = 1$. **Answer (d).**
+
+### Method 2: Boolean algebra
+1. $G_1 = \overline{PQ}$, $G_2 = \overline{G_1Q} = \overline{\overline PQ}$, $Y = \overline{G_2Q} = \overline{(P + \overline Q)Q} = \overline{PQ}$.
+2. The whole chain is one NAND of P and Q, which is 0 only for $P = Q = 1$.
+
+### Check it by computer
+```python
+nand = lambda a, b: 1 - (a & b)
+for P in (0, 1):
+    for Q in (0, 1):
+        print(P, Q, nand(nand(nand(P, Q), Q), Q))   # Y=0 only for 1 1
+```
+
+### Sources
+- [Lesson: Boolean algebra and K-maps](/lessons/boolean-algebra-k-maps)
+- [NAND logic](https://en.wikipedia.org/wiki/NAND_logic)
 
 ## Q32 | msq | Gravitation · two-body orbits | a;b;c | m=2 neg=0 part=B
 Two masses $m_1$ and $m_2$ attract each other by gravity and move on circles about their common centre of mass with the same angular velocity $\omega$, at fixed distances $r_1$ and $r_2$ from it. $L_1, L_2$ are their angular momenta and $K_1, K_2$ their kinetic energies about the centre of mass. Which are correct?

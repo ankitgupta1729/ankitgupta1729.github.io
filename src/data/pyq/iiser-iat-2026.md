@@ -7,7 +7,7 @@ title: IISER Aptitude Test (IAT) 2026
 paper: https://image-static.collegedunia.com/public/image/IISER_Aptitude_Test_2026_Question_Paper_in_English_6ac56cefcb1a07a1185d88d3a5a44cfc.pdf
 source: unofficial
 status: unverified
-key: Every answer was checked against IISER's provisional English answer key of 7 June 2026 (the document that prints all 60 questions with the correct option first). IISER published a final key with the results on 29 June 2026, but it is no longer on iiseradmission.in and we could not read it, so these answers are not confirmed as final.
+key: Every answer was checked against IISER's provisional English answer key of 7 June 2026 (the document that prints all 60 questions with the correct option first). IISER published a final key with the results on 29 June 2026, but iiseradmission.in now shows only IAT 2027 and none of the public reports we found reproduces that key, so these answers are not confirmed as final.
 marking: 60 multiple-choice questions in four sections of 15 (Biology, Chemistry, Mathematics, Physics), 3 hours, computer based. +4 for a right answer, −1 for a wrong one, 0 for a blank; 240 marks in all.
 notes: The exam was held on 7 June 2026. IISER's admission site now shows only IAT 2027, so the paper link is a public copy (Collegedunia) of IISER's own provisional answer-key document. In that document the correct choice is always printed as option (a); in the exam itself the options were shuffled, so learn the answer, not the letter. Questions are restated in our own words with their exact data; figures, graphs and structures are described in words. We number the sections B1 to B15, C1 to C15, M1 to M15 and P1 to P15.
 ---
@@ -942,3 +942,313 @@ for c in [1, 2, 3]:
 ### Sources
 - [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
 - [NCERT Mathematics Class 12, Continuity and differentiability](https://ncert.nic.in/textbook.php)
+
+## P1 | mcq | Mechanics · oscillations and elastic collisions | a | m=4 neg=1 part=Physics
+A cube and a sphere of equal mass sit on a frictionless floor between two vertical walls. The cube is tied to the left wall by a light spring; at the spring's natural length the sphere just touches the cube on its right, and the right wall is some distance beyond the sphere. The cube is pushed left by a small distance $\ell$ (compressing the spring) and released at $t = 0$. The system keeps returning to its starting state with period $T$. All collisions are elastic. Which is correct?
+- If $\ell$ increases, $T$ decreases
+- If $\ell$ increases, $T$ does not change
+- If $\ell$ increases, $T$ increases
+- The sphere never moves
+
+### Method 1: Shortcut, equal masses swap velocities, and only the free flight depends on $\ell$
+1. The cube moves right for a quarter of the spring period, $\frac{T_0}{4}$ with $T_0 = 2\pi\sqrt{m/k}$, and reaches the natural length at its top speed $v = \ell\,\omega$, where $\omega = \sqrt{k/m}$.
+2. It hits the sphere there. In an elastic collision of equal masses the velocities swap: the cube stops and the sphere moves off at $v$.
+3. The sphere crosses the gap $D$ to the right wall, bounces back elastically and returns, taking $\frac{2D}{v}$. It hits the resting cube and stops, and the cube moves left at $v$, compresses the spring and returns to $-\ell$ after another $\frac{T_0}{4}$.
+4. So $T = \dfrac{T_0}{2} + \dfrac{2D}{\ell\,\omega}$. A larger $\ell$ means a faster sphere and a shorter trip, so $T$ decreases. **Answer (a).**
+5. (b) would hold for the spring alone (simple harmonic motion is isochronous), but the free flight is not. (d) fails because the cube hands all its momentum to the sphere.
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [OpenStax University Physics 1, Collisions](https://openstax.org/books/university-physics-volume-1/pages/9-4-types-of-collisions)
+
+## P2 | mcq | Optics · mirror and lens together | a | m=4 neg=1 part=Physics
+A concave mirror (focal length 10 cm) and a double-convex lens (focal length 5 cm) share a principal axis, with the lens 50 cm from the mirror. A small object lies on the axis between the mirror's focus $F_1$ and the lens's focus $F_2$. The lens forms two real images, inverted with respect to each other, at the same place. How far is the object from the mirror?
+- 20 cm
+- 30 cm
+- 25 cm
+- 12 cm
+
+### Method 1: Shortcut, the mirror must image the object onto itself
+1. The lens sees two "objects": the real object, and the image of the object formed by the mirror. For the lens to put both final images at one place, both objects must be at the same point on the axis.
+2. A concave mirror images an object onto itself, inverted, only when the object is at its centre of curvature, $2f = 20$ cm from the mirror.
+3. Then the lens sees an upright object and an inverted copy at the same spot, 30 cm away, and forms two real images at the same place, inverted relative to each other. **Answer (a).**
+4. 30 cm is the object-to-lens distance, not the object-to-mirror distance. 12 cm and 25 cm put the mirror's image elsewhere, so the two lens images separate.
+
+### Method 2: Equations
+1. Object at $x$ from the mirror. Mirror formula (real-is-positive): $\frac1v + \frac1x = \frac1{10}$, so $v = \frac{10x}{x - 10}$.
+2. Same position needs $v = x$: $10x = x^2 - 10x$, so $x = 20$ cm. Lens: $u = 30$ cm gives $v = \frac{5\cdot30}{30 - 5} = 6$ cm, real.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols("x", positive=True)
+print(sp.solve(sp.Eq(10*x/(x - 10), x), x), 5*30/(30 - 5))
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [OpenStax University Physics 3, Spherical mirrors](https://openstax.org/books/university-physics-volume-3/pages/2-2-spherical-mirrors)
+
+## P3 | mcq | Oscillations · pendulum in an electric field | a | m=4 neg=1 part=Physics
+A simple pendulum (length $L$, bob mass $m$, charge $q$) swings with period $T$ under gravity along $-\hat z$. A uniform field $|E|\hat n$ is switched on, with $\hat n$ a unit vector in the plane of swing, and the period becomes shorter. Which statement is NOT correct?
+- $q > 0$ and $\hat n = \hat z$
+- $q > 0$ and $\hat n = -\hat z$
+- $q < 0$ and $\hat n = \hat z$
+- $q > 0$ and $\hat n\cdot\hat z = -\frac{1}{\sqrt2}$
+
+### Method 1: Shortcut, $T = 2\pi\sqrt{L/g_{\text{eff}}}$, so a shorter period needs a larger effective gravity
+1. The bob feels $\vec g_{\text{eff}} = -g\hat z + \frac{qE}{m}\hat n$. The period falls if $|\vec g_{\text{eff}}| > g$.
+2. $|\vec g_{\text{eff}}|^2 = g^2 + \left(\frac{qE}{m}\right)^2 - 2g\,\frac{qE}{m}\,(\hat n\cdot\hat z)$. When $q\,(\hat n\cdot\hat z) < 0$ (the electric force has a downward part) both extra terms are positive, so $g_{\text{eff}} > g$.
+3. (b): $q > 0$, field down, force down. (c): $q < 0$, field up, force down. (d): $q > 0$ and $\hat n$ has a downward part. All three shorten the period: they are correct.
+4. (a): $q > 0$ and field up gives an upward force, reducing $g_{\text{eff}}$ to $\left|g - \frac{qE}{m}\right|$, which is less than $g$ unless the field is huge, and lengthening the period. This is the statement that is NOT correct. **Answer (a).**
+5. A fine point: if $\frac{qE}{m} > 2g$ the bob would settle above the pivot with $g_{\text{eff}} = \frac{qE}{m} - g > g$; the key does not consider this extreme case.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [OpenStax University Physics 1, The simple pendulum](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums)
+
+## P4 | mcq | Electrostatics · motion in a uniform field | a | m=4 neg=1 part=Physics
+A particle of mass $m_1$ and charge $q$ starts from rest in a uniform electric field $E$ and covers a distance $d$ in time $t_1$. A particle of mass $m_2$ with the same charge, starting from rest in the same field, covers $d$ in time $t_2$. Find $t_1/t_2$.
+- $\sqrt{m_1/m_2}$
+- $\sqrt{m_2/m_1}$
+- $m_2/m_1$
+- $m_1/m_2$
+
+### Method 1: Shortcut, $d = \frac12 a t^2$ with $a = qE/m$
+1. $t = \sqrt{2d/a} = \sqrt{2dm/(qE)}$, so $t \propto \sqrt m$.
+2. $t_1/t_2 = \sqrt{m_1/m_2}$. **Answer (a).**
+3. (b) inverts the ratio (a heavier particle is slower, not faster); (c) and (d) forget the square root from $d \propto t^2$.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [OpenStax University Physics 1, Motion with constant acceleration](https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration)
+
+## P5 | mcq | Fluids · bulk modulus under hydrostatic pressure | a | m=4 neg=1 part=Physics
+A spherical jellyfish of bulk modulus $B$ has radius $R$ at the sea surface. At depth $d \gg R$ its radius has shrunk by $\Delta R > 0$. Sea water is incompressible with density $\rho$, gravity is $g$, and $\rho g d \ll B$. Find $\Delta R/R$.
+- $1 - \left(1 - \frac{\rho g d}{B}\right)^{1/3}$
+- $1 - \left(1 - \frac{\rho g d}{B}\right)^{2/3}$
+- $\left(1 + \frac{\rho g d}{B}\right)^{2/3} - 1$
+- $\left(1 + \frac{\rho g d}{B}\right)^{1/3} - 1$
+
+### Method 1: Shortcut, volume strain = extra pressure ÷ B, and $V \propto R^3$
+1. At depth $d$ the extra pressure is $\Delta p = \rho g d$ (the same all over the body since $d \gg R$).
+2. Bulk modulus: $\frac{\Delta V}{V} = -\frac{\Delta p}{B}$, so the new volume is $V\left(1 - \frac{\rho g d}{B}\right)$.
+3. Radius scales as the cube root: $R' = R\left(1 - \frac{\rho g d}{B}\right)^{1/3}$, so $\frac{\Delta R}{R} = 1 - \left(1 - \frac{\rho g d}{B}\right)^{1/3}$. **Answer (a).**
+4. (b) uses an area (power 2/3) instead of a volume. (c) and (d) have the body growing under pressure. For small $\rho g d/B$, (a) is about $\frac{\rho g d}{3B}$: the linear strain is a third of the volume strain.
+
+### Check it by computer
+```python
+x = 1e-3   # rho*g*d/B
+print(1 - (1 - x)**(1/3), x/3)
+```
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [OpenStax University Physics 1, Stress, strain and elastic modulus](https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus)
+
+## P6 | mcq | Gravitation · Kepler's third law with scaled bodies | a | m=4 neg=1 part=Physics
+A planet moves in a circular orbit of period $T$ round a star, under the star's gravity alone. The star–planet distance is halved, and the radii of both the star and the planet are halved with their (uniform) densities unchanged. What is the new period?
+- $T$
+- $2T$
+- $T/2$
+- $T/4$
+
+### Method 1: Shortcut, $T^2 \propto r^3/M$ and $M \propto R^3$
+1. For a circular orbit, $T = 2\pi\sqrt{\dfrac{r^3}{GM}}$, where $M$ is the star's mass (the planet's mass does not enter when it is much smaller; even with the reduced-mass form the scaling below holds).
+2. Halving the star's radius at fixed density divides $M$ by 8. Halving $r$ divides $r^3$ by 8.
+3. The ratio $r^3/M$ is unchanged, so the period stays $T$. **Answer (a).**
+4. $T/4$ or $T/2$ come from changing only $r$ and forgetting that the star's mass also falls.
+
+### Sources
+- [Lesson: Kinematics and Newton's laws](/lessons/kinematics-and-newtons-laws)
+- [OpenStax University Physics 1, Kepler's laws of planetary motion](https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion)
+
+## P7 | mcq | Rotation · angular momentum of a moving particle | a | m=4 neg=1 part=Physics
+A particle of mass 1 kg has position $\vec r = t\,\hat i + \hat j + 2t^2\,\hat k$ (SI units). What is the component of its angular momentum about the origin along the direction of $\hat i + \hat j$, in kg m² s⁻¹?
+- $\frac{1}{\sqrt2}(4t - 2t^2)$
+- $\frac{1}{\sqrt2}(4t + 6t^2)$
+- $4t - 2t^2$
+- $4t + 6t^2$
+
+### Method 1: Shortcut, $\vec L = m\,\vec r\times\vec v$, then dot with the unit vector
+1. $\vec v = \hat i + 4t\,\hat k$.
+2. $\vec r \times \vec v = \begin{vmatrix}\hat i & \hat j & \hat k\\ t & 1 & 2t^2\\ 1 & 0 & 4t\end{vmatrix} = 4t\,\hat i + (2t^2 - 4t^2)\,\hat j - \hat k = 4t\,\hat i - 2t^2\,\hat j - \hat k$.
+3. Unit vector $\frac{\hat i + \hat j}{\sqrt 2}$: component $= \frac{4t - 2t^2}{\sqrt2}$. **Answer (a).**
+4. (c) forgets to normalise $\hat i + \hat j$. (b) and (d) come from a sign slip in the $\hat j$ term of the cross product.
+
+### Check it by computer
+```python
+import sympy as sp
+t = sp.symbols("t")
+r = sp.Matrix([t, 1, 2*t**2]); v = r.diff(t)
+L = r.cross(v)
+print(L.T, sp.simplify(L.dot(sp.Matrix([1, 1, 0])) / sp.sqrt(2)))
+```
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [OpenStax University Physics 1, Angular momentum](https://openstax.org/books/university-physics-volume-1/pages/11-2-angular-momentum)
+
+## P8 | mcq | Electromagnetic induction · flux in an expanding solenoid | a | m=4 neg=1 part=Physics | note="We take the circuit as having negligible resistance, so the flux through it stays fixed; this is the reading the key needs."
+A long solenoid of initial radius $R_0$ sits in a uniform magnetic field $\vec B$, its axis along the field. It is part of a closed circuit that initially carries no current. Its radius then starts to grow at a steady rate. How do the field $B_{in}$ and the magnetic energy $U_{in}$ inside the solenoid change?
+- $B_{in}$ decreases, $U_{in}$ decreases
+- $B_{in}$ increases, $U_{in}$ decreases
+- $B_{in}$ increases, $U_{in}$ increases
+- $B_{in}$ decreases, $U_{in}$ increases
+
+### Method 1: Shortcut, a closed loop fights any change of flux (Lenz)
+1. As the radius grows, the flux $B\,\pi R^2$ through the turns would grow. An induced current flows to oppose that, making a field opposite to $\vec B$ inside, so $B_{in}$ falls below $B$.
+2. For a circuit of negligible resistance the flux stays at its starting value: $B_{in}\,\pi R^2 = B\,\pi R_0^2$, so $B_{in} = B R_0^2/R^2$ decreases.
+3. Energy inside, per unit length: $U_{in} = \frac{B_{in}^2}{2\mu_0}\,\pi R^2 = \frac{(B\pi R_0^2)^2}{2\mu_0\,\pi R^2}$, which falls as $R$ grows. **Answer (a).**
+4. (b) and (c) have the field rising, which would add flux and break Lenz's law. (d) forgets that $B_{in}^2$ falls faster than the area grows.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [OpenStax University Physics 2, Lenz's law](https://openstax.org/books/university-physics-volume-2/pages/13-2-faradays-law)
+
+## P9 | mcq | Units and dimensions · dimensional analysis | a | m=4 neg=1 part=Physics
+A point particle obeys $\dfrac{d^2\vec x}{dt^2} = \alpha\,\dfrac{\vec x}{|\vec x|^7} + \beta\,\dfrac{d\vec x}{dt}$, where $\vec x$ is position and $t$ is time. What are the dimensions of $\alpha$ and $\beta$?
+- $[\alpha] = M^0L^7T^{-2}$, $[\beta] = M^0L^0T^{-1}$
+- $[\alpha] = M^1L^6T^{-2}$, $[\beta] = M^0L^0T^{-3}$
+- $[\alpha] = M^0L^6T^{-1}$, $[\beta] = M^0L^1T^{-2}$
+- $[\alpha] = M^0L^7T^{-2}$, $[\beta] = M^0L^0T^0$
+
+### Method 1: Shortcut, every term must be an acceleration, $LT^{-2}$
+1. $\frac{\vec x}{|\vec x|^7}$ has dimensions $L^{1-7} = L^{-6}$. So $[\alpha]L^{-6} = LT^{-2}$ gives $[\alpha] = L^7T^{-2}$.
+2. $\frac{d\vec x}{dt}$ has dimensions $LT^{-1}$. So $[\beta]LT^{-1} = LT^{-2}$ gives $[\beta] = T^{-1}$. **Answer (a).**
+3. (d) gets $\alpha$ right but makes $\beta$ dimensionless, which would add a velocity to an acceleration. (b) and (c) have no mass or length balance.
+
+### Sources
+- [Lesson: Kinematics and Newton's laws](/lessons/kinematics-and-newtons-laws)
+- [OpenStax University Physics 1, Dimensional analysis](https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis)
+
+## P10 | mcq | Modern physics · radiation pressure | a | m=4 neg=1 part=Physics
+A monochromatic beam of power $P$ falls normally on a flat surface. 10% of it is absorbed, 10% is transmitted and the rest is reflected. With $c$ the speed of light, what force does the beam exert on the surface?
+- $1.7\,P/c$
+- $1.8\,P/c$
+- $1.6\,P/c$
+- $0.9\,P/c$
+
+### Method 1: Shortcut, absorbed light pushes with $P/c$, reflected light with $2P/c$
+1. Light carrying power $P$ brings momentum $P/c$ per second.
+2. The absorbed 10% gives up its momentum: $0.1\,P/c$. The reflected 80% reverses: $2 \times 0.8\,P/c = 1.6\,P/c$. The transmitted 10% passes through with no change of momentum (normal incidence): 0.
+3. Total $= 1.7\,P/c$. **Answer (a).**
+4. (c) forgets the absorbed part; (b) also counts the transmitted part as absorbed; (d) treats all 90% that does not pass through as absorbed.
+
+### Check it by computer
+```python
+absorbed, transmitted = 0.1, 0.1
+reflected = 1 - absorbed - transmitted
+print(round(absorbed * 1 + reflected * 2, 2), "P/c")
+```
+
+### Sources
+- [Lesson: Particle in a box (modern physics)](/lessons/particle-in-a-box)
+- [OpenStax University Physics 2, Momentum and radiation pressure](https://openstax.org/books/university-physics-volume-2/pages/16-4-momentum-and-radiation-pressure)
+
+## P11 | mcq | Modern physics · photoelectric effect and de Broglie wavelength | a | m=4 neg=1 part=Physics | note="The key's answer is the larger root of the non-relativistic equation; see Method 2 for why a relativistic treatment points to the other root."
+A metal has work function $\phi_0$. What is the smallest wavelength of incident photon that can eject an electron (mass $m$) whose de Broglie wavelength equals the photon's wavelength? $h$ is Planck's constant, $c$ the speed of light, and $\phi_0 \ll mc^2$.
+- $\frac{h}{mc}\left(1 + \sqrt{1 - \frac{2\phi_0}{mc^2}}\right)^{-1}$
+- $\frac{h}{mc}\left(1 - \sqrt{1 - \frac{2\phi_0}{mc^2}}\right)^{-1}$
+- $\frac{h}{mc}\left(1 - \sqrt{1 - \frac{\phi_0}{mc^2}}\right)^{-1}$
+- $\frac{h}{mc}\left(1 + \sqrt{1 - \frac{\phi_0}{mc^2}}\right)^{-1}$
+
+### Method 1: Shortcut, Einstein's equation with $p = h/\lambda$ gives a quadratic
+1. Photon energy $\frac{hc}{\lambda} = \phi_0 + \frac{p^2}{2m}$, and the electron's momentum is $p = \frac{h}{\lambda}$ (same wavelength).
+2. Put $u = \frac{p}{mc} = \frac{h}{mc\lambda}$: then $mc^2 u = \phi_0 + \frac12 mc^2u^2$, i.e. $u^2 - 2u + \frac{2\phi_0}{mc^2} = 0$.
+3. $u = 1 \pm \sqrt{1 - \frac{2\phi_0}{mc^2}}$, so $\lambda = \frac{h}{mc\,u}$.
+4. The smallest $\lambda$ comes from the larger $u$: $\lambda = \frac{h}{mc}\left(1 + \sqrt{1 - \frac{2\phi_0}{mc^2}}\right)^{-1}$. **Answer (a).**
+5. (b) is the other root (the longest such wavelength). (c) and (d) drop the factor 2 from $p^2/2m$.
+
+### Method 2: A caution on the physics
+1. The larger root has $u \approx 2$, i.e. $p \approx 2mc$: the electron would be strongly relativistic, where $p^2/2m$ is not its kinetic energy.
+2. With relativistic energy, $pc = \phi_0 + \sqrt{p^2c^2 + m^2c^4} - mc^2$ has the single solution $u = \frac{\epsilon(2 - \epsilon)}{2(1 - \epsilon)}$ with $\epsilon = \phi_0/mc^2$, which agrees with the smaller root, option (b), to second order in $\epsilon$.
+3. So a strict treatment supports (b); the provisional key gives (a), the answer the question's wording "smallest wavelength" picks from the non-relativistic quadratic, and we keep the key's answer.
+
+### Check it by computer
+```python
+import math
+eps = 1e-3   # phi0 / (m c^2)
+u_big, u_small = 1 + math.sqrt(1 - 2*eps), 1 - math.sqrt(1 - 2*eps)
+u_rel = eps * (2 - eps) / (2 * (1 - eps))
+print(u_big, u_small, u_rel)
+```
+
+### Sources
+- [Lesson: Particle in a box (modern physics)](/lessons/particle-in-a-box)
+- [OpenStax University Physics 3, Photoelectric effect](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect)
+
+## P12 | mcq | Nuclear physics · nuclear radius | a | m=4 neg=1 part=Physics
+Write a nucleus as (protons, neutrons, radius). Nucleus 1 is $(1, 0, r_1)$ and nucleus 2 is $(4, 4, r_2)$. Find $r_1/r_2$.
+- $\frac12$
+- $2$
+- $8$
+- $\frac18$
+
+### Method 1: Shortcut, $r = r_0 A^{1/3}$
+1. Nuclear matter has nearly constant density, so volume grows with the mass number $A$ and $r \propto A^{1/3}$.
+2. $A_1 = 1$, $A_2 = 8$: $\frac{r_1}{r_2} = \left(\frac18\right)^{1/3} = \frac12$. **Answer (a).**
+3. $\frac18$ treats radius as proportional to $A$; 2 and 8 invert the ratio.
+
+### Sources
+- [Lesson: Particle in a box (modern physics)](/lessons/particle-in-a-box)
+- [OpenStax University Physics 3, Nuclear binding energy and size](https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei)
+
+## P13 | mcq | Kinetic theory · Dalton's law of partial pressures | a | m=4 neg=1 part=Physics
+A jar at temperature $T$ holds two non-interacting monatomic ideal gases, A (total mass $M_A$) and B (total mass $M_B$). The molar mass of A is twice that of B. Find (total pressure) ÷ (partial pressure of A).
+- $1 + 2\frac{M_B}{M_A}$
+- $1 + \frac12\frac{M_B}{M_A}$
+- $1 + \frac12\frac{M_A}{M_B}$
+- $1 + 2\frac{M_A}{M_B}$
+
+### Method 1: Shortcut, pressure counts moles
+1. At the same $T$ and volume, each gas's pressure is proportional to its number of moles, so $\frac{p}{p_A} = \frac{n_A + n_B}{n_A} = 1 + \frac{n_B}{n_A}$.
+2. With molar masses $2\mu$ (A) and $\mu$ (B): $n_A = \frac{M_A}{2\mu}$, $n_B = \frac{M_B}{\mu}$, so $\frac{n_B}{n_A} = \frac{2M_B}{M_A}$.
+3. $\frac{p}{p_A} = 1 + 2\frac{M_B}{M_A}$. **Answer (a).**
+4. (b) puts the factor 2 on the wrong side (as if B were heavier); (c) and (d) swap the masses. "Monatomic" plays no role: pressure depends on moles, not on degrees of freedom.
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [OpenStax Chemistry 2e, Dalton's law of partial pressures](https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions)
+
+## P14 | mcq | Electrostatics · Gauss's law and charged sheets | a | m=4 neg=1 part=Physics
+Three infinite parallel sheets carry uniform positive charge densities $\sigma$, $\sigma$ and $2\sigma$ (left to right), each a distance $d$ from the next. A sphere $S$ of radius $d/2$ is centred on the middle sheet. Compare the flux $\Phi_L$ through its left half with the flux $\Phi_R$ through its right half.
+- $\Phi_L > \Phi_R$
+- $\Phi_L < \Phi_R$
+- $\Phi_L = \Phi_R$
+- $\Phi_L = 2\Phi_R$
+
+### Method 1: Shortcut, superpose the sheet fields in each gap
+1. Each sheet makes a field $\frac{\sigma_i}{2\varepsilon_0}$ pointing away from it on both sides. Take right as positive.
+2. Between sheets 1 and 2 (the left half of S): $E = \frac{\sigma - \sigma - 2\sigma}{2\varepsilon_0} = -\frac{\sigma}{\varepsilon_0}$, pointing left, i.e. out of the left half.
+3. Between sheets 2 and 3 (the right half): $E = \frac{\sigma + \sigma - 2\sigma}{2\varepsilon_0} = 0$.
+4. So $\Phi_R = 0$ and $\Phi_L = \frac{\sigma}{\varepsilon_0}\cdot\pi\left(\frac d2\right)^2 > 0$. **Answer (a).**
+5. Check with Gauss: total flux $= \frac{\sigma\pi(d/2)^2}{\varepsilon_0}$, which is the enclosed charge over $\varepsilon_0$. The symmetric answer (c) ignores the third sheet's stronger push.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [OpenStax University Physics 2, Applying Gauss's law](https://openstax.org/books/university-physics-volume-2/pages/6-3-applying-gausss-law)
+
+## P15 | mcq | Thermodynamics · Carnot engines in series | a | m=4 neg=1 part=Physics
+Two Carnot engines have efficiencies $\eta_1$ and $\eta_2$. Engine 1 takes $Q_1$ from reservoir A and gives $Q_2$ to reservoir B; engine 2 takes $Q_2$ from B and gives $Q_3$ to reservoir C, with $Q_1 > Q_2 > Q_3$. What is the efficiency of the pair taken together?
+- $\eta_1 + \eta_2 - \eta_1\eta_2$
+- $\eta_1 + \eta_2 + \eta_1\eta_2$
+- $\eta_1\eta_2$
+- $\eta_1 + \eta_2$
+
+### Method 1: Shortcut, multiply the fractions of heat rejected
+1. $Q_2 = (1 - \eta_1)Q_1$ and $Q_3 = (1 - \eta_2)Q_2 = (1 - \eta_1)(1 - \eta_2)Q_1$.
+2. Net efficiency $= 1 - \frac{Q_3}{Q_1} = 1 - (1 - \eta_1)(1 - \eta_2) = \eta_1 + \eta_2 - \eta_1\eta_2$. **Answer (a).**
+3. (d) double counts (it could exceed 1); (b) is worse; (c) is smaller than either engine alone, which cannot be, since the pair does at least as much work as engine 1.
+4. Check with temperatures: $\eta = 1 - \frac{T_C}{T_A}$ and $(1 - \eta_1)(1 - \eta_2) = \frac{T_B}{T_A}\cdot\frac{T_C}{T_B} = \frac{T_C}{T_A}$.
+
+### Check it by computer
+```python
+TA, TB, TC = 600, 400, 300
+e1, e2 = 1 - TB/TA, 1 - TC/TB
+print(round(e1 + e2 - e1*e2, 6), round(1 - TC/TA, 6))
+```
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [OpenStax University Physics 2, The Carnot cycle](https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle)
