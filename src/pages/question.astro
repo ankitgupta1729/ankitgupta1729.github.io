@@ -59,7 +59,7 @@ import { EXAMS } from "../consts";
               (q.exam && examMap[q.exam] ? '<a href="/exams/' + q.exam + '" class="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">' + esc(examMap[q.exam]) + '</a>' : "") +
               (q.tags || []).map((t) => '<span class="rounded-full bg-gray-100 px-2 py-0.5 text-gray-500 dark:bg-white/5 dark:text-gray-400">#' + esc(t) + '</span>').join("") +
               '<span class="ml-auto flex items-center gap-1.5 text-gray-400"><img src="' + dice(q.author_name) + '" alt="" class="h-5 w-5 rounded-full"/> ' + esc(q.author_name || "Anonymous") + ' · ' + rel(q.created_at) + '</span>' +
-            '</div>' +
+            '</div>' + '<div class="mt-2 flex flex-wrap gap-4 text-sm">' + Poly.flagButtons("question", q.id, q.title + "\n\n" + (q.body || ""), q.author_id, q.author_name) + '</div>' +
           '</div>' +
         '</div>' +
         '<h2 class="mt-6 mb-3 text-lg font-bold text-gray-900 dark:text-white">' + answers.length + ' Answer' + (answers.length === 1 ? "" : "s") + '</h2>' +
@@ -88,7 +88,7 @@ import { EXAMS } from "../consts";
               '<div class="prose prose-sm max-w-none dark:prose-invert ans-body"></div>' +
               '<div class="mt-2 flex items-center gap-2 text-[13px] text-gray-400"><img src="' + dice(a.author_name) + '" alt="" class="h-5 w-5 rounded-full"/> ' + esc(a.author_name || "Anonymous") + ' · ' + rel(a.created_at) +
                 (canAccept && !accepted ? ' <button data-accept="' + a.id + '" class="ml-auto rounded-lg border border-green-400 px-2 py-0.5 font-semibold text-green-700 hover:bg-green-50 dark:text-green-300">✓ Accept</button>' : "") +
-              '</div>' +
+              '</div>' + '<div class="mt-1 flex flex-wrap gap-4 text-sm">' + Poly.flagButtons("answer", a.id, a.body, a.author_id, a.author_name) + '</div>' +
             '</div>' +
           '</div>'
         );
@@ -122,12 +122,14 @@ import { EXAMS } from "../consts";
         render();
       }));
     }
+    document.addEventListener("polyhidden", async () => { answers = await window.PolyQA.listAnswers(q.id); render(); });
     async function postAnswer() {
       const body = document.getElementById("ans-body").value.trim();
       if (!body) return;
       const u = user();
       const name = (document.getElementById("ans-name").value || "").trim() || (u && u.name) || "Anonymous";
-      await window.PolyQA.createAnswer({ question_id: q.id, body, author_id: u && u.id, author_name: name });
+      const r = await window.PolyQA.createAnswer({ question_id: q.id, body, author_id: u && u.id, author_name: name });
+      if (r && r.error) return Poly.toast(r.error.code === "P0001" ? r.error.message : "That didn't post. Please try again."); // the answer stays in the box
       answers = await window.PolyQA.listAnswers(q.id);
       render();
     }

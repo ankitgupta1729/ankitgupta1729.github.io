@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CREATOR } from "../consts";
+---
+<BaseLayout title="Community rules and child safety" description="The rules for posting on Polymath, how to report or hide something, and Polymath's standards against child sexual abuse and exploitation.">
+  <article class="wrap py-12"><div class="prose prose-lg max-w-3xl prose-headings:font-serif dark:prose-invert">
+    <h1>Community rules and child safety</h1>
+    <p>These rules cover everything you can post on Polymath, on the website and in the apps: questions, answers, comments, articles, ideas, your profile and the chat. You agree to them before your first post.</p>
+    <h2>What isn't allowed</h2>
+    <ul>
+      <li>Insults, threats, bullying, or hate against anyone because of who they are.</li>
+      <li>Anything sexual, and anything that encourages violence, self-harm, drugs or other harm.</li>
+      <li>Other people's private details, messages or photos.</li>
+      <li>Pretending to be someone else, or to speak for an exam body.</li>
+      <li>Leaked exam papers, or help with cheating in a live exam.</li>
+      <li>Work you don't have the right to share, such as a scanned textbook.</li>
+      <li>Spam, advertising, scams, and anything against the law.</li>
+    </ul>
+    <h2>Report or hide something</h2>
+    <ul>
+      <li>Press <b>Report</b> under any question, answer, comment, article, profile or answer from Poly. In the chat, open the ⋯ menu beside the message.</li>
+      <li>Press <b>Hide this person</b> to stop seeing what someone posts. In the chat, <b>Block</b> also stops them writing to you.</li>
+      <li>They aren't told who reported or hid them.</li>
+    </ul>
+    <p>Reports are read by {CREATOR.name}, who runs the site. Posts that break the rules are removed, and people who keep breaking them lose the right to post.</p>
+    <h2 id="child-safety">Child safety standards</h2>
+    <p>Polymath doesn't tolerate child sexual abuse or exploitation in any form. On the Polymath website and the Polymath apps, all of these are banned:</p>
+    <ul>
+      <li>Any image, video, text or link that sexualises a child, including drawn and AI-made material.</li>
+      <li>Grooming, or asking a child for pictures, private details or a meeting.</li>
+      <li>Threatening to share someone's pictures, and anything that trades in or trafficks children.</li>
+    </ul>
+    <p>To report it, press <b>Report</b> and choose <b>A child may be at risk</b>, or write to <a href={`mailto:${CREATOR.email}?subject=Child%20safety`}>{CREATOR.email}</a>, the contact for child safety. When we learn of such material we remove it, close the account, and report it to the authorities as the law requires. In India you can also report it yourself at the National Cyber Crime Reporting Portal, or call Childline on 1098. If a child is in danger now, call the emergency number, 112 in India.</p>
+    <p><a href="/chat-rules">Chat rules</a> · <a href="/privacy">Privacy</a> · <a href="/delete-account">Delete your account</a></p>
+  </div></article>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CREATOR } from "../consts";
+const mail = `mailto:${CREATOR.email}?subject=${encodeURIComponent("Delete my Polymath account")}&body=${encodeURIComponent("Please delete my Polymath account and everything stored with it.\n\nThe email address I sign in with: ")}`;
+---
+<BaseLayout title="Delete your account" description="Delete your Polymath account and the data stored with it, in the app or on the web.">
+  <article class="wrap py-12"><div class="max-w-3xl">
+    <h1 class="font-serif text-4xl font-bold text-gray-900 dark:text-white">Delete your account</h1>
+    <p class="mt-3 text-lg">This deletes your Polymath account, on the website and in the apps. It takes effect at once and can't be undone.</p>
+    <div class="card mt-7 p-6" id="da" aria-live="polite">
+      <p id="da-who">Checking whether you're signed in…</p>
+      <div class="mt-4 flex flex-wrap gap-3"><button type="button" id="da-in" class="btn btn-primary" hidden>Sign in</button><button type="button" id="da-go" class="btn btn-primary" hidden>Delete my account</button><a class="btn btn-line" href={mail}>Ask by email instead</a></div>
+      <p id="da-note" class="mt-3 font-semibold" role="status"></p>
+    </div>
+    <div class="prose prose-lg mt-10 max-w-none prose-headings:font-serif dark:prose-invert">
+      <h2>What is deleted</h2>
+      <ul><li>Your sign-in, email address, name, picture and bio.</li><li>Your articles, questions (with the answers under them), answers, comments, ideas and bookmarks.</li><li>Your chat messages, private chats, reactions and settings.</li></ul>
+      <h2>What can stay</h2>
+      <ul><li>A copy of a message that someone reported, without your account, for up to 90 days, so that a safety report can be dealt with.</li><li>Posts you made without signing in. They aren't linked to an account, so write to us with their address and we'll remove them.</li><li>Notes, flashcards and progress kept in this browser or app. They never left your device. Delete them in <a href="/saved">Saved data</a>.</li></ul>
+      <h2>By email</h2>
+      <p>If you can't sign in, <a href={mail}>write to {CREATOR.email}</a> from the address you sign in with. Your account is deleted within 30 days, and you get a reply when it's done.</p>
+      <h2>Only some of it</h2>
+      <p>You can delete single articles in <a href="/my-posts">My posts</a> and single messages in <a href="/chat">Chat</a> and keep your account.</p>
+    </div>
+  </div></article>
+</BaseLayout>
+<script is:inline>
+  (function () {
+    const $ = (i) => document.getElementById(i), who = $("da-who"), go = $("da-go"), si = $("da-in"), note = $("da-note"); let me = null;
+    function paint(u) { me = u && u.id && u.id !== "local" ? u : null; go.hidden = !me; si.hidden = !!me; who.textContent = me ? "You're signed in as " + (me.email || me.name) + "." : "Sign in first, so we know which account to delete. Or ask by email."; }
+    function start() { window.PolyAuth ? window.PolyAuth.onChange(paint) : paint(null); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+    si.addEventListener("click", () => window.PolyAuth && window.PolyAuth.openModal());
+    go.addEventListener("click", async () => {
+      if (!(await Poly.ask("Delete your account?", "Your account, your posts and your messages are deleted for good.", "Delete for good", "Keep it"))) return;
+      go.disabled = true; note.textContent = "Deleting…";
+      try { const sb = await window.polyDB(); if (!sb) throw 0; const { error } = await sb.rpc("delete_my_account"); if (error) throw error;
+        try { await window.PolyAuth.signOut(); } catch (e) {} paint(null); who.textContent = "Your account and everything stored with it have been deleted."; si.hidden = true; note.textContent = ""; }
+      catch (e) { note.textContent = "That didn't work just now. Use “Ask by email instead” and we'll delete it for you."; }
+      go.disabled = false;
+    });
+  })();
+</script>

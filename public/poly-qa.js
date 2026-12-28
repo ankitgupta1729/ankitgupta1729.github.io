@@ -6,6 +6,7 @@ window.PolyQA = (function () {
   const uid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const seen = (x) => !(window.Poly && window.Poly.isHidden(x.author_id, x.author_name)); // people this reader has hidden
   async function db() { return window.polyDB ? await window.polyDB() : null; }
 
   // A worked example, so a first-time visitor sees how a good question reads.
@@ -34,7 +35,7 @@ window.PolyQA = (function () {
   return {
     async isLive() { return (await mode()) === "live"; },
     async listQuestions() {
-      if (await mode() === "live") { const { data } = await _sb.from("questions").select("*").order("created_at", { ascending: false }); return data || []; }
+      if (await mode() === "live") { const { data } = await _sb.from("questions").select("*").order("created_at", { ascending: false }); return (data || []).filter(seen); }
       return ensureSeed();
     },
     async getQuestion(id) {
@@ -46,7 +47,7 @@ window.PolyQA = (function () {
       const arr = ensureSeed(); const row = Object.assign({ id: uid("q-"), votes: 0, status: "open", accepted_answer_id: null, created_at: new Date().toISOString() }, q); arr.unshift(row); write(LSQ, arr); return { data: row };
     },
     async listAnswers(qid) {
-      if (await mode() === "live") { const { data } = await _sb.from("answers").select("*").eq("question_id", qid).order("votes", { ascending: false }); return data || []; }
+      if (await mode() === "live") { const { data } = await _sb.from("answers").select("*").eq("question_id", qid).order("votes", { ascending: false }); return (data || []).filter(seen); }
       return read("doubtsA:" + qid, []);
     },
     // How many answers each question has, in one request.

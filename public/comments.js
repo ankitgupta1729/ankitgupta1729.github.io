@@ -28,6 +28,7 @@ window.PolyComments = function (root, startSlug, opts) {
   nameIn.addEventListener("input", () => { store.set("cbxName", nameIn.value); $("[data-av]").src = avatar(nameIn.value || "You"); });
   if (window.PolyAuth) window.PolyAuth.onChange((u) => { user = u; paintUser(); });
 
+  document.addEventListener("polyhidden", () => load());
   async function load() {
     sb = await window.polyDB();
     note.textContent = sb ? "Comments are public." : "Saved in this browser only while the shared database is out of reach.";
@@ -35,7 +36,7 @@ window.PolyComments = function (root, startSlug, opts) {
     all = mine.map((c) => ({ ...c, byMe: true }));
     if (sb) {
       const r = await sb.from("comments").select("*").eq("slug", slug).order("created_at", { ascending: true });
-      if (!r.error) all = (r.data || []).map((x) => ({ id: x.id, parentId: x.parent_id, name: x.name, avatar: x.avatar_url, body: x.body, likes: x.likes || 0, createdAt: x.created_at })).concat(all);
+      if (!r.error) all = (r.data || []).map((x) => ({ id: x.id, parentId: x.parent_id, name: x.name, avatar: x.avatar_url, body: x.body, likes: x.likes || 0, createdAt: x.created_at, author: x.author_id })).filter((x) => !window.Poly.isHidden(x.author, x.name)).concat(all);
     }
     render();
   }
@@ -47,7 +48,7 @@ window.PolyComments = function (root, startSlug, opts) {
       '<div class="md-c prose prose-sm mt-1 max-w-none break-words dark:prose-invert" data-md-src="' + esc(c.id) + '"><p>' + md(c.body) + '</p></div><div class="mt-1 flex flex-wrap items-center gap-4 text-sm font-semibold">' +
       '<button type="button" data-like="' + esc(c.id) + '" aria-pressed="' + on + '" class="min-h-9 ' + (on ? "text-brand-600 dark:text-brand-300" : "text-gray-600 dark:text-gray-300") + '">' + (on ? "Liked" : "Like") + " · " + (c.likes + (on && c.byMe ? 1 : 0)) + "</button>" +
       (reply ? "" : '<button type="button" data-reply="' + esc(c.id) + '" class="min-h-9 text-gray-600 dark:text-gray-300">Reply</button>') +
-      (c.byMe ? '<button type="button" data-del="' + esc(c.id) + '" class="min-h-9 text-gray-600 dark:text-gray-300">Delete</button>' : "") + "</div>" +
+      (c.byMe ? '<button type="button" data-del="' + esc(c.id) + '" class="min-h-9 text-gray-600 dark:text-gray-300">Delete</button>' : window.Poly.flagButtons("comment", c.id, c.body, c.author, c.name)) + "</div>" +
       '<div data-box="' + esc(c.id) + '"></div>' + (kids.length ? '<div class="border-l-2 border-gray-200 pl-4 dark:border-white/15">' + kids.map((k) => item(k, true)).join("") + "</div>" : "") + "</div></div></div>";
   }
   function render() {
@@ -64,6 +65,7 @@ window.PolyComments = function (root, startSlug, opts) {
       const base = { slug, parent_id: parentId || null, name, body };
       const extra = user && user.id ? { author_id: user.id, avatar_url: user.avatar || null } : {};
       let r = await sb.from("comments").insert({ ...base, ...extra });
+      if (r.error && r.error.code === "P0001") { toast(r.error.message); return false; }
       if (r.error && user) r = await sb.from("comments").insert(base);
       if (r.error) { toast("That didn't post. Please try again."); return false; }
     } else {

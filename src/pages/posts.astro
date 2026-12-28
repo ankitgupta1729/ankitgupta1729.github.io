@@ -76,7 +76,7 @@ const nameMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
         else ({ data, error } = await sb.from("user_posts").select("*").eq("published", true).order("created_at", { ascending: false }));
         loadingEl.classList.add("hidden");
         if (error) { emptyEl.classList.remove("hidden"); emptyEl.textContent = "Couldn't load posts."; return; }
-        posts = data || [];
+        posts = (data || []).filter((p) => !Poly.isHidden(p.author_id, p.author_name));
         if (!posts.length) { emptyEl.classList.remove("hidden"); return; }
         document.getElementById("pf-filter").classList.remove("hidden");
         document.getElementById("pf-filter").classList.add("flex");
@@ -126,6 +126,7 @@ const nameMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
       articleEl.innerHTML =
         '<p class="text-sm text-gray-400">By ' + esc(p.author_name || "Anonymous") + ' · ' + fmt(p.created_at) + '</p><h1>' + esc(p.title) + '</h1>' +
         (await render(p.body)) +
+        '<div class="not-prose mt-6 flex flex-wrap gap-4 text-sm">' + Poly.flagButtons("post", p.id, p.title + "\n\n" + p.body, p.author_id, p.author_name) + '</div>' +
         '<div id="post-engage" class="not-prose mt-8"></div>';
       if (window.polyHighlight) window.polyHighlight(articleEl);
       window.scrollTo({ top: 0, behavior: "smooth" });

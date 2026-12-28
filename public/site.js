@@ -180,6 +180,22 @@
   // Shared database (Supabase). If it can't be reached (offline, blocked, paused),
   // resolves to null and every feature falls back to this browser's storage.
   let dbp = null;
+  // Safety tools (safety.js), loaded when someone first posts, reports or hides something.
+  const safety = () => (loaded["safety"] ||= new Promise((ok, no) => { const s = document.createElement("script"); s.src = W.polyUrl("safety.js"); s.onload = ok; s.onerror = () => { delete loaded["safety"]; no(new Error("safety")); }; document.head.appendChild(s); })).then(() => W.PolySafety);
+  // Every way of posting in public goes through here, so the rules are agreed to once, before the first one.
+  const POSTS = /\/rest\/v1\/(comments|questions|answers|user_posts|feedback)(\?|$)|\/rpc\/(chat_send|chat_open)(\?|$)|\/storage\/v1\/object\//;
+  async function guarded(u, o) {
+    if (o && o.method === "POST" && POSTS.test(String(u && u.url ? u.url : u)) && !(await (await safety()).agree()))
+      return new Response(JSON.stringify({ code: "P0001", message: "Nothing was posted. To post, agree to the community rules first." }), { status: 400, headers: { "Content-Type": "application/json" } });
+    return fetch(u, o);
+  }
+  const isHidden = (author, name) => { const h = store.get("polyHidden", {}); return !!((author && h["id:" + author]) || (!author && h["n:" + String(name || "Anonymous").trim().toLowerCase()])); };
+  /** Report and Hide buttons for something written by someone else. kind: comment, question, answer, post, profile, ai */
+  const flagButtons = (kind, id, text, author, name, cls) => {
+    const me = W.PolyAuth && W.PolyAuth.user, a = (o) => esc(JSON.stringify(o)); if (author && me && me.id === author) return ""; cls = cls || "min-h-9 font-semibold text-gray-600 dark:text-gray-300"; safety().catch(() => {});
+    return '<button type="button" class="' + cls + '" data-report="' + a({ kind, id, text: String(text || "").slice(0, 4000), name }) + '">Report</button>' + (kind === "ai" ? "" : '<button type="button" class="' + cls + '" data-hide="' + a({ author, name: name || "Anonymous" }) + '">Hide this person</button>');
+  };
+
   W.polyDB = function () {
     return dbp || (dbp = (async () => {
       const c = W.__db; if (!c || !c.url || !c.key) return null;
@@ -188,7 +204,7 @@
         const r = await fetch(c.url + "/rest/v1/article_likes?select=slug&limit=1", { headers: { apikey: c.key }, signal: ctl.signal });
         clearTimeout(t); if (!r.ok && r.status >= 500) throw 0;
         await script("supabase.js");
-        return (W.PolySB = W.supabase.createClient(c.url, c.key));
+        return (W.PolySB = W.supabase.createClient(c.url, c.key, { global: { fetch: guarded } }));
       } catch (e) { return null; }
     })());
   };
@@ -196,7 +212,7 @@
   let sidx = null;
   const searchIndex = () => sidx || (sidx = fetch(W.polyUrl("search-index.json")).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch((e) => { sidx = null; throw e; }));
 
-  W.Poly = { esc, store, avatar, when, toast, ask, copy, script, css, markdown, highlight, searchIndex, url: W.polyUrl, youtube, secs, clock, media: Media,
+  W.Poly = { esc, store, avatar, when, toast, ask, copy, script, css, markdown, highlight, searchIndex, url: W.polyUrl, youtube, secs, clock, media: Media, safety, isHidden, flagButtons,
     /** Loads the shared Markdown and maths editor; it then turns every textarea[data-md] into one. */
     editor: () => (loaded["editor"] ||= new Promise((ok, no) => { const s = document.createElement("script"); s.src = W.polyUrl("editor.js"); s.onload = ok; s.onerror = () => { delete loaded["editor"]; no(new Error("editor")); }; document.head.appendChild(s); })).then(() => W.PolyEditor && W.PolyEditor.scan()),
     /** The part after /code/ that opens a program in the code editor. */

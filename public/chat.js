@@ -205,6 +205,7 @@ window.PolyChat = (function () {
       else if (a === "close") close();
       else if (a === "try") send(b.textContent);
       else if (a === "copy") copy(chat.msgs[i].c, "Answer copied");
+      else if (a === "flag") window.Poly.safety().then((s) => s.report({ kind: "ai", id: chat.msgs[i].eng || "Poly", text: "Question: " + ((chat.msgs[i - 1] || {}).c || "") + "\n\nAnswer: " + chat.msgs[i].c })).catch(() => window.Poly.toast("No connection. Try again in a moment."));
       else if (a === "redo") { if (busy) return; const q = chat.msgs[i - 1]; if (!q) return; chat.msgs = chat.msgs.slice(0, i - 1); send(q.c); }
       else if (a === "edit") { if (busy) return; inp.value = chat.msgs[i].c; chat.msgs = chat.msgs.slice(0, i); draw(); inp.focus(); size(); }
       else if (a === "opt") { const m = chat.msgs[i]; if (m.pick != null) return; m.pick = +b.dataset.k; save(); draw(); }
@@ -236,7 +237,7 @@ window.PolyChat = (function () {
     if (m.quiz) h += '<div class="mt-3 grid gap-2">' + m.quiz.o.map((o, k) => '<button type="button" data-a="opt" data-i="' + i + '" data-k="' + k + '" class="pc-o' + (m.pick != null ? (k === m.quiz.a ? " ok" : k === m.pick ? " no" : "") : "") + '"' + (m.pick != null ? ' aria-disabled="true"' : "") + ">" + esc(o) + "</button>").join("") + "</div>" + (m.pick != null ? '<p class="mt-3"><b>' + (m.pick === m.quiz.a ? "Correct." : "Not quite. The answer is " + esc(m.quiz.o[m.quiz.a]) + ".") + "</b> " + esc(m.quiz.e) + '</p><button type="button" data-a="try" class="pc-c mt-3">Another one</button>' : "");
     if (m.note) h += '<p class="mt-2 text-sm text-gray-600 dark:text-gray-300">' + esc(m.note) + "</p>";
     if (m.src && m.src.length) h += '<p class="pc-src">Read more: ' + m.src.map((s) => '<a class="link" href="' + esc(polyUrl(s[1])) + '">' + esc(s[0]) + "</a>").join(" · ") + "</p>";
-    if (!m.quiz) h += '<p class="pc-s"><button type="button" data-a="copy" data-i="' + i + '">Copy</button>' + (last && i ? '<button type="button" data-a="redo" data-i="' + i + '">Ask again</button>' : "") + (m.eng ? "<span>" + esc(m.eng) + "</span>" : "") + "</p>";
+    if (!m.quiz) h += '<p class="pc-s"><button type="button" data-a="copy" data-i="' + i + '">Copy</button>' + (last && i ? '<button type="button" data-a="redo" data-i="' + i + '">Ask again</button>' : "") + '<button type="button" data-a="flag" data-i="' + i + '">Report</button>' + (m.eng ? "<span>" + esc(m.eng) + "</span>" : "") + "</p>";
     return h + "</div>";
   }
   function draw() {

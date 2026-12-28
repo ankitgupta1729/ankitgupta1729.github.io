@@ -24,6 +24,8 @@ const live = !!(SUPABASE.url && SUPABASE.anonKey);
             <button id="pr-bio-save" class="mt-2 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700">Save bio</button>
           </div>
           <a id="pr-msg" class="btn btn-primary mt-3 hidden">Send a message</a>
+          <div id="pr-flag" class="mt-2 flex flex-wrap justify-center gap-4 text-sm sm:justify-start"></div>
+          <a id="pr-delete" class="link mt-2 hidden text-sm" href="/delete-account">Delete your account</a>
           <button id="pr-bio-toggle" class="mt-2 hidden text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300">✎ Edit your bio</button>
         </div>
       </div>
@@ -84,7 +86,7 @@ const live = !!(SUPABASE.url && SUPABASE.anonKey);
         document.getElementById("pr-joined").textContent = "Joined " + new Date(prof.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" });
         document.getElementById("pr-bio").textContent = prof.bio || "";
         const msg = document.getElementById("pr-msg"); msg.href = polyUrl("chat/?to=" + encodeURIComponent(id));
-        window.PolyAuth.onChange((u) => msg.classList.toggle("hidden", !!u && u.id === id));
+        window.PolyAuth.onChange((u) => { const mine = !!u && u.id === id; msg.classList.toggle("hidden", mine); document.getElementById("pr-delete").classList.toggle("hidden", !mine); document.getElementById("pr-flag").innerHTML = mine ? "" : Poly.flagButtons("profile", id, (prof.name || "") + "\n" + (prof.bio || ""), id, prof.name); });
 
         // Achievements / badges
         const nPosts = (pp || []).length;

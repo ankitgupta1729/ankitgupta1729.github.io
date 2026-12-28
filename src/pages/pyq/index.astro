@@ -19,7 +19,7 @@ const nq = PAPERS.reduce((a, p) => a + p.questions.length, 0), tq = QUIZZES.redu
 <BaseLayout title="Past papers, solved step by step" description="Previous-year exam papers solved question by question by Poly: the quickest method first, then others, with a narrated video solution and reliable sources for every answer.">
   <section class="aurora"><div class="wrap grid gap-8 py-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
     <div><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Past papers, solved</h1>
-      <p class="mt-3 max-w-2xl text-lg">Every question answered by <b>Poly</b>: the quickest method first, then the others, a narrated video solution, and sources for the ideas used. Practise first, then open the solution.</p>
+      <p class="mt-3 max-w-2xl text-lg">Every question answered by <b>Poly</b>: the quickest method first, then the others, a narrated video solution, and sources for the ideas used. Practise first, then open the solution. Polymath is independent: it isn't connected with, or endorsed by, any exam body. Each paper links to its official source where there is one.</p>
       <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href={PAPERS[0] ? `/pyq/${PAPERS[0].id}` : "/practice"}>Open the latest paper</a><a class="btn btn-line" href="/poly">About Poly</a></div></div>
     <dl class="grid grid-cols-3 gap-3 text-white">{[[nq, "past-paper questions"], [PRACTICE.length, "practice problems"], [tq, "test questions"]].map(([n, t]) => <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15"><dd class="font-serif text-3xl font-bold">{n}</dd><dt class="text-sm text-[#dfe4fc]">{t}, all with solutions</dt></div>)}</dl>
   </div></section>
