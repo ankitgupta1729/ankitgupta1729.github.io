@@ -80,6 +80,37 @@ A foreign DNA fragment is cloned into the tetracycline-resistance gene of the pl
 - [Lesson: Biotechnology](/lessons/biotechnology)
 - [NCERT Biology Class 12, Biotechnology: principles and processes](https://ncert.nic.in/textbook.php)
 
+## B5 | mcq | Biomolecules · enzyme kinetics and Km | a | m=4 neg=1 part=Biology
+Four plots of reaction velocity V against substrate concentration [S] are shown; in all four the curve levels off at $V_{max} = 16$. For which plot is the enzyme's $K_m$ for substrate S equal to 20? The plots, read from their points, are:
+- V rises 0, 2.5, 5, 8, 12, 15.5 at [S] = 0, 5, 10, 20, 40, 60 and is flat at 16 from [S] = 80 on
+- V rises almost in a straight line, 1, 2, 4, 8, 12, 15 at [S] = 5, 10, 20, 40, 60, 80, reaching 16 at [S] = 100
+- V shoots up to 8 at [S] = 5 and 12 at [S] = 10, and is already flat at 16 by [S] = 20
+- V rises 1, 2.4, 4.2, 9, 12, 15 at [S] = 5, 10, 20, 40, 60, 80, reaching 16 at [S] = 100
+
+### Method 1: Shortcut, $K_m$ is the [S] at half of $V_{max}$
+1. By definition (Michaelis–Menten), $K_m$ is the substrate concentration at which $V = V_{max}/2$.
+2. Here $V_{max} = 16$, so look for the plot that passes through $V = 8$ at $[S] = 20$.
+3. The first plot has $V = 8$ exactly at $[S] = 20$. **Answer (a).**
+4. The second reaches 8 only at $[S] = 40$ ($K_m = 40$), the third already at $[S] = 5$ ($K_m = 5$), and the fourth between 20 and 40 (about 35). A trap is to read $K_m$ as the [S] where V first reaches $V_{max}$: that gives 80, 100, 20 and 100, and would wrongly pick the third plot.
+
+### Check it by computer
+```python
+import numpy as np
+# (S, V) points read from each plot; find the [S] where V = Vmax/2 = 8
+plots = {
+    "a": ([0, 5, 10, 20, 40, 60, 80], [0, 2.5, 5, 8, 12, 15.5, 16]),
+    "b": ([0, 5, 10, 20, 40, 60, 80, 100], [0, 1, 2, 4, 8, 12, 15, 16]),
+    "c": ([0, 5, 10, 20], [0, 8, 12, 16]),
+    "d": ([0, 5, 10, 20, 40, 60, 80, 100], [0, 1, 2.4, 4.2, 9, 12, 15, 16]),
+}
+for k, (S, V) in plots.items():
+    print(k, round(float(np.interp(8, V, S)), 1))
+```
+
+### Sources
+- [Lesson: Cell structure and biomolecules](/lessons/cell-structure-and-biomolecules)
+- [Wikipedia: Michaelis–Menten kinetics](https://en.wikipedia.org/wiki/Michaelis%E2%80%93Menten_kinetics)
+
 ## B6 | mcq | Human physiology · how hormones act | a | m=4 neg=1 part=Biology
 How do FSH and oestrogen act on their target cells?
 - FSH binds a receptor on the cell membrane and raises cyclic AMP; oestrogen binds a receptor inside the cell and changes gene expression
@@ -111,6 +142,33 @@ If the presence or absence of a cell wall were the only basis for classification
 ### Sources
 - [Lesson: Diversity of life](/lessons/diversity-of-life)
 - [NCERT Biology Class 11, Biological classification](https://ncert.nic.in/textbook.php)
+
+## B8 | mcq | Molecular biology · template and coding strands | a | m=4 neg=1 part=Biology
+A stretch of double-stranded DNA is drawn with the upper strand 5′-GTGAAGCCGTTACAGCAC-3′ (read left to right) and the lower strand 3′-CACTTCGGCAATGTCGTG-5′. The promoter sits at the right-hand end, the terminator at the left-hand end, and the arrow at the transcription start site points to the left. Which is the coding strand of this gene, written 5′ to 3′?
+- 5′ GTGCTGTAACGGCTTCAC 3′
+- 5′ CACTTCGGCAATGTCGTG 3′
+- 5′ GTGAAGCCGTTACAGCAC 3′
+- 5′ CACGACATTGCCGAAGTG 3′
+
+### Method 1: Shortcut, the coding strand runs 5′→3′ in the direction of transcription
+1. Transcription goes from promoter to terminator, here right to left.
+2. RNA is made 5′→3′, so the coding strand (same sequence as the RNA) must also run 5′→3′ from right to left. The lower strand has its 5′ end on the right, so it is the coding strand; the upper strand is the template.
+3. Read the lower strand from right to left: 5′-GTGCTGTAACGGCTTCAC-3′. **Answer (a).**
+4. (c) is the upper strand, which is the template here. (b) is the lower strand read in the wrong direction (its letters written left to right but labelled 5′ to 3′), and (d) is the upper strand read backwards; both put the wrong end first.
+
+### Check it by computer
+```python
+lower_3to5 = "CACTTCGGCAATGTCGTG"   # lower strand as printed, 3' at the left
+coding = lower_3to5[::-1]           # write it 5' to 3'
+upper = "GTGAAGCCGTTACAGCAC"
+comp = {"A": "T", "T": "A", "G": "C", "C": "G"}
+print(coding)
+print(all(comp[a] == b for a, b in zip(upper, lower_3to5)))  # strands pair
+```
+
+### Sources
+- [Lesson: Molecular basis of inheritance](/lessons/molecular-basis-of-inheritance)
+- [NCERT Biology Class 12, Molecular basis of inheritance](https://ncert.nic.in/textbook.php)
 
 ## B9 | mcq | Human physiology · sliding filament mechanism | a | m=4 neg=1 part=Biology
 After acetylcholine is released at the neuromuscular junction, which sequence leads to contraction?
@@ -145,6 +203,23 @@ In which case does giving anti-Rh antibodies prevent erythroblastosis foetalis i
 - [Lesson: Immunity and disease](/lessons/immunity-and-disease)
 - [NCERT Biology Class 11, Body fluids and circulation](https://ncert.nic.in/textbook.php)
 
+## B11 | mcq | Molecular biology · lac operon | a | m=4 neg=1 part=Biology
+Four gene layouts are drawn (P = promoter, O = operator, i = repressor gene, z, y, a = structural genes), read left to right: (i) P i | P O z y a; (ii) P O i | z | P y a; (iii) P i | P O y z a; (iv) P O i | P z y a. Which of them show a *lac* operon that can be negatively regulated (switched off by the repressor)?
+- i and iii
+- i and ii
+- ii and iv
+- iii and iv
+
+### Method 1: Shortcut, the structural genes must sit after a promoter that has an operator
+1. Negative control works only if the repressor (made from i) can bind an operator lying between the promoter and the structural genes it transcribes. Where i itself sits does not matter, because the repressor is a diffusible protein.
+2. (i) is the normal layout: i with its own promoter, then P O z y a. Regulated.
+3. (iii) has the same P O in front of all three genes; only the order y z a differs, which does not affect control. Regulated.
+4. In (ii), y and a have a promoter of their own with no operator, so they are always on. In (iv), z y a sit behind a bare promoter with no operator, so the repressor cannot touch them. **Answer (a).**
+
+### Sources
+- [Lesson: Molecular basis of inheritance](/lessons/molecular-basis-of-inheritance)
+- [Wikipedia: lac operon](https://en.wikipedia.org/wiki/Lac_operon)
+
 ## B12 | mcq | Genetics · ABO blood groups | a | m=4 neg=1 part=Biology
 For which parents can no child have the same blood group as either parent?
 - Father AB, mother O
@@ -172,6 +247,38 @@ for f, m in [("AB", "O"), ("A", "O"), ("AB", "A"), ("O", "B")]:
 ### Sources
 - [Lesson: Genetics and inheritance](/lessons/genetics-and-inheritance)
 - [NCERT Biology Class 12, Principles of inheritance and variation](https://ncert.nic.in/textbook.php)
+
+## B13 | mcq | Biotechnology · RNA interference | a | m=4 neg=1 part=Biology
+Which molecule can be used to trigger RNA interference (RNAi)?
+- a 19-base-pair double-stranded RNA: ACGGAACCAUGCAGAGAGG paired base for base with UGCCUUGGUACGUCUCUCC
+- the single RNA strand ACGGAACCAUGCAGAGAGG
+- the single DNA strand ACGGAACCATGCAGAGAGG
+- a 19-base-pair double-stranded DNA: ACGGAACCATGCAGAGAGG paired with TGCCTTGGTACGTCTCTCC
+
+### Method 1: Shortcut, RNAi starts from double-stranded RNA
+1. In RNAi, the enzyme Dicer cuts double-stranded RNA into short pieces (about 21 to 23 nucleotides, siRNA). One strand is loaded into the RISC complex, which finds and silences the matching mRNA.
+2. Only the first option is double-stranded RNA (it has U, and both strands are paired). **Answer (a).**
+3. A single RNA strand is not processed by Dicer, and DNA, single or double, is not the trigger at all (note the T in place of U).
+
+### Sources
+- [Lesson: Biotechnology](/lessons/biotechnology)
+- [NCERT Biology Class 12, Biotechnology and its applications (RNA interference)](https://ncert.nic.in/textbook.php)
+
+## B14 | mcq | Genetics · pedigree analysis | a | m=4 neg=1 part=Biology
+A four-generation pedigree for a rare disorder is described. Generation I: an unaffected woman and an affected man. Their children: three daughters, all affected, and three sons, all unaffected. The affected daughters, married to unaffected men, have both affected and unaffected children of both sexes. One unaffected son, married to an unaffected woman, has four children, none affected. Two affected grandsons (generation III), each married to an unaffected woman, have children (generation IV): in both families every daughter is affected and every son is unaffected. What is the most likely mode of inheritance?
+- X-linked dominant
+- X-linked recessive
+- Y-linked
+- Mitochondrial
+
+### Method 1: Shortcut, an affected father passes it to all daughters and no sons
+1. A father gives his X to every daughter and his Y to every son. A trait he passes to all his daughters and none of his sons rides on the X, and since the daughters show it with only one copy, it is dominant.
+2. That pattern appears three times here (generation I to II, and both affected men of generation III to their children). Affected mothers pass it to about half their children of either sex, which also fits. **Answer (a).**
+3. Y-linked is ruled out because females are affected. Mitochondrial inheritance passes only through mothers, but here affected fathers pass it on. X-linked recessive would make the daughters of an affected father carriers, not affected, and a rare recessive would not show in every daughter of three families.
+
+### Sources
+- [Lesson: Genetics and inheritance](/lessons/genetics-and-inheritance)
+- [Wikipedia: X-linked dominant inheritance](https://en.wikipedia.org/wiki/X-linked_dominant_inheritance)
 
 ## B15 | mcq | Reproduction · oogenesis | a | m=4 neg=1 part=Biology
 A girl is born with all the primary oocytes she will ever have. At what stage of cell division are they held at birth?
@@ -296,6 +403,84 @@ tert-Butyl bromide reacts with hydroxide ion to give tert-butyl alcohol. Which s
 - [Lesson: Organic reactions](/lessons/organic-reactions)
 - [Wikipedia: SN1 reaction](https://en.wikipedia.org/wiki/SN1_reaction)
 
+## C7 | mcq | Stereochemistry · chirality in rings | a | m=4 neg=1 part=Chemistry
+Each option is a 2,4,5,6-tetramethyl-1,3-dioxane drawn with wedges: C2 (between the two oxygens) carries H on a hashed bond and CH₃ on a wedge in every option. The options differ at C4, C5 and C6:
+- C4-CH₃ wedge, C6-CH₃ hashed (the two trans); C5: CH₃ hashed, H wedge
+- C4-CH₃ and C6-CH₃ both wedged (cis); C5: CH₃ wedge, H hashed
+- C4-CH₃ and C6-CH₃ both hashed (cis); C5: CH₃ hashed, H wedge
+- C4-CH₃ and C6-CH₃ both hashed (cis); C5: CH₃ wedge, H hashed
+
+Which molecule is chiral?
+
+### Method 1: Shortcut, look for the mirror plane through C2 and C5
+1. In this ring, C4 and C6 are mirror images of each other across a plane that passes through C2, C5 and their substituents.
+2. If the C4 and C6 methyls are on the same face (cis), that plane is a true mirror plane, whatever C2 and C5 carry, so the molecule is achiral (meso-like). That rules out (b), (c) and (d).
+3. In (a) the C4 and C6 methyls are on opposite faces (trans), so that plane is lost. The only other candidate symmetry, a two-fold axis through C2 and C5, would swap the two different groups on C2 (H and CH₃), so it fails too. With no mirror plane and no centre of symmetry, (a) is chiral. **Answer (a).**
+4. The trap is to count stereocentres: (b), (c) and (d) also have stereocentres, but they are internally compensated, like meso-tartaric acid.
+
+### Sources
+- [Lesson: Organic chemistry basics](/lessons/organic-chemistry-basics)
+- [Wikipedia: Meso compound](https://en.wikipedia.org/wiki/Meso_compound)
+
+## C8 | mcq | Practical chemistry · thin-layer chromatography | a | m=4 neg=1 part=Chemistry
+On a silica-gel TLC plate the base line is at 0 cm and the solvent front at 5 cm. Compound A's spot is at 3.75 cm and compound B's at 1.25 cm. Which statement is correct?
+- B is more polar than A; A has $R_f = 0.75$
+- B is more polar than A; A has $R_f = 0.25$
+- A is more polar than B; B has $R_f = 0.33$
+- B is less polar than A; B has $R_f = 0.75$
+
+### Method 1: Shortcut, $R_f$ = spot distance ÷ solvent distance, and polar sticks to silica
+1. $R_f(A) = 3.75/5 = 0.75$ and $R_f(B) = 1.25/5 = 0.25$.
+2. Silica is polar, so the more polar compound is held back and travels less. B moved less, so B is more polar. **Answer (a).**
+3. (b) gives A the value that belongs to B. (c) divides 1.25 by 3.75 (spot by spot) and reverses the polarity. (d) reverses the polarity and gives B the value that belongs to A.
+
+### Sources
+- [Lesson: Organic chemistry basics](/lessons/organic-chemistry-basics)
+- [Wikipedia: Thin-layer chromatography](https://en.wikipedia.org/wiki/Thin-layer_chromatography)
+
+## C9 | mcq | Organic reactions · intramolecular Cannizzaro and lactone formation | a | m=4 neg=1 part=Chemistry
+Benzene-1,2-dicarbaldehyde in which one aldehyde is –CHO and the other is –CDO (deuterium in place of H) is heated with concentrated NaOH to give X; X is then treated with excess HCl gas to give P. Identify X and P.
+- X: sodium 2-[CH(D)OH]benzoate (the ring carries –COONa and –CH(D)OH); P: phthalide (the five-membered lactone) with one D on its CH₂ carbon
+- X: 2-[CH(D)ONa]benzoic acid (–COOH and –CH(D)ONa); P: the cyclic hemiacetal (lactol) with OH on one ring carbon and D on the other
+- X: –COOD with –CH₂ONa (no D on carbon); P: ordinary phthalide with CH₂
+- X: –COONa and –CH(D)OH, as in the first option; P: the lactol with OH on one ring carbon and D on the other
+
+### Method 1: Shortcut, the C–H hydride moves faster than C–D
+1. In a Cannizzaro reaction, OH⁻ adds to one carbonyl, and that carbon hands its hydride to the other carbonyl. The donor ends up as a carboxylate; the acceptor ends up as an alkoxide (an alcohol after work-up).
+2. Breaking a C–H bond is faster than breaking a C–D bond (primary kinetic isotope effect), so the CHO carbon donates H⁻ and becomes –COO⁻; the CDO carbon receives the H and becomes –CH(D)O⁻.
+3. In strong base the acid is a salt and the alkoxide is protonated by water: X is the sodium salt with –COONa and –CH(D)OH.
+4. Excess HCl gas frees the acid, and the neighbouring –COOH and –CH(D)OH close to a five-membered lactone (an ester ring): P is phthalide carrying D on the CH carbon. **Answer (a).**
+5. (b) and (d) give a lactol, which needs an aldehyde that is no longer there. (c) has the CDO carbon give up its D, the slower path, and a COOD group would not survive in NaOH anyway.
+
+### Sources
+- [Lesson: Organic reactions](/lessons/organic-reactions)
+- [Wikipedia: Cannizzaro reaction](https://en.wikipedia.org/wiki/Cannizzaro_reaction)
+
+## C10 | mcq | Organic chemistry · basicity of amines | a | m=4 neg=1 part=Chemistry
+Arrange by $pK_b$ in water: P = benzylamine (PhCH₂NH₂), Q = N-methylaniline (PhNHCH₃), R = N,N-dimethylaniline (PhN(CH₃)₂), S = aniline (PhNH₂).
+- P < R < Q < S
+- P < Q < R < S
+- S < P < R < Q
+- S < P < Q < R
+
+### Method 1: Shortcut, aryl amines are weak, and the benzyl one is a normal alkylamine
+1. Lower $pK_b$ means stronger base. In P the nitrogen is separated from the ring by CH₂, so its lone pair is not delocalised: it behaves like an alkylamine and is by far the strongest base ($pK_b \approx 4.7$).
+2. In Q, R and S the lone pair is spread into the ring, so all three are weak bases ($pK_b$ about 9 to 9.4). Aniline S is the weakest.
+3. Between the methylated anilines, measured values in water are $pK_b \approx 8.9$ for N,N-dimethylaniline and $\approx 9.2$ for N-methylaniline (from conjugate-acid $pK_a$ values of about 5.1 and 4.8, and 4.6 for aniline).
+4. So $pK_b$: P < R < Q < S. **Answer (a).**
+5. (c) and (d) put aniline first, which would make it the strongest base. (b) swaps Q and R; in water the extra methyl in R still raises its basicity slightly, unlike aliphatic amines where solvation can reverse the order.
+
+### Check it by computer
+```python
+pKa_conj = {"P benzylamine": 9.34, "Q N-methylaniline": 4.85, "R N,N-dimethylaniline": 5.07, "S aniline": 4.63}
+pKb = {k: round(14 - v, 2) for k, v in pKa_conj.items()}
+print(sorted(pKb.items(), key=lambda kv: kv[1]))
+```
+
+### Sources
+- [Lesson: Organic chemistry basics](/lessons/organic-chemistry-basics)
+- [Wikipedia: Aniline](https://en.wikipedia.org/wiki/Aniline)
+
 ## C11 | mcq | Mole concept · dilution and mixing | a | m=4 neg=1 part=Chemistry
 100 mL of 1.0 M NaOH is diluted with water to 1.0 L. Half of it is thrown away, and 100 mL of 0.5 M NaOH is added to what is left. What is the final concentration?
 - 0.17 M
@@ -321,6 +506,23 @@ print(round(mol / vol, 3))  # 0.167
 - [Lesson: Mole concept and stoichiometry](/lessons/mole-concept-and-stoichiometry)
 - [OpenStax Chemistry 2e, Solution concentration](https://openstax.org/books/chemistry-2e/pages/3-3-molarity)
 
+## C12 | mcq | Thermodynamics · isothermal and adiabatic paths | a | m=4 neg=1 part=Chemistry
+An ideal gas undergoes a reversible isothermal expansion (solid line) and then a reversible adiabatic expansion (dashed line). Four sketches are offered: (i) P against V: a falling hyperbola, then a steeper falling dashed curve; (ii) T against V: a flat line, then a dashed curve in which T rises with V; (iii) P against T: a vertical solid line (P falling at fixed T), then a dashed curve from its foot going to lower T and lower P; (iv) P against 1/V: a solid straight line through the origin up to a peak, then a dashed curve going to larger 1/V while P falls. Which sketches are correct?
+- (i) and (iii) only
+- (i) only
+- (ii) and (iv) only
+- (i), (ii) and (iii) only
+
+### Method 1: Shortcut, isothermal keeps T fixed; adiabatic expansion cools the gas
+1. (i): on a P–V plot the isotherm $PV = $ const falls, and the adiabat $PV^\gamma = $ const falls more steeply. Correct.
+2. (ii): in a reversible adiabatic expansion the gas does work with no heat in, so T falls. A rising T is wrong.
+3. (iii): the isothermal step is a vertical line on a P–T plot. In the adiabatic step $P \propto T^{\gamma/(\gamma-1)}$, so P and T fall together along a curve. Correct.
+4. (iv): the isotherm $P = nRT\,(1/V)$ is a line through the origin, and expansion moves toward smaller 1/V (toward the origin). The adiabatic expansion must continue to smaller 1/V with P falling, not go to larger 1/V. Wrong. **Answer (a).**
+
+### Sources
+- [Lesson: Chemical thermodynamics and equilibrium](/lessons/chemical-thermodynamics-and-equilibrium)
+- [OpenStax University Physics 2, Adiabatic processes for an ideal gas](https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas)
+
 ## C13 | mcq | Atomic structure · Bohr model | a | m=4 neg=1 part=Chemistry
 Find the ratio of the electron's speed in the fourth orbit of Be³⁺ to its speed in the second orbit of He⁺.
 - 1:1
@@ -332,7 +534,7 @@ Find the ratio of the electron's speed in the fourth orbit of Be³⁺ to its spe
 1. In the Bohr model $v_n = 2.19\times10^6\,\dfrac{Z}{n}$ m/s.
 2. Be³⁺: $Z = 4$, $n = 4$, so $Z/n = 1$. He⁺: $Z = 2$, $n = 2$, so $Z/n = 1$.
 3. The speeds are equal. **Answer (a).**
-4. (b) and (c) come from using $Z/n^2$ (the energy rule) or $n^2/Z$ (the radius rule) instead.
+4. (b) comes from using $Z/n^2$ (the energy rule) instead of $Z/n$; (c) and (d) have no basis in the model.
 
 ### Sources
 - [Lesson: Hydrogen atom](/lessons/hydrogen-atom)
@@ -381,3 +583,362 @@ print(round(1 / (1/600 - R * math.log(k2 / k1) / Ea)))  # 680
 ### Sources
 - [Lesson: Chemical kinetics and electrochemistry](/lessons/chemical-kinetics-and-electrochemistry)
 - [OpenStax Chemistry 2e, The Arrhenius equation](https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory)
+
+## M1 | mcq | Algebra · roots of a quadratic | a | m=4 neg=1 part=Mathematics
+A quadratic polynomial $p(x)$ has $p(1) = p(-1) = 0$. What is the coefficient of $x$ in $p(x)$?
+- $0$
+- $1$
+- $-1$
+- $2$
+
+### Method 1: Shortcut, the roots are $\pm 1$, so their sum is zero
+1. A quadratic with roots 1 and −1 is $p(x) = k(x-1)(x+1) = k(x^2 - 1)$ for some $k \neq 0$.
+2. There is no $x$ term, whatever $k$ is. **Answer (a).**
+3. Equivalently, the coefficient of $x$ is $-k\times$(sum of roots) $= -k(1 + (-1)) = 0$. The options 1, −1 and 2 would need roots that do not add to zero.
+
+### Sources
+- [Lesson: Complex numbers and quadratics](/lessons/complex-numbers-quadratics)
+- [Wikipedia: Vieta's formulas](https://en.wikipedia.org/wiki/Vieta%27s_formulas)
+
+## M2 | mcq | Complex numbers · points on the unit circle | a | m=4 neg=1 part=Mathematics
+Let $A = \{\cos\frac{2n\pi}{5} + i\sin\frac{2n\pi}{5} : n \in \mathbb{Z}\}$ and $B = \{\cos\frac{2n}{5} + i\sin\frac{2n}{5} : n \in \mathbb{Z}\}$. Which is true?
+- $A$ is finite but $B$ is infinite
+- $A$ and $B$ are both finite
+- $A$ is infinite but $B$ is finite
+- $A$ and $B$ are both infinite
+
+### Method 1: Shortcut, a rational multiple of $2\pi$ repeats, an irrational one never does
+1. $A$ is the set of $e^{2\pi i n/5}$: the fifth roots of unity. Since $n$ and $n+5$ give the same point, $A$ has exactly 5 elements, so it is finite.
+2. $B$ is the set of $e^{i\cdot 2n/5}$. Two values agree only if $\frac{2(n-m)}{5} = 2\pi k$, i.e. $\pi = \frac{n-m}{5k}$, which would make $\pi$ rational. So all the points are different and $B$ is infinite. **Answer (a).**
+3. The trap is to treat $\frac{2n}{5}$ as if it were in degrees or a multiple of $\pi$: without the $\pi$, the angle never returns to its start.
+
+### Check it by computer
+```python
+import cmath, math
+A = {(round(cmath.exp(2j*math.pi*n/5).real, 9), round(cmath.exp(2j*math.pi*n/5).imag, 9)) for n in range(-50, 50)}
+B = {(round(cmath.exp(2j*n/5).real, 9), round(cmath.exp(2j*n/5).imag, 9)) for n in range(-50, 50)}
+print(len(A), len(B))   # 5 points versus 100 distinct points from 100 values of n
+```
+
+### Sources
+- [Lesson: Complex numbers and quadratics](/lessons/complex-numbers-quadratics)
+- [Wikipedia: Root of unity](https://en.wikipedia.org/wiki/Root_of_unity)
+
+## M3 | mcq | Vectors · collinearity | a | m=4 neg=1 part=Mathematics
+Points have position vectors $A = 4\hat i + \hat j + 3\hat k$, $B = 2\hat j$ and $C = -4\hat i + 3\hat j - 3\hat k$. Which is true?
+- $A$, $B$, $C$ are collinear
+- $\overrightarrow{AB} + 3\overrightarrow{BC}$ is perpendicular to $\overrightarrow{AC}$
+- $\overrightarrow{AB} \times \overrightarrow{BC} = \hat i + \hat j + \hat k$
+- $\overrightarrow{AB}$, $\overrightarrow{BC}$, $\overrightarrow{CA}$ are mutually perpendicular
+
+### Method 1: Shortcut, compare $\overrightarrow{AB}$ and $\overrightarrow{BC}$
+1. $\overrightarrow{AB} = B - A = (-4, 1, -3)$ and $\overrightarrow{BC} = C - B = (-4, 1, -3)$.
+2. They are equal, so B is the midpoint of AC and the three points lie on one line. **Answer (a).**
+3. This kills the rest: $\overrightarrow{AB} \times \overrightarrow{BC} = \vec 0$, not $\hat i + \hat j + \hat k$; parallel vectors cannot be perpendicular; and $\overrightarrow{AB} + 3\overrightarrow{BC} = 4\overrightarrow{AB}$ is parallel to $\overrightarrow{AC} = 2\overrightarrow{AB}$, not perpendicular.
+
+### Check it by computer
+```python
+import numpy as np
+A, B, C = np.array([4, 1, 3]), np.array([0, 2, 0]), np.array([-4, 3, -3])
+AB, BC, AC = B - A, C - B, C - A
+print(AB, BC, np.cross(AB, BC), np.dot(AB + 3*BC, AC))
+```
+
+### Sources
+- [Lesson: Coordinate geometry and conics](/lessons/coordinate-geometry-conics)
+- [Wikipedia: Collinearity](https://en.wikipedia.org/wiki/Collinearity)
+
+## M4 | mcq | 3D geometry · angle between two lines | a | m=4 neg=1 part=Mathematics
+Line $l_1$ passes through $(1,1,1)$ and $(3,1,3)$; line $l_2$ passes through $(0,2,-1)$ and $(2,0,3)$. What is the angle between them?
+- $30^\circ$
+- $60^\circ$
+- $45^\circ$
+- $90^\circ$
+
+### Method 1: Shortcut, cosine of the angle between direction vectors
+1. Directions: $d_1 = (2, 0, 2)$, which is parallel to $(1, 0, 1)$; $d_2 = (2, -2, 4)$, parallel to $(1, -1, 2)$.
+2. $\cos\theta = \dfrac{|1\cdot1 + 0\cdot(-1) + 1\cdot 2|}{\sqrt2\,\sqrt6} = \dfrac{3}{\sqrt{12}} = \dfrac{\sqrt3}{2}$.
+3. $\theta = 30^\circ$. **Answer (a).**
+4. $60^\circ$ comes from mistaking $\frac{\sqrt3}{2}$ for $\sin\theta$; $90^\circ$ would need a zero dot product.
+
+### Check it by computer
+```python
+import numpy as np
+d1, d2 = np.array([2, 0, 2]), np.array([2, -2, 4])
+c = abs(d1 @ d2) / (np.linalg.norm(d1) * np.linalg.norm(d2))
+print(round(np.degrees(np.arccos(c)), 6))
+```
+
+### Sources
+- [Lesson: Coordinate geometry and conics](/lessons/coordinate-geometry-conics)
+- [NCERT Mathematics Class 12, Three dimensional geometry](https://ncert.nic.in/textbook.php)
+
+## M5 | mcq | Counting · functions with distinct initial values | a | m=4 neg=1 part=Mathematics
+Let $r \ge l \ge 3$ be integers. How many functions $f : \{1, 2, \dots, r\} \to \{1, 2, \dots, r\}$ have $f(1), f(2), \dots, f(l)$ all different?
+- $r^{\,r-l+1}(r-1)(r-2)\cdots(r-l+1)$
+- $r^{\,r-l}(r-1)(r-2)\cdots(r-l+1)$
+- $r(r-1)(r-2)\cdots(r-l+1)$
+- $r^{\,r}$
+
+### Method 1: Shortcut, fill the first $l$ values without repeats, the rest freely
+1. $f(1)$ has $r$ choices, $f(2)$ has $r-1$, and so on to $f(l)$ with $r-l+1$: that is $r(r-1)\cdots(r-l+1)$.
+2. Each of the remaining $r - l$ inputs can go anywhere: $r^{\,r-l}$ ways.
+3. Total $= r^{\,r-l}\cdot r(r-1)\cdots(r-l+1) = r^{\,r-l+1}(r-1)(r-2)\cdots(r-l+1)$. **Answer (a).**
+4. (b) drops the factor $r$ for $f(1)$; (c) forgets the free inputs $l+1, \dots, r$; (d) counts all functions with no condition.
+
+### Check it by computer
+```python
+from itertools import product
+from math import perm
+r, l = 4, 3
+count = sum(1 for f in product(range(r), repeat=r) if len(set(f[:l])) == l)
+print(count, r**(r - l + 1) * perm(r - 1, l - 1))
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+- [Wikipedia: Twelvefold way](https://en.wikipedia.org/wiki/Twelvefold_way)
+
+## M6 | mcq | Relations · reflexive, symmetric, transitive | a | m=4 neg=1 part=Mathematics
+Let $\mathcal C$ be the set of all circles in a plane, and let $R = \{(C_1, C_2) \in \mathcal C\times\mathcal C : C_1 \text{ and } C_2 \text{ intersect}\}$. Which is true?
+- $R$ is reflexive and symmetric but not transitive
+- $R$ is reflexive and transitive but not symmetric
+- $R$ is symmetric and transitive but not reflexive
+- $R$ is not a relation
+
+### Method 1: Shortcut, test each property, and find one counterexample for transitivity
+1. Reflexive: a circle meets itself (it shares all its points with itself). Yes.
+2. Symmetric: if $C_1$ meets $C_2$, then $C_2$ meets $C_1$. Yes.
+3. Transitive: take $C_1$ and $C_3$ far apart, and a large $C_2$ that cuts both. Then $C_1 R C_2$ and $C_2 R C_3$, but not $C_1 R C_3$. So no. **Answer (a).**
+4. (d) is wrong because any subset of $\mathcal C \times \mathcal C$ is a relation by definition.
+
+### Sources
+- [Lesson: Sets, relations and lattices](/lessons/sets-relations-lattices)
+- [Wikipedia: Equivalence relation](https://en.wikipedia.org/wiki/Equivalence_relation)
+
+## M7 | mcq | Integration · minimum of two functions | a | m=4 neg=1 part=Mathematics
+Evaluate $\displaystyle\int_{-1}^{2} \min\{1 - x,\ 1 - x^3\}\,dx$.
+- $-1$
+- $0$
+- $1$
+- $2$
+
+### Method 1: Shortcut, the minimum of $1-x$ and $1-x^3$ is $1 - \max\{x, x^3\}$
+1. $x^3 - x = x(x-1)(x+1)$ is positive on $(-1, 0)$, negative on $(0, 1)$ and positive on $(1, 2)$. So the larger of $x$ and $x^3$ is $x^3$, then $x$, then $x^3$.
+2. The integrand is therefore $1 - x^3$ on $[-1, 0]$, $1 - x$ on $[0, 1]$ and $1 - x^3$ on $[1, 2]$.
+3. $\int_{-1}^{0}(1 - x^3)\,dx = \left[x - \frac{x^4}{4}\right]_{-1}^{0} = \frac54$, $\int_0^1 (1 - x)\,dx = \frac12$, $\int_1^2 (1 - x^3)\,dx = 1 - \frac{15}{4} = -\frac{11}{4}$.
+4. Sum: $\frac54 + \frac12 - \frac{11}{4} = -1$. **Answer (a).**
+5. The common slip is to assume $x \ge x^3$ on all of $[-1, 1]$; that gives $2 - \frac{11}{4} = -\frac34$, which is not even an option, a useful warning sign.
+
+### Check it by computer
+```python
+from scipy.integrate import quad
+val, err = quad(lambda x: min(1 - x, 1 - x**3), -1, 2, points=[0, 1])
+print(round(val, 6))
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [MIT OCW 18.01 Single Variable Calculus](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/)
+
+## M8 | mcq | Statistics · effect of a shift on spread | a | m=4 neg=1 part=Mathematics
+Every student's score in a test is raised by 2 marks. Which statement is true?
+- The mean deviation about the mean does not change
+- The mean deviation about the mean increases by 2
+- The mean deviation about the median increases by 2
+- The variance increases by 2
+
+### Method 1: Shortcut, adding a constant shifts the centre with the data
+1. Adding 2 to every score adds 2 to the mean and to the median, so every distance $|x_i - \bar x|$ or $|x_i - M|$ is unchanged.
+2. Hence the mean deviation (about either) and the variance stay the same. **Answer (a).**
+3. (b), (c) and (d) all claim a spread measure grows, but a shift moves the data without spreading it. (Multiplying the scores would change spread; adding does not.)
+
+### Check it by computer
+```python
+import numpy as np
+x = np.array([35, 48, 52, 61, 77, 90.0])
+md = lambda v: np.mean(abs(v - v.mean()))
+print(md(x), md(x + 2), x.var(), (x + 2).var())
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [NCERT Mathematics Class 11, Statistics](https://ncert.nic.in/textbook.php)
+
+## M9 | mcq | Trigonometry · product form of a difference of squares | a | m=4 neg=1 part=Mathematics
+Let $f(x) = \sin^2(7x) - \sin^2(5x)$ for real $x$. Which statement is NOT true?
+- $f$ is increasing on $\left(\frac{3\pi}{2}, 2\pi\right)$
+- $f(x) > 0$ for all $x \in \left(0, \frac{\pi}{48}\right)$
+- $f\left(x + \frac{\pi}{2}\right) + f(x) = 0$ for all real $x$
+- $f\left(\frac{\pi}{12}\right) = 0$
+
+### Method 1: Shortcut, $\sin^2 A - \sin^2 B = \sin(A+B)\sin(A-B)$
+1. So $f(x) = \sin 12x\,\sin 2x$.
+2. (d): $f(\pi/12) = \sin\pi\,\sin\frac{\pi}{6} = 0$. True.
+3. (c): $\sin(12x + 6\pi) = \sin 12x$ and $\sin(2x + \pi) = -\sin 2x$, so $f(x + \pi/2) = -f(x)$. True.
+4. (b): for $0 < x < \pi/48$, $0 < 12x < \pi/4$ and $0 < 2x < \pi/24$, so both sines are positive. True.
+5. (a): $\sin 12x$ completes three full cycles on an interval of length $\pi/2$, so $f$ goes up and down many times there; it cannot be increasing throughout. False. **Answer (a).**
+
+### Check it by computer
+```python
+import numpy as np
+f = lambda x: np.sin(7*x)**2 - np.sin(5*x)**2
+x = np.linspace(1.5*np.pi, 2*np.pi, 20001)
+print("increasing everywhere on (3pi/2, 2pi):", bool((np.diff(f(x)) > 0).all()))
+print("f(pi/12) =", round(f(np.pi/12), 12))
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+- [Wikipedia: List of trigonometric identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities)
+
+## M10 | mcq | Continuity · piecewise functions | a | m=4 neg=1 part=Mathematics
+For real $a, b$ let $f(x) = -ax - b$ for $x < -1$, $f(x) = 5x + 1$ for $-1 \le x \le 1$, and $f(x) = a^2 x + 3b$ for $x > 1$. For how many pairs $(a, b)$ is $f$ continuous everywhere?
+- $0$
+- $1$
+- $2$
+- infinitely many
+
+### Method 1: Shortcut, match the pieces at $x = \pm1$ and look at the discriminant
+1. At $x = -1$: $a - b = 5(-1) + 1 = -4$, so $a = b - 4$.
+2. At $x = 1$: $a^2 + 3b = 6$.
+3. Substitute: $(b - 4)^2 + 3b = 6$, i.e. $b^2 - 5b + 10 = 0$, whose discriminant is $25 - 40 = -15 < 0$.
+4. No real $b$ works, so no pair makes $f$ continuous. **Answer (a).**
+5. The trap is reading the last piece as $2ax + 3b$ (linear in $a$), which gives exactly one pair.
+
+### Check it by computer
+```python
+import sympy as sp
+a, b = sp.symbols("a b", real=True)
+print(sp.solve([a - b + 4, a**2 + 3*b - 6], [a, b]))   # empty list: no real pair
+```
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [MIT OCW 18.01 Single Variable Calculus](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/)
+
+## M11 | mcq | Matrices · Fibonacci matrix | a | m=4 neg=1 part=Mathematics
+Let $x_0 = 0$, $x_1 = 1$ and $x_n = x_{n-1} + x_{n-2}$ for $n \ge 2$ (the Fibonacci numbers), and let $A_n = \begin{pmatrix} x_{n+1} & x_n \\ x_n & x_{n-1}\end{pmatrix}$ for $n \ge 1$. Which statement holds for every $m \ge 3$? ($I$ is the $2\times2$ identity and $O$ the zero matrix.)
+- $A_1^m = A_1^{m-1} + A_1^{m-2}$
+- $\det(A_m) = -1$
+- $A_1^m - A_1^{m-1} + I = O$
+- $A_m - A_{m-1} - I = O$
+
+### Method 1: Shortcut, $A_1$ satisfies its own characteristic equation
+1. $A_1 = \begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix}$, with trace 1 and determinant −1, so by Cayley–Hamilton $A_1^2 = A_1 + I$.
+2. Multiply by $A_1^{m-2}$: $A_1^m = A_1^{m-1} + A_1^{m-2}$ for every $m \ge 2$. **Answer (a).**
+3. (b): $\det A_m = x_{m+1}x_{m-1} - x_m^2 = (-1)^m$ (Cassini's identity), which is $+1$ for even $m$. (c): from (a), $A_1^m - A_1^{m-1} = A_1^{m-2} \ne -I$. (d): entrywise, $A_m - A_{m-1} = A_{m-2}$, not $I$.
+
+### Check it by computer
+```python
+import numpy as np
+P = np.linalg.matrix_power
+A = np.array([[1, 1], [1, 0]])
+fib = [0, 1]
+for _ in range(20): fib.append(fib[-1] + fib[-2])
+An = lambda n: np.array([[fib[n+1], fib[n]], [fib[n], fib[n-1]]])
+for m in range(3, 7):
+    print(m, (P(A, m) == P(A, m-1) + P(A, m-2)).all(), round(np.linalg.det(An(m))))
+```
+
+### Sources
+- [Lesson: Systems of equations and determinants](/lessons/systems-of-equations-and-determinants)
+- [Wikipedia: Fibonacci sequence, matrix form](https://en.wikipedia.org/wiki/Fibonacci_sequence#Matrix_form)
+
+## M12 | mcq | Sequences · geometric progressions | a | m=4 neg=1 part=Mathematics
+$a_1, a_2, a_3, \dots$ is a geometric progression of positive integers with $a_1 = 3$ and $a_{n+2} - 2a_n = a_{n+1}$ for every positive integer $n$. Find $a_1 + a_2 + a_3 + a_4 + a_5$.
+- $93$
+- $120$
+- $255$
+- $99$
+
+### Method 1: Shortcut, put $a_n = 3r^{n-1}$ into the recurrence
+1. $3r^{n+1} - 2\cdot 3r^{n-1} = 3r^n$ gives $r^2 - r - 2 = 0$, so $r = 2$ or $r = -1$.
+2. The terms are positive, so $r = 2$: the terms are 3, 6, 12, 24, 48.
+3. Sum $= 3(2^5 - 1) = 93$. **Answer (a).**
+4. The other root $r = -1$ gives 3, −3, 3, … , which is ruled out because the terms must be positive (its five-term sum would be 3). None of 120, 255 or 99 is a sum of the sequence 3, 6, 12, 24, 48.
+
+### Check it by computer
+```python
+print(sum(3 * 2**k for k in range(5)))
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [NCERT Mathematics Class 11, Sequences and series](https://ncert.nic.in/textbook.php)
+
+## M13 | mcq | Number theory · remainders of large powers | a | m=4 neg=1 part=Mathematics
+Let $n = 20^{26}$. What is the remainder when $49^n + 41^n + 10n$ is divided by 100?
+- $2$
+- $1$
+- $90$
+- $49$
+
+### Method 1: Shortcut, binomial expansion about a multiple of 100
+1. $n = 20^{26}$ is a multiple of 100 (it contains $20^2 = 400$).
+2. $49^2 = 2401 \equiv 1 \pmod{100}$, and $n$ is even, so $49^n \equiv 1$.
+3. $41^n = (1 + 40)^n \equiv 1 + 40n \pmod{100}$ (the later terms carry $40^2 = 1600$). As $100 \mid n$, $41^n \equiv 1$.
+4. $10n \equiv 0$. Total $\equiv 1 + 1 + 0 = 2$. **Answer (a).**
+5. (b) forgets that $41^n$ also leaves remainder 1; (d) stops at $49 \bmod 100$ without using $49^2 \equiv 1$.
+
+### Check it by computer
+```python
+n = 20**26
+print((pow(49, n, 100) + pow(41, n, 100) + 10*n) % 100)
+```
+
+### Sources
+- [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
+- [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic)
+
+## M14 | mcq | Probability · Bayes' theorem | a | m=4 neg=1 part=Mathematics
+Boxes $B_1$ and $B_2$ each hold 3 red and 4 black balls. A ball is drawn at random from $B_1$. If it is red, 4 red balls are put into $B_2$; otherwise 3 black balls are put into $B_2$. Then a ball drawn at random from $B_2$ turns out red. What is the probability that the ball from $B_1$ was red?
+- $\frac{35}{57}$
+- $\frac{99}{257}$
+- $\frac{3}{7}$
+- $\frac{33}{53}$
+
+### Method 1: Shortcut, weigh the two routes to a red ball
+1. Red from $B_1$ (probability $\frac37$): $B_2$ becomes 7 red, 4 black, so red with probability $\frac{7}{11}$. Route weight $\frac37\cdot\frac{7}{11} = \frac{3}{11}$.
+2. Black from $B_1$ (probability $\frac47$): $B_2$ becomes 3 red, 7 black, so red with probability $\frac{3}{10}$. Route weight $\frac47\cdot\frac{3}{10} = \frac{6}{35}$.
+3. $P(\text{red first} \mid \text{red second}) = \dfrac{3/11}{3/11 + 6/35} = \dfrac{105}{105 + 66} = \dfrac{105}{171} = \dfrac{35}{57}$. **Answer (a).**
+4. $\frac37$ is the prior, which ignores the evidence; the other fractions come from wrong box counts.
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+r = F(3, 7) * F(7, 11); b = F(4, 7) * F(3, 10)
+print(r / (r + b))
+```
+
+### Sources
+- [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
+- [MIT OCW RES.6-012 Introduction to Probability](https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/)
+
+## M15 | mcq | Differentiability · sums of absolute values | a | m=4 neg=1 part=Mathematics
+Let $f(x) = |x - 2| + 3|x - 1| + \big||x - 2| - 1\big|$. At how many points is $f$ not differentiable?
+- $2$
+- $1$
+- $0$
+- $3$
+
+### Method 1: Shortcut, list the corners and check whether any cancel
+1. Possible corners: $x = 2$ (from $|x - 2|$), $x = 1$ (from $3|x-1|$), and where $|x - 2| = 1$, i.e. $x = 1$ and $x = 3$.
+2. Near $x = 2$: $|x - 2| < 1$, so $\big||x-2| - 1\big| = 1 - |x - 2|$, and the two $|x - 2|$ terms cancel: $f = 1 + 3|x - 1|$ there, which is smooth at 2. Not a corner.
+3. Near $x = 1$: $|x - 2| = 2 - x$, so the last term is $|1 - x|$, and $f = (2 - x) + 4|x - 1|$: a corner.
+4. Near $x = 3$: the last term is $|x - 3|$, a corner, and nothing cancels it.
+5. So $f$ fails to be differentiable at $x = 1$ and $x = 3$ only. **Answer (a).**
+6. Counting every absolute-value bracket without checking for cancellation gives 3, option (d).
+
+### Check it by computer
+```python
+f = lambda x: abs(x - 2) + 3*abs(x - 1) + abs(abs(x - 2) - 1)
+h = 1e-6
+for c in [1, 2, 3]:
+    left = (f(c) - f(c - h)) / h; right = (f(c + h) - f(c)) / h
+    print(c, round(left, 4), round(right, 4))
+```
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [NCERT Mathematics Class 12, Continuity and differentiability](https://ncert.nic.in/textbook.php)
