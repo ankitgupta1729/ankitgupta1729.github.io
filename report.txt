@@ -1,0 +1,30 @@
+PASS community-rules/ opens  w412
+PASS delete-account/ opens  w412
+PASS privacy/ opens  w412
+PASS chat-rules/ opens  w412
+PASS exam-alerts/ opens  w412
+PASS pyq/ opens  w412
+PASS saved/ opens  w412
+PASS past papers links 59 links 
+PASS exam folder and a paper open http://localhost:8105/pyq/gate-2026-cs1/ 
+PASS comments show Report and Hide 
+PASS rules are asked before a first comment 
+PASS saying no posts nothing 
+PASS agreeing posts it 
+PASS not asked again 
+PASS report is sent {"kind":"comment","target":"1","page":"/blog/burden-of-proof/","reason":"A child may be at risk","copy":"rude words"}
+PASS report falls back to email 
+PASS hiding removes their comments left 1
+PASS hidden people listed 
+PASS and can be shown again 
+PASS question/?id=q1 has Report n2
+PASS posts/ has Report n3
+PASS profile/?id=00000000-0000-0000-0000-000000000002 has Report n1
+PASS Poly's answers have Report 
+PASS AI report is sent {"kind":"ai","target":"Poly","page":"/assistant/","reason":"Wrong or misleading","copy":"Question: What is entropy?\n\nAnswer: **Entropy (physics)**: A measure of how many microscopic arrangements loo
+PASS no page errors 
+PASS signed-in state seen 
+PASS cancel deletes nothing 
+PASS a failure says so 
+PASS account deletion runs 
+PASS own profile has no Report n1
