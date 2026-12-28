@@ -1,8 +1,6 @@
 / 0 14
 /exams/ 0 10
-/pyq/gate-2026-cs1/ 1 12
 /3d/heart/ 0 22
 /mock-tests/ 0 10
-/lessons/ 0 10
 /code/ 0 16
 /flashcards/ 0 10

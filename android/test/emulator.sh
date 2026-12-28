@@ -32,7 +32,7 @@ clean; adb logcat -c
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 2; shot 00-splash; sleep 25
 shot 01-first-open; say "First open: $(bar) | $(top)"
 [ "$(bar)" = "full screen" ] || { cp /tmp/u.xml "$OUT/first-open.xml"; }
-n=2; for p in "exams/" "3d/" "lessons/" "mock-tests/" "pyq/" "assistant/" "chat/" "news/" "notebook/" "flashcards/" "code/" "install/" "privacy/"; do
+n=2; for p in "exams/" "3d/" "mock-tests/" "pyq/" "assistant/" "chat/" "news/" "notebook/" "flashcards/" "code/" "install/" "privacy/"; do
   open "$p"; f=$(printf %02d $n)-$(echo "$p" | tr -d /); shot "$f"; say "$p: $(bar) | $(top | grep -oE '[a-z.]+/[A-Za-z.]+' | head -1)"; n=$((n+1)); done
 open "3d/heart/" 20; shot 20-model
 adb shell input keyevent BACK; sleep 3; shot 21-after-back; say "After Back: $(top)"

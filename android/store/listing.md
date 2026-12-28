@@ -59,11 +59,12 @@ Privacy: https://ankitgupta1729.github.io/privacy/
 Community rules: https://ankitgupta1729.github.io/community-rules/
 ```
 
-## Pictures (in `listing/`)
+## Pictures
 
 - `icon-512.png`: app icon, 512 × 512
 - `feature-1024x500.png`: banner
-- `phone-*.png`, `tablet7-*.png`, `tablet10-*.png`: real pictures of the app
+- `phone-*.png`, `tablet7-*.png`, `tablet10-*.png`: the Android app, for Uptodown
+- `wide-*.jpg`: the app on a computer, for the Microsoft Store
 
 ## Answers the stores ask for
 
