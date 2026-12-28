@@ -1,5 +1,276 @@
 [
  {
+  "date": "2026-12-28",
+  "at": "2026-12-28T11:14:00.982Z",
+  "totals": {
+   "w": 6,
+   "r": 106,
+   "s": 0,
+   "l": 5
+  },
+  "examItems": 22,
+  "headlines": 130,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 22,
+  "builds": 26,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "politics",
+    "n": 24,
+    "top": [
+     {
+      "t": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "u": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo",
+      "k": "r"
+     },
+     {
+      "t": "Sikh temple shooting in northern California injures at least six",
+      "u": "https://www.theguardian.com/us-news/2026/dec/28/sikh-temple-shooting-northern-california",
+      "k": "r"
+     },
+     {
+      "t": "Ousted prime minister Sheikh Hasina denied entry into Bangladesh",
+      "u": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "technology",
+    "n": 16,
+    "top": [
+     {
+      "t": "Dutch court bans sales of Meta glasses in the Netherlands over privacy concerns",
+      "u": "https://www.thehindu.com/sci-tech/technology/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/article71864387.ece",
+      "k": "r"
+     },
+     {
+      "t": "Nothing Phone 4c launched for under ₹25K buyers in India",
+      "u": "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-phone-4c-launched-for-under-25k-buyers-in-india/article71864270.ece",
+      "k": "r"
+     },
+     {
+      "t": "Megaspeed charged by Singapore prosecutors in case linked to Nvidia",
+      "u": "https://www.thehindu.com/sci-tech/technology/megaspeed-charged-by-singapore-prosecutors-in-case-linked-to-nvidia/article71864125.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 13,
+    "top": [
+     {
+      "t": "Saraswat Bank’s digital banking services likely to be restored by Monday evening",
+      "u": "https://www.thehindu.com/business/saraswat-banks-digital-banking-services-likely-to-be-restored-by-monday-evening/article71864217.ece",
+      "k": "r"
+     },
+     {
+      "t": "Donald Trump calls Fed the ‘biggest’ U.S. enemy over China or Russia",
+      "u": "https://www.thehindu.com/news/international/donald-trump-calls-fed-the-biggest-us-enemy-over-china-or-russia/article71863778.ece",
+      "k": "r"
+     },
+     {
+      "t": "Car sale: Why must seller be at the buyer’s mercy?",
+      "u": "https://www.thehindu.com/business/car-sale-why-must-seller-be-at-the-buyers-mercy/article71861322.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 9,
+    "top": [
+     {
+      "t": "Parents urged to swap screens for balls and bats or risk skills crisis",
+      "u": "https://www.bbc.co.uk/news/articles/cqrmm2492pgeo",
+      "k": "r"
+     },
+     {
+      "t": "Calls for more work on long-term island wellbeing",
+      "u": "https://www.bbc.co.uk/news/articles/c6j4r4v8gxzzo",
+      "k": "r"
+     },
+     {
+      "t": "Why I have travelled to India for endometriosis treatment",
+      "u": "https://www.bbc.co.uk/news/articles/ckq6ee660yqeo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 9,
+    "top": [
+     {
+      "t": "When will the World's Major Harvests ALL Fail in the SAME YEAR?",
+      "u": "https://www.youtube.com/watch?v=H9A5lT8VhSI",
+      "k": "w"
+     },
+     {
+      "t": "Climate Models Are Underestimating the Risk of Extreme Heat Waves",
+      "u": "https://e360.yale.edu/digest/climate-models-heat-waves",
+      "k": "r"
+     },
+     {
+      "t": "Tracking pregnant hammerheads reveals migration routes — and gaps in ocean protection",
+      "u": "https://news.mongabay.com/2026/12/tracking-pregnant-hammerheads-reveals-migration-routes-and-gaps-in-ocean-protection/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 8,
+    "top": [
+     {
+      "t": "An astrophysicist’s TOP 5 space news stories of 2026",
+      "u": "https://www.youtube.com/watch?v=DZs_SB1xROw",
+      "k": "w"
+     },
+     {
+      "t": "U.S. Spacewalk 103",
+      "u": "https://www.youtube.com/watch?v=HTJjdMPllkQ",
+      "k": "w"
+     },
+     {
+      "t": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
+      "u": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 7,
+    "top": [
+     {
+      "t": "Black Box: The Chatbots | Spirals | Ep 1 – podcast",
+      "u": "https://www.theguardian.com/news/audio/2026/dec/28/black-box-the-chatbots-spirals-podcast",
+      "k": "r"
+     },
+     {
+      "t": "Trump says he will not veto bill to toughen controls on AI chip exports",
+      "u": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
+      "k": "r"
+     },
+     {
+      "t": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "u": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "finance",
+    "n": 6,
+    "top": [
+     {
+      "t": "Money Market Operations as on December 27, 2026",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64261",
+      "k": "r"
+     },
+     {
+      "t": "Money Market Operations as on December 26, 2026",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64260",
+      "k": "r"
+     },
+     {
+      "t": "Money Market Operations as on December 25, 2026",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64259",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "biology",
+    "n": 5,
+    "top": [
+     {
+      "t": "Top Molecular Biology Stories of 2026",
+      "u": "https://www.the-scientist.com/top-molecular-biology-stories-of-2026-75407",
+      "k": "r"
+     },
+     {
+      "t": "Postdoc Portrait: Kelly Pimenta Explores Population Modeling for Treatments",
+      "u": "https://www.the-scientist.com/postdoc-portrait-kelly-pimenta-explores-population-modeling-for-treatments-75423",
+      "k": "r"
+     },
+     {
+      "t": "Kea parrots and dolphins may use play calls to express joy beyond play",
+      "u": "https://phys.org/news/2026-12-kea-parrots-dolphins-play-joy.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "psychology",
+    "n": 5,
+    "top": [
+     {
+      "t": "Coached mental health app doubles care uptake on U.S. college campuses",
+      "u": "https://www.psypost.org/coached-digital-therapy-boosts-college-mental-health-care-and-lowers-disorder-ra/",
+      "k": "r"
+     },
+     {
+      "t": "Longitudinal study maps distinct anxiety and depression trajectories in transgender and nonbinary youth",
+      "u": "https://www.psypost.org/longitudinal-study-maps-distinct-anxiety-and-depression-trajectories-in-transgender-and-nonbinary-youth/",
+      "k": "r"
+     },
+     {
+      "t": "Higher IQ may help shield teens in poverty from behavior problems, twin study suggests",
+      "u": "https://www.psypost.org/higher-reasoning-ability-linked-to-reduced-environmental-risk-for-disruptive-beh/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 5,
+    "top": [
+     {
+      "t": "Hardly anyone uses this surprisingly simple way to lower blood pressure",
+      "u": "https://www.sciencedaily.com/releases/2026/12/261221080327.htm",
+      "k": "r"
+     },
+     {
+      "t": "The mummy’s curse may be real, but it’s not supernatural",
+      "u": "https://www.sciencedaily.com/releases/2026/12/261215075915.htm",
+      "k": "r"
+     },
+     {
+      "t": "Archaeologists uncover a 3,800-year-old burial mystery on Spain’s coast",
+      "u": "https://www.sciencedaily.com/releases/2026/12/261215010446.htm",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "literature",
+    "n": 3,
+    "top": [
+     {
+      "t": "Birth of a Culture by Grandmaster Flash and Scoop Jackson review – hip-hop’s origin story",
+      "u": "https://www.theguardian.com/books/2026/dec/28/birth-of-a-culture-by-grandmaster-flash-and-scoop-jackson-review-hip-hops-origin-story",
+      "k": "r"
+     },
+     {
+      "t": "Tom Gauld’s bookish board game – cartoon",
+      "u": "https://www.theguardian.com/books/picture/2026/dec/27/tom-gaulds-bookish-board-game-cartoon",
+      "k": "r"
+     },
+     {
+      "t": "Metaphors of the week",
+      "u": "https://languagelog.ldc.upenn.edu/nll/?p=74779",
+      "k": "r"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-27",
   "at": "2026-12-27T10:05:55.365Z",
   "totals": {
