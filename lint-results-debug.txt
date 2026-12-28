@@ -1,0 +1,92 @@
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:3: Warning: Attribute shortcutId is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="poly" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_poly" android:shortcutLongLabel="@string/s_poly">
+              ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:3: Warning: Attribute shortcutLongLabel is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="poly" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_poly" android:shortcutLongLabel="@string/s_poly">
+                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:3: Warning: Attribute shortcutShortLabel is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="poly" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_poly" android:shortcutLongLabel="@string/s_poly">
+                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:6: Warning: Attribute shortcutId is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="tests" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_tests" android:shortcutLongLabel="@string/s_tests">
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:6: Warning: Attribute shortcutLongLabel is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="tests" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_tests" android:shortcutLongLabel="@string/s_tests">
+                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:6: Warning: Attribute shortcutShortLabel is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="tests" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_tests" android:shortcutLongLabel="@string/s_tests">
+                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:9: Warning: Attribute shortcutId is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="cards" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_cards" android:shortcutLongLabel="@string/s_cards">
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:9: Warning: Attribute shortcutLongLabel is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="cards" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_cards" android:shortcutLongLabel="@string/s_cards">
+                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:9: Warning: Attribute shortcutShortLabel is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="cards" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_cards" android:shortcutLongLabel="@string/s_cards">
+                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:12: Warning: Attribute shortcutId is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="lab" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_lab" android:shortcutLongLabel="@string/s_lab">
+              ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:12: Warning: Attribute shortcutLongLabel is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="lab" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_lab" android:shortcutLongLabel="@string/s_lab">
+                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/xml/shortcuts.xml:12: Warning: Attribute shortcutShortLabel is only used in API level 25 and higher (current min is 24) [UnusedAttribute]
+    <shortcut android:shortcutId="lab" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_lab" android:shortcutLongLabel="@string/s_lab">
+                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/AndroidManifest.xml:22: Warning: Redundant label can be removed [RedundantLabel]
+            android:label="@string/app_name">
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RedundantLabel":
+   When an activity does not have a label attribute, it will use the one from
+   the application tag. Since the application has already specified the same
+   label, the label on this activity can be omitted.
+
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/AndroidManifest.xml:68: Warning: Exported service does not require permission [ExportedService]
+        <service android:name=".DelegationService" android:exported="true">
+         ~~~~~~~
+
+   Explanation for issues of type "ExportedService":
+   Exported services (services which either set exported=true or contain an
+   intent-filter and do not specify exported=false) should define a permission
+   that an entity must have in order to launch the service or bind to it.
+   Without this, any application can use this service.
+
+   https://goo.gle/ExportedService
+
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/mipmap-hdpi/ic_launcher_full.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/mipmap-mdpi/ic_launcher_full.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/mipmap-xhdpi/ic_launcher_full.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_full.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+/home/runner/work/ankitgupta1729.github.io/ankitgupta1729.github.io/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_full.png: Warning: Launcher icons should not fill every pixel of their square region; see the design guide for details [IconLauncherShape]
+
+   Explanation for issues of type "IconLauncherShape":
+   According to the Android Design Guide
+   (https://d.android.com/r/studio-ui/designer/material/iconography) your
+   launcher icons should "use a distinct silhouette", a "three-dimensional,
+   front view, with a slight perspective as if viewed from above, so that
+   users perceive some depth."
+
+   The unique silhouette implies that your launcher icon should not be a
+   filled square.
+
+0 errors, 19 warnings

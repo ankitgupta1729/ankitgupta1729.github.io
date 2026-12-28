@@ -1,0 +1,21 @@
+Android 16, browser: versionName=133.0.6943.137
+Performing Streamed Install
+Success
+First open: full screen |     topResumedActivity=ActivityRecord{144564070 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity t8}
+exams/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+3d/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+lessons/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+mock-tests/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+pyq/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+assistant/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+chat/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+news/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+notebook/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+flashcards/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+code/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+install/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+privacy/: full screen | com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
+After Back:     topResumedActivity=ActivityRecord{144564070 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity t8}
+Shortcuts: 24
+Memory:  TOTAL PSS: 38998 TOTAL RSS: 138056 TOTAL SWAP PSS: 27352
+Crashes: 0

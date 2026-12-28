@@ -1,0 +1,20 @@
+12-28 17:45:49.634  3100  3100 D TWALauncherActivity: Using url from Manifest: https://ankitgupta1729.github.io/?source=android
+12-28 17:45:49.676   681  1003 V WifiLastResortWatchdog: updateAvailableNetworks: size = 0
+12-28 17:45:49.676   681  1003 V WifiLastResortWatchdog: mWatchdogFeatureEnabled: true
+12-28 17:45:49.676   681  1003 V WifiLastResortWatchdog: mWatchdogAllowedToTrigger: true
+12-28 17:45:49.676   681  1003 V WifiLastResortWatchdog: mRecentAvailableNetworks: 1
+12-28 17:45:49.676   681  1003 V WifiLastResortWatchdog:  02:15:b2:00:00:01: "AndroidWifi" HasEverConnected: false, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}, Age: 1
+12-28 17:45:49.676   681  1003 V WifiLastResortWatchdog: mSsidFailureCount:
+12-28 17:45:49.676   681  1003 V WifiLastResortWatchdog: "AndroidWifi": 1, HasEverConnected: false, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}
+12-28 17:45:49.743  3100  3100 D TWAProviderPicker: Found TWA provider, finishing search: com.android.chrome
+12-28 17:45:50.831  3155  3155 I cr_CommandLine: COMMAND-LINE FLAGS: [chrome, --disable-fre, --no-default-browser-check, --no-first-run, --disable-digital-asset-link-verification-for-url=https://ankitgupta1729.github.io] (from /data/local/tmp/chrome-command-line)
+12-28 17:45:51.416   681   712 I ActivityManager: Start proc 3233:com.google.android.apps.wallpaper/u0a186 for content provider {com.google.android.apps.wallpaper/com.google.android.apps.wallpaper.provider.RecentWallpapersProvider}
+12-28 17:45:51.982  3100  3100 D TwaLauncher: Storing delegation token for established TWA session (provider=com.android.chrome).
+12-28 17:45:54.258  3100  3100 D TwaLauncher: Launching Trusted Web Activity.
+12-28 17:45:54.859  3233  3328 D RecentWallpaperManagerGoogle: formatAndStoreAssets
+12-28 17:45:54.859  3233  3328 D RecentWallpaperManagerGoogle: formatAndStoreAssets -> saving thumbnail for static
+12-28 17:45:58.218  3233  3327 D RecentWallpaperManagerGoogle: formatAndStoreAssets -> fetching full bitmap for static
+12-28 17:45:58.285  3233  3327 D RecentWallpaperManagerGoogle: formatAndStoreAssets -> saving full bitmap for static
+12-28 17:45:59.755  3155  3155 I cr_ChromeOriginVerifier: Verification skipped for https://ankitgupta1729.github.io due to command line flag.
+12-28 17:45:59.769  3155  3155 W TWAConnectionPool: No TWA candidates for https://ankitgupta1729.github.io/?source=android have been registered.
+12-28 17:45:59.872  3155  3155 W cr_TWAClient: Failed to connect to TWA to execute command
