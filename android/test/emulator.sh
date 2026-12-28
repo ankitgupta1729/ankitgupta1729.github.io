@@ -7,10 +7,12 @@ API=${API:-36}; IMG="system-images;android-$API;google_apis;x86_64"
 SDK=$ANDROID_HOME; export PATH=$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH
 say() { echo "$*" | tee -a "$LOG"; }
 sdkmanager --install platform-tools emulator "$IMG" < /dev/null > /tmp/sdk.log 2>&1 || { tail -5 /tmp/sdk.log | tee -a "$LOG"; exit 1; }
+export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME" # avdmanager and the emulator otherwise look in different folders
 echo no | avdmanager create avd -n p -k "$IMG" -d pixel_6 -f > /dev/null
 emulator -avd p -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 4096 -cores 4 > /tmp/emu.log 2>&1 &
-adb wait-for-device; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 4; done
-adb root > /dev/null; sleep 4; adb wait-for-device
+timeout 120 adb wait-for-device || { say "The emulated phone didn't start"; tail -20 /tmp/emu.log | tee -a "$LOG"; exit 1; }
+for i in $(seq 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 4; done
+adb root > /dev/null; sleep 4; timeout 60 adb wait-for-device || exit 1
 say "Android $(adb shell getprop ro.build.version.release), browser: $(adb shell dumpsys package com.android.chrome | grep -m1 versionName | tr -d ' \r')"
 adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0
 # The live site can't vouch for a test copy, so this test tells Chrome to skip that one check, and its welcome screens.
@@ -24,8 +26,8 @@ clean() { demo enter; demo clock -e hhmm 0900; demo battery -e level 100 -e plug
 adb install -r "$ROOT"/android/app/build/outputs/apk/debug/app-debug.apk | tee -a "$LOG"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 top() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -d '\r'; }
-open() { adb shell am start -W -a android.intent.action.VIEW -d "'$SITE/$1'" $PKG > /dev/null; sleep "${2:-12}"; }
-bar() { adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb shell cat /sdcard/u.xml > /tmp/u.xml; if grep -qE 'resource-id="com.android.chrome:id/(url_bar|title_url_container|custom_tabs_)' /tmp/u.xml; then echo "address bar SHOWN"; else echo "full screen"; fi; }
+open() { timeout 40 adb shell am start -W -a android.intent.action.VIEW -d "'$SITE/$1'" $PKG > /dev/null; sleep "${2:-12}"; }
+bar() { timeout 30 adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb shell cat /sdcard/u.xml > /tmp/u.xml; if grep -qE 'resource-id="com.android.chrome:id/(url_bar|title_url_container|custom_tabs_)' /tmp/u.xml; then echo "address bar SHOWN"; else echo "full screen"; fi; }
 clean; adb logcat -c
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 2; shot 00-splash; sleep 25
 shot 01-first-open; say "First open: $(bar) | $(top)"

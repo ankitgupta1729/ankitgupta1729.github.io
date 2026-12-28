@@ -7,10 +7,10 @@ android {
     namespace "io.github.ankitgupta1729.polymath"
     compileSdk 36
     defaultConfig {
-        applicationId "io.github.ankitgupta1729.polymath" // can never change once the app is on Google Play
+        applicationId "io.github.ankitgupta1729.polymath" // can never change once people have it
         minSdk 24
         targetSdk 36
-        versionCode((System.getenv("POLYMATH_VERSION_CODE") ?: "1") as int) // must go up with every upload to Google Play
+        versionCode((System.getenv("POLYMATH_VERSION_CODE") ?: "1") as int) // must go up with every upload
         versionName System.getenv("POLYMATH_VERSION_NAME") ?: "1.0.0"
     }
     signingConfigs {
