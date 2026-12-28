@@ -60,19 +60,19 @@
   "n": 50
  },
  "Europe PMC for biology": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 20
  },
  "Europe PMC for medicine": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 20
  },
  "Europe PMC for psychology": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 20
  },
  "Europe PMC for science": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 20
  },
  "FRED Blog": {
@@ -97,7 +97,9 @@
  },
  "Harvard Law Review": {
   "ok": "2026-12-28",
-  "n": 10
+  "n": 10,
+  "bad": "2026-12-28",
+  "why": "HTTP 403"
  },
  "History Today": {
   "ok": "2026-12-28",
@@ -353,9 +355,7 @@
  },
  "Statistical Modeling": {
   "ok": "2026-12-28",
-  "n": 48,
-  "bad": "2026-12-28",
-  "why": "HTTP 504"
+  "n": 48
  },
  "Terence Tao": {
   "ok": "2026-12-28",
@@ -408,51 +408,51 @@
   "n": 100
  },
  "arXiv for ai": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for astronomy": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for chemistry": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for cryptography": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for data-science": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for economics": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for environment": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for finance": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for machine-learning": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for mathematics": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for physics": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "arXiv for technology": {
-  "ok": "2026-12-27",
+  "ok": "2026-12-28",
   "n": 12
  },
  "eLife digests": {
