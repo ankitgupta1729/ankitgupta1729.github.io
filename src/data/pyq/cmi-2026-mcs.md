@@ -437,7 +437,7 @@ Over $\Sigma = \{0, 1\}$, define $\pi_{\text{even}}$ on strings by $\pi_{\text{e
 ```python
 def pe(w): return w[1::2]          # letters in positions 2, 4, 6, ...
 print(pe("001011"))                 # 001
-print({pe("01" * n) for n in range(5)})   # {'', '1', '11', '111', '1111'}
+print(sorted({pe("01" * n) for n in range(5)}))   # ['', '1', '11', '111', '1111']
 ```
 
 ### Sources
@@ -473,3 +473,175 @@ print(sep("0", "1")[:3], sep("0", "00"))   # ['01', '001', '010'] []
 ### Sources
 - [Lesson: Pumping lemma and closure properties](/lessons/pumping-lemma-and-closure)
 - [Myhill–Nerode theorem](https://en.wikipedia.org/wiki/Myhill%E2%80%93Nerode_theorem)
+
+## C3 | long | Graph theory · edge colouring | - | m=10 part=C
+A graph has $2k$ vertices $a_1, \dots, a_k, b_1, \dots, b_k$ and an edge $(a_i, b_j)$ exactly when $i \ne j$ (so $k(k-1)$ edges: the complete bipartite graph $K_{k,k}$ with a perfect matching removed). A proper edge colouring gives edges that share a vertex different colours. (a) Give an efficient algorithm that colours the edges with the fewest possible colours. (b) How many colours does it use?
+
+### Method 1: Shortcut, colour by the difference of indices
+1. Every vertex has degree $k - 1$ ($a_i$ meets all $b_j$ except $b_i$). Edges at one vertex need distinct colours, so **at least $k - 1$ colours** are needed (for $k \ge 2$).
+2. Algorithm: give edge $(a_i, b_j)$ the colour $c(i, j) = (j - i) \bmod k$. Since $i \ne j$, the colour is one of $1, 2, \dots, k-1$: only $k - 1$ colours. One pass over the edges, $O(k^2)$ time, i.e. linear in the number of edges.
+3. Proper at $a_i$: two edges $(a_i, b_j)$, $(a_i, b_{j'})$ with the same colour have $j \equiv j' \pmod k$, so $j = j'$, the same edge.
+4. Proper at $b_j$: two edges $(a_i, b_j)$, $(a_{i'}, b_j)$ with the same colour have $i \equiv i' \pmod k$, so $i = i'$.
+5. **(b) The algorithm uses exactly $k - 1$ colours, which is optimal.** (For $k = 1$ there are no edges and no colours are needed.)
+
+### Method 2: König's theorem
+1. The graph is bipartite (every edge joins an $a$ to a $b$). König's edge-colouring theorem says a bipartite graph can be edge coloured with $\Delta$ colours, $\Delta$ the maximum degree.
+2. Here $\Delta = k - 1$, so $k - 1$ colours suffice and are needed. The formula in Method 1 is an explicit colouring that reaches this bound without any general matching algorithm.
+
+### Check it by computer
+```python
+def ok(k):
+    col = {(i, j): (j - i) % k for i in range(k) for j in range(k) if i != j}
+    for v in range(k):
+        a = [c for (i, j), c in col.items() if i == v]; b = [c for (i, j), c in col.items() if j == v]
+        if len(set(a)) != len(a) or len(set(b)) != len(b): return False
+    return len(set(col.values())) == k - 1
+print(all(ok(k) for k in range(2, 12)))   # True
+```
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
+- [Edge coloring (König's theorem)](https://en.wikipedia.org/wiki/Edge_coloring)
+
+## C4 | long | Algorithms · dynamic programming | - | m=10 part=C
+Pots $P_1, \dots, P_n$ stand in a row; $G[i] \ge 0$ is the number of gold coins in $P_i$. You may remove any available pot and keep its coins, but removing $P_i$ makes its neighbours $P_{i-1}$ and $P_{i+1}$ unavailable for ever. All pots start available. (a) Write PotsOfGold$(G, n)$ returning the most coins you can collect, in $O(n)$ worst-case time. (b) Explain why it is correct. (c) Explain why it runs in $O(n)$ time.
+
+### Method 1: Shortcut, maximum-weight set of non-adjacent pots
+1. A set of pots can be collected exactly when no two of them are neighbours: removing a pot blocks its neighbours, and conversely non-adjacent pots never block one another, so they can be removed in any order. So we want the largest total of non-adjacent pots.
+2. **(a)** Let $D[i]$ be the best total using only $P_1, \dots, P_i$. Then $D[0] = 0$, $D[1] = G[1]$, and $D[i] = \max(D[i-1],\ D[i-2] + G[i])$ for $i \ge 2$. Return $D[n]$.
+3. In pseudocode: set D[0] = 0, D[1] = G[1]; for i = 2 to n set D[i] = max(D[i-1], D[i-2] + G[i]); return D[n]. (Two variables instead of the array also work.)
+4. **(b)** Take a best collection from $P_1..P_i$. Either it skips $P_i$, and then it is a collection from $P_1..P_{i-1}$, worth at most $D[i-1]$; or it takes $P_i$, so it cannot take $P_{i-1}$, and the rest is a collection from $P_1..P_{i-2}$, worth at most $D[i-2] + G[i]$.
+5. Both values are achievable (add $P_i$ to a best collection from $P_1..P_{i-2}$; it has no neighbour there). So $D[i]$ is exactly the maximum, by induction on $i$.
+6. **(c)** The loop runs $n - 1$ times, each time doing one addition, one comparison and a constant number of array reads and writes. Total $O(n)$ in the worst case.
+
+### Method 2: Worked example
+1. For $G = [5, 1, 1, 5]$: $D = 0, 5, \max(5, 1) = 5, \max(5, 5+1) = 6, \max(6, 5+5) = 10$.
+2. The answer 10 comes from pots 1 and 4. A greedy "take the biggest pot first" would also find it here, but on $[2, 3, 2]$ greedy takes 3 while the best is $2 + 2 = 4$: the DP is needed.
+
+### Check it by computer
+```python
+import itertools, random
+def dp(G):
+    a, b = 0, 0                       # D[i-2], D[i-1]
+    for g in G: a, b = b, max(b, a + g)
+    return b
+def brute(G):
+    n = len(G); best = 0
+    for S in itertools.product([0, 1], repeat=n):
+        if all(not (S[i] and S[i+1]) for i in range(n - 1)):
+            best = max(best, sum(g for g, s in zip(G, S) if s))
+    return best
+random.seed(1)
+print(all(dp(G) == brute(G) for G in ([random.randint(0, 9) for _ in range(random.randint(0, 10))] for _ in range(500))))
+print(dp([5, 1, 1, 5]), dp([2, 3, 2]))   # 10 4
+```
+
+### Sources
+- [Lesson: Greedy, divide and conquer, dynamic programming](/lessons/greedy-divide-dp)
+- [MIT OCW 6.006: Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)
+
+## C5 | long | Real analysis · continuity | - | m=10 part=C
+Consider functions $f : [0, 1] \to \mathbb{R}$. (a) Is there an $f$ that is continuous at 0 and discontinuous at every point of $(0, 1]$? (b) For a finite set $S \subseteq [0, 1]$, is there an $f$ continuous at every point of $S$ and discontinuous at every point outside $S$? Prove your answers.
+
+### Method 1: Shortcut, multiply a Dirichlet-type function by something that vanishes on S
+1. **(b) Yes.** Let $p(x) = \prod_{s \in S}(x - s)$ (with $p \equiv 1$ if $S$ is empty). Define $f(x) = p(x)$ for rational $x$ and $f(x) = 0$ for irrational $x$.
+2. At $s \in S$: $f(s) = 0$, and for every $x$, $|f(x)| \le |p(x)|$. Since $p$ is continuous with $p(s) = 0$, $|f(x) - f(s)| \le |p(x)| \to 0$ as $x \to s$. So $f$ is continuous at $s$.
+3. At $c \notin S$: $p(c) \ne 0$. Rationals and irrationals both come arbitrarily close to $c$. Along irrationals $f \to 0$; along rationals $f(x) = p(x) \to p(c) \ne 0$. The two limits differ, so $f$ has no limit at $c$ and is discontinuous there.
+4. **(a) Yes**, as the case $S = \{0\}$: $f(x) = x$ for rational $x$, $f(x) = 0$ for irrational $x$. It is continuous at 0 (because $|f(x)| \le |x|$) and discontinuous at every $c \in (0, 1]$ (rational values approach $c \ne 0$, irrational values approach 0).
+
+### Method 2: Sequences make the discontinuity concrete
+1. For $c \notin S$ pick rationals $r_n \to c$ and irrationals $t_n \to c$ (both sets are dense in $[0, 1]$).
+2. $f(r_n) = p(r_n) \to p(c) \ne 0$ while $f(t_n) = 0$. If $f$ were continuous at $c$, both sequences would tend to $f(c)$, which is impossible. This is the sequential test for continuity.
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [Dirichlet function](https://en.wikipedia.org/wiki/Dirichlet_function)
+
+## C6 | long | Probability · pairwise independence | - | m=10 part=C
+$x_1, \dots, x_n$ are independent uniform random bits, and $\oplus$ is XOR (addition mod 2). Bits $y_1, \dots, y_m$ are pairwise independent if every two of them are independent. (a) Prove $x_1, x_2, x_1 \oplus x_2$ are pairwise independent. (b) Prove $x_1 \oplus x_2, x_1 \oplus x_3, x_3 \oplus x_2$ are pairwise independent. (c) Can 7 pairwise independent bits be built from $x_1, x_2, x_3$? (d) Show that $n$ independent uniform bits give $2^n - 1$ pairwise independent bits.
+
+### Method 1: Shortcut, XORs over the non-empty subsets
+1. For a non-empty set $T \subseteq \{1, \dots, n\}$ let $y_T = \bigoplus_{i \in T} x_i$. **Key fact:** each $y_T$ is a uniform bit. Pick $t \in T$; for any fixed values of the other bits, $y_T$ is $x_t$ XOR a constant, which is 0 or 1 with probability $\frac12$ each.
+2. **Pairs.** Let $T \ne T'$ be non-empty. Say some $t \in T' \setminus T$ (otherwise swap the roles). Fix all bits except $x_t$: then $y_T$ is fixed, and $y_{T'}$ is $x_t$ XOR a constant, so it is uniform whatever $y_T$ is.
+3. Hence $P[y_T = a, y_{T'} = b] = P[y_T = a] \cdot \frac12 = \frac14$ for all $a, b$, which is $P[y_T = a]\,P[y_{T'} = b]$: they are independent.
+4. **(a)** is $T = \{1\}, \{2\}, \{1, 2\}$; **(b)** is $T = \{1,2\}, \{1,3\}, \{2,3\}$. Both follow.
+5. **(c) Yes:** the 7 non-empty subsets of $\{1, 2, 3\}$ give $x_1, x_2, x_3, x_1 \oplus x_2, x_1 \oplus x_3, x_2 \oplus x_3, x_1 \oplus x_2 \oplus x_3$, pairwise independent by step 3.
+6. **(d)** The same construction over all $2^n - 1$ non-empty subsets of $\{1, \dots, n\}$ gives $2^n - 1$ pairwise independent uniform bits. (They are not 3-wise independent: $y_{\{1\}} \oplus y_{\{2\}} = y_{\{1,2\}}$ always.)
+
+### Method 2: Direct table for (a)
+1. The four equally likely values of $(x_1, x_2)$ give $(x_1, x_2, x_1 \oplus x_2) = (0,0,0), (0,1,1), (1,0,1), (1,1,0)$.
+2. For any two of the three coordinates, each of the four pairs $00, 01, 10, 11$ appears exactly once, so each has probability $\frac14 = \frac12 \cdot \frac12$. That is pairwise independence.
+3. But all three together take only 4 of the 8 possible values, so they are not fully independent, which is why "pairwise" matters.
+
+### Check it by computer
+```python
+import itertools
+n = 3
+subsets = [T for r in range(1, n + 1) for T in itertools.combinations(range(n), r)]
+pts = list(itertools.product([0, 1], repeat=n))
+y = lambda T, x: sum(x[i] for i in T) % 2
+ok = all(sum(y(S, x) == a and y(T, x) == b for x in pts) * 4 == len(pts)
+         for S, T in itertools.combinations(subsets, 2) for a in (0, 1) for b in (0, 1))
+print(len(subsets), ok)   # 7 True
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Pairwise independence](https://en.wikipedia.org/wiki/Pairwise_independence)
+
+## C7 | long | Linear algebra · spaces of singular matrices | - | m=10 part=C
+$V = M_n(\mathbb{R})$ is the space of real $n \times n$ matrices, with basis $e_{ij}$ (written $E_{ij}$: 1 in place $(i, j)$, 0 elsewhere) and dual coordinates $x_{ij}$. (a) For a given $E_{ij}$ (with $n \ge 2$), describe a subspace $L$ of dimension $n^2 - n$ containing $E_{ij}$ in which every matrix is singular; you may give it as the solutions of linear equations in the $x_{ij}$. (b) If $A$ has rank at most $n - 1$, show there is a subspace $L \ni A$ of singular matrices with $\dim L \ge n^2 - n$.
+
+### Method 1: Shortcut, share a kernel vector
+1. **(a)** Choose a column index $l \ne j$ (possible since $n \ge 2$). Let $L$ be the solutions of $x_{1l} = x_{2l} = \dots = x_{nl} = 0$: all matrices whose column $l$ is zero.
+2. These are $n$ independent equations in $n^2$ unknowns, so $\dim L = n^2 - n$. $E_{ij}$ has its only non-zero entry in column $j \ne l$, so $E_{ij} \in L$. Every matrix with a zero column has determinant 0, so all of $L$ is singular.
+3. **(b)** Since $\operatorname{rank} A \le n - 1$, the kernel of $A$ is non-zero: pick $v \ne 0$ with $Av = 0$. Let $L = \{B \in M_n(\mathbb{R}) : Bv = 0\}$.
+4. $L$ is a subspace (the conditions are linear in the entries of $B$), $A \in L$, and every $B \in L$ kills the non-zero vector $v$, so $B$ is singular.
+5. Dimension: the map $B \mapsto Bv$ from $M_n(\mathbb{R})$ to $\mathbb{R}^n$ is linear and onto (for any $w$, the matrix $B = \frac{1}{v^Tv}\,w\,v^T$ sends $v$ to $w$). By rank–nullity, $\dim L = n^2 - n$. **So $\dim L = n^2 - n \ge n^2 - n$.**
+
+### Method 2: Part (a) is part (b) with v a basis vector
+1. $E_{ij}$ has rank $1 \le n - 1$ when $n \ge 2$, and $E_{ij} e_l = 0$ for every standard basis vector $e_l$ with $l \ne j$.
+2. Taking $v = e_l$ in (b), the condition $Bv = 0$ says column $l$ of $B$ is zero, which is exactly the subspace of (a). One could equally use rows: matrices with row $m \ne i$ zero (the transpose idea, $u^T B = 0$).
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(0); n = 4
+A = rng.standard_normal((n, n - 1)) @ rng.standard_normal((n - 1, n))   # rank 3
+v = np.linalg.svd(A)[2][-1]                                             # A v = 0
+M = np.kron(np.eye(n), v)          # the n equations B v = 0 on vec(B) (row-major)
+print(n * n - np.linalg.matrix_rank(M))                                  # 12 = n^2 - n
+basis = np.linalg.svd(M)[2][n:]                                         # basis of L
+B = (basis.T @ rng.standard_normal(n * n - n)).reshape(n, n)
+print(abs(np.linalg.det(B)) < 1e-9, np.allclose(A @ v, 0))              # True True
+```
+
+### Sources
+- [Lesson: Vector spaces, basis and rank](/lessons/vector-spaces-basis-rank)
+- [Rank–nullity theorem](https://en.wikipedia.org/wiki/Rank%E2%80%93nullity_theorem)
+
+## C8 | long | Real analysis · continuity in two variables | - | m=10 part=C
+Let $f : \mathbb{R}^2 \to \mathbb{R}$. (a) Define continuity of $f$ at $(a, b)$. (b) For a straight line $L$ through $(a, b)$, show that restricting $f$ to $L$ gives a real function $f_L : \mathbb{R} \to \mathbb{R}$. (c) If $f_L$ is continuous at the point corresponding to $(a, b)$ for every line $L$ through $(a, b)$, must $f$ be continuous at $(a, b)$?
+
+### Method 1: Shortcut, approach along a parabola
+1. **(a)** $f$ is continuous at $(a, b)$ if for every $\varepsilon > 0$ there is $\delta > 0$ such that $\sqrt{(x-a)^2 + (y-b)^2} < \delta$ implies $|f(x, y) - f(a, b)| < \varepsilon$.
+2. **(b)** A line through $(a, b)$ is $\{(a + tp,\ b + tq) : t \in \mathbb{R}\}$ for a direction $(p, q) \ne (0, 0)$. Each $t$ gives one point, so $f_L(t) = f(a + tp, b + tq)$ is a well-defined function $\mathbb{R} \to \mathbb{R}$, and $t = 0$ is the point $(a, b)$.
+3. **(c) No.** Take $(a, b) = (0, 0)$ and $f(x, y) = \dfrac{x^2 y}{x^4 + y^2}$ for $(x, y) \ne (0, 0)$, $f(0, 0) = 0$.
+4. On the line $x = 0$ or $y = 0$, $f$ is identically 0. On $y = mx$ with $m \ne 0$: $f_L(t) = \dfrac{m t^3}{t^4 + m^2 t^2} = \dfrac{m t}{t^2 + m^2} \to 0$ as $t \to 0$. (For a general direction $(p, q)$ the same calculation applies.) So every $f_L$ is continuous at $t = 0$.
+5. But along the parabola $y = x^2$: $f(x, x^2) = \dfrac{x^4}{2x^4} = \frac12$ for $x \ne 0$. Points of this parabola come as close to $(0, 0)$ as we like with $f = \frac12 \ne 0 = f(0,0)$. **So $f$ is not continuous at $(0, 0)$.**
+
+### Method 2: Why lines are not enough
+1. Continuity in two variables needs $f$ to be close to $f(a, b)$ on a whole disc, i.e. along every path, not only straight ones.
+2. In the example, each line eventually leaves the thin region around $y = x^2$ where $f$ is near $\frac12$, so along each line $f$ dies away; the parabola stays inside that region. Since (b) only tests straight paths, it cannot detect this.
+
+### Check it by computer
+```python
+f = lambda x, y: x * x * y / (x**4 + y * y)
+for m in (1, 5, 0.01):
+    print(m, [round(f(t, m * t), 6) for t in (1e-2, 1e-4, 1e-6)])   # tends to 0
+print([f(t, t * t) for t in (1e-2, 1e-4)])                          # always 0.5
+```
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [Continuous function: functions of several variables](https://en.wikipedia.org/wiki/Continuous_function)
