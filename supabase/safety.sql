@@ -1,4 +1,4 @@
--- Polymath: reports from the whole site, and deleting your own account. Google Play asks for both.
+-- Polymath: reports from the whole site, and deleting your own account. App stores ask for both.
 -- Paste into the Supabase SQL editor and run it after chat.sql. It can be run again safely.
 
 create table if not exists public.site_reports (

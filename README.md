@@ -164,6 +164,8 @@ In a fork, set Settings, Pages, Source to **GitHub Actions**, and remove the `if
 insert into chat_people (user_id, moderator) select id, true from auth.users where email = 'you@example.org' on conflict (user_id) do update set moderator = true;
 ```
 
+Reports from the rest of the site, and the button that deletes an account, need [`supabase/safety.sql`](supabase/safety.sql). Paste it into the SQL editor and run it after `chat.sql`. Reports then appear in the `site_reports` table in Supabase's table editor. Set `done_at` when you have dealt with one. Until the file has been run, reports and deletions fall back to email.
+
 ## 3D lab
 
 `/3d` has 122 models in `src/lab3d`. Each file in `sims` exports one function that receives a stage and the control values, and returns `frame`, `read` and, if needed, `change` and `press`. Names, controls and explanations are in `meta.ts` and `meta-more.ts`. The pictures in `public/3d` are screenshots of the models.
