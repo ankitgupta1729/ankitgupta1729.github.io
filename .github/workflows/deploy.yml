@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 400 # enough history for the app version (src/lib/appVersion.ts)
+          fetch-depth: 400 # enough history to rebase the news commit
       - uses: actions/setup-node@v5
         with:
           node-version: 22

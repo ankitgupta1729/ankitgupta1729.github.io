@@ -169,3 +169,7 @@ Then:
 - Restate every question in your own words, with the exact data. Do not copy the paper's wording, passages or figures. For reading-comprehension passages, write a summary of the facts needed and name the source.
 - Solve each question yourself first, then compare with the official key. If you disagree with the key, keep the official answer as the answer, and explain the disagreement in a method and in a `note`.
 - Never guess. If you can't read a question fully, leave it out and say so in `notes`.
+
+## Telling readers
+
+Publishing is silent. When a batch of lessons or papers is finished, add one entry for the whole batch at the top of `src/data/releases.json`, in plain words (see "App updates" in the README). Installed apps announce that entry once. Don't add one for work in progress or fixes.

@@ -194,7 +194,17 @@ Lessons are Markdown files in `src/data/lessons/*.md` (parsed by `src/lib/lesson
 
 ## App updates
 
-`/version.json` (from `src/lib/appVersion.ts`) holds the site's version: the last commit that changed the site itself, not its automatic content. `src/lib/app-update.ts` checks it when an installed app opens or comes back to the foreground; if it changed, a notice lists what is new. Readers can turn on update alerts on `/install#updates`: on Android and in Chrome or Edge, `public/sw.js` registers periodic background sync and shows a notification when the version changes, even with the app closed. On iPhone, iPad and Safari the notice appears on opening, because those browsers don't offer background checks. The desktop apps load the live site, so they always run the newest version.
+Installed apps load every page from the site, so publishing updates them silently. A push is announced only if it adds an entry at the top of `src/data/releases.json`:
+
+```json
+{ "id": "2026-12-28", "title": "What is new, in a few words", "note": "One sentence for the What's new list." }
+```
+
+- **Add one entry for each finished thing readers can use**, not for fixes, work in progress or automatic content. Group a day's work into one entry. The `id` is the day; for a second one that day add a letter (`2026-12-28b`).
+- `public/sw.js` compares `/releases.json` with the last entry the device was told about. Each entry is told once per device, and a device gets at most one notice in seven days (`WEEK`). Entries added in between are grouped into the next notice. A device that is new to the app starts from the newest entry and is told nothing.
+- Readers who turned on alerts at `/install#updates` get it as a notification on Android and in Chrome or Edge, even with the app closed. Everyone else sees one small notice in the app (`src/lib/app-update.ts`); iPhone, iPad and Safari don't offer background checks.
+- An app left open for more than six hours reloads by itself when the reader comes back, unless they typed or pressed something on that page.
+- The desktop apps load the live site, so they always run the newest version.
 
 ## Writing editor
 
