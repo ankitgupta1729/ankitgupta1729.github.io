@@ -11,6 +11,8 @@ export const md = (s: string) => {
   const keep: string[] = [], hold = (h: string) => `@@${keep.push(h) - 1}@@`;
   const t = String(s || "")
     .replace(/```[\s\S]*?```/g, (m) => hold(marked.parse(m) as string))
+    // Inline code keeps its dollar signs: `$` in code is never maths.
+    .replace(/(?<!`)`([^`\n]+)`(?!`)/g, (m) => hold((marked.parseInline(m) as string)))
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => hold(katex.renderToString(x, { displayMode: true, throwOnError: false, strict: false })))
     // \$ is a plain dollar sign (money, or a parser's end marker); inside $...$ it is KaTeX's own \$.
     .replace(/(?<!\\)\$((?:\\\$|[^$\n])+?)(?<!\\)\$/g, (_, x) => hold(katex.renderToString(x, { throwOnError: false, strict: false })))

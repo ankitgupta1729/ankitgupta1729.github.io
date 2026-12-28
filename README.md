@@ -24,7 +24,7 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Code editor | [/code](https://ankitgupta1729.github.io/code/) | Python, SQL, MATLAB syntax, Octave, Go, C, C++, Java, R, JavaScript, TypeScript and Prolog, compiled and run in the browser, with 186 Python libraries, file tabs, a console, data files and formatting |
 | Exam practice | [/exams](https://ankitgupta1729.github.io/exams/) | JEE, NEET, GATE, ISI, CMI, TIFR, IMSc and NBHM, JEST, IIT JAM, IISER and NEST, CAT and UPSC |
 | Site guide | [/guide](https://ankitgupta1729.github.io/guide/) | Where to start, and a map of every section |
-| 3D lab | [/3d](https://ankitgupta1729.github.io/3d/) | 84 models to turn, take apart and change: run, stop, step and speed, views, wireframe, photo, video, and STL, GLB or OBJ files |
+| 3D lab | [/3d](https://ankitgupta1729.github.io/3d/) | 122 models to turn, take apart and change: run, stop, step and speed, views, wireframe, photo, video, and STL, GLB or OBJ files |
 | 3D viewer and printing guide | [/3d/viewer](https://ankitgupta1729.github.io/3d/viewer/), [/3d/guide](https://ankitgupta1729.github.io/3d/guide/) | Open your own STL, OBJ, GLB, PLY or 3MF file: measure, check, slice, estimate filament, convert. A guide to 3D models and printers |
 | Get the app | [/install](https://ankitgupta1729.github.io/install/) | Install on Windows, macOS, Linux, Android, iPhone, iPad and ChromeOS, as a web app or a desktop app |
 | Topics | [/categories](https://ankitgupta1729.github.io/categories/) | 178 topics in the 22 subjects. Each page fills itself with an introduction, complete video courses, MIT courses, free textbooks, and new videos, podcasts, articles and papers |
@@ -166,7 +166,7 @@ insert into chat_people (user_id, moderator) select id, true from auth.users whe
 
 ## 3D lab
 
-`/3d` has 84 models in `src/lab3d`. Each file in `sims` exports one function that receives a stage and the control values, and returns `frame`, `read` and, if needed, `change` and `press`. Names, controls and explanations are in `meta.ts` and `meta-more.ts`. The pictures in `public/3d` are screenshots of the models.
+`/3d` has 122 models in `src/lab3d`. Each file in `sims` exports one function that receives a stage and the control values, and returns `frame`, `read` and, if needed, `change` and `press`. Names, controls and explanations are in `meta.ts` and `meta-more.ts`. The pictures in `public/3d` are screenshots of the models.
 
 Every model gets the same tools from `Lab.tsx` and `tools.ts`: Run / Stop, Step, Speed (0.25× to 4×, done in small steps so the physics stays accurate), Reset view, Reset all, Full screen; Front, Side and Top views, Turn by itself, Wireframe, Grid and Model facts (frame rate, parts, triangles, size); a photo (PNG), an 8-second video (WebM) and a 3D file: STL (50 mm, Z up, for slicers), GLB with colours, or OBJ. Copy link puts the settings in the address (`#s=…`). Keys on the model: Space, `.`, R, 1 2 3, A, W, G, F and the arrows. `/3d/viewer` opens a visitor's own STL, OBJ, GLB, glTF, PLY or 3MF file in the browser, and `/3d/guide` is the guide to 3D models and printers.
 

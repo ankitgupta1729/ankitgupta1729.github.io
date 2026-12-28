@@ -390,3 +390,647 @@ for n in range(1, 6):
 ### Sources
 - [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
 - [Rule of product](https://en.wikipedia.org/wiki/Rule_of_product)
+
+## B1 | mcq | Algorithms · recurrences | a
+Solve $T(n) = T(n/2) + T(n/3) + T(n/6) + O(n)$, with $T(n) = 5$ for all $n < 100$.
+- $T(n) = \Theta(n \log n)$
+- $T(n) = \Theta(n \log^2 n)$
+- $T(n) = \Theta(n^2)$
+- $T(n) = \Theta(n^2 \log n)$
+- $T(n) = 2^{\Theta(n)}$
+
+### Method 1: Shortcut, the pieces add up to exactly $n$
+1. The three subproblems have sizes $n/2 + n/3 + n/6 = n$: every level of the recursion tree does $\Theta(n)$ work in total (the sizes at each level still add to $n$, until pieces drop below 100).
+2. The tree is $\Theta(\log n)$ deep: the shortest branch (always $/6$) has $\log_6 n$ levels and the longest (always $/2$) has $\log_2 n$, both $\Theta(\log n)$.
+3. $\Theta(n)$ per level times $\Theta(\log n)$ levels: $\Theta(n \log n)$. **Answer (a).**
+4. This is the Akra–Bazzi case $\sum a_i b_i^p = 1$ with $p = 1$: $(1/2) + (1/3) + (1/6) = 1$, and $f(n) = n = n^p$ gives $\Theta(n^p \log n)$.
+
+### Check it by computer
+```python
+from functools import lru_cache
+@lru_cache(None)
+def T(n):
+    return 5 if n < 100 else T(n // 2) + T(n // 3) + T(n // 6) + n
+import math
+for n in (10**4, 10**5, 10**6):
+    print(n, round(T(n) / (n * math.log(n)), 3))   # the ratio settles near a constant
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+- [Akra–Bazzi method](https://en.wikipedia.org/wiki/Akra%E2%80%93Bazzi_method)
+
+## B2 | mcq | Logic · satisfiability and validity | a
+$\varphi$ is a propositional formula on $n \ge 1$ variables. Consider (i) $\varphi$ is satisfiable, (ii) $\neg\varphi$ is unsatisfiable, (iii) $\varphi$ is a tautology, (iv) $\neg\varphi$ is a contradiction. Which is always true for every such $\varphi$?
+- (i) $\not\Leftrightarrow$ (ii), and (ii) $\Leftrightarrow$ (iii) $\Leftrightarrow$ (iv)
+- (i) $\not\Leftrightarrow$ (ii), (ii) $\not\Leftrightarrow$ (iii), and (iii) $\Leftrightarrow$ (iv)
+- (i) $\not\Leftrightarrow$ (ii), (iii) $\not\Leftrightarrow$ (iv), and (ii) $\Leftrightarrow$ (iii)
+- (i) $\not\Leftrightarrow$ (ii), (ii) $\not\Leftrightarrow$ (iii), and (iii) $\not\Leftrightarrow$ (iv)
+- (i) $\Leftrightarrow$ (ii) $\Leftrightarrow$ (iii) $\Leftrightarrow$ (iv)
+
+### Method 1: Shortcut, three of them say "true under every assignment"
+1. $\neg\varphi$ unsatisfiable means $\neg\varphi$ is false everywhere, i.e. $\varphi$ is true everywhere: (ii) is the same as (iii). A contradiction is a formula false everywhere, so (iv) says the same again.
+2. (i) is weaker: $\varphi = x_1$ is satisfiable but not a tautology. So (i) is not equivalent to (ii). **Answer (a).**
+3. (b), (c) and (d) each deny an equivalence among (ii), (iii), (iv) that always holds; (e) claims (i) $\Leftrightarrow$ (ii), which $x_1$ breaks.
+
+### Sources
+- [Lesson: Propositional and first-order logic](/lessons/propositional-and-first-order-logic)
+
+## B3 | mcq | Set theory · countability | e
+Which of these sets are countable? (i) $\mathbb{N}$; (ii) $\mathbb{Q}$; (iii) all functions from $\mathbb{N}$ to $\{1, 2, 3, 4, 5\}$; (iv) all functions from $\{1, 2, 3, 4, 5\}$ to $\mathbb{N}$.
+- only (i)
+- only (i) and (ii)
+- only (i) and (iv)
+- only (i), (ii) and (iii)
+- only (i), (ii) and (iv)
+
+### Method 1: Shortcut, finite tuples are countable, infinite sequences are not
+1. $\mathbb{N}$ is countable by definition, and $\mathbb{Q}$ is countable (list fractions $p/q$ by $|p| + q$).
+2. A function from $\{1, \dots, 5\}$ to $\mathbb{N}$ is just a 5-tuple of naturals, and $\mathbb{N}^5$ is countable (a finite product of countable sets). So (iv) is countable.
+3. A function from $\mathbb{N}$ to $\{1, \dots, 5\}$ is an infinite sequence of digits 1 to 5. Cantor's diagonal argument (change the $k$-th digit of the $k$-th sequence) shows no list can contain them all: uncountable. **Answer (e).**
+
+### Sources
+- [Lesson: Sets, relations and lattices](/lessons/sets-relations-lattices)
+- [Cantor's diagonal argument](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument)
+
+## B4 | mcq | Theory of computation · machine models | b
+$L_1$, $L_2$, $L_3$, $L_4$ are the classes of languages recognised by deterministic pushdown automata, nondeterministic pushdown automata, nondeterministic Turing machines and two-tape nondeterministic Turing machines. Which is correct?
+- $L_1 \subsetneq L_2 \subsetneq L_3 \subsetneq L_4$
+- $L_1 \subsetneq L_2 \subsetneq L_3 = L_4$
+- $L_1 \subsetneq L_2 = L_3 = L_4$
+- $L_1 = L_2 \subsetneq L_3 = L_4$
+- $L_1 \subseteq L_2 = L_3 \subsetneq L_4$
+
+### Method 1: Shortcut, extra tapes add speed, not power
+1. DPDAs are strictly weaker than NPDAs: even palindromes $\{ww^R\}$ need guessing the middle, so $L_1 \subsetneq L_2$.
+2. Every context-free language is recognised by a Turing machine, but $\{a^n b^n c^n\}$ is not context-free, so $L_2 \subsetneq L_3$.
+3. A multi-tape machine can be simulated on one tape (slower, but the same languages), so $L_3 = L_4$. **Answer (b).**
+
+### Sources
+- [Lesson: Turing machines](/lessons/turing-machines)
+- [Lesson: Context-free grammars and PDAs](/lessons/context-free-grammars-pda)
+
+## B5 | mcq | Algorithms · strongly connected components | a
+In a directed graph $G$ with a start vertex $s$, we want to explore $G$ from $s$: find a walk starting at $s$ (vertices and edges may repeat) that visits every vertex. For example, with edges $s \to t$ and $s \to u$ only, no such walk exists; adding the edge $u \to s$ makes it possible ($s \to u \to s \to t$). Which statement is true?
+- There is a polynomial-time algorithm to decide whether $G$ can be explored from $s$.
+- There is an exponential-time algorithm but no polynomial-time one.
+- An algorithm exists but it is not known whether it runs in exponential time.
+- The decidability of the problem is open.
+- The halting problem reduces to this problem.
+
+### Method 1: Shortcut, shrink each strongly connected component
+1. Inside a strongly connected component (SCC) a walk can visit every vertex and come back, so only the order of components matters.
+2. Contract each SCC to one node; the result is a DAG. A walk from $s$ visits everything exactly when this DAG can be traversed in one path from $s$'s component through all components, which for a DAG means: in a topological order, each consecutive pair of components is joined by an edge (and $s$'s component comes first).
+3. SCCs (Tarjan or Kosaraju) and a topological sort take $O(|V| + |E|)$, and the check is one pass. So the problem is in polynomial time. **Answer (a).**
+4. It is tempting to think of the Hamiltonian path problem, which is NP-complete, but here repeats are allowed, and that changes everything.
+
+### Sources
+- [Lesson: Graph traversals](/lessons/graph-traversals)
+- [Strongly connected component](https://en.wikipedia.org/wiki/Strongly_connected_component)
+
+## B6 | mcq | Complexity theory · closure of NP and coNP | e
+A complexity class is closed under union (intersection) if the union (intersection) of any two languages in it is again in it. Which are true? (i) NP is closed under union. (ii) coNP is closed under union. (iii) NP is closed under intersection. (iv) coNP is closed under intersection.
+- only (i) and (iv)
+- only (ii) and (iii)
+- only (i) and (iii)
+- only (ii) and (iv)
+- all of (i), (ii), (iii) and (iv)
+
+### Method 1: Shortcut, combine the certificates
+1. NP, union: to show $x \in L_1 \cup L_2$, give a certificate for whichever language contains $x$; the verifier checks both ways. Intersection: give both certificates. So (i) and (iii) hold.
+2. coNP: by De Morgan, $\overline{L_1 \cup L_2} = \overline{L_1} \cap \overline{L_2}$ and $\overline{L_1 \cap L_2} = \overline{L_1} \cup \overline{L_2}$. The complements are in NP, which is closed under both, so (ii) and (iv) hold. **Answer (e).**
+3. The trap is to think coNP "pairs" with only one operation; closure under complement is the open question (NP = coNP?), not closure under union or intersection.
+
+### Sources
+- [Lesson: Decidability](/lessons/decidability)
+- [Stanford Encyclopedia: Computational Complexity Theory](https://plato.stanford.edu/entries/computational-complexity/)
+
+## B7 | mcq | Automata · unary NFA and the Frobenius number | c
+A nondeterministic automaton over the one-letter alphabet $\{a\}$ has 11 states; the start state is the only accepting state. From the start, one chain of 4 further states leads back to the start (a cycle of length 5), and another chain of 6 further states leads back to the start (a cycle of length 7). Every transition reads $a$. Let $\ell$ be the length of the longest string NOT accepted. Which is true?
+- $\ell = 18$
+- $\ell = 22$
+- $\ell = 23$
+- $\ell = 26$
+- $\ell$ is not defined, because arbitrarily long strings are rejected.
+
+### Method 1: Shortcut, Frobenius number of 5 and 7
+1. A string $a^m$ is accepted exactly when $m$ can be split into trips round the two cycles: $m = 5x + 7y$ with $x, y \ge 0$.
+2. For coprime $p, q$, the largest number that is not of the form $px + qy$ is $pq - p - q$ (the Frobenius number). Here $35 - 5 - 7 = 23$.
+3. So $a^{23}$ is rejected and every longer string is accepted. **Answer (c).**
+4. (e) would be right only if 5 and 7 shared a factor.
+
+### Check it by computer
+```python
+ok = {5 * x + 7 * y for x in range(10) for y in range(10)}
+print(max(m for m in range(60) if m not in ok))  # 23
+```
+
+### Sources
+- [Lesson: Finite automata](/lessons/finite-automata)
+- [Coin problem (Frobenius number)](https://en.wikipedia.org/wiki/Coin_problem)
+
+## B8 | mcq | Graphs · weight transformations | b
+$G$ is a connected, undirected, weighted graph with all weights from 1 to 99, and $|V|$ is even. $G'$ has the same edges with weights $100 - w$. Which are always true? (i) Every minimum spanning tree of $G$ is a maximum spanning tree of $G'$. (ii) For all $s, t$, every shortest $s$–$t$ path in $G$ is a longest $s$–$t$ path in $G'$. (iii) Every minimum-weight perfect matching of $G$ is a maximum-weight perfect matching of $G'$.
+- only (i) and (ii)
+- only (i) and (iii)
+- only (ii) and (iii)
+- all three
+- none is always true
+
+### Method 1: Shortcut, does every candidate have the same number of edges?
+1. Every spanning tree has $|V| - 1$ edges, so its $G'$-weight is $100(|V| - 1) - (\text{its } G\text{-weight})$. Minimising one maximises the other: (i) true.
+2. Every perfect matching has $|V|/2$ edges, so the same argument works: (iii) true.
+3. Paths can have different numbers of edges, so (ii) can fail. Take a triangle $s, u, t$ with $w(s,t) = 99$ and $w(s,u) = w(u,t) = 60$.
+4. In $G$ the shortest $s$–$t$ path is the direct edge (99 against $60 + 60 = 120$).
+5. In $G'$ the direct edge weighs $100 - 99 = 1$ and the other path $40 + 40 = 80$, so the direct edge is now the shortest path, not the longest. (ii) fails. **Answer (b).**
+
+### Sources
+- [Lesson: MST and shortest paths](/lessons/mst-and-shortest-paths)
+
+## B9 | mcq | Algorithms · Pascal's triangle in place | a
+The program below should leave $A[i] = \binom{n}{i}$ for $i = 0, \dots, n$ (indices from 0). What should fill the blank?
+
+```text
+input n
+for i = 0 to n: A[i] = 0
+A[0] = 1
+for i = 1 to n:
+    B = A                      (copy the whole vector)
+    for j = 1 to n:
+        A[j] = ______
+```
+- $B[j-1] + B[j]$
+- $A[j-1] + B[j-1]$
+- $(B[j] + B[n-j])/2$
+- $B[j-1] \times B[j] / 2$
+- $(A[j-1] + B[j-1])/2$
+
+### Method 1: Shortcut, Pascal's rule on the previous row
+1. After round $i - 1$, $B$ holds row $i - 1$ of Pascal's triangle: $B[j] = \binom{i-1}{j}$.
+2. Pascal's rule: $\binom{i}{j} = \binom{i-1}{j-1} + \binom{i-1}{j}$, i.e. $A[j] = B[j-1] + B[j]$. Because $B$ is a frozen copy, updating $A$ left to right does not disturb the inputs. **Answer (a).**
+3. (b) uses the already-updated $A[j-1]$, which mixes two rows; (c), (d), (e) are not Pascal's rule at all (try $n = 2$: they don't give 1, 2, 1).
+
+### Check it by computer
+```python
+from math import comb
+n = 6
+A = [1] + [0] * n
+for i in range(1, n + 1):
+    B = A[:]
+    for j in range(1, n + 1):
+        A[j] = B[j - 1] + B[j]
+print(A == [comb(n, k) for k in range(n + 1)])  # True
+```
+
+### Sources
+- [Lesson: Greedy, divide and conquer, dynamic programming](/lessons/greedy-divide-dp)
+- [Pascal's rule](https://en.wikipedia.org/wiki/Pascal%27s_rule)
+
+## B10 | mcq | Data structures · linear probing | e
+Three elements are hashed one after another, independently and uniformly, into a table of 6 slots; on a collision the element goes to the next free slot. What is the expected number of elements that do NOT collide with an element already in the table?
+- 25/18
+- 3/2
+- 59/36
+- 2
+- 5/2
+
+### Method 1: Shortcut, linearity of expectation
+1. The first element always finds an empty table: probability 1 of no collision.
+2. The second element's slot is occupied with probability $1/6$: no collision with probability $5/6$.
+3. When the third arrives, exactly 2 slots are full (probing places every element somewhere), so it avoids them with probability $4/6$.
+4. Expected count $= 1 + 5/6 + 4/6 = 5/2$. **Answer (e).**
+5. Where the earlier elements ended up does not matter, only how many slots are full; that is why the probe rule does not change the answer.
+
+### Check it by computer
+```python
+from itertools import product
+from fractions import Fraction
+tot = 0
+for h in product(range(6), repeat=3):
+    T, good = set(), 0
+    for x in h:
+        if x not in T: good += 1
+        while x in T: x = (x + 1) % 6
+        T.add(x)
+    tot += good
+print(Fraction(tot, 6**3))  # 5/2
+```
+
+### Sources
+- [Lesson: Hashing](/lessons/hashing)
+
+## B11 | mcq | Algorithms · insertion sort and inversions | a
+Insertion sort (the usual version: take each element in turn and shift larger elements one place right until its spot is found) runs on an array of length $n$ that has exactly $k$ inversions, pairs $i < j$ with $A[i] > A[j]$. What is its running time?
+- $\Theta(n + k)$
+- $\Theta(n \log n + k)$
+- $\Theta(n^2 + k)$
+- $\Theta(k \log n)$
+- $\Theta(n \log k)$
+
+### Method 1: Shortcut, each shift fixes exactly one inversion
+1. Every iteration of the inner while loop swaps an adjacent out-of-order pair, which removes exactly one inversion and creates none. So the inner loop runs exactly $k$ times in total.
+2. The outer loop does constant extra work for each of the $n - 1$ elements.
+3. Total $\Theta(n + k)$. **Answer (a).**
+4. This is why insertion sort is fast on nearly sorted data ($k$ small) and $\Theta(n^2)$ on reversed data ($k = n(n-1)/2$).
+
+### Sources
+- [Lesson: Searching and sorting](/lessons/searching-and-sorting)
+- [Insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
+
+## B12 | mcq | Linear algebra · singular values | c
+$10 \le m \le n$, $A$ is a real $m \times n$ matrix, $v$ is a unit vector in $\mathbb{R}^n$ with the largest possible $\|Av\|_2$, $\ell = \|Av\|_2^2$, and $\lambda$ is an eigenvalue of $A^T A$ of largest absolute value. Which is true?
+- $v$ may not exist.
+- $v$ always exists, but $\lambda$ may not be real.
+- $v$ always exists, $\lambda$ is real, and $\lambda = \ell$.
+- $v$ always exists, $\lambda$ is real, $\lambda \le \ell$, and $\lambda \ne \ell$ is possible.
+- $v$ always exists, $\lambda$ is real, $\lambda \ge \ell$, and $\lambda \ne \ell$ is possible.
+
+### Method 1: Shortcut, the Rayleigh quotient of $A^TA$
+1. The unit sphere is closed and bounded and $v \mapsto \|Av\|$ is continuous, so a maximiser exists.
+2. $A^TA$ is symmetric, so its eigenvalues are real; it is positive semidefinite ($x^TA^TAx = \|Ax\|^2 \ge 0$), so they are all $\ge 0$ and the one of largest absolute value is the largest one.
+3. $\|Av\|^2 = v^T A^T A v$, and the maximum of this over unit vectors is the largest eigenvalue of $A^TA$ (spectral theorem). So $\ell = \lambda$, the square of the largest singular value. **Answer (c).**
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+- [MIT OCW 18.06: Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)
+
+## B13 | mcq | Algorithms · nuts and bolts | d
+$n$ people and $n$ pairs of shoes; shoe pair $i$ fits only person $i$, and larger feet need larger shoes. The shoes are mixed up. Two oracles are available: Fit (a person and a shoe: too small, fits, or too large) and Compare (two people, or two shoes: smaller, same, larger). With randomness allowed, which are true? 1. With only Fit, the matching can be found with $O(n \log n)$ calls in expectation. 2. With only Compare, it can be found with $O(n \log n)$ calls in expectation. 3. With both, it can be found with $O(\sqrt n)$ calls in expectation.
+- only 1
+- only 2
+- only 3
+- only 1 and 2
+- all three
+
+### Method 1: Shortcut, quicksort for 1, sort-and-zip for 2, counting for 3
+1. Only Fit: pick a random shoe, compare it with every person (finding its owner and splitting people into smaller and larger feet), then use that person to split the shoes. Recurse on both sides, exactly like randomised quicksort: $O(n \log n)$ expected calls. Statement 1 is true.
+2. Only Compare: sort the people by foot size and the shoes by size, each with $O(n \log n)$ comparisons, and match the $i$-th smallest person with the $i$-th smallest shoe. Statement 2 is true.
+3. There are $n!$ possible matchings and each call has only 3 answers, so any method needs at least $\log_3 n! = \Theta(n \log n)$ calls; even reading every shoe once takes $n$ calls. $O(\sqrt n)$ is impossible: statement 3 is false. **Answer (d).**
+
+### Sources
+- [Lesson: Searching and sorting](/lessons/searching-and-sorting)
+- [Comparison sort lower bound](https://en.wikipedia.org/wiki/Comparison_sort)
+
+## B14 | mcq | Graphs · minimum cuts | c
+In an undirected graph $G$, $\text{MinCut}(s, t)$ is the least number of edges whose removal leaves no $s$–$t$ path. For vertices $a, b, c$ with $\text{MinCut}(a,b) \ge \text{MinCut}(b,c) \ge \text{MinCut}(a,c)$, which of these are possible? (i) $ab > bc > ac$; (ii) $ab = bc > ac$; (iii) $ab > bc = ac$; (iv) $ab = bc = ac$ (writing $xy$ for $\text{MinCut}(x,y)$).
+- only (i) and (ii)
+- only (ii) and (iii)
+- only (iii) and (iv)
+- only (ii), (iii) and (iv)
+- all four
+
+### Method 1: Shortcut, the smallest value appears at least twice
+1. Key fact: $\text{MinCut}(a,c) \ge \min(\text{MinCut}(a,b), \text{MinCut}(b,c))$. Reason: any set of edges cutting $a$ from $c$ must also cut $b$ from one of them (b lands on one side), so it is at least as big as that cut.
+2. With $ab \ge bc$, this says $ac \ge bc$. Together with $bc \ge ac$ we get $bc = ac$. So (i) and (ii), which have $bc > ac$, are impossible.
+3. (iv) happens in a triangle (every min cut is 2). (iii) happens when $a$ and $b$ are joined by two separate paths and $c$ hangs from $b$ by a single edge: $ab = 2$, $bc = ac = 1$. **Answer (c).**
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
+- [Gomory–Hu tree](https://en.wikipedia.org/wiki/Gomory%E2%80%93Hu_tree)
+
+## B15 | mcq | Number theory · square roots modulo m | e
+For a positive integer $m$ and $a \in \{0, 1, \dots, m-1\}$, let $S_a = \{b \in \{0, \dots, m-1\} : b^2 \equiv a \pmod m\}$. Which are true? (i) For all $m$ and all $a$, $|S_a| \le 2$. (ii) For every $m$ there is an $a$ with $|S_a| > 2$. (iii) If $m$ is prime, then $|S_a| \le 2$ for all $a$. (iv) For composite $m$, $|S_a|$ need not be at most 2.
+- only (i)
+- only (ii) and (iv)
+- only (iii)
+- only (iv)
+- only (iii) and (iv)
+
+### Method 1: Shortcut, a prime gives a field, 8 breaks the rest
+1. For prime $m$, arithmetic mod $m$ is a field, and $x^2 - a$ has at most 2 roots in a field. (iii) true.
+2. For $m = 8$: $1^2, 3^2, 5^2, 7^2$ are all $\equiv 1$, so $|S_1| = 4$. (iv) true and (i) false.
+3. For $m = 5$ (or any prime), no $a$ has more than 2 roots, so (ii) is false. **Answer (e).**
+
+### Check it by computer
+```python
+from collections import Counter
+for m in (5, 7, 8, 15):
+    print(m, max(Counter(b * b % m for b in range(m)).values()))  # 2, 2, 4, 4
+```
+
+### Sources
+- [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
+- [Quadratic residue](https://en.wikipedia.org/wiki/Quadratic_residue)
+
+## C1 | mcq | Linear algebra · least squares projection | c
+Let $\vec v = \alpha(1, 2, 1) + \beta(1, 1, 1)$ be the vector of this form closest (in Euclidean distance) to $(a, b, c)$, for real $a, b, c$. Which statements about $\alpha, \beta$ are always true? (i) $\alpha = (a + 2b + c)/6$. (ii) $\beta = (a + b + c)/3$. (iii) $2\alpha + \beta = b$.
+- (i) only
+- (ii) only
+- (iii) only
+- (i) and (ii) only
+- none of these
+
+### Method 1: Shortcut, the middle coordinate of the projection
+1. The closest point is the orthogonal projection onto the plane spanned by $u = (1, 2, 1)$ and $w = (1, 1, 1)$. That plane contains $(0, 1, 0) = u - w$ and $(1, 0, 1) = 2w - u$, so it is the plane of all vectors with first and third coordinates equal.
+2. Projecting onto it keeps $b$ and replaces $a, c$ by their average: $\vec v = \big(\tfrac{a+c}{2},\ b,\ \tfrac{a+c}{2}\big)$.
+3. The middle coordinate of $\alpha u + \beta w$ is $2\alpha + \beta$, so $2\alpha + \beta = b$: (iii) true.
+4. Solving, $\alpha + \beta = \tfrac{a+c}{2}$ gives $\alpha = b - \tfrac{a+c}{2}$ and $\beta = a - b + c$. With $(a, b, c) = (0, 1, 0)$: $\alpha = 1$, $\beta = -1$, while (i) gives $1/3$ and (ii) gives $1/3$. Both fail. **Answer (c).**
+
+### Method 2: Normal equations
+1. $u \cdot u = 6$, $u \cdot w = 4$, $w \cdot w = 3$, so $6\alpha + 4\beta = a + 2b + c$ and $4\alpha + 3\beta = a + b + c$.
+2. Solving: $\alpha = (-a + 2b - c)/2$, $\beta = a - b + c$, and $2\alpha + \beta = b$.
+
+### Check it by computer
+```python
+import numpy as np
+M = np.array([[1, 1], [2, 1], [1, 1.0]])
+y = np.array([0.3, -1.7, 2.2])
+al, be = np.linalg.lstsq(M, y, rcond=None)[0]
+print(round(2 * al + be, 10), y[1])  # equal
+```
+
+### Sources
+- [Lesson: Inner products and projections](/lessons/inner-products-and-projections)
+- [Lesson: Linear regression](/lessons/linear-regression)
+
+## C2 | mcq | Probability · broken stick | d
+A 10 cm string is cut at two points chosen independently and uniformly along it. What is the probability that the three pieces can form a triangle?
+- 2/3
+- 1/2
+- 1/3
+- 1/4
+- none of these
+
+### Method 1: Shortcut, no piece may reach half the length
+1. Three lengths adding to $L$ form a triangle exactly when each is less than $L/2$.
+2. Scale to $L = 1$ and let the cuts be $x, y$ uniform on the unit square. By symmetry take $x < y$ (half the square): pieces $x$, $y - x$, $1 - y$, all below $1/2$, means $x < 1/2$, $y > 1/2$, $y - x < 1/2$.
+3. That region is a triangle of area $1/8$ inside the half-square of area $1/2$: probability $(1/8)/(1/2) = 1/4$. **Answer (d).**
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(1)
+x, y = rng.random((2, 10**6))
+a, b = np.minimum(x, y), np.maximum(x, y)
+p = np.stack([a, b - a, 1 - b])
+print((p.max(axis=0) < 0.5).mean())  # about 0.25
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+
+## C3 | mcq | Probability · Bonferroni bound | b
+A random listener likes Hindustani classical music with probability 0.85, Carnatic 0.8, film music 0.75 and Western classical 0.7. What is the least possible probability that a random listener likes all four?
+- 0
+- 0.1
+- 0.225
+- 0.5
+- none of these
+
+### Method 1: Shortcut, add up the "dislikes"
+1. Missing at least one kind has probability at most the sum of the miss probabilities: $0.15 + 0.2 + 0.25 + 0.3 = 0.9$ (union bound).
+2. So $P(\text{all four}) \ge 1 - 0.9 = 0.1$.
+3. The bound is reached when the four "dislike" groups do not overlap at all (possible since they total 0.9 ≤ 1). **Answer (b).**
+4. If the four tastes were independent the answer would be $0.85 \times 0.8 \times 0.75 \times 0.7 \approx 0.357$, but the question asks for the worst case, and 0 is impossible because the misses can cover at most 0.9 of the listeners.
+
+### Sources
+- [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
+- [Boole's inequality](https://en.wikipedia.org/wiki/Boole%27s_inequality)
+
+## C4 | mcq | Probability · Pólya urn and heavy tails | d
+Coin tosses: the first is heads with probability $1/2$. After $k$ tosses with $m$ heads so far, toss $k + 1$ is heads with probability $(1 + m)/(2 + k)$ (so toss 2 is heads with probability $2/3$ after a head and $1/3$ after a tail). What is the expected number of tosses before the first head?
+- 2
+- 2.5
+- 5
+- $\infty$
+- none of these
+
+### Method 1: Shortcut, the chance of $k$ straight tails is $1/(k+1)$
+1. While no head has appeared, $m = 0$, so toss $k + 1$ is tails with probability $1 - \frac{1}{k+2} = \frac{k+1}{k+2}$.
+2. $P(\text{first } k \text{ tosses all tails}) = \frac12 \cdot \frac23 \cdot \frac34 \cdots \frac{k}{k+1} = \frac{1}{k+1}$ (the product telescopes).
+3. The number $N$ of tosses before the first head satisfies $E[N] = \sum_{k \ge 1} P(N \ge k) = \sum_{k \ge 1} \frac{1}{k+1}$, the harmonic series, which diverges. **Answer (d).**
+4. A head does come eventually (with probability 1), but long runs of tails are too likely for the average to be finite.
+
+### Check it by computer
+```python
+from fractions import Fraction
+p, partial = Fraction(1), Fraction(0)
+for k in range(1, 2001):
+    p *= Fraction(k, k + 1)       # P(first k tosses are tails) = 1/(k+1)
+    partial += p
+print(p, float(partial))          # 1/2001 and a partial sum still growing like log k
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Pólya urn model](https://en.wikipedia.org/wiki/P%C3%B3lya_urn_model)
+
+## C5 | mcq | Linear algebra · matrix norms | c
+With $\|x\|_\infty = \max_i |x_i|$ and $\|A\|_\infty = \sup_{\|x\|_\infty = 1} \|Ax\|_\infty$, find $\|A\|_\infty$ for $A = \begin{pmatrix} 2 & 3 \\ -2 & 4 \end{pmatrix}$.
+- 4
+- 7
+- 6
+- 5
+- 8
+
+### Method 1: Shortcut, largest absolute row sum
+1. The induced $\infty$-norm equals the largest row sum of absolute values (take $x$ to be the signs of that row).
+2. Row 1: $2 + 3 = 5$. Row 2: $2 + 4 = 6$. So $\|A\|_\infty = 6$, reached at $x = (-1, 1)$: $Ax = (1, 6)$. **Answer (c).**
+3. 7 would be the largest absolute column sum ($3 + 4$), which is the 1-norm, not the $\infty$-norm.
+
+### Sources
+- [Lesson: Vector spaces, basis and rank](/lessons/vector-spaces-basis-rank)
+- [Matrix norm](https://en.wikipedia.org/wiki/Matrix_norm)
+
+## C6 | mcq | Linear algebra · matrix equations | e
+$X$ is a $10 \times 10$ complex matrix with $X^3 = X^4$. Which must be true?
+- $X = X^2$
+- $X$ is the identity
+- $X = 0$
+- $X$ is real
+- none of these
+
+### Method 1: Shortcut, one nilpotent and one complex example
+1. Let $N$ be the $10 \times 10$ matrix with 1s at positions $(1,2)$ and $(2,3)$ and 0 elsewhere. Then $N^2 \ne 0$ but $N^3 = 0$, so $N^3 = N^4 = 0$. Yet $N \ne N^2$, $N \ne I$ and $N \ne 0$. This kills (a), (b), (c).
+2. Let $P$ have top-left block $\begin{pmatrix} 1 & i \\ 0 & 0 \end{pmatrix}$ and zeros elsewhere. Then $P^2 = P$, so $P^3 = P^4$, but $P$ is not real. This kills (d). **Answer (e).**
+
+### Check it by computer
+```python
+import numpy as np
+N = np.zeros((10, 10)); N[0, 1] = N[1, 2] = 1
+P = np.zeros((10, 10), complex); P[0, 0] = 1; P[0, 1] = 1j
+mp = np.linalg.matrix_power
+print(np.allclose(mp(N, 3), mp(N, 4)), np.allclose(N, N @ N))   # True False
+print(np.allclose(mp(P, 3), mp(P, 4)), np.isrealobj(P))         # True False
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+
+## C7 | mcq | Probability · moments | e
+$(X, Y)$ is a random vector in $\mathbb{R}^2$ with $E[X] = E[Y] = 0$ and $E[XY] = 1/2$. Which must be true?
+- $E[X^4] = 1$
+- $E[X^2] = E[Y^2]$
+- $E[X^2] < e^7$
+- $E[X^2] > e^{-7}$
+- none of these
+
+### Method 1: Shortcut, rescale X up and Y down
+1. Let $Z$ be standard normal, $X = tZ$ and $Y = Z/(2t)$ for any $t > 0$. Then both means are 0 and $E[XY] = \tfrac12 E[Z^2] = \tfrac12$.
+2. $E[X^2] = t^2$ can be made larger than $e^7$ (big $t$) or smaller than $e^{-7}$ (small $t$), so (c) and (d) both fail. $E[X^4] = 3t^4$ need not be 1, and $E[Y^2] = 1/(4t^2) \ne t^2$ unless $t^2 = 1/2$. **Answer (e).**
+3. The only true constraint is Cauchy–Schwarz: $E[X^2]E[Y^2] \ge 1/4$, which limits the product, not either factor.
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+
+## C8 | mcq | Probability · uniform point in a hexagon | b
+$X = (X_1, X_2)$ is uniform in the interior of a regular hexagon of side 1 centred at the origin. Which is true?
+- $E[X_1^2 + X_2^2] \ge 1$
+- The two eigenvalues of $E[XX^T]$ are equal.
+- $P[X_1^2 + X_2^2 > 0.999999] > 1/10$
+- $P[(X_1^2 + X_2^2)^2 > 0.999999] > 1/10$
+- none of these
+
+### Method 1: Shortcut, symmetry under a 60° turn
+1. Rotating by 60° maps the hexagon to itself, so $RX$ has the same distribution as $X$ for that rotation $R$, and $C = E[XX^T]$ satisfies $RCR^T = C$.
+2. A symmetric $2 \times 2$ matrix unchanged by a 60° rotation must be a multiple of the identity (its eigenvectors would otherwise be two fixed directions, but a 60° turn moves every direction). So both eigenvalues are equal: (b) true.
+3. The farthest points are the 6 corners at distance 1, so $X_1^2 + X_2^2 \le 1$ and its mean is well below 1: $E[r^2] = 5/12 \approx 0.417$. (a) false.
+4. $r^2 > 0.999999$ means $r > 0.9999995$, which happens only in six tiny slivers at the corners, far less than a tenth of the area; the same holds for $r^4 > 0.999999$. So (c) and (d) are false. **Answer (b).**
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+P = rng.uniform(-1, 1, (2, 4 * 10**6))
+ang = np.arctan2(P[1], P[0]) % (np.pi / 3) - np.pi / 6        # fold into one wedge
+inside = np.hypot(P[0], P[1]) * np.cos(ang) <= np.sqrt(3) / 2  # apothem test
+X = P[:, inside]
+print(np.round(np.cov(X), 3), round((X**2).sum(0).mean(), 3), (X**2).sum(0).max() > 0.999999)
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+
+## C9 | mcq | Linear algebra · commutators | e
+For complex $n \times n$ matrices define $[X, Y] = XY - YX$. Which statement is FALSE?
+- $[X, X] = 0$
+- $[[X, Y], Z] + [[Y, Z], X] + [[Z, X], Y] = 0$
+- $[X, Y] = -[Y, X]$
+- $[[X, X], Y] = 0$
+- none of these (all are true)
+
+### Method 1: Shortcut, expand and cancel
+1. $[X, X] = XX - XX = 0$, so (a) holds, and then $[[X,X],Y] = [0, Y] = 0$, so (d) holds.
+2. $[Y, X] = YX - XY = -(XY - YX)$, so (c) holds.
+3. (b) is the Jacobi identity: expanding gives 12 products like $XYZ$, and each appears once with $+$ and once with $-$. All four are true. **Answer (e).**
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+X, Y, Z = (rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4)) for _ in range(3))
+b = lambda A, B: A @ B - B @ A
+print(np.allclose(b(b(X, Y), Z) + b(b(Y, Z), X) + b(b(Z, X), Y), 0))  # True
+```
+
+### Sources
+- [Lie bracket and the Jacobi identity](https://en.wikipedia.org/wiki/Jacobi_identity)
+
+## C10 | mcq | Geometry · intersection of a square and a diamond | c
+$A = \{(x_1, x_2) : \max(|x_1|, |x_2|) \le 1\}$ (a square) and $B = \{(x_1, x_2) : |x_1| + |x_2| \le a\}$ (a diamond) with $0 < a < 2$. What is the largest number of corners $A \cap B$ can have?
+- 32
+- 16
+- 8
+- 4
+- none of these
+
+### Method 1: Shortcut, the diamond's tips get cut off
+1. For $a \le 1$ the diamond lies inside the square, so $A \cap B = B$ has 4 corners.
+2. For $1 < a < 2$ the diamond's four tips stick out past the square's sides and the square's corners stick out past the diamond. Each tip is cut off by a side of the square, replacing 1 corner by 2.
+3. So the intersection is an octagon with 8 corners, for example at $(1, a-1)$ and $(a-1, 1)$ in the first quadrant. **Answer (c).**
+4. 16 or 32 is impossible: the intersection of two convex polygons with 4 sides each has at most $4 + 4 = 8$ sides.
+
+### Sources
+- [Lesson: Coordinate geometry and conics](/lessons/coordinate-geometry-conics)
+
+## C11 | mcq | Probability · maximum of two dependent variables | c
+A fair die is rolled; $X$ is the number shown and $Y = 6 - X$. Let $Z = \max(X, Y)$. Which is true? (i) $E[Z] = 4$. (ii) $Z$ is uniform on $\{3, 4, 5, 6\}$. (iii) $E[Z] = 9/2$.
+- (i) only
+- (ii) only
+- (iii) only
+- (i) and (ii)
+- (ii) and (iii)
+
+### Method 1: Shortcut, list the six cases
+1. $X = 1, \dots, 6$ gives $Y = 5, 4, 3, 2, 1, 0$ and $Z = 5, 4, 3, 4, 5, 6$.
+2. $E[Z] = (5 + 4 + 3 + 4 + 5 + 6)/6 = 27/6 = 9/2$: (iii) true, (i) false.
+3. $Z = 4$ and $Z = 5$ each have probability $2/6$, while 3 and 6 have $1/6$: not uniform, (ii) false. **Answer (c).**
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+
+## C12 | mcq | Calculus · related rates | c
+In a right triangle $ABC$ with the right angle at $B$, the height $AB$ is fixed, the base $BC = x$ and the hypotenuse $AC = y$. $x$ grows at $dx/dt = 1$, and $\theta(t)$ is the angle $BCA$. What is $dy/dt$?
+- $\sin\theta$
+- $1/\cos\theta$
+- $\cos\theta$
+- $1/\sin\theta$
+- none of these
+
+### Method 1: Shortcut, differentiate Pythagoras
+1. $y^2 = AB^2 + x^2$ with $AB$ constant, so $2y\,\dot y = 2x\,\dot x$, i.e. $\dot y = \frac{x}{y}\dot x$.
+2. At vertex $C$ the adjacent side is $BC = x$ and the hypotenuse is $y$, so $x/y = \cos\theta$.
+3. With $\dot x = 1$: $dy/dt = \cos\theta$. **Answer (c).**
+4. $\sin\theta = AB/y$ would come from mixing up which angle is $\theta$.
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+
+## C13 | mcq | Linear algebra · what Ax + By = 0 tells us | e
+For $n \times n$ matrices $A$ and $B$ there are non-zero vectors $x, y$ with $Ax + By = 0$. Which is always true?
+- $A$ and $B$ are similar.
+- $A$ and $B$ have a common non-zero eigenvalue.
+- $A$ and $B$ have a common eigenvector.
+- $A$ and $B$ have the same rank.
+- none of these
+
+### Method 1: Shortcut, two singular matrices satisfy it trivially
+1. If $A$ and $B$ are both singular, pick $x \in \ker A$ and $y \in \ker B$, both non-zero: $Ax + By = 0$. So any two singular matrices qualify.
+2. $A = 0$ and $B = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$: ranks 0 and 1, not similar, and $A$ has no non-zero eigenvalue. Kills (a), (b), (d).
+3. $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ (eigenvectors only along $e_1$) and $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ (only along $e_2$): both singular, no common eigenvector. Kills (c). **Answer (e).**
+
+### Sources
+- [Lesson: Vector spaces, basis and rank](/lessons/vector-spaces-basis-rank)
+
+## C14 | mcq | Geometry · diameter of the simplex | a
+$S_n = \{x \in \mathbb{R}^n : x_i \ge 0, \sum_i x_i = 1\}$. What is its diameter, $\max_{x, y \in S_n} \|x - y\|$ (Euclidean)?
+- $\sqrt 2$
+- 2
+- $\sqrt n$
+- $\sqrt 3$
+- none of these
+
+### Method 1: Shortcut, bound $\|x - y\|^2$
+1. $\|x - y\|^2 = \sum x_i^2 + \sum y_i^2 - 2\sum x_i y_i \le \sum x_i^2 + \sum y_i^2$, since all terms are non-negative.
+2. With non-negative entries summing to 1, $\sum x_i^2 \le (\sum x_i)^2 = 1$, and the same for $y$. So $\|x - y\|^2 \le 2$.
+3. Two corners $e_1, e_2$ reach it: $\|e_1 - e_2\| = \sqrt 2$. **Answer (a).**
+4. $\sqrt n$ is the length of the all-ones vector, not a distance within $S_n$; the diameter does not grow with $n$.
+
+### Sources
+- [Lesson: Inner products and projections](/lessons/inner-products-and-projections)
+- [Simplex](https://en.wikipedia.org/wiki/Simplex)
+
+## C15 | mcq | Calculus · Rolle's theorem with an integrating factor | c
+$f : \mathbb{R} \to \mathbb{R}$ is differentiable and has at least three distinct real zeros. Let $g(x) = f'(x) + x f(x)$. Then $g$ has
+- no real zeros
+- exactly one real zero
+- at least two real zeros
+- fewer than two real zeros
+- none of these
+
+### Method 1: Shortcut, multiply by $e^{x^2/2}$
+1. Let $h(x) = e^{x^2/2} f(x)$. Then $h'(x) = e^{x^2/2}\big(f'(x) + x f(x)\big) = e^{x^2/2} g(x)$.
+2. $h$ has the same zeros as $f$, at least three: $a < b < c$. By Rolle's theorem $h'$ vanishes somewhere in $(a, b)$ and somewhere in $(b, c)$.
+3. $e^{x^2/2}$ is never zero, so $g$ vanishes at those two points: at least two real zeros. **Answer (c).**
+4. Example: $f(x) = x(x^2 - 1)$ has zeros $-1, 0, 1$ and $g(x) = 3x^2 - 1 + x^4 - x^2 = x^4 + 2x^2 - 1$, which has exactly two real zeros, so "at least two" cannot be sharpened.
+
+### Check it by computer
+```python
+import numpy as np
+print(np.roots([1, 0, 2, 0, -1]))   # two real roots, two imaginary
+```
+
+### Sources
+- [Lesson: Mean value theorem and Taylor](/lessons/mean-value-theorem-and-taylor)
+- [Rolle's theorem](https://en.wikipedia.org/wiki/Rolle%27s_theorem)
