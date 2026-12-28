@@ -136,7 +136,7 @@ $A=(a_{ij})$ is a real $m\times n$ matrix. Put $\alpha=\max_{1\le j\le n}\left(\
 2. Columns $(0,1)$ and $(5,6)$: the minima are $0,5$ so $\alpha=5$; the maxima are $1,6$ so $\beta=1$. Here $\alpha>\beta$.
 3. Columns $(0,10)$ and $(1,2)$: $\alpha=\max(0,1)=1$ and $\beta=\min(10,2)=2$. Here $\alpha<\beta$.
 4. Both orders happen, so no inequality holds in general. **Answer (d).**
-5. The trap is option (a): the familiar max–min inequality $\max_i\min_j a_{ij}\le\min_j\max_i a_{ij}$ needs the outer max to run over rows and the outer min over columns. Here both run over columns, so it does not apply.
+5. The trap is option (a): the familiar max-min inequality $\max_i\min_j a_{ij}\le\min_j\max_i a_{ij}$ needs the outer max to run over rows and the outer min over columns. Here both run over columns, so it does not apply.
 
 ### Check it by computer
 ```python
@@ -469,3 +469,254 @@ print(round(I, 6), round(1 + 1/math.log(2), 6))  # 2.442695 2.442695
 ### Sources
 - [Lesson: Integration techniques](/lessons/integration-techniques)
 - [Floor and ceiling functions (Wikipedia)](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions)
+
+## Q21 | mcq | Calculus · convolution of box functions | a | m=4
+$g(x)=1$ for $x\in[0,1]$ and $g(x)=0$ otherwise. For real $x$ let $f(x)=\displaystyle\int_{-20}^{20}g(t)\,g(x-t)\,dt$. Then $f(x)$ equals:
+- $x$ on $[0,1]$, $2-x$ on $[1,2]$, and $0$ otherwise
+- $1+x$ on $[0,1)$, $1-x$ on $[1,2)$, and $0$ otherwise
+- $1$ on $(-20,20)$, and $0$ otherwise
+- none of the above
+
+### Method 1: Shortcut, the integral is the length of an overlap
+1. $g(t)g(x-t)=1$ exactly when $t\in[0,1]$ and $x-t\in[0,1]$, that is $t\in[0,1]\cap[x-1,x]$. This lies inside $[-20,20]$, so the limits do not matter.
+2. For $0\le x\le1$ the overlap is $[0,x]$, of length $x$. For $1\le x\le2$ it is $[x-1,1]$, of length $2-x$. Otherwise the two intervals do not meet and $f(x)=0$.
+3. So $f$ is the triangle of option (a). **Answer (a).**
+4. (b) gives $f(0)=1$, but at $x=0$ the overlap is a single point; it also goes negative on $(1,2)$, which an integral of a non-negative function cannot do. (c) forgets that $g$ vanishes outside $[0,1]$.
+
+### Check it by computer
+```python
+from scipy.integrate import quad
+g = lambda x: 1.0 if 0 <= x <= 1 else 0.0
+f = lambda x: quad(lambda t: g(t)*g(x - t), -2, 3, points=[0, 1, x - 1, x], limit=200)[0]
+print([round(f(x), 4) for x in (-0.5, 0.3, 1.0, 1.6, 2.5)])  # [0.0, 0.3, 1.0, 0.4, 0.0]
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Convolution (Wikipedia)](https://en.wikipedia.org/wiki/Convolution)
+
+## Q22 | mcq | Combinatorics · lines and intersection points | c | m=4
+$n\ge3$ lines in a plane, no two parallel and no three through one point. All their points of intersection are joined to each other in pairs. How many new line segments does this create (segments not lying along the given lines)?
+- $\frac{n(n-1)(n-2)}{8}$
+- $\frac{n(n-1)(n-2)(n-3)}{6}$
+- $\frac{n(n-1)(n-2)(n-3)}{8}$
+- none of the above
+
+### Method 1: Shortcut, all pairs of points minus pairs on a common line
+1. There are $P=\binom n2$ intersection points, so $\binom P2$ segments in all.
+2. Each given line holds $n-1$ of the points, so it already contains $\binom{n-1}{2}$ of those segments; over all lines, $n\binom{n-1}{2}$. (Two points lie on at most one common given line, so nothing is counted twice.)
+3. New segments: $\binom{P}{2}-n\binom{n-1}{2}=\frac{n(n-1)(n-2)(n-3)}{8}$. **Answer (c).**
+4. Test $n=4$: 6 points; each line holds 3, so 12 of the 15 pairs are old, and 3 are new. Formula (c) gives $\frac{24}{8}=3$; (a) gives 3 too, but (a) gives 7.5 at $n=5$, while (c) gives 15. (b) gives 4 at $n=4$.
+
+### Method 2: Count by the two lines a new segment avoids
+1. An intersection point is a pair of lines. Two points $\{p,q\}$ and $\{r,s\}$ give a new segment exactly when the pairs share no line, so the segment is fixed by 4 lines and a way to split them into two pairs.
+2. $\binom n4$ choices of 4 lines, times 3 splittings: $3\binom n4=\frac{n(n-1)(n-2)(n-3)}{8}$.
+
+### Check it by computer
+```python
+import sympy as sp
+n = sp.symbols('n')
+P = n*(n - 1)/2
+print(sp.factor(P*(P - 1)/2 - n*(n - 1)*(n - 2)/2))  # n*(n - 3)*(n - 2)*(n - 1)/8
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+- [Combination (Wikipedia)](https://en.wikipedia.org/wiki/Combination)
+
+## Q23 | mcq | Sequences and series · counting by levels | b | m=4
+A test has $n$ questions. For $i=1,2,\dots,n$, exactly $2^{n-i}$ students got at least $i$ questions wrong. The students gave $2047$ wrong answers in all. Find $n$.
+- $10$
+- $11$
+- $12$
+- $13$
+
+### Method 1: Shortcut, add up "at least $i$" counts
+1. A student with exactly $w$ wrong answers is counted once in each of the groups "at least 1", ..., "at least $w$". So the total number of wrong answers is the sum of the group sizes.
+2. Total $=\sum_{i=1}^{n}2^{n-i}=2^{n-1}+\dots+2+1=2^n-1$.
+3. $2^n-1=2047$ gives $2^n=2048$, so $n=11$. **Answer (b).**
+4. Option (a) comes from writing the sum as $2^{n+1}-1$; the others from off-by-one slips.
+
+### Check it by computer
+```python
+print([n for n in range(1, 20) if sum(2**(n - i) for i in range(1, n + 1)) == 2047])  # [11]
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Geometric series (Wikipedia)](https://en.wikipedia.org/wiki/Geometric_series)
+
+## Q24 | mcq | Trigonometry · telescoping inverse tangents | a | m=4
+For a positive integer $n$, find $\displaystyle\sum_{k=0}^{n}\tan^{-1}\frac{1}{k^2+k+1}$.
+- $\tan^{-1}(n+1)$
+- $\tan^{-1}\frac{1}{n+1}$
+- $\tan^{-1}n$
+- $\tan^{-1}\frac1n$
+
+### Method 1: Shortcut, each term is a difference of two angles
+1. $\frac{1}{k^2+k+1}=\frac{(k+1)-k}{1+k(k+1)}$, which is $\tan$ of $\tan^{-1}(k+1)-\tan^{-1}k$ (an angle in $[0,\frac{\pi}{2})$).
+2. The sum telescopes: $\sum_{k=0}^{n}\left(\tan^{-1}(k+1)-\tan^{-1}k\right)=\tan^{-1}(n+1)-\tan^{-1}0=\tan^{-1}(n+1)$. **Answer (a).**
+3. Check $n=1$: $\tan^{-1}1+\tan^{-1}\frac13=\tan^{-1}2$, as (a) says. (c) comes from shifting the telescoping index by one; (b) and (d) are less than $\frac{\pi}{4}$, but the $k=0$ term alone is $\frac{\pi}{4}$.
+
+### Check it by computer
+```python
+import math
+for n in (1, 5, 20):
+    s = sum(math.atan(1/(k*k + k + 1)) for k in range(n + 1))
+    print(round(s, 10) == round(math.atan(n + 1), 10))  # True
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Inverse trigonometric functions (Wikipedia)](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions)
+
+## Q25 | mcq | Geometry · largest equilateral triangle in a square | c | m=4
+$d$ is the side of the largest equilateral triangle that fits inside a square of side $1$. Then:
+- $d<1$
+- $d=1$
+- $1<d<\frac{2}{3^{1/4}}$
+- $d\ge\frac{2}{3^{1/4}}$
+
+### Method 1: Shortcut, tilt the triangle from a corner
+1. A triangle with one side along a side of the square has $d=1$, so $d\ge1$, and tilting does better.
+2. Put one vertex at the corner $(0,0)$ and the other two at $(1,t)$ and $(t,1)$. All three sides are equal when $1+t^2=2(1-t)^2$, that is $t=2-\sqrt3=\tan15^\circ$, and then $d=\sec15^\circ=\sqrt6-\sqrt2\approx1.035$. This is the known largest triangle, so $d>1$.
+3. For the upper bound: a triangle of side $\frac{2}{3^{1/4}}$ has area $\frac{\sqrt3}{4}\cdot\frac{4}{\sqrt3}=1$, the whole area of the square, which a triangle cannot fill. So $d<\frac{2}{3^{1/4}}\approx1.52$. **Answer (c).**
+4. (a) and (b) miss the tilted position; (d) is ruled out by the area.
+
+### Check it by computer
+```python
+import math
+t = 2 - math.sqrt(3)
+sides = [math.hypot(1, t), math.hypot(t, 1), math.hypot(1 - t, t - 1)]
+print([round(s, 6) for s in sides], round(2/3**0.25, 4))  # [1.035276, 1.035276, 1.035276] 1.5197
+```
+
+### Sources
+- [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
+- [Equilateral triangle (Wikipedia)](https://en.wikipedia.org/wiki/Equilateral_triangle)
+
+## Q26 | mcq | Calculus · real roots of a quintic | b | m=4
+Let $f(x)=(x^2+18)(x-4)x(x+4)-2$. Then:
+- $f$ has exactly one real root
+- $f$ has exactly 3 distinct real roots
+- $f$ has 5 distinct real roots
+- $f$ has a repeated root
+
+### Method 1: Shortcut, $f$ is an odd function shifted down by 2
+1. Put $g(x)=(x^2+18)(x^2-16)x=x^5+2x^3-288x$, so $f=g-2$. $g$ is odd with roots $0,\pm4$ only (the factor $x^2+18$ never vanishes).
+2. $g'(x)=5x^4+6x^2-288$ is zero only at $x^2=\frac{-6+\sqrt{5796}}{10}\approx7.01$, i.e. $x\approx\pm2.65$. There $g$ has a local maximum near $595$ (at $-2.65$) and a local minimum near $-595$ (at $2.65$).
+3. The line $y=2$ lies strictly between these turning values, so it meets the graph of $g$ three times: once in each of $(-4,-2.65)$, $(-2.65,0)$ and $(4,5)$. **Answer (b).**
+4. (c) would need $g$ to have four turning points; it has two. (d) would need $2$ to be a turning value of $g$, which it is not. (a) ignores the large swings of $g$.
+
+### Check it by computer
+```python
+import numpy as np
+r = np.roots([1, 0, 2, 0, -288, -2])
+print(sorted(round(float(z.real), 4) for z in r if abs(z.imag) < 1e-9))  # [-3.9982, -0.0069, 4.0018]
+```
+
+### Sources
+- [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
+- [Intermediate value theorem (Wikipedia)](https://en.wikipedia.org/wiki/Intermediate_value_theorem)
+
+## Q27 | mcq | Calculus · limits using derivatives | a | m=4
+Let $k$ be a positive integer and $f(x)=e^x-1$. Find $\displaystyle\lim_{x\to0}\frac{f(x)+f\left(\frac x2\right)+f\left(\frac{x}{2^2}\right)+\dots+f\left(\frac{x}{2^k}\right)}{x}$.
+- $2-\frac{1}{2^k}$
+- $2-\frac{1}{2^{k+1}}$
+- $k$
+- $2^{k+1}-1$
+
+### Method 1: Shortcut, use $\frac{e^u-1}{u}\to1$ term by term
+1. $\dfrac{f(x/2^j)}{x}=\dfrac{1}{2^j}\cdot\dfrac{e^{x/2^j}-1}{x/2^j}\to\dfrac{1}{2^j}$.
+2. The limit is $\sum_{j=0}^{k}\frac{1}{2^j}=2-\frac{1}{2^k}$. **Answer (a).**
+3. (b) counts one term too many; (c) treats every term as contributing $1$; (d) multiplies by $2^j$ instead of dividing.
+
+### Check it by computer
+```python
+import math
+k, x = 5, 1e-7
+s = sum(math.expm1(x/2**j) for j in range(k + 1))/x
+print(round(s, 6), 2 - 1/2**k)  # 1.96875 1.96875
+```
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [Exponential function (Wikipedia)](https://en.wikipedia.org/wiki/Exponential_function)
+
+## Q28 | mcq | Calculus · squeeze theorem | b | m=4
+Let $a_n=\dfrac{n^2}{\sqrt{n^6+1}}+\dfrac{n^2}{\sqrt{n^6+2}}+\dots+\dfrac{n^2}{\sqrt{n^6+n}}$ for $n\ge1$. Then $\lim_{n\to\infty}a_n$:
+- does not exist
+- is equal to $1$
+- is equal to $e$
+- is equal to $\frac1e$
+
+### Method 1: Shortcut, squeeze between the smallest and largest term
+1. There are $n$ terms, each between $\frac{n^2}{\sqrt{n^6+n}}$ and $\frac{n^2}{\sqrt{n^6+1}}$.
+2. So $\frac{n^3}{\sqrt{n^6+n}}\le a_n\le\frac{n^3}{\sqrt{n^6+1}}$, and both bounds tend to $1$.
+3. Hence $a_n\to1$. **Answer (b).**
+4. $e$ and $\frac1e$ are bait from limits of the form $(1+\frac1n)^n$; nothing here is raised to a power that grows.
+
+### Check it by computer
+```python
+import math
+for n in (10, 100, 1000):
+    print(round(sum(n*n/math.sqrt(n**6 + k) for k in range(1, n + 1)), 8))  # tends to 1
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Squeeze theorem (Wikipedia)](https://en.wikipedia.org/wiki/Squeeze_theorem)
+
+## Q29 | mcq | Probability · expected maximum and minimum | d | m=4
+Choose a 5-element subset of $\{1,2,\dots,90\}$; there are $\binom{90}{5}$ such subsets. For each, add its largest and smallest elements. What is the average of this sum over all subsets?
+- $45$
+- $46$
+- $89$
+- $91$
+
+### Method 1: Shortcut, reflect $u\mapsto91-u$
+1. Reflecting every element by $u\mapsto91-u$ maps 5-subsets one-to-one onto 5-subsets, and turns the smallest element $m$ into the largest, $91-m$.
+2. So the average of the maximum equals $91$ minus the average of the minimum, and the average of max + min is $91$. **Answer (d).**
+3. (a) and (b) are near the average of a single element ($45.5$); (c) is $90-1$, the sum for the most spread-out subsets only.
+
+### Method 2: Direct formula
+1. For a $k$-subset of $\{1,\dots,N\}$ the average minimum is $\frac{N+1}{k+1}$ and the average maximum is $\frac{k(N+1)}{k+1}$.
+2. With $N=90$, $k=5$: $\frac{91}{6}+\frac{455}{6}=91$.
+
+### Check it by computer
+```python
+from math import comb
+N, k = 90, 5
+tot = sum(m*comb(N - m, k - 1) for m in range(1, N + 1)) + sum(M*comb(M - 1, k - 1) for M in range(1, N + 1))
+print(tot / comb(N, k))  # 91.0
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Order statistic (Wikipedia)](https://en.wikipedia.org/wiki/Order_statistic)
+
+## Q30 | mcq | Sequences and series · telescoping products | b | m=4
+Let $a_n=\dfrac{2^3-1}{2^3+1}\cdot\dfrac{3^3-1}{3^3+1}\cdots\dfrac{n^3-1}{n^3+1}$ for $n\ge2$. Then $\lim_{n\to\infty}a_n$:
+- does not exist
+- is equal to $\frac23$
+- is equal to $1$
+- is equal to $\frac12$
+
+### Method 1: Shortcut, factor and let two products telescope
+1. $\dfrac{k^3-1}{k^3+1}=\dfrac{k-1}{k+1}\cdot\dfrac{k^2+k+1}{k^2-k+1}$, and $k^2-k+1=(k-1)^2+(k-1)+1$.
+2. $\prod_{k=2}^{n}\frac{k-1}{k+1}=\frac{1\cdot2}{n(n+1)}$, and $\prod_{k=2}^{n}\frac{k^2+k+1}{(k-1)^2+(k-1)+1}=\frac{n^2+n+1}{3}$.
+3. So $a_n=\dfrac{2(n^2+n+1)}{3n(n+1)}\to\dfrac23$. **Answer (b).**
+4. (c) assumes the factors, which tend to 1, give a product tending to 1; (a) is wrong because $a_n$ decreases and stays positive, so it must converge.
+
+### Check it by computer
+```python
+from fractions import Fraction
+a = Fraction(1)
+for k in range(2, 2001):
+    a *= Fraction(k**3 - 1, k**3 + 1)
+print(a == Fraction(2*(2000**2 + 2000 + 1), 3*2000*2001), round(float(a), 6))  # True 0.666667
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Telescoping series (Wikipedia)](https://en.wikipedia.org/wiki/Telescoping_series)

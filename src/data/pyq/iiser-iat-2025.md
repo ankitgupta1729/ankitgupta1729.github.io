@@ -9,7 +9,7 @@ source: unofficial
 status: verified
 key: Every answer was checked against IISER's English answer-key document for IAT 2025 (English-Key_IAT-2025.pdf on iiseradmission.in, given by Careerpower and Adda247 as the final key published with the results on 24 June 2025), which prints all 60 questions with the correct option first; no question was dropped.
 marking: 60 multiple-choice questions in four sections of 15 (Biology, Chemistry, Mathematics, Physics), 3 hours, computer based. +4 for a right answer, −1 for a wrong one, 0 for a blank; 240 marks in all.
-notes: The exam was held on 25 May 2025. IISER's admission site now shows only IAT 2027 and the key's own address no longer opens, so the paper link is a public copy (AglaSem) of IISER's answer-key document, which matches the official file question for question. In that document the correct choice is always printed first; in the exam the options were shuffled, so learn the answer, not the letter. Questions are restated in our own words with their exact data; figures, graphs and structures are described in words. We number the sections B1 to B15, C1 to C15, M1 to M15 and P1 to P15.
+notes: The exam was held on 25 May 2025. IISER's admission site now shows only IAT 2027 and the key's own address no longer opens, so the paper link is a public copy (AglaSem) of IISER's answer-key document, which matches the official file question for question. In that document the correct choice is always printed first; in the exam the options were shuffled, so learn the answer, not the letter. The document prints the right option first for every question; the options here are listed in that order and shuffled for display. Questions are restated in our own words with their exact data; figures, graphs and structures are described in words. We number the sections B1 to B15, C1 to C15, M1 to M15 and P1 to P14. IISER's key document lists only 14 Physics questions, although the exam had 15 per section; we found no public notice saying which Physics question was left out or how it was marked, so the missing question is not on this page.
 ---
 
 ## B1 | mcq | Diversity of life · chordates and their relatives | a | m=4 neg=1 part=Biology
@@ -562,3 +562,579 @@ A lead–acid battery has a Pb anode, a lead grid packed with PbO₂ as cathode,
 ### Sources
 - [Lesson: Chemical kinetics and electrochemistry](/lessons/chemical-kinetics-and-electrochemistry)
 - [NCERT Chemistry Class 12, Electrochemistry](https://ncert.nic.in/textbook.php)
+
+## M1 | mcq | Counting · numbers with distinct digits | a | m=4 neg=1 part=Mathematics
+How many three-digit numbers are divisible by 5 and have no repeated digit?
+- 136
+- 128
+- 144
+- 162
+
+### Method 1: Shortcut, split by the last digit
+1. Divisible by 5 means the last digit is 0 or 5.
+2. Last digit 0: the hundreds digit can be any of 1 to 9 (9 ways) and the tens digit any of the remaining 8: 9 × 8 = 72.
+3. Last digit 5: the hundreds digit cannot be 0 or 5 (8 ways), and the tens digit is any of the 8 digits left (0 is now allowed): 8 × 8 = 64.
+4. Total 72 + 64 = 136. **Answer (a).**
+5. Treating both cases alike gives 2 × 72 = 144, the usual slip; it forgets that when 5 is last, 0 cannot lead.
+
+### Check it by computer
+```python
+print(sum(1 for n in range(100, 1000) if n % 5 == 0 and len(set(str(n))) == 3))
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+- [NCERT Mathematics Class 11, Permutations and combinations](https://ncert.nic.in/textbook.php)
+
+## M2 | mcq | Matrices · symmetric matrices | a | m=4 neg=1 part=Mathematics
+For how many real x is the matrix with rows (4, −1, cos x), (−1, 5x, 25), (x² + 1, 25, 7) symmetric?
+- 1
+- 2
+- 4
+- infinitely many
+
+### Method 1: Shortcut, match the off-diagonal pairs and use cos x ≤ 1
+1. Symmetric means $a_{ij} = a_{ji}$. The (1,2)/(2,1) pair is −1 and −1, and the (2,3)/(3,2) pair is 25 and 25: both already match.
+2. The only condition left is $\cos x = x^2 + 1$.
+3. The left side is at most 1, the right side at least 1. They are equal only if both are 1, that is, $x = 0$ (and cos 0 = 1 holds). **Answer (a).**
+4. Students who see "cos x" expect infinitely many solutions; the bound makes it exactly one.
+
+### Sources
+- [Lesson: Systems of equations and determinants](/lessons/systems-of-equations-and-determinants)
+- [NCERT Mathematics Class 12, Matrices](https://ncert.nic.in/textbook.php)
+
+## M3 | mcq | Binomial theorem · recognising an expansion | a | m=4 neg=1 part=Mathematics
+Let $n = \sum_{r=0}^{10} (-1)^r \binom{10}{r} \left(\frac{2}{3}\right)^{2r} 3^{20}$. Which statement is true?
+- n is divisible by 5
+- n is divisible by 6
+- n is divisible by 8
+- n is divisible by 9
+
+### Method 1: Shortcut, the sum is $(1 - 4/9)^{10}$
+1. $\left(\frac23\right)^{2r} = \left(\frac49\right)^r$, so the sum is $3^{20}\sum_r \binom{10}{r}\left(-\frac49\right)^r = 3^{20}\left(1 - \frac49\right)^{10}$.
+2. That is $3^{20} \cdot \frac{5^{10}}{9^{10}} = 3^{20} \cdot \frac{5^{10}}{3^{20}} = 5^{10}$.
+3. $5^{10}$ is divisible by 5 but is odd and has no factor 3, so it is not divisible by 6, 8 or 9. **Answer (a).**
+
+### Check it by computer
+```python
+from math import comb
+from fractions import Fraction as F
+n = sum((-1)**r * comb(10, r) * F(2, 3)**(2 * r) * 3**20 for r in range(11))
+print(n, n == 5**10, [d for d in (5, 6, 8, 9) if n % d == 0])
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [NCERT Mathematics Class 11, Binomial theorem](https://ncert.nic.in/textbook.php)
+
+## M4 | mcq | Calculus · monotonicity | a | m=4 neg=1 part=Mathematics
+For $f(x) = \cos(\tan^{-1} x)$ on the real line, which statement is true?
+- f is decreasing for x > 0
+- f is decreasing for x < 0
+- f is decreasing on all of ℝ
+- f is decreasing on (−1, 1)
+
+### Method 1: Shortcut, rewrite f without trigonometry
+1. Let $\theta = \tan^{-1}x \in (-\pi/2, \pi/2)$. A right triangle with opposite side x and adjacent side 1 has hypotenuse $\sqrt{1+x^2}$, and cos θ > 0, so $f(x) = \frac{1}{\sqrt{1+x^2}}$.
+2. This is even, largest (1) at x = 0, and falls as |x| grows. So f increases on x < 0 and decreases on x > 0. **Answer (a).**
+3. For that reason it is not decreasing for x < 0, on all of ℝ, or on (−1, 1), which contains the peak at 0.
+
+### Method 2: Differentiate
+1. $f'(x) = -\sin(\tan^{-1}x) \cdot \frac{1}{1+x^2} = -\frac{x}{(1+x^2)^{3/2}}$.
+2. This is negative exactly when x > 0.
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [NCERT Mathematics Class 12, Application of derivatives](https://ncert.nic.in/textbook.php)
+
+## M5 | mcq | Inequalities · determinant condition | a | m=4 neg=1 part=Mathematics
+Let A be the set of real x with $-31 < \det\begin{pmatrix} 3x-1 & 2 \\ -2 & 5 \end{pmatrix} \le 29$. Which is A?
+- (−2, 2]
+- (−2, 2)
+- [−2, 2)
+- [−2, 2]
+
+### Method 1: Shortcut, expand and divide, keeping the end types
+1. $\det = 5(3x - 1) - (2)(-2) = 15x - 5 + 4 = 15x - 1$.
+2. $-31 < 15x - 1 \le 29$ gives $-30 < 15x \le 30$, so $-2 < x \le 2$.
+3. The strict sign stays strict and the "≤" stays closed: A = (−2, 2]. **Answer (a).**
+4. A sign slip in the determinant ($-15x - 5 \ldots$) or forgetting which end is closed leads to the other choices.
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+- [NCERT Mathematics Class 12, Determinants](https://ncert.nic.in/textbook.php)
+
+## M6 | mcq | Complex numbers · reciprocal of a number on a circle | a | m=4 neg=1 part=Mathematics
+Complex numbers $z_1, z_2, z_3$ satisfy $2 = |2z_1| = |z_2 - 1| = |z_3 + 1| = \left|\frac{1}{z_1} + \frac{1}{z_2 - 1} + \frac{1}{z_3 + 1}\right|$. Find $|4z_1 + z_2 + z_3|$.
+- 8
+- 4
+- 1/4
+- 1/8
+
+### Method 1: Shortcut, on a circle of radius r, 1/w equals the conjugate of w over r²
+1. Put $u = z_1$, $v = z_2 - 1$, $w = z_3 + 1$. Then $|u| = 1$ and $|v| = |w| = 2$.
+2. For any w, $\frac1w = \frac{\bar w}{|w|^2}$. So $\frac1u + \frac1v + \frac1w = \bar u + \frac{\bar v}{4} + \frac{\bar w}{4} = \frac{\overline{4u + v + w}}{4}$.
+3. Its modulus is 2, so $|4u + v + w| = 8$.
+4. And $4u + v + w = 4z_1 + (z_2 - 1) + (z_3 + 1) = 4z_1 + z_2 + z_3$. **Answer (a).**
+5. Taking 1/8 comes from inverting at the wrong step; 4 comes from forgetting the factor 4 in the denominator.
+
+### Sources
+- [Lesson: Complex numbers and quadratics](/lessons/complex-numbers-quadratics)
+- [NCERT Mathematics Class 11, Complex numbers and quadratic equations](https://ncert.nic.in/textbook.php)
+
+## M7 | mcq | Continuity · greatest integer function | a | m=4 neg=1 part=Mathematics
+Let $f(x) = |x^3 - 3x|\,[x]$, where [x] is the greatest integer ≤ x. Which statement is true?
+- Every non-zero integer is a point of discontinuity of f
+- f is continuous at every real number
+- Every integer is a point of discontinuity of f
+- f is continuous everywhere except at 0 and ±√3
+
+### Method 1: Shortcut, a jump in [x] is cancelled only where the other factor is zero
+1. Away from integers, [x] is constant and $|x^3 - 3x|$ is continuous, so f is continuous there (including at ±√3, which are not integers).
+2. At an integer k, the left limit is $|k^3 - 3k|(k - 1)$ and the right value is $|k^3 - 3k|\,k$. They differ by $|k^3 - 3k|$.
+3. That is zero only if $k^3 = 3k$, that is k = 0 or k = ±√3; the only integer is 0. So f is continuous at 0 and jumps at every other integer. **Answer (a).**
+4. "Every integer" forgets that 0 is rescued; ±√3 are zeros of the first factor but [x] does not jump there.
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [NCERT Mathematics Class 12, Continuity and differentiability](https://ncert.nic.in/textbook.php)
+
+## M8 | mcq | Coordinate geometry · tangent to an ellipse | a | m=4 neg=1 part=Mathematics
+Let ℓ be the tangent to the ellipse $x^2 + 16y^2 = 4$ at $\left(1, \frac{\sqrt3}{4}\right)$. Find the line through (2, 0) perpendicular to ℓ.
+- $y = 4\sqrt3\,(x - 2)$
+- $y = 2\sqrt3\,(x - 2)$
+- $y = \sqrt3\,(x - 2)$
+- $4\sqrt3\,y = x - 2$
+
+### Method 1: Shortcut, tangent by the T = 0 rule
+1. The point is on the ellipse: $1 + 16 \cdot \frac{3}{16} = 4$.
+2. The tangent at $(x_1, y_1)$ to $x^2 + 16y^2 = 4$ is $x x_1 + 16 y y_1 = 4$: $x + 4\sqrt3\,y = 4$, with slope $-\frac{1}{4\sqrt3}$.
+3. A perpendicular has slope $4\sqrt3$; through (2, 0): $y = 4\sqrt3(x - 2)$. **Answer (a).**
+4. The last option has slope $\frac{1}{4\sqrt3}$, the tangent's slope with its sign flipped, which is not perpendicular; the middle two drop factors from the slope.
+
+### Sources
+- [Lesson: Coordinate geometry and conics](/lessons/coordinate-geometry-conics)
+- [NCERT Mathematics Class 11, Conic sections](https://ncert.nic.in/textbook.php)
+
+## M9 | mcq | Vectors · cross product equal to zero | a | m=4 neg=1 part=Mathematics
+Vectors $\vec a$ and $\vec b$ satisfy $|\vec a + \vec b| = 15$ and $\vec a \times \vec c = \vec c \times \vec b$, where $\vec c = 3\hat i - 4\hat j + 5\hat k$. Find $|(\vec a + \vec b)\cdot(2\hat i + 3\hat j + \hat k)|$.
+- $3/\sqrt2$
+- 0
+- $\sqrt2$
+- 3
+
+### Method 1: Shortcut, move everything to one side
+1. $\vec c \times \vec b = -\vec b \times \vec c$, so the condition is $(\vec a + \vec b) \times \vec c = \vec 0$: $\vec a + \vec b$ is parallel to $\vec c$, say $\lambda \vec c$.
+2. $|\vec c| = \sqrt{9 + 16 + 25} = 5\sqrt2$, so $|\lambda| \cdot 5\sqrt2 = 15$ and $|\lambda| = \frac{3}{\sqrt2}$.
+3. $\vec c \cdot (2, 3, 1) = 6 - 12 + 5 = -1$, so the required value is $|\lambda| \cdot 1 = \frac{3}{\sqrt2}$. **Answer (a).**
+4. Thinking the dot product vanishes (0), or using 15 directly (3), are the tempting slips.
+
+### Check it by computer
+```python
+import numpy as np
+c = np.array([3, -4, 5]); d = np.array([2, 3, 1])
+lam = 15 / np.linalg.norm(c)
+print(abs(lam * c @ d), 3 / np.sqrt(2))
+```
+
+### Sources
+- [Lesson: Inner products and projections](/lessons/inner-products-and-projections)
+- [NCERT Mathematics Class 12, Vector algebra](https://ncert.nic.in/textbook.php)
+
+## M10 | mcq | Differentiation · derivative with respect to a function | a | m=4 neg=1 part=Mathematics
+What is the derivative of $\log(\sin^2 x)$ with respect to $\sin x$?
+- 2 cosec x
+- sin 2x
+- 4 cosec x
+- cot x cosec 2x
+
+### Method 1: Shortcut, call sin x = u
+1. With $u = \sin x$, the function is $\log(u^2) = 2\log u$ (where sin x ≠ 0).
+2. $\frac{d}{du}(2\log u) = \frac{2}{u} = \frac{2}{\sin x} = 2\csc x$. **Answer (a).**
+3. Check by the chain rule: $\frac{d}{dx}\log(\sin^2 x) = 2\cot x$ and $\frac{d}{dx}\sin x = \cos x$; their ratio is $\frac{2}{\sin x}$ again. The trap is to stop at $2\cot x$.
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [NCERT Mathematics Class 12, Continuity and differentiability](https://ncert.nic.in/textbook.php)
+
+## M11 | mcq | Sequences · partial sums | a | m=4 neg=1 part=Mathematics
+$S_n$ is the sum of the first n terms of a sequence $a_1, a_2, \ldots$, and $S_{n+3} - S_n = 13n + 7$ for all n. Find $a_{13} - a_{10}$.
+- 13
+- 137
+- 46
+- 12
+
+### Method 1: Shortcut, subtract two consecutive windows of three
+1. $S_{n+3} - S_n = a_{n+1} + a_{n+2} + a_{n+3}$.
+2. n = 10: $a_{11} + a_{12} + a_{13} = 137$. n = 9: $a_{10} + a_{11} + a_{12} = 124$.
+3. Subtract: $a_{13} - a_{10} = 13$. **Answer (a).**
+4. 137 is the value of one window, not the difference.
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [NCERT Mathematics Class 11, Sequences and series](https://ncert.nic.in/textbook.php)
+
+## M12 | mcq | Probability · binomial distribution | a | m=4 neg=1 part=Mathematics
+Five fair coins are tossed. What is the probability of at least two heads?
+- 13/16
+- 7/16
+- 5/16
+- 11/16
+
+### Method 1: Shortcut, use the complement
+1. There are $2^5 = 32$ equally likely outcomes.
+2. Fewer than two heads means 0 heads (1 way) or 1 head (5 ways): 6 outcomes.
+3. $P = 1 - \frac{6}{32} = \frac{26}{32} = \frac{13}{16}$. **Answer (a).**
+4. Subtracting only the no-head case gives 31/32 (not offered); 5/16 is the chance of exactly one head, a slip for the complement.
+
+### Check it by computer
+```python
+from math import comb
+from fractions import Fraction as F
+print(sum(F(comb(5, k), 32) for k in range(2, 6)))
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [NCERT Mathematics Class 12, Probability](https://ncert.nic.in/textbook.php)
+
+## M13 | mcq | Functions · one-one and onto | a | m=4 neg=1 part=Mathematics
+$f: \mathbb R \to \mathbb R$ is $f(x) = x^2 - 4x - 5$ for $x \ge 1$ and $f(x) = 2x$ for $x < 1$. Which statement is true?
+- f is onto but not one-one
+- f is one-one but not onto
+- f is neither one-one nor onto
+- f is one-one and onto
+
+### Method 1: Shortcut, find the range of each piece
+1. For x < 1, $2x$ covers $(-\infty, 2)$.
+2. For x ≥ 1, $x^2 - 4x - 5 = (x - 2)^2 - 9$ has its minimum −9 at x = 2 and grows without bound, so it covers $[-9, \infty)$.
+3. The two ranges together are all of ℝ, so f is onto.
+4. It is not one-one: $f(1) = -8 = f(3)$ (the parabola turns at x = 2), and values in [−9, 2) are hit by both pieces. **Answer (a).**
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+- [NCERT Mathematics Class 12, Relations and functions](https://ncert.nic.in/textbook.php)
+
+## M14 | mcq | Differential equations · linear first order | a | m=4 neg=1 part=Mathematics
+Solve $x^2 \frac{dy}{dx} + 9xy = x^4$ for x > 0 with y = 0 at x = 1.
+- $12y = x^3 - \frac{1}{x^9}$
+- $12y = x^9 - \frac{1}{x^3}$
+- $9y = x^{21} - \frac{1}{x^3}$
+- $9y = x^3 - \frac{1}{x^{21}}$
+
+### Method 1: Shortcut, test the options
+1. Every option gives y = 0 at x = 1, so test the equation. Take $y = \frac{1}{12}(x^3 - x^{-9})$: $y' = \frac{1}{12}(3x^2 + 9x^{-10})$.
+2. $x^2 y' + 9xy = \frac{1}{12}(3x^4 + 9x^{-8}) + \frac{9}{12}(x^4 - x^{-8}) = \frac{12x^4}{12} = x^4$. It works. **Answer (a).**
+
+### Method 2: Integrating factor
+1. Divide by $x^2$: $y' + \frac{9}{x}y = x^2$. The integrating factor is $e^{\int 9/x\,dx} = x^9$.
+2. $(x^9 y)' = x^{11}$, so $x^9 y = \frac{x^{12}}{12} + C$; y(1) = 0 gives $C = -\frac{1}{12}$.
+3. $12y = x^3 - x^{-9}$.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols("x", positive=True)
+y = sp.Function("y")
+print(sp.dsolve(sp.Eq(x**2 * y(x).diff(x) + 9 * x * y(x), x**4), y(x), ics={y(1): 0}))
+```
+
+### Sources
+- [Lesson: Differential equations](/lessons/differential-equations)
+- [NCERT Mathematics Class 12, Differential equations](https://ncert.nic.in/textbook.php)
+
+## M15 | mcq | Definite integrals · the x → π − x trick | a | m=4 neg=1 part=Mathematics
+Evaluate $\int_0^{\pi} x\,|\cos x|\,\sin x\,dx$.
+- π/2
+- π/4
+- π
+- π/6
+
+### Method 1: Shortcut, replace x by π − x
+1. Call the integral I. Since $|\cos(\pi - x)|\sin(\pi - x) = |\cos x|\sin x$, the substitution gives $I = \int_0^\pi (\pi - x)|\cos x|\sin x\,dx$.
+2. Adding the two forms: $2I = \pi\int_0^\pi |\cos x|\sin x\,dx = 2\pi\int_0^{\pi/2}\cos x\sin x\,dx = 2\pi \cdot \frac12 = \pi$.
+3. So $I = \frac{\pi}{2}$. **Answer (a).**
+4. Dropping the modulus makes the two halves cancel in the inner integral, which misleads many students towards a small answer.
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.integrate import quad
+print(quad(lambda t: t * abs(np.cos(t)) * np.sin(t), 0, np.pi)[0], np.pi / 2)
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [NCERT Mathematics Class 12, Integrals](https://ncert.nic.in/textbook.php)
+
+## P1 | mcq | Mechanics · elastic collision of equal masses | a | m=4 neg=1 part=Physics
+Particles A and B have equal mass and move the same way along a line; they collide elastically. Every option shows the same position–time graph: A starts at the origin on a steeper line, B starts ahead on a shallower line, they meet, and afterwards (dotted) B moves on the steeper line and A on the shallower one. The options differ in the velocity–time graph, given here as (speed before, speed after) for each particle.
+- Before: A high, B low; after: B high, A low
+- Before: A high, B low; after: A high, B low
+- Before: B high, A low; after: A high, B low
+- Before: B high, A low; after: B high, A low
+
+### Method 1: Shortcut, equal masses in an elastic head-on collision swap velocities
+1. A catches up with B, so A must be faster before the collision: in the v–t graph A's line is the higher one before. That rules out the last two options.
+2. For equal masses, conserving momentum and kinetic energy gives $v_A' = v_B$ and $v_B' = v_A$: they exchange velocities.
+3. So afterwards B carries A's old (higher) speed and A carries B's old (lower) speed, which also matches the x–t graph, where B's dotted line is the steeper. **Answer (a).**
+4. The second option has no exchange, which would need A to pass through B.
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [NCERT Physics Class 11, Work, energy and power](https://ncert.nic.in/textbook.php)
+
+## P2 | mcq | Mechanics · perfectly inelastic impact on a spring | a | m=4 neg=1 part=Physics
+A block of mass M rests on a frictionless floor, attached to a light spring of constant k. A bullet of mass m moving horizontally at speed v hits the block and sticks in it. What is the maximum compression of the spring?
+- $\sqrt{\dfrac{m^2v^2}{k(M+m)}}$
+- $\sqrt{\dfrac{mv^2}{k}}$
+- $\sqrt{\dfrac{Mv^2}{k}}$
+- $\sqrt{\dfrac{mMv^2}{k(M+m)}}$
+
+### Method 1: Shortcut, momentum for the hit, energy for the squeeze
+1. The impact is too quick for the spring to act, so momentum is conserved: $(M + m)V = mv$, $V = \frac{mv}{M+m}$.
+2. After that, energy is conserved: $\frac12(M+m)V^2 = \frac12 kx^2$, so $x^2 = \frac{(M+m)V^2}{k} = \frac{m^2v^2}{k(M+m)}$. **Answer (a).**
+3. $\sqrt{mv^2/k}$ wrongly assumes the bullet's kinetic energy all goes into the spring; kinetic energy is lost when the bullet embeds. The other two misplace the masses.
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [NCERT Physics Class 11, Work, energy and power](https://ncert.nic.in/textbook.php)
+
+## P3 | mcq | Mechanics · looping the loop | a | m=4 neg=1 part=Physics
+A cart of mass M is released from rest at A, the highest point of a frictionless track at height $h_1$, and runs into a vertical circular loop of radius R whose top point B is at height $h_2$ (the figure marks the loop's diameter as 2R). Which quantity plays no part in whether the cart stays on the track?
+- M
+- $h_1$
+- $h_2$
+- R
+
+### Method 1: Shortcut, mass cancels from both conditions
+1. At the top B the cart stays on the track if gravity alone can supply the centripetal force or less: $Mg \le \frac{Mv_B^2}{R}$, so $v_B^2 \ge gR$.
+2. Energy from A to B: $\frac12 Mv_B^2 = Mg(h_1 - h_2)$, so $v_B^2 = 2g(h_1 - h_2)$.
+3. The condition becomes $h_1 - h_2 \ge \frac{R}{2}$. M has cancelled out; $h_1$, $h_2$ and R all remain. **Answer (a).**
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [NCERT Physics Class 11, Work, energy and power](https://ncert.nic.in/textbook.php)
+
+## P4 | mcq | Rotation · constant retarding torque | a | m=4 neg=1 part=Physics
+A uniform disc of mass M and radius R spins clockwise at angular speed ω about its central axis. From t = 0 a constant torque T opposes the rotation. Through what angle θ (measured clockwise from t = 0) does it turn before it starts turning anticlockwise?
+- $\theta = \dfrac{\omega^2 MR^2}{4T}$
+- $\theta = \dfrac{\omega^2 MR^2}{8T}$
+- $\theta = -\dfrac{\omega^2 MR^2}{4T}$
+- $\theta = -\dfrac{\omega^2 MR^2}{8T}$
+
+### Method 1: Shortcut, rotational version of v² = 2as
+1. Moment of inertia $I = \frac12 MR^2$, so the angular deceleration is $\alpha = \frac{T}{I} = \frac{2T}{MR^2}$.
+2. It stops (and then reverses) after turning $\theta = \frac{\omega^2}{2\alpha} = \frac{\omega^2 MR^2}{4T}$.
+3. The disc is still turning clockwise while it slows, and θ is measured clockwise, so θ is positive. **Answer (a).**
+4. The 8T versions come from using $I = \frac14 MR^2$, the value for an axis along a diameter; the negative signs confuse the direction of the torque with the direction of travel.
+
+### Method 2: Work–energy
+1. The torque does work $-T\theta$, which removes all the kinetic energy $\frac12 I\omega^2 = \frac14 MR^2\omega^2$.
+2. $T\theta = \frac14 MR^2\omega^2$ gives the same θ.
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [NCERT Physics Class 11, System of particles and rotational motion](https://ncert.nic.in/textbook.php)
+
+## P5 | mcq | Thermal physics · Stefan's law and thermal expansion | a | m=4 neg=1 part=Physics
+A metal cube at temperature T radiates as a black body with power P. When T rises by 1%, the radiated power rises by 4.5%. Roughly what is the percentage increase in the cube's volume?
+- 0.75%
+- 0.50%
+- $1.56 \times 10^{-6}$%
+- $6.25 \times 10^{-6}$%
+
+### Method 1: Shortcut, the extra 0.5% must come from the area
+1. Stefan's law: $P = \sigma A T^4$, with surface area $A \propto L^2$. In small fractional changes, $\frac{\Delta P}{P} = 2\frac{\Delta L}{L} + 4\frac{\Delta T}{T}$.
+2. $4.5\% = 2\frac{\Delta L}{L} + 4 \times 1\%$, so $\frac{\Delta L}{L} = 0.25\%$.
+3. Volume $V \propto L^3$, so $\frac{\Delta V}{V} = 3 \times 0.25\% = 0.75\%$. **Answer (a).**
+4. 0.50% is the change in area, not volume; the tiny options come from multiplying the fractions instead of adding them.
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [NCERT Physics Class 11, Thermal properties of matter](https://ncert.nic.in/textbook.php)
+
+## P6 | mcq | Waves · closed and open pipes | a | m=4 neg=1 part=Physics
+Pipes A (one end closed) and B (both ends open) have the same length. Each sits in a closed chamber of the same ideal gas, A at temperature $T_A$ and B at $T_B$. The $n_A$-th harmonic of A has the same frequency as the $n_B$-th harmonic of B. How are $T_A$ and $T_B$ related?
+- $T_A = \left(\dfrac{4n_B^2}{n_A^2}\right) T_B$
+- $T_A = \left(\dfrac{4n_A^2}{n_B^2}\right) T_B$
+- $T_A = \left(\dfrac{n_A^2}{4n_B^2}\right) T_B$
+- $T_A = \left(\dfrac{n_B^2}{4n_A^2}\right) T_B$
+
+### Method 1: Shortcut, equate frequencies, then use v ∝ √T
+1. Closed pipe: $f = \frac{n_A v_A}{4L}$ ($n_A$ odd). Open pipe: $f = \frac{n_B v_B}{2L}$.
+2. Equal frequencies: $\frac{n_A v_A}{4} = \frac{n_B v_B}{2}$, so $\frac{v_A}{v_B} = \frac{2n_B}{n_A}$.
+3. The speed of sound in a given gas is proportional to $\sqrt T$, so $\frac{T_A}{T_B} = \frac{4n_B^2}{n_A^2}$. **Answer (a).**
+4. Swapping the 4 and 2 between the pipes, or forgetting to square, gives the other forms.
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [NCERT Physics Class 11, Waves](https://ncert.nic.in/textbook.php)
+
+## P7 | mcq | Waves · superposition of two waves | a | m=4 neg=1 part=Physics
+Two waves $y_1 = A\sin(kx - \omega t)$ and $y_2 = \sqrt3 A\cos(kx - \omega t)$ are added. The result has amplitude $A_s$ and phase difference $\phi_s$ with $y_1$. Find them.
+- $A_s = 2A$, $\phi_s = \pi/3$
+- $A_s = 2A$, $\phi_s = \pi/6$
+- $A_s = A/2$, $\phi_s = \pi/3$
+- $A_s = A/2$, $\phi_s = \pi/6$
+
+### Method 1: Shortcut, write $a\sin\phi + b\cos\phi = R\sin(\phi + \delta)$
+1. With $\phi = kx - \omega t$: $A\sin\phi + \sqrt3 A\cos\phi = 2A\left(\frac12\sin\phi + \frac{\sqrt3}{2}\cos\phi\right) = 2A\sin\left(\phi + \frac{\pi}{3}\right)$.
+2. So $A_s = \sqrt{A^2 + 3A^2} = 2A$ and $\phi_s = \tan^{-1}\sqrt3 = \frac{\pi}{3}$. **Answer (a).**
+3. π/6 is the phase difference with $y_2$, not $y_1$; A/2 cannot be right since the waves are 90° apart and add as perpendicular phasors.
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [NCERT Physics Class 11, Waves](https://ncert.nic.in/textbook.php)
+
+## P8 | mcq | Electrostatics · deflection between plates | a | m=4 neg=1 part=Physics
+A particle of charge +e, mass m and kinetic energy K enters midway (d/2 from each plate) between two parallel plates of length l and separation d, moving parallel to them. The upper plate is at 1 V and the lower at 0 V, so the field points from top to bottom. What is the smallest K, in eV, for which it hits neither plate?
+- $\dfrac{l^2}{2d^2}$
+- $\dfrac{d^2}{2l^2}$
+- $\dfrac{l^2}{d^2}$
+- $\dfrac{d^2}{l^2}$
+
+### Method 1: Shortcut, projectile motion with $a = eE/m$
+1. The field is $E = \frac{1\,\text{V}}{d}$, giving acceleration $a = \frac{eE}{m}$ towards the lower plate.
+2. Time between the plates: $t = \frac{l}{v}$. Sideways drop: $y = \frac12 a t^2 = \frac{eE l^2}{2mv^2} = \frac{eEl^2}{4K}$, using $K = \frac12 mv^2$.
+3. It just misses if $y = \frac d2$: $\frac{e l^2}{4dK} = \frac{d}{2}$, so $K = \frac{e l^2}{2d^2}$ joules, which is $\frac{l^2}{2d^2}$ eV. **Answer (a).**
+4. A longer plate means more time to fall, so K must grow with l: that rules out the options with $l^2$ in the denominator.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [NCERT Physics Class 12, Electric charges and fields](https://ncert.nic.in/textbook.php)
+
+## P9 | mcq | Electrostatics · capacitor bridge | a | m=4 neg=1 part=Physics
+A 12 V battery is connected across two nodes, left (L) and right (R). Two branches join L to R: L–4 μF–P–2 μF–R and L–2 μF–Q–4 μF–R. Once the capacitors are fully charged, what is the potential difference between P and Q?
+- 4 V
+- 0 V
+- 8 V
+- 12 V
+
+### Method 1: Shortcut, in series the smaller capacitor takes the larger voltage
+1. Each branch is a 4 μF and a 2 μF in series, carrying the same charge. Voltage splits in inverse ratio of capacitance: 4 V across the 4 μF and 8 V across the 2 μF.
+2. Upper branch: the 4 μF is next to L, so P is 4 V below L. Lower branch: the 2 μF is next to L, so Q is 8 V below L.
+3. $V_P - V_Q = 8 - 4 = 4$ V. **Answer (a).**
+4. 0 V would need a balanced bridge (equal ratios in the same order); here the order is reversed between the branches.
+
+### Check it by computer
+```python
+V = 12
+def drop_first(c1, c2):          # voltage across the first capacitor of a series pair
+    return V * c2 / (c1 + c2)
+print(abs(drop_first(4, 2) - drop_first(2, 4)))
+```
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [NCERT Physics Class 12, Electrostatic potential and capacitance](https://ncert.nic.in/textbook.php)
+
+## P10 | mcq | Magnetism · helical motion | a | m=4 neg=1 part=Physics
+A particle of mass m and charge q moves with velocity $\vec v = v_0(\hat i + \hat j - \hat k)$ in a uniform field $\vec B = B_0(\hat i + \hat j + \hat k)$. It moves on a helix of radius r and pitch p. Which is right?
+- $r = \dfrac{2\sqrt2\,mv_0}{3qB_0}$, $p = \dfrac{2\pi m v_0}{3qB_0}$
+- $r = \dfrac{mv_0}{3qB_0}$, $p = \dfrac{2\pi m v_0}{3qB_0}$
+- $r = \dfrac{2\sqrt2\,mv_0}{3qB_0}$, $p = \dfrac{4\sqrt2\,\pi m v_0}{3qB_0}$
+- $r = \dfrac{2\pi m v_0}{3qB_0}$, $p = \dfrac{2\sqrt2\,mv_0}{3qB_0}$
+
+### Method 1: Shortcut, split v along and across B
+1. $|\vec B| = \sqrt3 B_0$. Component of v along B: $v_\parallel = \frac{\vec v\cdot\vec B}{|\vec B|} = \frac{v_0(1 + 1 - 1)}{\sqrt3} = \frac{v_0}{\sqrt3}$.
+2. $|\vec v|^2 = 3v_0^2$, so $v_\perp = \sqrt{3v_0^2 - \frac{v_0^2}{3}} = \frac{2\sqrt2\,v_0}{\sqrt3}$.
+3. Radius $r = \frac{mv_\perp}{q|B|} = \frac{2\sqrt2\,mv_0}{3qB_0}$. Pitch $p = v_\parallel \cdot \frac{2\pi m}{q|B|} = \frac{2\pi m v_0}{3qB_0}$. **Answer (a).**
+4. The last option swaps r and p; the third uses $v_\perp$ for the pitch.
+
+### Check it by computer
+```python
+import numpy as np
+v = np.array([1, 1, -1.0]); B = np.array([1, 1, 1.0])     # in units of v0 and B0
+Bmag = np.linalg.norm(B); vpar = v @ B / Bmag; vperp = np.sqrt(v @ v - vpar**2)
+print("r in m*v0/(q*B0):", vperp / Bmag, "expected", 2 * np.sqrt(2) / 3)
+print("p in m*v0/(q*B0):", 2 * np.pi * vpar / Bmag, "expected", 2 * np.pi / 3)
+```
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [NCERT Physics Class 12, Moving charges and magnetism](https://ncert.nic.in/textbook.php)
+
+## P11 | mcq | Electromagnetic induction · flux through a shrinking loop | a | m=4 neg=1 part=Physics
+A charged particle circles with radius r and angular frequency ω in a magnetic field. A larger metal ring, concentric and in the same plane, surrounds the orbit. The ring is slowly shrunk (the particle stays inside it). What happens to the orbit?
+- The radius slowly decreases and the frequency slowly increases
+- The radius slowly increases and the frequency slowly decreases
+- The radius stays the same but the frequency slowly increases
+- Both the radius and the frequency stay the same
+
+### Method 1: Shortcut, a conducting ring fights any change in its flux
+1. Shrinking the ring would reduce the flux through it. By Lenz's law a current is induced in the ring that tries to keep the flux up, and that current adds field in the same direction as B inside the ring.
+2. So the field at the orbit grows. The cyclotron frequency $\omega = \frac{qB}{m}$ grows with B.
+3. The radius $r = \frac{mv}{qB}$ falls: the changing field also induces an electric field that speeds the particle a little, but for slow changes $p^2/B$ stays constant, so $r \propto 1/\sqrt B$ still falls. **Answer (a).**
+4. "Nothing changes" ignores the induced current; the other options get the direction of the field change wrong.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [NCERT Physics Class 12, Electromagnetic induction](https://ncert.nic.in/textbook.php)
+
+## P12 | mcq | Optics · prism followed by a parallel-sided block | a | m=4 neg=1 part=Physics
+An equilateral glass prism (n = 1.5) stands next to a block (n = 2.0) shaped as a parallelepiped whose two slanted faces are parallel to the prism's second face. A ray enters the prism from air and travels inside it parallel to the base, then crosses an air gap, the block and back into air. What is the final angle of emergence θ?
+- $\sin^{-1}(3/4)$
+- $\sin^{-1}(1/3)$
+- $\sin^{-1}(1/2)$
+- $\sin^{-1}(\sqrt3/2)$
+
+### Method 1: Shortcut, parallel slabs do not change the final direction
+1. A ray parallel to the base of an equilateral prism meets each face at 30° inside the glass (minimum deviation, $r = A/2$).
+2. At every boundary that is parallel to the prism's second face, Snell's law keeps $n\sin(\text{angle})$ the same: $1.5\sin30° = 1.0\sin\alpha = 2.0\sin\beta = 1.0\sin\theta$.
+3. So $\sin\theta = 1.5 \times \frac12 = \frac34$, whatever the block's index. **Answer (a).**
+4. $\sin^{-1}(1/2)$ forgets the prism's refraction; $\sin^{-1}(1/3)$ divides by the block's index, which only matters inside the block.
+
+### Check it by computer
+```python
+import math
+n_prism, n_block = 1.5, 2.0
+k = n_prism * math.sin(math.radians(30))   # n sin(angle), the same at every parallel face
+print("inside block:", round(math.degrees(math.asin(k / n_block)), 2), "deg")
+print("final theta:", round(math.degrees(math.asin(k / 1.0)), 2), "deg =", "asin(3/4)")
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [NCERT Physics Class 12, Ray optics and optical instruments](https://ncert.nic.in/textbook.php)
+
+## P13 | mcq | Optics · two polarisers and Malus's law | a | m=4 neg=1 part=Physics
+Light of intensity $I_0$, polarised along x, travels along z into a polaroid P1 whose axis is along y, so nothing gets through. A second polaroid P2 is put between the source and P1, and the intensity after P1 becomes $3I_0/16$. Which is a possible angle θ of P2's axis from the x-axis?
+- 60°
+- 15°
+- 45°
+- 75°
+
+### Method 1: Shortcut, Malus's law twice
+1. Through P2: $I_0\cos^2\theta$. Through P1, at $90° - \theta$ from P2: $I_0\cos^2\theta\sin^2\theta = \frac{I_0}{4}\sin^2 2\theta$.
+2. Set equal to $\frac{3I_0}{16}$: $\sin^2 2\theta = \frac34$, so $2\theta = 60°$ or $120°$, θ = 30° or 60°. Only 60° is offered. **Answer (a).**
+3. 45° gives the maximum, $I_0/4$; 15° and 75° give $I_0/16$.
+
+### Check it by computer
+```python
+import math
+for th in (60, 15, 45, 75):
+    t = math.radians(th)
+    print(th, round(math.cos(t)**2 * math.sin(t)**2, 4), "target", 3 / 16)
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [NCERT Physics Class 12, Wave optics](https://ncert.nic.in/textbook.php)
+
+## P14 | mcq | Modern physics · Bohr energy levels | a | m=4 neg=1 part=Physics
+An electron in the ground state of hydrogen (energy $E_1$) absorbs a photon of energy $E_a$ and rises to the level with principal quantum number n. What is n?
+- $\sqrt{\dfrac{E_1}{E_1 + E_a}}$
+- $\sqrt{\dfrac{E_1}{E_1 - E_a}}$
+- $\sqrt{\dfrac{E_a}{E_1 - E_a}}$
+- $\sqrt{\dfrac{E_a}{E_1 + E_a}}$
+
+### Method 1: Shortcut, $E_n = E_1/n^2$ and energy adds
+1. After absorbing, the energy is $E_1 + E_a$, and it must equal $E_n = \frac{E_1}{n^2}$.
+2. So $n^2 = \frac{E_1}{E_1 + E_a}$ and $n = \sqrt{\frac{E_1}{E_1 + E_a}}$. **Answer (a).**
+3. Remember $E_1 < 0$ (−13.6 eV) and $E_1 + E_a$ is also negative for a bound level, so the ratio is positive and greater than 1. Check: $E_a = 10.2$ eV gives $n^2 = 13.6/3.4 = 4$, n = 2.
+4. The option with $E_1 - E_a$ treats $E_1$ as a positive number.
+
+### Sources
+- [Lesson: The hydrogen atom](/lessons/hydrogen-atom)
+- [NCERT Physics Class 12, Atoms](https://ncert.nic.in/textbook.php)
