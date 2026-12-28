@@ -119,7 +119,7 @@ notes: Optional: conventions in this paper, e.g. "Questions are restated in our 
 ```
 
 - `source: official` if the exam body publishes the paper; `unofficial` if you used a reliable public copy because it doesn't.
-- `status: verified` only if an official final answer key exists and every answer agrees with it (or the disagreement is explained). `unverified` if there is no official key: every answer on the page is then marked Not verified. A single question without a key in an otherwise verified paper takes the flag `unverified`.
+- `status: verified` only if an official final answer key exists and every answer agrees with it (or the disagreement is explained). `unverified` if there is no official key: every answer on the page is then marked Unofficial key. A single question without a key in an otherwise verified paper takes the flag `unverified`.
 - Get exam slugs from `src/consts.ts` (iit-jee, neet, gate, isi-cmi, cmi, tifr, imsc, jest, iit-jam, iiser-nest, cat, upsc).
 
 ### Each question
