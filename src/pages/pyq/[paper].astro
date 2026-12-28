@@ -19,7 +19,7 @@ const letters = "abcdefgh";
 ---
 <BaseLayout title={`${p.title}: every question solved`} description={`${p.title}: all ${p.questions.length} questions with step-by-step solutions, shortcut methods first, narrated video solutions and sources, by Poly. ${unver ? "Answers with no official key are marked Unofficial key." : "Checked against the official answer key."}`} article>
   <section class="aurora"><div class="wrap py-12">
-    <p><a class="underline" href="/pyq">Past papers</a> · <a class="underline" href={`/exams/${p.exam}`}>{exam?.name ?? p.exam.toUpperCase()}</a></p>
+    <p><a class="underline" href="/pyq">Past papers</a> · <a class="underline" href={`/pyq/exam/${p.exam}`}>{exam?.name ?? p.exam.toUpperCase()} papers</a></p>
     <h1 class="mt-1 font-serif text-4xl font-bold sm:text-[2.8rem]">{p.title}</h1>
     <p class="mt-3 max-w-3xl text-lg [overflow-wrap:anywhere]">All {p.questions.length} questions, solved step by step by <b>Poly</b>, with the quickest method first, a narrated video solution and sources for each. {p.key}</p>
     {(unver > 0 || p.source === "unofficial") && <p class="mt-4 max-w-3xl rounded-xl bg-[#fff4d6] px-4 py-3 !text-[#5c3b00]" role="note"><b>{unver === p.questions.length ? "Unofficial key." : `${unver} of ${p.questions.length} answers have an unofficial key.`}</b> {p.source === "unofficial" ? "This paper isn't published by the exam body, so it comes from a reliable public copy. " : ""}{unver ? "Answers marked Unofficial key have no official key to check them against; Poly solved each one carefully, but treat them with care and tell us if you find a mistake." : ""}</p>}
