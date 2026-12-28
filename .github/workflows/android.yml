@@ -24,6 +24,7 @@ jobs:
         with: { sparse-checkout: android }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/wrapper-validation@v4
       - name: Build
         working-directory: android
         run: ./gradlew --no-daemon -q assembleDebug bundleRelease lintDebug && ls -la app/build/outputs/apk/debug app/build/outputs/bundle/release
@@ -49,6 +50,7 @@ jobs:
         with: { sparse-checkout: android }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/wrapper-validation@v4
       - name: Build and sign
         working-directory: android
         env:
