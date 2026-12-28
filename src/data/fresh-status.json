@@ -97,9 +97,7 @@
  },
  "Harvard Law Review": {
   "ok": "2026-12-28",
-  "n": 10,
-  "bad": "2026-12-28",
-  "why": "HTTP 403"
+  "n": 10
  },
  "History Today": {
   "ok": "2026-12-28",
@@ -347,7 +345,7 @@
  },
  "Smithsonian": {
   "ok": "2026-12-28",
-  "n": 10
+  "n": 9
  },
  "Stanford Encyclopedia of Philosophy": {
   "ok": "2026-12-28",
@@ -457,6 +455,6 @@
  },
  "eLife digests": {
   "ok": "2026-12-28",
-  "n": 50
+  "n": 99
  }
 }
