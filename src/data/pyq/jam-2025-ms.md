@@ -662,7 +662,7 @@ $x_1 = -10$ and $x_n = \frac23\left(x_{n-1} + \dfrac{2}{x_{n-1}}\right)$ for $n 
 2. Let $g(x) = \frac23 x + \frac{4}{3x}$. Then $g(x) - x = \dfrac{4 - x^2}{3x} > 0$ for $x < -2$: each step moves right.
 3. Also $g(x) + 2 = \dfrac{2(x+1)(x+2)}{3x} < 0$ for $x < -2$: the step never overshoots $-2$.
 4. So $x_n$ is increasing and bounded above by $-2$: it converges (to $-2$), and every difference $x_{n+1} - x_n$ is positive. **Answer (a), (c).**
-5. The first steps: $-10, -6.8, -4.73, -3.72, -3.20, \dots$
+5. The first steps: $-10, -6.8, -4.73, -3.43, -2.68, \dots$, closing in on $-2$.
 
 ### Check it by computer
 ```python
@@ -696,7 +696,10 @@ For real $a, b$ consider $x + y + 3z = 5$, $ax - y + 4z = 11$, $2x + by + z = 3$
 import sympy as sp
 a, b = sp.symbols('a b')
 A = sp.Matrix([[1, 1, 3], [a, -1, 4], [2, b, 1]]); c = sp.Matrix([5, 11, 3])
-dets = [A.det()] + [A.copy().col_insert(j, c).col_del(j + 1).det() for j in range(3)]
+def swap(j):
+    B = A.copy(); B[:, j] = c
+    return B.det()
+dets = [A.det()] + [swap(j) for j in range(3)]
 dets = [sp.expand(d) for d in dets]
 print(dets, sp.solve(dets, [a, b], dict=True))
 ```
@@ -872,3 +875,325 @@ print(th.mean(), (1 / th).mean(), 1 / theta)  # first is above 0.3; second match
 ### Sources
 - [Lesson: Estimation and MLE](/lessons/estimation-mle)
 - [Geometric distribution](https://en.wikipedia.org/wiki/Geometric_distribution)
+
+## Q41 | num | Linear algebra · rank-one matrices | 46 | m=1 part=C
+$A$ is a real $7\times7$ matrix of rank 1 with $\operatorname{tr}(A^2) = 2025$. Its characteristic polynomial is $\sum_{n=0}^{7} a_n x^n$. Find $\sum_{n=0}^7 |a_n|$.
+
+### Method 1: Shortcut, a rank-one matrix has one non-zero eigenvalue, equal to its trace
+1. Write $A = uv^T$. Then $A^2 = (v^Tu)\,A = \operatorname{tr}(A)\,A$, so $\operatorname{tr}(A^2) = \operatorname{tr}(A)^2 = 2025$ and $\operatorname{tr}(A) = \pm45$.
+2. The eigenvalues are $\operatorname{tr}(A)$ once and 0 six times, so the characteristic polynomial is $x^7 \mp 45x^6$ (up to an overall sign, which does not change absolute values).
+3. $\sum|a_n| = 1 + 45 = 46$. **Answer 46.**
+4. The trap is to take $\operatorname{tr}(A^2) = 2025$ as the eigenvalue itself and answer 2026.
+
+### Check it by computer
+```python
+import numpy as np
+u = np.array([1., 2, 0, 1, 3, 1, 1]); v = np.array([2., 1, 1, 0, 1, 2, 3])
+A = np.outer(u, v); A *= 45 / np.trace(A)
+print(np.trace(A @ A), np.abs(np.poly(A)).round(6).sum())
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+- [Characteristic polynomial](https://en.wikipedia.org/wiki/Characteristic_polynomial)
+
+## Q42 | num | Real analysis · radius of convergence | 2.70..2.72 | m=1 part=C
+Find the radius of convergence of $\displaystyle\sum_{n=1}^\infty \frac{n!}{n^n}x^n$ (to 2 decimal places).
+
+### Method 1: Shortcut, ratio of coefficients gives $(1 + \frac1n)^n$
+1. $\dfrac{a_n}{a_{n+1}} = \dfrac{n!}{n^n}\cdot\dfrac{(n+1)^{n+1}}{(n+1)!} = \left(1 + \dfrac1n\right)^n \to e$.
+2. So $R = e \approx 2.72$ (the key accepts 2.70 to 2.72). **Answer 2.72.**
+3. Stirling's formula says the same: $n!/n^n \approx \sqrt{2\pi n}\,e^{-n}$, whose $n$-th root tends to $1/e$.
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Radius of convergence](https://en.wikipedia.org/wiki/Radius_of_convergence)
+
+## Q43 | num | Calculus · Taylor expansion of a limit | 0.75 | m=1 part=C
+$f(x) = x\sin\left(\dfrac{\pi}{2x}\right)$ for $x > 0$. Find $\displaystyle\lim_{h\to0}\frac{1}{\pi^2h^2}\left[3f(1) - 2f(1+h) - f(1-2h)\right]$ (to 2 decimal places).
+
+### Method 1: Shortcut, expand to second order and keep only $f''(1)$
+1. With $f(1 + k) = f(1) + kf'(1) + \frac{k^2}{2}f''(1) + o(k^2)$: the constant terms cancel ($3 - 2 - 1 = 0$) and so do the linear ones ($-2h + 2h = 0$).
+2. The quadratic terms give $-2\cdot\frac{h^2}{2}f''(1) - \frac{4h^2}{2}f''(1) = -3h^2 f''(1)$.
+3. With $u = \frac{\pi}{2x}$: $f'(x) = \sin u - u\cos u$ and $f''(x) = u\sin u\cdot u'$, where $u' = -\frac{\pi}{2x^2}$. At $x = 1$, $u = \frac\pi2$, so $f''(1) = \frac\pi2\cdot1\cdot\left(-\frac\pi2\right) = -\frac{\pi^2}{4}$.
+4. The limit is $\dfrac{-3\cdot(-\pi^2/4)}{\pi^2} = \dfrac34 = 0.75$. **Answer 0.75.**
+
+### Check it by computer
+```python
+import sympy as sp
+x, h = sp.symbols('x h')
+f = lambda t: t * sp.sin(sp.pi / (2*t))
+print(sp.limit((3*f(1) - 2*f(1 + h) - f(1 - 2*h)) / (sp.pi**2 * h**2), h, 0))
+```
+
+### Sources
+- [Lesson: Mean value theorem and Taylor](/lessons/mean-value-theorem-and-taylor)
+- [Taylor's theorem](https://en.wikipedia.org/wiki/Taylor%27s_theorem)
+
+## Q44 | num | Estimation · consistency | 0.5 | m=1 part=C
+$X_1, X_2, \dots$ are i.i.d. with mean $\mu$ and finite variance $\sigma^2$. For which constant $c$ (free of $n$) is $\dfrac{c}{n}\sum_{i=1}^n (X_{2i} - X_{2i-1})^2$ consistent for $\sigma^2$? (2 decimal places)
+
+### Method 1: Shortcut, the law of large numbers on independent pairs
+1. The terms $(X_{2i} - X_{2i-1})^2$ use disjoint pairs, so they are i.i.d.
+2. Each has mean $\mathrm{Var}(X_{2i} - X_{2i-1}) = 2\sigma^2$ (the means cancel).
+3. By the law of large numbers the average tends to $2\sigma^2$, so $c = \frac12 = 0.50$. **Answer 0.50.**
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers)
+
+## Q45 | num | Testing of hypotheses · type I error | 0.10..0.11 | m=1 part=C
+$X_1, \dots, X_{10}$ are i.i.d. $U(0, \theta)$. To test $H_0: \theta = 1$ against $H_1: \theta = 0.9$, reject $H_0$ when $X_{(10)} = \max X_i < 0.8$. Find the probability of type I error (2 decimal places).
+
+### Method 1: Shortcut, all ten below 0.8
+1. Under $H_0$, $P(\max X_i < 0.8) = 0.8^{10}$.
+2. $0.8^{10} \approx 0.107$, so about 0.11 (the key accepts 0.10 to 0.11). **Answer 0.11.**
+
+### Sources
+- [Lesson: Hypothesis testing and confidence intervals](/lessons/hypothesis-testing-and-confidence)
+- [Type I and type II errors](https://en.wikipedia.org/wiki/Type_I_and_type_II_errors)
+
+## Q46 | num | Estimation · MLE in a mixed model | 3.38..3.39 | m=1 part=C
+$(X_i, Y_i)$, $i = 1, \dots, 100$, are i.i.d. with $P(X = x, Y = y) = \dfrac{e^{-(1+x)\lambda}\left((1+x)\lambda\right)^y}{y!}\,p^x(1-p)^{1-x}$ for $x \in \{0, 1\}$, $y = 0, 1, 2, \dots$, with $\lambda > 0$, $0 < p < 1$. The data give $\sum X_i = 54$ and $\sum Y_i = 521$. Find the MLE of $\lambda$ (2 decimal places).
+
+### Method 1: Shortcut, Poisson with known exposure
+1. Given $X_i$, $Y_i$ is Poisson with mean $(1 + X_i)\lambda$; the $p$ part does not involve $\lambda$.
+2. The $\lambda$ part of the log-likelihood is $-\lambda\sum(1 + X_i) + \left(\sum Y_i\right)\log\lambda$, maximised at $\hat\lambda = \dfrac{\sum Y_i}{\sum(1 + X_i)}$.
+3. $\hat\lambda = \dfrac{521}{100 + 54} = \dfrac{521}{154} \approx 3.38$. **Answer 3.38.**
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Poisson regression: exposure](https://en.wikipedia.org/wiki/Poisson_regression#%22Exposure%22_and_offset)
+
+## Q47 | num | Probability · minimum of Pareto variables | 2 | m=1 part=C
+$X$ and $Y$ are i.i.d. with density $\frac{1}{x^2}$ for $x \ge 1$ (0 otherwise), and $Z = \min\{X, Y\}$. Find $E(Z)$.
+
+### Method 1: Shortcut, tail of the minimum
+1. $P(X > z) = \frac1z$ for $z \ge 1$, so $P(Z > z) = \frac{1}{z^2}$.
+2. $E(Z) = 1 + \int_1^\infty P(Z > z)\,dz = 1 + 1 = 2$. **Answer 2.**
+3. Note that $E(X)$ itself is infinite; the minimum tames the tail.
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Pareto distribution](https://en.wikipedia.org/wiki/Pareto_distribution)
+
+## Q48 | num | Probability · triple integrals | 0.2 | m=1 part=C
+$(X, Y, Z)$ has density $f(x, y, z) = \dfrac{1}{xy}$ for $0 < z < y < x < 1$ and 0 otherwise. Find $P(X > 5Y)$ (2 decimal places).
+
+### Method 1: Shortcut, peel off one variable at a time
+1. Integrating out $z$ over $(0, y)$ gives the density of $(X, Y)$: $\frac{1}{x}$ on $0 < y < x < 1$. So $X \sim U(0,1)$ and, given $X = x$, $Y \sim U(0, x)$.
+2. $P(Y < X/5 \mid X = x) = \frac15$ for every $x$.
+3. So $P(X > 5Y) = 0.20$. **Answer 0.20.**
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(7)
+X = rng.random(10**6); Y = X * rng.random(10**6)
+print(np.mean(X > 5*Y))
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Conditional probability distribution](https://en.wikipedia.org/wiki/Conditional_probability_distribution)
+
+## Q49 | num | Probability · sum of uniforms | 18 | m=1 part=C
+$U_1, U_2$ are i.i.d. $U(0,1)$, and $X \sim \text{Bin}(2, 0.5)$ is independent of them. Find $36\,P(U_1 + U_2 > X)$.
+
+### Method 1: Shortcut, condition on $X$
+1. $X = 0$ (prob. $\frac14$): $U_1 + U_2 > 0$ always.
+2. $X = 1$ (prob. $\frac12$): $P(U_1 + U_2 > 1) = \frac12$ by symmetry.
+3. $X = 2$ (prob. $\frac14$): $U_1 + U_2 > 2$ never.
+4. Total $\frac14 + \frac14 = \frac12$, and $36\cdot\frac12 = 18$. **Answer 18.**
+
+### Sources
+- [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
+- [Law of total probability](https://en.wikipedia.org/wiki/Law_of_total_probability)
+
+## Q50 | num | Probability · counting pairs | 0.23..0.25 | m=1 part=C
+A drawer holds 5 pairs of shoes, all of different sizes. Five shoes are drawn at random. Find the probability that exactly two complete pairs are among them (2 decimal places).
+
+### Method 1: Shortcut, choose the pairs, then one odd shoe
+1. All $\binom{10}{5} = 252$ choices are equally likely.
+2. Pick the 2 complete pairs: $\binom52 = 10$ ways. The fifth shoe must come from the other 6 shoes (any of them leaves no third pair): 6 ways.
+3. Probability $= \dfrac{60}{252} \approx 0.24$. **Answer 0.24.**
+
+### Check it by computer
+```python
+from itertools import combinations
+shoes = [(p, s) for p in range(5) for s in range(2)]
+good = sum(1 for c in combinations(shoes, 5) if sum(1 for p in range(5) if (p, 0) in c and (p, 1) in c) == 2)
+print(good, good / 252)
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+- [Combination](https://en.wikipedia.org/wiki/Combination)
+
+## Q51 | num | Calculus · nearest point on a circle | 1.54..1.56 | m=2 part=C
+$C$ is the circle $x^2 + y^2 = 12$, and $(a, b) \in C$ is the point of $C$ closest to $(1, 2)$. Find $b - a$ (2 decimal places).
+
+### Method 1: Shortcut, the nearest point lies on the ray from the centre
+1. The closest point of a circle centred at the origin to an outside or inside point $P$ lies on the ray from the origin through $P$.
+2. So $(a, b) = \sqrt{12}\cdot\dfrac{(1, 2)}{\sqrt5}$, giving $b - a = \sqrt{12}\cdot\dfrac{2 - 1}{\sqrt5} = \sqrt{\dfrac{12}{5}} \approx 1.549$. **Answer 1.55.**
+
+### Method 2: Lagrange multipliers
+1. Minimise $(x-1)^2 + (y-2)^2$ subject to $x^2 + y^2 = 12$: $x - 1 = \lambda x$, $y - 2 = \lambda y$, so $y = 2x$.
+2. Then $5x^2 = 12$; the nearer point has $x > 0$: $x = \sqrt{12/5}$, $y = 2\sqrt{12/5}$, and $y - x = \sqrt{12/5}$.
+
+### Check it by computer
+```python
+import numpy as np
+t = np.linspace(0, 2*np.pi, 2_000_001)
+x, y = np.sqrt(12)*np.cos(t), np.sqrt(12)*np.sin(t)
+i = np.argmin((x - 1)**2 + (y - 2)**2)
+print(y[i] - x[i], np.sqrt(12/5))
+```
+
+### Sources
+- [Lesson: Maxima and minima](/lessons/maxima-and-minima)
+- [Lagrange multiplier](https://en.wikipedia.org/wiki/Lagrange_multiplier)
+
+## Q52 | num | Calculus · area between curves | 33.70..33.80 | m=2 part=C
+$f(x) = x^3 + 2x^2 - 15x$ and $g(x) = x$. Let $x_0$ be the smallest positive zero of $f$. Find the area enclosed between the graphs of $f$ and $g$ for $x \in [0, x_0]$.
+
+### Method 1: Shortcut, factor, check the sign, integrate
+1. $f(x) = x(x + 5)(x - 3)$, so $x_0 = 3$.
+2. $f(x) - g(x) = x(x^2 + 2x - 16)$; the quadratic is negative on $[0, 3]$ (its positive root is $-1 + \sqrt{17} \approx 3.12$), so $g$ lies above $f$ throughout.
+3. Area $= \int_0^3 (16x - 2x^2 - x^3)\,dx = 72 - 18 - \frac{81}{4} = 33.75$. **Answer 33.75.**
+4. A common slip is to integrate $|f|$ alone, forgetting $g$, which gives $\int_0^3 (15x - 2x^2 - x^3)\,dx = 29.25$.
+
+### Check it by computer
+```python
+from scipy.integrate import quad
+print(quad(lambda x: abs(x**3 + 2*x**2 - 15*x - x), 0, 3)[0])
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Area between two curves](https://en.wikipedia.org/wiki/Integral#Areas)
+
+## Q53 | num | Calculus · volume by slices | 1.82..1.84 | m=2 part=C
+$V$ is the volume of $\left\{(x, y, z) : x^2 + y^2 + \frac{z^2}{4} \le 1,\ |z| \le 1\right\}$. Find $V/\pi$.
+
+### Method 1: Shortcut, discs stacked along $z$
+1. At height $z$ the cross-section is a disc whose radius squared is $1 - \frac{z^2}{4}$, so its area is $\pi\left(1 - \frac{z^2}{4}\right)$.
+2. $V = \pi\int_{-1}^{1}\left(1 - \frac{z^2}{4}\right)dz = \pi\left(2 - \frac{1}{6}\right) = \frac{11\pi}{6}$.
+3. $V/\pi = \frac{11}{6} \approx 1.83$. **Answer 1.83.**
+4. The whole ellipsoid would give $\frac43\cdot 2 = \frac83$; the cut $|z| \le 1$ removes the two caps.
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Solid of revolution: disc method](https://en.wikipedia.org/wiki/Disc_integration)
+
+## Q54 | num | Estimation · method of moments | 20 | m=2 part=C
+For $i = 1, \dots, 10$, $X_i \sim N(0, \sigma^2)$ and $Y_i \sim N(0, 3\sigma^2)$, all independent. $D_i$ is the distance between $(X_i, Y_i, 0)$ and $(0, 0, 5)$. If $\sum_{i=1}^{10} D_i^2 = 1050$, find the method of moments estimate of $\sigma^2$.
+
+### Method 1: Shortcut, match the mean of $D^2$
+1. $D_i^2 = X_i^2 + Y_i^2 + 25$, so $E(D_i^2) = \sigma^2 + 3\sigma^2 + 25 = 4\sigma^2 + 25$.
+2. Set it equal to the sample mean $1050/10 = 105$: $4\sigma^2 = 80$, so $\hat\sigma^2 = 20$. **Answer 20.**
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Method of moments](https://en.wikipedia.org/wiki/Method_of_moments_(statistics))
+
+## Q55 | num | Probability · waiting for a pattern | 56 | m=2 part=C
+Independent Bernoulli trials have success probability $p = \frac17$. Find the expected number of trials until two successes in a row appear for the first time.
+
+### Method 1: Shortcut, the formula $\frac{1 + p}{p^2}$
+1. Let $E$ be the expected wait from scratch and $E_1$ the expected further wait just after a success.
+2. $E = 1 + pE_1 + (1-p)E$ and $E_1 = 1 + (1-p)E$ (a failure sends us back to the start).
+3. Solving gives $E = \dfrac{1 + p}{p^2} = \dfrac{8/7}{1/49} = 56$. **Answer 56.**
+4. Guessing $\frac{1}{p^2} = 49$ ignores that failed attempts overlap.
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+p = F(1, 7)
+print((1 + p) / p**2)
+```
+
+### Sources
+- [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
+- [Geometric distribution](https://en.wikipedia.org/wiki/Geometric_distribution)
+
+## Q56 | num | Probability · moments that pin down a distribution | 4 | m=2 part=C
+$X$ is a real random variable with $E(X) = 1$, $E(X^2) = 4$ and $E(X^4) = 16$. Find $E(X^3)$.
+
+### Method 1: Shortcut, $\mathrm{Var}(X^2) = 0$
+1. $\mathrm{Var}(X^2) = E(X^4) - \left(E(X^2)\right)^2 = 16 - 16 = 0$, so $X^2 = 4$ always: $X$ takes only the values $2$ and $-2$.
+2. $E(X) = 2q - 2(1 - q) = 1$ gives $q = P(X = 2) = \frac34$.
+3. $E(X^3) = 8\cdot\frac34 - 8\cdot\frac14 = 4$. **Answer 4.**
+4. Quicker: $X^3 = X\cdot X^2 = 4X$, so $E(X^3) = 4E(X) = 4$.
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Moment (mathematics)](https://en.wikipedia.org/wiki/Moment_(mathematics))
+
+## Q57 | num | Estimation · UMVUE from the minimum | 75 | m=2 part=C
+A sample comes from $f(x;\theta) = \dfrac{2\theta^2}{x^3}$ for $x > \theta$ (0 otherwise), $\theta > 0$. The observed values are $15, 11, 10, 17$. Find the UMVUE of $\theta^2$ at these data.
+
+### Method 1: Shortcut, unbias $X_{(1)}^2$
+1. $X_{(1)}$ is complete and sufficient. $P(X_{(1)} > t) = (\theta/t)^{2n}$ for $t > \theta$, a Pareto law with index $2n$.
+2. $E\left(X_{(1)}^2\right) = \dfrac{2n}{2n - 2}\,\theta^2 = \dfrac{n}{n-1}\theta^2$.
+3. So the UMVUE is $\dfrac{n-1}{n}X_{(1)}^2$. With $n = 4$ and $X_{(1)} = 10$: $\frac34\cdot100 = 75$. **Answer 75.**
+4. Answering $100$ (the MLE squared) ignores the bias.
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(8)
+theta, n = 3.0, 4
+X = theta / np.sqrt(rng.random((400000, n)))   # inverse cdf: 1 - (theta/x)^2
+print(((n - 1) / n * X.min(1)**2).mean(), theta**2)
+```
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Lehmann–Scheffé theorem](https://en.wikipedia.org/wiki/Lehmann%E2%80%93Scheff%C3%A9_theorem)
+
+## Q58 | num | Probability · conditional expectation | 30 | m=2 part=C
+$X$ has density $3x^2$ on $(0, 1)$. Let $\delta = E\left(X \mid X \le \frac12\right)$. Find $80\delta$.
+
+### Method 1: Shortcut, the same shape on $(0, \frac12)$
+1. Given $X \le \frac12$, the density is proportional to $x^2$ on $(0, \frac12)$.
+2. $\delta = \dfrac{\int_0^{1/2} x^3\,dx}{\int_0^{1/2} x^2\,dx} = \dfrac{1/64}{1/24} = \dfrac38$.
+3. $80\delta = 30$. **Answer 30.**
+4. In general a density $\propto x^2$ on $(0, a)$ has mean $\frac34a$; here $a = \frac12$.
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Conditional expectation](https://en.wikipedia.org/wiki/Conditional_expectation)
+
+## Q59 | num | Order statistics · position of the median | 0.062..0.063 | m=2 part=C
+$X_1, \dots, X_7$ are i.i.d. from a continuous distribution with median $\theta$. Find $P\left(X_{(2)} > \theta\right)$ (3 decimal places).
+
+### Method 1: Shortcut, count how many fall below the median
+1. Each $X_i$ is below $\theta$ with probability $\frac12$, independently, so the count $K$ below $\theta$ is $\text{Bin}(7, \frac12)$.
+2. $X_{(2)} > \theta$ means at most one observation is below $\theta$: $P(K \le 1) = \dfrac{1 + 7}{128} = 0.0625$. **Answer 0.0625.**
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Order statistic](https://en.wikipedia.org/wiki/Order_statistic)
+
+## Q60 | num | Probability · bivariate normal moments | 24 | m=2 part=C
+$(X, Y) \sim N_2(3, 0, 4, 1, 0.5)$ (means 3 and 0, variances 4 and 1, correlation 0.5). Find $4\,\mathrm{Cov}(X + Y, Y^3)$.
+
+### Method 1: Shortcut, regress $X$ on $Y$
+1. Write $X = 3 + \beta Y + \varepsilon$ with $\beta = \rho\frac{\sigma_X}{\sigma_Y} = 0.5\cdot2 = 1$ and $\varepsilon$ independent of $Y$.
+2. Then $\mathrm{Cov}(X, Y^3) = \beta\,\mathrm{Cov}(Y, Y^3) = E(Y^4) = 3$ (since $E(Y) = E(Y^3) = 0$).
+3. $\mathrm{Cov}(Y, Y^3) = E(Y^4) = 3$ as well, so $\mathrm{Cov}(X + Y, Y^3) = 6$ and four times it is 24. **Answer 24.**
+
+### Check it by computer
+```python
+import numpy as np
+z, w = np.polynomial.hermite_e.hermegauss(60); w = w / w.sum()
+Y, E = np.meshgrid(z, z); W = np.outer(w, w)
+X = 3 + Y + np.sqrt(4 - 1) * E          # Var(X) = 1 + 3 = 4, Cov(X, Y) = 1
+m = lambda f: (W * f).sum()
+print(4 * (m((X + Y) * Y**3) - m(X + Y) * m(Y**3)))
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Multivariate normal distribution](https://en.wikipedia.org/wiki/Multivariate_normal_distribution)
