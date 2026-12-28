@@ -19,35 +19,63 @@ const ty = (t: number) => 3.25 - 1.55 * Math.sqrt(t);
 const fmt = (t: number) => t >= 1 ? `${t.toFixed(t >= 2 ? 1 : 2)} million years ago` : t < 0.005 ? "Today" : `${(Math.round(t * 1000 / (t < 0.1 ? 1 : 10)) * (t < 0.1 ? 1 : 10)).toLocaleString("en-GB")},000 years ago`;
 const cc = (s: { sk: Sk }) => s.sk.vol;
 
-/** Builds a stylised skull; its origin is the middle of the braincase, the face points along +x. */
+/** Builds a stylised skull; its origin is the middle of the braincase, the face points along +x.
+ *  The cranium is one smooth surface: for each direction from the centre it takes a soft maximum of several ellipsoids
+ *  (braincase, base, face, upper jaw, cheeks), then smooths the result so that they flow into each other like bone. */
 export function skull(p: Sk, bone: T.Material, dark: T.Material) {
-  const g = new T.Group(), L = Math.cbrt(((p.vol / 1350) * 0.525) / (p.rw * p.rh)), W = L * p.rw, H = L * p.rh, fs = p.face;
-  const vg = new T.SphereGeometry(1, 56, 36), a = vg.attributes.position as T.BufferAttribute;
-  for (let i = 0; i < a.count; i++) {
-    const x = a.getX(i), y = a.getY(i), z = a.getZ(i); let X = (x * L) / 2; const Y = ((y * H) / 2) * (y < 0 ? 0.62 : 1), Z = ((z * W) / 2) * (1 + p.top * 0.16 * y);
-    if (x > 0 && y > -0.2) X -= (1 - p.fore) * 0.5 * (L / 2) * x * Math.max(0, y + 0.2) ** 1.2;
-    if (x < 0) X -= p.occ * 0.17 * (L / 2) * x * x * Math.exp(-(((y - 0.02) / 0.32) ** 2));
-    a.setXYZ(i, X, Y, Z);
-  }
+  const g = new T.Group(), L = Math.cbrt(((p.vol / 1350) * 0.525) / (p.rw * p.rh)), W = L * p.rw, H = L * p.rh, fs = p.face * 1.08;
+  const xn = L / 2 - 0.035 + p.prog * 0.05 + p.brow * 0.025, yn = -0.06 - 0.05 * (1 - p.rh / 0.75);
+  type E = [T.Vector3, T.Vector3];
+  const vault: E = [V(0, 0, 0), V(L / 2, H / 2, W / 2)], base: E = [V(-0.04 * L, -0.12 * H, 0), V(0.36 * L, 0.32 * H, 0.42 * W)];
+  const fc = V(xn - 0.13 * fs, yn - 0.15 * fs, 0), fr = V(0.15 * fs, 0.19 * fs, 0.25 * fs), mc = V(xn - 0.1 * fs + p.prog * 0.12 * fs, yn - 0.3 * fs, 0), mr = V((0.1 + 0.05 * p.prog) * fs, 0.095 * fs, 0.15 * fs);
+  const ay = yn - 0.14 * fs, cks: E[] = [-1, 1].map((s) => [V(fc.x + 0.01 * fs, ay, s * 0.2 * fs), V(0.07 * fs, 0.055 * fs, 0.05 * fs)] as E);
+  const parts: E[] = [base, [fc, fr], [mc, mr], ...cks], q = V(), e = V();
+  const hit = ([c, r]: E, d: T.Vector3) => { q.copy(c).negate().divide(r); e.copy(d).divide(r); const A = e.dot(e), B = q.dot(e), D = B * B - A * (q.dot(q) - 1); return D < 0 ? 0 : Math.max(0, (-B + Math.sqrt(D)) / A); };
+  const vr = (d: T.Vector3) => { let r = hit(vault, d); if (d.x > 0 && d.y > -0.2) r *= 1 - (1 - p.fore) * 0.42 * d.x * Math.max(0, d.y + 0.2) ** 1.2; if (d.x < 0) r *= 1 + p.occ * 0.16 * d.x * d.x * Math.exp(-(((d.y - 0.02) / 0.3) ** 2)); if (d.y > 0) r *= 1 + p.top * 0.08 * d.y * d.z * d.z; return r; };
+  const radius = (d: T.Vector3) => { let s = vr(d) ** 10; for (const pt of parts) s += hit(pt, d) ** 10; return s ** 0.1; };
+  const NW = 72, NH = 48, vg = new T.SphereGeometry(1, NW, NH), a = vg.attributes.position as T.BufferAttribute, rr: number[] = [], d = V();
+  for (let i = 0; i < a.count; i++) { d.fromBufferAttribute(a, i); rr.push(radius(d)); }
+  for (let k = 0; k < 5; k++) { const n = rr.slice(); for (let j = 1; j < NH; j++) for (let i = 0; i <= NW; i++) { const at = (jj: number, ii: number) => rr[jj * (NW + 1) + ((ii + NW) % NW)]; n[j * (NW + 1) + i] = 0.5 * at(j, i) + 0.125 * (at(j - 1, i) + at(j + 1, i) + at(j, i - 1) + at(j, i + 1)); } for (let j = 1; j < NH; j++) n[j * (NW + 1) + NW] = n[j * (NW + 1)]; rr.splice(0, rr.length, ...n); }
+  for (let i = 0; i < a.count; i++) { d.fromBufferAttribute(a, i).multiplyScalar(rr[i]); a.setXYZ(i, d.x, d.y, d.z); }
   vg.computeVertexNormals(); mesh(vg, bone, g);
-  const bx = L / 2 + 0.01 + p.brow * 0.03 + p.prog * 0.05, fc = V(bx - 0.16 * fs + p.prog * 0.03, -0.2 * fs, 0), fr = V(0.17 * fs, 0.2 * fs, 0.25 * fs);
-  const ell = (c: T.Vector3, r: T.Vector3, m = bone) => { const o = mesh(new T.SphereGeometry(1, 36, 22), m, g); o.position.copy(c); o.scale.copy(r); return o; };
+  const surf = (x: number, y: number, z: number) => { d.set(x, y, z).normalize(); return d.multiplyScalar(radius(d) * 0.995).clone(); };
+  /** The surface point reached from (x, y, z) by moving along one axis (0 = x, 2 = z) in the direction sg. */
+  const onto = (x: number, y: number, z: number, ax: 0 | 2, sg: number) => { const pt = V(x, y, z), inside = (t: number) => { const c = pt.clone(); c.setComponent(ax, t); const l = c.length(); return l < radius(c.normalize()) * 0.99; }; let lo = pt.getComponent(ax), hi = lo + sg * 1.2; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (inside(m)) lo = m; else hi = m; } pt.setComponent(ax, lo); return pt; };
+  const ell = (c: T.Vector3, r: T.Vector3, m = bone) => { const o = mesh(new T.SphereGeometry(1, 24, 16), m, g); o.position.copy(c); o.scale.copy(r); return o; };
   const front = (c: T.Vector3, r: T.Vector3, y: number, z: number) => c.x + r.x * Math.sqrt(Math.max(0, 1 - ((y - c.y) / r.y) ** 2 - (z / r.z) ** 2));
-  ell(fc, fr);
-  const mc = V(0, -0.33 * fs, 0); mc.x = front(fc, fr, -0.3 * fs, 0) - 0.08 * fs + p.prog * 0.11 * fs; const mr = V((0.1 + 0.04 * p.prog) * fs, 0.085 * fs, 0.15 * fs); ell(mc, mr);
-  const oy = -0.09 * fs, orr = 0.068 * fs;
-  for (const s of [-1, 1]) { const oz = s * 0.115 * fs, ox = front(fc, fr, oy, oz) - orr * 0.82; ell(V(ox, oy, oz), V(orr * 0.9, orr, orr), dark); }
-  const by = oy + orr * 0.95, bf = front(fc, fr, by, 0) + 0.004, brR = (0.012 + p.brow * 0.026) * fs;
-  mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(bf - 0.09 * fs, by - 0.01, -0.22 * fs), V(bf - 0.01, by + 0.005, -0.12 * fs), V(bf, by - 0.012 * p.brow, 0), V(bf - 0.01, by + 0.005, 0.12 * fs), V(bf - 0.09 * fs, by - 0.01, 0.22 * fs)]), 40, brR, 10), bone, g);
-  const ny = -0.22 * fs; ell(V(Math.max(front(fc, fr, ny, 0), front(mc, mr, ny, 0)) - 0.012 * fs, ny, 0), V(0.02 * fs, 0.048 * fs, 0.028 * fs), dark);
-  const tf = front(mc, mr, -0.38 * fs, 0) - 0.01 * fs, tyy = -0.4 * fs, teeth = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mat(0xf4efe2, { roughness: 0.35 }), 14), O = new T.Object3D();
-  for (let i = 0; i < 14; i++) { const u = (i - 6.5) / 6.5, z = u * 0.12 * fs * (0.9 + 0.2 * p.jaw), x = tf - u * u * 0.2 * fs * (1 + p.prog * 0.4); O.position.set(x, tyy, z); O.rotation.set(0, Math.atan2(2 * u * 0.2 * (1 + p.prog * 0.4), 0.12 * (0.9 + 0.2 * p.jaw)) * 0.5, 0); O.scale.set(0.026 * fs, (Math.abs(u) < 0.25 ? 0.05 : 0.038) * fs, 0.022 * fs); O.updateMatrix(); teeth.setMatrixAt(i, O.matrix); } g.add(teeth);
-  const jr = 0.032 * p.jaw * fs, mx = fc.x - 0.2 * fs, chinX = tf - 0.015 - (1 - p.chin) * 0.05 * fs * (1 + p.prog);
-  const half = (s: number) => [V(mx, -0.17 * fs, s * 0.24 * fs), V(mx - 0.01, -0.43 * fs, s * 0.23 * fs), V(lerp(mx, chinX, 0.55), -0.49 * fs, s * 0.15 * fs)];
-  mesh(new T.TubeGeometry(new T.CatmullRomCurve3([...half(-1), V(chinX, -0.51 * fs, 0), ...half(1).reverse()]), 60, jr, 10), bone, g);
-  if (p.chin > 0.5) ell(V(chinX + 0.012, -0.53 * fs, 0), V(0.03 * fs, 0.035 * fs, 0.05 * fs));
-  for (const s of [-1, 1]) { mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(fc.x - 0.04, -0.19 * fs, s * fr.z * 0.9), V(fc.x - 0.15 * fs, -0.21 * fs, s * fr.z * 1.02), V(0.02, -0.25 * H, s * W * 0.46)]), 12, 0.018 * fs, 8), bone, g); ell(V(-0.04 * L, -0.27 * H, s * W * 0.47), V(0.02, 0.028, 0.02), dark); }
-  return { g, brow: V(bf, by + brR, 0), chin: V(chinX, -0.53 * fs, 0), face: V(tf, -0.33 * fs, 0), back: V(-L / 2 - p.occ * 0.08 * L, 0, 0), fore: V(L * 0.3 * (0.4 + 0.6 * p.fore), H * 0.42, 0), top: V(0, H / 2 + 0.05, 0), L, H };
+  // Eye sockets, brow ridge and the opening of the nose, set into the surface.
+  const oy = yn - 0.06 * fs, orr = 0.064 * fs;
+  for (const s of [-1, 1]) { const oz = s * 0.112 * fs, c = onto(0, oy, oz, 0, 1).add(V(-orr * 0.5, 0, 0)); const o = ell(c, V(orr * 0.7, orr, orr * 1.05), dark); o.castShadow = false; }
+  const by = oy + orr * 1.02, brR = (0.008 + p.brow * 0.026) * fs, bz = (z: number, dx: number, dy: number) => onto(0, by + dy, z, 0, 1).add(V(dx - brR * 0.3, 0, 0)), bf = bz(0, 0, 0).x;
+  mesh(new T.TubeGeometry(new T.CatmullRomCurve3([bz(-0.24 * fs, -0.005, -0.012), bz(-0.12 * fs, 0, 0.004), bz(0, 0, -0.012 * p.brow), bz(0.12 * fs, 0, 0.004), bz(0.24 * fs, -0.005, -0.012)]), 40, brR, 10), bone, g);
+  const ny = yn - 0.2 * fs; ell(onto(0, ny, 0, 0, 1).add(V(-0.02 * fs, 0, 0)), V(0.026 * fs, 0.05 * fs, 0.032 * fs), dark).castShadow = false;
+  // The arch of bone from each cheek back to the ear hole, and the ear hole itself.
+  const earX = -0.06 * L, ey = ay - 0.01;
+  for (const s of [-1, 1]) {
+    const e1 = onto(earX, ey, 0, 2, s), ck = cks[s < 0 ? 0 : 1][0], arch = new T.CatmullRomCurve3([onto(ck.x - 0.03 * fs, ay, 0, 2, s).add(V(0, 0, -s * 0.01)), onto(lerp(ck.x, earX, 0.5), lerp(ay, ey, 0.5), 0, 2, s).add(V(0, 0, s * 0.014)), e1.clone().add(V(0.05, 0, s * 0.008))]);
+    const am = mesh(new T.TubeGeometry(arch, 16, 0.022 * fs, 8), bone, g); am.scale.y = 1.15;
+    ell(e1.clone().add(V(0, -0.01, s * 0.004)), V(0.02, 0.024, 0.012), dark).castShadow = false;
+    ell(onto(earX - 0.07, ey - 0.06, 0, 2, s).add(V(0, 0, -s * 0.012)), V(0.03, 0.045, 0.026));
+  }
+  // Upper teeth along a U-shaped row.
+  const tf = front(mc, mr, yn - 0.36 * fs, 0) - 0.012 * fs, tyy = yn - 0.375 * fs, back = 0.19 * fs * (1 + p.prog * 0.45), teeth = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), mat(0xf4efe2, { roughness: 0.35 }), 14), O = new T.Object3D();
+  for (let i = 0; i < 14; i++) { const u = (i - 6.5) / 6.5, z = u * 0.115 * fs * (0.9 + 0.2 * p.jaw), x = tf - u * u * back; O.position.set(x, tyy, z); O.rotation.set(0, Math.atan2(2 * u * back, 0.115 * fs) * 0.5, 0); O.scale.set(0.026 * fs, (Math.abs(u) < 0.25 ? 0.05 : 0.038) * fs, 0.022 * fs); O.updateMatrix(); teeth.setMatrixAt(i, O.matrix); } g.add(teeth);
+  // The lower jaw: a plate swept along a U, deeper with a bigger jaw, with a chin or a receding front, and an upright branch on each side.
+  const wj = 0.19 * fs * (0.92 + 0.15 * p.jaw), chinX = tf - 0.012 - (1 - p.chin) * 0.015, xg = earX + 0.075 + 0.04 * p.prog, jt = tyy - 0.035 * fs, hb = 0.1 * fs * (0.8 + 0.25 * p.jaw);
+  const U = new T.CatmullRomCurve3([V(xg, 0, -wj), V(lerp(xg, chinX, 0.6), 0, -wj * 0.8), V(chinX, 0, 0), V(lerp(xg, chinX, 0.6), 0, wj * 0.8), V(xg, 0, wj)]);
+  const jg = new T.BoxGeometry(1, 1, 1, 48, 6, 2), ja = jg.attributes.position as T.BufferAttribute, P = V(), Tn = V();
+  for (let i = 0; i < ja.count; i++) {
+    const u = ja.getX(i) + 0.5, v = ja.getY(i) + 0.5, w = ja.getZ(i); U.getPoint(u, P); U.getTangent(u, Tn); const mid = Math.exp(-(((u - 0.5) / 0.09) ** 2)), low = 1 - v;
+    const th = 0.03 * fs * (1 + 0.4 * p.jaw * low), push = mid * low * low * (p.chin * 0.035 - (1 - p.chin) * 0.045) * fs;
+    ja.setXYZ(i, P.x + Tn.z * w * th + push, jt - (1 - v) * hb * (1 + 0.15 * mid * p.chin), P.z - Tn.x * w * th);
+  }
+  jg.computeVertexNormals(); mesh(jg, bone, g);
+  for (const s of [-1, 1]) {
+    const sh = new T.Shape(), yb = jt - hb * 0.92, yc = ey - 0.03, cx = earX + 0.045, rw = 0.085 * fs;
+    sh.moveTo(xg - 0.02, yb); sh.quadraticCurveTo(xg - 0.05, yb + 0.01, xg - 0.045, yb + 0.06); sh.lineTo(cx - 0.012, yc - 0.03); sh.quadraticCurveTo(cx - 0.015, yc + 0.012, cx + 0.015, yc + 0.005); sh.quadraticCurveTo(cx + rw * 0.5, yc - 0.05, cx + rw, yc + 0.0); sh.quadraticCurveTo(cx + rw * 1.1, (yc + jt) / 2, xg + rw * 1.2, jt - 0.015); sh.lineTo(xg + 0.04, yb + 0.01); sh.closePath();
+    const rg = new T.ExtrudeGeometry(sh, { depth: 0.03 * fs, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 2, curveSegments: 8 }); rg.translate(0, 0, -0.015 * fs); const r = mesh(rg, bone, g); r.position.z = s * wj * 0.97; r.rotation.y = s * 0.05;
+  }
+  return { g, brow: V(bf, by + brR, 0), chin: V(chinX, jt - hb, 0), face: V(tf, yn - 0.3 * fs, 0), back: V(-L / 2 - p.occ * 0.08 * L, 0, 0), fore: V(L * 0.3 * (0.4 + 0.6 * p.fore), H * 0.42, 0), top: V(0, H / 2 + 0.05, 0), L, H };
 }
 
 // Figures for the walking view: chimpanzee, Lucy and a modern human.
@@ -59,14 +87,14 @@ const FIGS: Fig[] = [
 ];
 
 export default function (st: Stage, get: Get): Sim {
-  st.floor(0, 9); const g = st.root;
+  const fl = st.floor(0, 9); const g = st.root;
   const dark = mat(0x2a2320, { roughness: 0.8 }), boneCol = 0xeadfc6;
   let view = "", skM: T.MeshStandardMaterial[] = [], bars: T.Mesh[] = [], plane: T.Mesh | null = null, planeTag: T.Object3D | null = null, planeEl: HTMLElement | null = null;
   const lab = () => get<boolean>("labels");
   const tag = (t: string, to: T.Object3D, p: T.Vector3, on: () => boolean = lab) => { const o = new T.Object3D(); o.position.copy(p); to.add(o); return st.label(t, o, on); };
   const pick = (id: string) => HOM.find((h) => h.id === id) ?? HOM[5];
   const build = () => {
-    empty(g); st.clearLabels(); skM = []; bars = []; plane = null; view = get<string>("view");
+    empty(g); st.clearLabels(); skM = []; bars = []; plane = null; view = get<string>("view"); fl.visible = view !== "tree";
     if (view === "tree") {
       st.view(0.2, 2.1, 7.6, 0.3, 1.8, 0, 3, 16);
       const A = get<string>("a"), B = get<string>("b");
@@ -91,14 +119,14 @@ export default function (st: Stage, get: Get): Sim {
         if (h.sk.brow > 0.6) tag("Big brow ridge", s.g, s.brow); if (h.sk.fore > 0.7) tag("Tall forehead", s.g, s.fore); if (h.sk.chin > 0.5) tag("Chin", s.g, s.chin); if (h.sk.prog > 0.5) tag("Face juts forward", s.g, s.face); if (h.sk.occ > 0.5) tag("Bun at the back", s.g, s.back); if (h.sk.rh < 0.6) tag("Long, low braincase", s.g, s.back.clone().lerp(s.top, 0.5));
       });
     } else {
-      st.view(1.2, 1.5, 6.4, 0, 1.0, 0, 2.5, 14);
-      FIGS.forEach((f, i) => buildFig(f, (i - 1) * 1.55, i));
+      st.view(0.4, 1.2, 4.9, 0, 1.05, 0, 2, 12);
+      FIGS.forEach((f, i) => buildFig(f, (i - 1) * 1.25, i));
     }
     tick();
   };
   // One figure: legs, pelvis, spine, ribs and skull, built from bones.
   const buildFig = (f: Fig, x0: number, i: number) => {
-    const fg = new T.Group(); fg.position.x = x0; fg.rotation.y = -0.75; fg.scale.setScalar(f.s); g.add(fg);
+    const fg = new T.Group(); fg.position.x = x0; fg.rotation.y = -0.45; fg.scale.setScalar(f.s); g.add(fg);
     const bM = mat(0xece2cc, { roughness: 0.55 }), pM = mat(C.gold, { roughness: 0.5, emissive: C.gold, emissiveIntensity: 0.12 }), sM = mat(0xf3ead2, { roughness: 0.5 }), toeM = mat(C.coral, { roughness: 0.5, emissive: C.coral, emissiveIntensity: 0.15 });
     const bn = (a: T.Vector3, b: T.Vector3, r: number, m = bM) => { const o = mesh(boneGeo(), m, fg); place(o, a, b, r); return o; };
     const c = f.crouch * 0.5; let hipY = 0, hipX = 0, kneeL = V(), ballL = V();
@@ -118,17 +146,22 @@ export default function (st: Stage, get: Get): Sim {
     const S = [[-0.07, 0.08], [-0.03, 0.25], [-0.065, 0.45], [-0.1, 0.62], [-0.07, 0.8], [-0.03, 0.9], [-0.02, 0.97]], Cc = [[-0.07, 0.08], [-0.1, 0.27], [-0.125, 0.5], [-0.12, 0.7], [-0.08, 0.86], [-0.03, 0.94], [0.01, 0.98]];
     const k = f.trunk / 0.97, curve = new T.CatmullRomCurve3(S.map((p, j) => V(lerp(Cc[j][0], p[0], f.sCurve) * k, lerp(Cc[j][1], p[1], f.sCurve) * k, 0)));
     const vs = new T.InstancedMesh(new T.SphereGeometry(1, 12, 8), sM, 26), O = new T.Object3D(); for (let j = 0; j < 26; j++) { const u = j / 25, p = curve.getPoint(u); O.position.copy(p); O.scale.set(0.034 - u * 0.012, 0.016, 0.034 - u * 0.012); O.lookAt(p.clone().add(curve.getTangent(u))); O.rotateX(Math.PI / 2); O.updateMatrix(); vs.setMatrixAt(j, O.matrix); } vs.castShadow = true; up.add(vs);
-    for (let j = 0; j < 7; j++) { const u = 0.42 + j * 0.05, p = curve.getPoint(u), w = lerp(lerp(0.12, 0.1, j / 6), lerp(0.08, 0.14, j / 6) * 1, f.funnel) * (j === 0 ? 0.85 : 1); const r = mesh(new T.TorusGeometry(1, 0.06, 6, 26), bM, up); r.position.set(p.x + w * 0.68, p.y - 0.02, 0); r.scale.set(w * 0.75, w, w); r.rotation.x = Math.PI / 2; r.rotation.y = 0.25; }
-    const top = curve.getPoint(1), sks = 0.36, s = skull(f.sk, bM, dark); s.g.scale.setScalar(sks); s.g.position.copy(top).add(V(lerp(0.03, 0.2, f.skBack), lerp(0.2, 0.06, f.skBack), 0)); s.g.rotation.z = -f.skBack * 0.15 + f.lean * 0.6; up.add(s.g);
-    const spm = curve.getPoint(i === 2 ? 0.22 : 0.5), skTop = s.g.position.clone().add(V(0, 0.28, 0));
+    // Ribs: curved bars from the spine round to the breastbone. A funnel-shaped chest (wide at the bottom) in the chimpanzee, a barrel in us.
+    let st0 = V(), st1 = V();
+    for (let j = 0; j < 7; j++) { const u = 0.44 + j * 0.05, p = curve.getPoint(u), w = 1.25 * lerp(lerp(0.1, 0.12, Math.sin((j / 6) * Math.PI) * 0.6 + j / 12), lerp(0.08, 0.15, j / 6), f.funnel), dy = -0.05 - j * 0.012;
+      for (const sg of [-1, 1]) mesh(new T.TubeGeometry(new T.CatmullRomCurve3([p.clone().add(V(-0.01, 0, sg * 0.02)), p.clone().add(V(0.2 * w, -0.01, sg * w * 0.9)), p.clone().add(V(0.8 * w, dy * 0.6, sg * w)), p.clone().add(V(1.3 * w, dy, sg * w * 0.45))]), 16, 0.011, 6), bM, up);
+      const e = p.clone().add(V(1.33 * w, dy, 0)); if (j === 0) st0 = e; st1 = e; }
+    mesh(new T.TubeGeometry(new T.LineCurve3(st0.add(V(0, 0.03, 0)), st1), 4, 0.018, 8), bM, up);
+    const top = curve.getPoint(1), sks = 0.27, s = skull(f.sk, bM, dark); s.g.scale.setScalar(sks); s.g.position.copy(top).add(V(lerp(0.03, 0.2, f.skBack), lerp(0.2, 0.06, f.skBack), 0)); s.g.rotation.z = -f.skBack * 0.15 + f.lean * 0.6; up.add(s.g);
+    const spm = curve.getPoint(i === 2 ? 0.5 : 0.5), skTop = s.g.position.clone().add(V(0, 0.28, 0));
     const lt = (t: string, p: T.Vector3, to: T.Object3D) => tag(t, to, p);
     lt(i === 0 ? "Chimpanzee (a cousin)" : i === 1 ? "Lucy, about 3.2 million years ago" : "Modern human", skTop, up);
-    if (i !== 1) { lt(i ? "S-shaped spine" : "C-shaped spine", spm, up); lt(i ? "Short, wide, bowl-like hip" : "Tall, narrow hip", V(pc.x, hipY + 0.2, 0), fg); lt(i ? "Knees under the body" : "Knees wide apart, bent", kneeL, fg); lt(i ? "Arched foot, big toe in line" : "Grasping big toe", ballL, fg); lt(i ? "Spine meets skull from below" : "Spine meets skull from behind", top, up); }
+    if (i !== 1) { lt(i ? "S-shaped spine" : "C-shaped spine", spm, up); lt(i ? "Short, wide, bowl-like hip" : "Tall, narrow hip", V(pc.x + 0.15, hipY + 0.02, 0), fg); lt(i ? "Knees under the body" : "Knees wide apart, bent", kneeL, fg); lt(i ? "Arched foot, big toe in line" : "Grasping big toe", ballL, fg); lt(i ? "Spine meets skull from below" : "Spine meets skull from behind", top, up); }
     else { lt("Wide hip, knees angled in", V(pc.x, hipY + 0.2, 0), fg); }
   };
   const tick = () => {
     if (view !== "tree" || !plane) return;
-    const t = get("when"); plane.position.y = ty(t); planeTag!.position.set(2.9, ty(t), 0); planeEl!.textContent = fmt(t);
+    const t = get("when"); plane.position.y = ty(t); planeTag!.position.set(3.25, ty(t), 0); planeEl!.textContent = fmt(t);
     HOM.forEach((h, i) => { const alive = t <= h.from + 1e-6 && t >= h.to - 1e-6; skM[i].color.set(alive ? 0xf6ecd2 : 0x6f6a5e); skM[i].emissive.set(alive ? 0x3a2f18 : 0x000000); (bars[i].material as T.MeshStandardMaterial).emissiveIntensity = alive ? 0.9 : 0.2; });
   };
   build();
