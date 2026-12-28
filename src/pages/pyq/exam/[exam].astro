@@ -1,0 +1,34 @@
+---
+// One folder per exam: every solved paper of that exam, newest year first, and what is still to do.
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Icon from "../../../components/Icon.astro";
+import { PAPERS } from "../../../lib/solutions";
+import { EXAMS } from "../../../consts";
+import { ARCHIVES } from "../../../data/pyq-archive";
+import { PLAN } from "../../../data/pyq-plan";
+export function getStaticPaths() { return EXAMS.map((e) => ({ params: { exam: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const mine = PAPERS.filter((p) => p.exam === e.slug).sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+const years = [...new Set(mine.map((p) => p.year))];
+const solvedIds = new Set(PAPERS.map((p) => p.id));
+const todo = PLAN.filter((r) => r.exam === e.slug && !solvedIds.has(r.id));
+const nq = mine.reduce((a, p) => a + p.questions.length, 0);
+const archive = ARCHIVES[e.slug];
+---
+<BaseLayout title={`${e.name} past papers, solved`} description={`Every solved ${e.name} past paper on Polymath, newest first: ${mine.length} papers and ${nq} questions, each solved step by step with sources.`}>
+  <section class="aurora"><div class="wrap py-12">
+    <p><a class="underline" href="/pyq">Past papers</a> · <a class="underline" href={`/exams/${e.slug}`}>{e.name}</a></p>
+    <h1 class="mt-1 flex items-center gap-3 font-serif text-4xl font-bold sm:text-[2.8rem]"><Icon name="folder-open" />{e.name} past papers</h1>
+    <p class="mt-3 max-w-3xl text-lg">{mine.length ? `${mine.length} solved ${mine.length === 1 ? "paper" : "papers"}, ${nq} questions, newest first. Every answer has the quickest method first and sources.` : "No paper of this exam is solved yet."}</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn btn-line" href={`/practice?exam=${e.slug}`}>Practice problems</a><a class="btn btn-line" href={`/exams/${e.slug}#tests`}>Tests</a>{archive && <a class="btn btn-line" href={archive[1]} target="_blank" rel="noopener">Official papers ↗</a>}</div>
+  </div></section>
+  <section class="wrap py-12">
+    {years.map((y) => (
+      <div class="mb-10"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">{y}</h2>
+        <ul class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{mine.filter((p) => p.year === y).map((p) => (
+          <li><a href={`/pyq/${p.id}`} class="card group flex h-full flex-col gap-2 p-6"><b class="font-serif text-xl text-gray-900 group-hover:underline dark:text-white">{p.title}</b><span>{p.questions.length} questions · every one solved</span>{p.questions.every((q) => q.verified) ? <span class="pyq-tag self-start">Checked against the official key</span> : <span class="pyq-tag pyq-unver self-start">{p.questions.some((q) => q.verified) ? `${p.questions.filter((q) => !q.verified).length} answers with an unofficial key` : "Unofficial key"}</span>}<span class="text-sm text-gray-600 dark:text-gray-300">{p.marking}</span><span class="mt-auto pt-2 font-semibold text-brand-700 dark:text-brand-300">Practise this paper <Icon name="arrow-right" /></span></a></li>))}</ul></div>))}
+    {todo.length > 0 && <details class="card p-5"><summary class="cursor-pointer font-semibold text-gray-900 dark:text-white">Still to solve in this folder: {todo.length} {todo.length === 1 ? "paper" : "papers"}</summary>
+      <ul class="mt-3 grid gap-1 text-sm text-gray-600 dark:text-gray-300">{todo.map((r) => <li>{r.name}</li>)}</ul></details>}
+    {e.slug === "tifr" && <p class="mt-6"><a class="link" href="/pyq#archive">Every TIFR GS paper since 2010, with links to the official files</a></p>}
+  </section>
+</BaseLayout>
