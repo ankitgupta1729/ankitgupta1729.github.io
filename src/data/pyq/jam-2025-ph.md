@@ -7,7 +7,7 @@ title: IIT JAM 2025, Physics (PH)
 paper: https://jam2025.iitd.ac.in/jam2025/PH_QP.pdf
 source: official
 status: verified
-key: Every answer was checked against the Final Answer Key for PH published by IIT Delhi, the organising institute of JAM 2025 (https://jam2025.iitd.ac.in/jam2025/PH_FinalKey.pdf). The key has no marks-to-all decisions; where our reading of a question differs from the key, the official answer is kept and the difference is explained.
+key: Every answer was checked against the Final Answer Key for PH published by IIT Delhi, the organising institute of JAM 2025 (https://jam2025.iitd.ac.in/jam2025/PH_FinalKey.pdf). The key has no marks-to-all decisions, and all 60 answers match it. Three need a remark, kept with the official answer: Q6 (every option has the wrong sign), Q21 (the key's answer idealises the glass slab as a perfect Brewster polariser) and Q39 (the key reads total heat absorbed as the net heat).
 marking: 60 questions, 100 marks, 3 hours. Section A has 30 single-answer MCQs (Q1 to Q10 carry 1 mark, minus 1/3 for a wrong answer; Q11 to Q30 carry 2 marks, minus 2/3). Section B has 10 multiple-select questions (Q31 to Q40, 2 marks, all correct options needed, no negative or partial marks). Section C has 20 numerical answers (Q41 to Q50 carry 1 mark, Q51 to Q60 carry 2 marks, no negative marks).
 notes: Questions are restated in our own words with the exact data; circuits, graphs and other figures are described in words. Open the official paper for the exact wording and figures. Where a question gives no constant, standard values are used.
 ---
@@ -804,7 +804,7 @@ Which of these, with $A_0, B_0, a, b$ positive constants, describe travelling wa
 - [Wave equation: d'Alembert's solution](https://en.wikipedia.org/wiki/D%27Alembert%27s_formula)
 
 ## Q36 | msq | Electrostatics · Gauss's law | b | m=2 neg=0 part=B
-A ball of radius $R$ carries a uniformly spread charge $Q$. It pulsates at angular frequency $\omega$, its radius swinging by $\pm10\%$ about $R$ while staying spherical and uniformly charged. Which are correct?
+A ball of radius $R$ carries a uniformly spread charge $Q$. It pulsates at frequency $\omega$, its radius swinging by $\pm10\%$ about $R$ while staying spherical and uniformly charged. Which are correct?
 - The net outward flux through a sphere of radius $r > 1.5R$ pulsates at frequency $\omega$
 - The net outward flux through a sphere of radius $r = 2R$ is $Q/\varepsilon_0$
 - The potential at $r = 2R$ oscillates at frequency $\omega$
@@ -1079,7 +1079,7 @@ A two-dimensional hexagonal lattice is built from regular hexagons of side $2r$,
 ### Method 1: Shortcut, count atoms per hexagon
 1. Each vertex is shared by 3 hexagons, so the 6 vertices give 2 atoms; with the centre atom that is 3 atoms per hexagon.
 2. Hexagon area $= \dfrac{3\sqrt3}{2}(2r)^2 = 6\sqrt3\,r^2$.
-3. Packing fraction $= \dfrac{3\pi r^2}{6\sqrt3\,r^2} = \dfrac{\pi}{2\sqrt3} \approx 0.907$. **Answer 0.91 (key range 0.89 to 0.93).**
+3. Packing fraction $= \dfrac{3\pi r^2}{6\sqrt3\,r^2} = \dfrac{\pi}{2\sqrt3} \approx 0.907$. **Answer 0.91 (key range 0.89 to 0.93; the key also accepts 89 to 93, the same value as a percentage).**
 4. This is the densest packing of equal circles in a plane.
 
 ### Check it by computer
