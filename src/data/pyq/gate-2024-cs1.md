@@ -994,3 +994,399 @@ print(mins)  # [3, 5, 6, 7]
 
 ### Sources
 - [Lesson: Boolean algebra and K-maps](/lessons/boolean-algebra-k-maps)
+
+## Q48 | msq | Programming in C · loops | b;d | m=2 neg=0 part=CS
+```c
+int f(int x, int y) {
+    for (int i = 0; i < y; i++)
+        x = x + x + y;
+    return x;
+}
+```
+Which statements are true?
+- for $x = 20$, $y = 10$, the result is greater than $2^{20}$
+- for $x = 20$, $y = 20$, the result is greater than $2^{20}$
+- for $x = 20$, $y = 10$, the result is less than $2^{10}$
+- for $x = 10$, $y = 20$, the result is greater than $2^{20}$
+
+### Method 1: Shortcut, solve $x_{k+1} = 2x_k + y$
+1. Adding $y$ to both sides: $x_{k+1} + y = 2(x_k + y)$. After $y$ rounds, $x + y$ has doubled $y$ times, so $f(x, y) = 2^y (x + y) - y$.
+2. $f(20, 10) = 2^{10} \cdot 30 - 10 = 30710$: more than $2^{10} = 1024$ and less than $2^{20}$. So (a) and (c) are false.
+3. $f(20, 20) = 2^{20} \cdot 40 - 20$ and $f(10, 20) = 2^{20} \cdot 30 - 20$: both far above $2^{20}$. **Answer (b) and (d).**
+4. (Both still fit in a 32-bit int, about $4.2 \times 10^7$ and $3.1 \times 10^7$, so no overflow spoils the comparison.)
+
+### Check it by computer
+```python
+def f(x, y):
+    for i in range(y):
+        x = x + x + y
+    return x
+print(f(20, 10), f(20, 20) > 2**20, f(20, 10) < 2**10, f(10, 20) > 2**20)  # 30710 True False True
+```
+
+### Sources
+- [Lesson: C programming and recursion](/lessons/c-programming-and-recursion)
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+
+## Q49 | msq | Linear algebra · homogeneous systems | a | m=2 neg=0 part=CS
+$A$ is an $n \times m$ real matrix with $m > n$. Which statements about $Ax = 0$ are true?
+- there are at least $m - n$ linearly independent solutions
+- there are $m - n$ linearly independent vectors such that every solution is a combination of them
+- there is a non-zero solution with at least $m - n$ zero entries
+- there is a solution with at least $n$ non-zero entries
+
+### Method 1: Shortcut, rank–nullity
+1. rank$(A) \le n$, so the null space has dimension $m - \text{rank} \ge m - n$. That gives at least $m - n$ independent solutions: (a) true. **Answer (a).**
+2. (b) claims the null space has dimension exactly $m - n$ at most; if rank $< n$, it is bigger and $m - n$ vectors cannot span it. Example: $A$ = the $2 \times 3$ zero matrix, null space of dimension 3, but $m - n = 1$.
+3. (c) fails for $A = [1\ 1\ 1]$ ($n = 1$, $m = 3$): a non-zero solution of $x_1 + x_2 + x_3 = 0$ cannot have two zero entries.
+4. (d) fails for $A$ with rows $(1, 0, 0)$ and $(0, 1, 0)$: every solution is $(0, 0, t)$, with at most one non-zero entry, fewer than $n = 2$.
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.linalg import null_space
+print(null_space(np.zeros((2, 3))).shape[1])              # 3 > m - n = 1, so (b) fails
+print(null_space(np.array([[1., 0, 0], [0, 1, 0]])).ravel())  # only (0, 0, t), so (d) fails
+```
+
+### Sources
+- [Lesson: Vector spaces, basis and rank](/lessons/vector-spaces-basis-rank)
+- [Rank–nullity theorem](https://en.wikipedia.org/wiki/Rank%E2%80%93nullity_theorem)
+
+## Q50 | msq | Theory of computation · DFA minimisation | b;c | m=2 neg=0 part=CS
+A 5-state DFA $M$ over $\{0, 1\}$ has start state 1, which is also the only accepting state. Transitions (on 0, on 1): state 1 → (2, 4); state 2 → (3, 1); state 3 → (1, 2); state 4 → (1, 5); state 5 → (4, 1). Let $n_0(w)$, $n_1(w)$ be the numbers of 0s and 1s in $w$. Which statements are FALSE?
+- states 2 and 4 are distinguishable
+- states 3 and 4 are distinguishable
+- states 2 and 5 are distinguishable
+- every $w$ with $n_0(w) = n_1(w)$ is in $L(M)$
+
+### Method 1: Shortcut, each state remembers $n_0 - n_1 \bmod 3$
+1. Give state 1 the value 0. A 0 adds 1 and a 1 subtracts 1, mod 3. Following the arrows: state 2 is 1 (1 on a 0), state 3 is 2 (2 on a 0), state 4 is 2 (1 on a 1, since $-1 \equiv 2$), state 5 is 1 (4 on a 1). Every arrow agrees.
+2. So $M$ accepts exactly the strings with $n_0 - n_1 \equiv 0 \pmod 3$, and states with the same value behave the same: 2 and 5 are equivalent, 3 and 4 are equivalent.
+3. So (b) and (c) are false. **Answer (b) and (c).**
+4. (a) is true: from 2 the string "1" is accepted (back to 1) but from 4 it is not (goes to 5). (d) is true: $n_0 = n_1$ gives difference 0, which is accepted.
+
+### Method 2: Table filling
+1. Split into {1} and {2, 3, 4, 5}. On 0 and 1, state 2 goes to (3, 1) and state 5 to (4, 1); state 3 goes to (1, 2) and state 4 to (1, 5).
+2. 2 and 5 can reach 1 by "1", while 3 and 4 cannot, so the second block splits into {2, 5} and {3, 4}. Further checks split nothing, so the minimal DFA has 3 states: {1}, {2, 5}, {3, 4}.
+
+### Check it by computer
+```python
+d = {1: (2, 4), 2: (3, 1), 3: (1, 2), 4: (1, 5), 5: (4, 1)}
+P = [{1}, {2, 3, 4, 5}]
+while True:
+    blk = lambda s: next(i for i, b in enumerate(P) if s in b)
+    Q = []
+    for b in P:
+        g = {}
+        for s in b:
+            g.setdefault((blk(d[s][0]), blk(d[s][1])), set()).add(s)
+        Q += g.values()
+    if len(Q) == len(P): break
+    P = Q
+print(P)  # [{1}, {2, 5}, {3, 4}]
+```
+
+### Sources
+- [Lesson: Finite automata](/lessons/finite-automata)
+- [DFA minimization](https://en.wikipedia.org/wiki/DFA_minimization)
+
+## Q51 | msq | Graph theory · colouring | b;c | m=2 neg=0 part=CS
+$G$ has $n$ vertices and chromatic number $k$. Which statements are always true?
+- $G$ contains a complete subgraph on $k$ vertices
+- $G$ has an independent set of size at least $n/k$
+- $G$ has at least $k(k - 1)/2$ edges
+- $G$ has a vertex of degree at least $k$
+
+### Method 1: Shortcut, look at an optimal colouring
+1. A proper $k$-colouring splits the vertices into $k$ independent colour classes; the largest has at least $n/k$ vertices. (b) true.
+2. In an optimal colouring, any two colour classes must have an edge between them, or they could be merged into one colour. There are $\binom{k}{2}$ pairs, so at least $k(k-1)/2$ edges. (c) true. **Answer (b) and (c).**
+3. (a) fails: the 5-cycle needs 3 colours but has no triangle. (d) fails: the complete graph $K_k$ has chromatic number $k$ but every degree is $k - 1$.
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
+- [Graph coloring](https://en.wikipedia.org/wiki/Graph_coloring)
+
+## Q52 | msq | Discrete mathematics · binary operations | b;d | m=2 neg=0 part=CS
+On positive integers, $a \diamond b = a + 2b$ and $a \square b = ab$. Which are true?
+- $\diamond$ is associative
+- $\square$ is associative
+- $\diamond$ distributes over $\square$
+- $\square$ distributes over $\diamond$
+
+### Method 1: Shortcut, expand both sides
+1. $(a \diamond b) \diamond c = a + 2b + 2c$, but $a \diamond (b \diamond c) = a + 2b + 4c$. Not associative: (a) false.
+2. Multiplication is associative: (b) true.
+3. $a \square (b \diamond c) = a(b + 2c) = ab + 2ac = (a \square b) \diamond (a \square c)$, and from the right $(b \diamond c) \square a = ab + 2ac$ too. So $\square$ distributes over $\diamond$: (d) true. **Answer (b) and (d).**
+4. $a \diamond (b \square c) = a + 2bc$, while $(a \diamond b) \square (a \diamond c) = (a + 2b)(a + 2c)$; with $a = b = c = 1$ these are 3 and 9. (c) false.
+
+### Check it by computer
+```python
+from itertools import product
+D = lambda a, b: a + 2 * b
+M = lambda a, b: a * b
+R = range(1, 6)
+print(all(D(D(a, b), c) == D(a, D(b, c)) for a, b, c in product(R, R, R)),
+      all(M(a, D(b, c)) == D(M(a, b), M(a, c)) and M(D(b, c), a) == D(M(b, a), M(c, a)) for a, b, c in product(R, R, R)),
+      all(D(a, M(b, c)) == M(D(a, b), D(a, c)) for a, b, c in product(R, R, R)))  # False True False
+```
+
+### Sources
+- [Lesson: Groups and Lagrange's theorem](/lessons/groups-lagrange)
+- [Distributive property](https://en.wikipedia.org/wiki/Distributive_property)
+
+## Q53 | msq | Computer organisation · write policies | b;c | m=2 neg=0 part=CS
+Two set-associative caches with LRU replacement: WBC uses write-back, WTC uses write-through. Which are true?
+- a read miss in WBC never evicts a dirty block
+- a read miss in WTC never causes a block to be written back to memory
+- a write hit in WBC can change a block's dirty bit
+- a write miss in WTC always writes the victim block to memory before loading the missed one
+
+### Method 1: Shortcut, only write-back caches hold dirty data
+1. In write-through, memory is updated on every write, so no block in WTC is ever newer than memory and nothing is written back on eviction: (b) true, and (d) false.
+2. In write-back, a write hit updates only the cache and sets the dirty bit (from 0 to 1 if it was clean): (c) true. **Answer (b) and (c).**
+3. A read miss in WBC must evict an LRU block, which may well be dirty and need writing back, so (a) is false.
+
+### Sources
+- [Lesson: Cache memory](/lessons/cache-memory)
+- [Cache (computing): writing policies](https://en.wikipedia.org/wiki/Cache_(computing)#Writing_policies)
+
+## Q54 | num | Operating systems · disk geometry | 4096 | m=2 neg=0 part=CS
+A 512 GB disk has 32 recording surfaces, 4096 sectors per track and 1024 bytes per sector. How many cylinders does it have?
+
+### Method 1: Shortcut, capacity divided by one cylinder's bytes
+1. One cylinder holds one track on each surface: $32 \times 4096 \times 1024 = 2^5 \cdot 2^{12} \cdot 2^{10} = 2^{27}$ bytes.
+2. $512 \text{ GB} = 2^{39}$ bytes, so cylinders $= 2^{39} / 2^{27} = 2^{12} = 4096$. **Answer: 4096.**
+
+### Check it by computer
+```python
+print(512 * 2**30 // (32 * 4096 * 1024))  # 4096
+```
+
+### Sources
+- [Lesson: CPU and disk scheduling](/lessons/cpu-and-disk-scheduling)
+- [Cylinder-head-sector](https://en.wikipedia.org/wiki/Cylinder-head-sector)
+
+## Q55 | num | Computer organisation · parallel speed-up | 3 | m=2 neg=0 part=CS
+A program takes 100 ns on one core at 2 GHz. 90% of that time can be split evenly over cores; each extra core adds 10 ns of overhead. How many cores give the shortest run time?
+
+### Method 1: Shortcut, minimise $10 + 90/p + 10(p - 1)$
+1. With $p$ cores: serial part 10 ns, parallel part $90/p$ ns, overhead $10(p - 1)$ ns.
+2. $p = 2$: 65; $p = 3$: $10 + 30 + 20 = 60$; $p = 4$: 62.5. The minimum is at $p = 3$. **Answer: 3.**
+3. Calculus agrees: $90/p + 10p$ is smallest at $p = \sqrt{9} = 3$.
+
+### Check it by computer
+```python
+t = {p: 10 + 90 / p + 10 * (p - 1) for p in range(1, 9)}
+print(min(t, key=t.get), t[3])  # 3 60.0
+```
+
+### Sources
+- [Lesson: Pipelining and hazards](/lessons/pipelining-hazards)
+- [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law)
+
+## Q56 | num | Computer organisation · CPI with cache misses | 3.00 | m=2 neg=0 part=CS
+25% of instructions are loads or stores. The ideal CPI (no memory stalls) is 2. The instruction cache misses 2% of the time and the data cache 8%, with a 100-cycle miss penalty. What speed-up would a perfect cache (no misses) give? (Two decimal places.)
+
+### Method 1: Shortcut, add stall cycles per instruction
+1. Every instruction is fetched: $0.02 \times 100 = 2$ stall cycles per instruction.
+2. Only loads and stores touch data: $0.25 \times 0.08 \times 100 = 2$ more.
+3. Real CPI $= 2 + 2 + 2 = 6$; perfect-cache CPI $= 2$. Speed-up $= 6/2 = 3.00$. **Answer: 3.00.**
+4. A common slip is to apply the data miss rate to every instruction, giving CPI 12 and speed-up 6.
+
+### Check it by computer
+```python
+print(round((2 + 0.02 * 100 + 0.25 * 0.08 * 100) / 2, 2))  # 3.0
+```
+
+### Sources
+- [Lesson: Cache memory](/lessons/cache-memory)
+
+## Q57 | num | Operating systems · fork | 14 | m=2 neg=0 part=CS
+```c
+int x = 3;
+while (x > 0) {
+    fork();
+    printf("hello");
+    wait(NULL);
+    x--;
+}
+```
+All system calls succeed. How many times is `printf` executed in total?
+
+### Method 1: Shortcut, the number of processes doubles each round
+1. Every process alive at the start of a round forks, so the round has twice as many processes, and each of them prints once.
+2. Round 1: 2 processes print. Round 2: each of those forks, 4 print. Round 3: 8 print.
+3. Total $= 2 + 4 + 8 = 14$. **Answer: 14.**
+4. `wait` only orders the output (parents wait for children); it does not stop children from continuing the loop, since each child has its own copy of `x`.
+
+### Check it by computer
+```python
+def run(x):
+    prints = 0
+    while x > 0:
+        # fork: this process and its new child both continue from here
+        child = run_after_fork(x)
+        prints += 1 + child  # this process prints once; add the child's total
+        x -= 1
+    return prints
+def run_after_fork(x):
+    # the child prints, then continues the loop with its own copy of x
+    return 1 + run(x - 1)
+print(run(3))  # 14
+```
+
+### Sources
+- [Lesson: Processes and threads](/lessons/processes-and-threads)
+- [fork (system call)](https://en.wikipedia.org/wiki/Fork_(system_call))
+
+## Q58 | num | Computer networks · longest prefix match | 40 | m=2 neg=0 part=CS
+A router's table: 10.1.1.0/24 → R1, 10.1.1.128/25 → R2, 10.1.1.64/26 → R3, 10.1.1.192/26 → R4. It forwards 20 packets to each of 10.1.1.16, 10.1.1.72, 10.1.1.132, 10.1.1.191 and 10.1.1.205. How many packets go via R2?
+
+### Method 1: Shortcut, look at the last byte
+1. The /25 covers last bytes 128 to 255, the /26 entries cover 64 to 127 (R3) and 192 to 255 (R4); the /24 covers everything.
+2. 16 → only /24 → R1. 72 → /26 R3. 132 → /25 R2. 191 → /25 (it is below 192, so not R4) → R2. 205 → both /25 and /26 match, longest is /26 → R4.
+3. R2 gets two hosts, $2 \times 20 = 40$ packets. **Answer: 40.**
+4. The trap is 191: it looks close to the R4 range, but R4 starts at 192.
+
+### Check it by computer
+```python
+import ipaddress as ip
+tbl = [('10.1.1.0/24', 'R1'), ('10.1.1.128/25', 'R2'), ('10.1.1.64/26', 'R3'), ('10.1.1.192/26', 'R4')]
+hops = []
+for h in ['10.1.1.16', '10.1.1.72', '10.1.1.132', '10.1.1.191', '10.1.1.205']:
+    m = [(ip.ip_network(n).prefixlen, r) for n, r in tbl if ip.ip_address(h) in ip.ip_network(n)]
+    hops.append(max(m)[1])
+print(hops, 20 * hops.count('R2'))  # ['R1', 'R3', 'R2', 'R2', 'R4'] 40
+```
+
+### Sources
+- [Lesson: IP subnetting](/lessons/ip-subnetting)
+- [Longest prefix match](https://en.wikipedia.org/wiki/Longest_prefix_match)
+
+## Q59 | num | Theory of computation · Chomsky normal form | 179 | m=2 neg=0 part=CS
+A grammar in Chomsky normal form over $\{a, b, c\}$ has 10 variables. How many rule applications are in a derivation of $w = a^{30} b^{30} c^{30}$ from the start symbol?
+
+### Method 1: Shortcut, $2n - 1$ steps for a string of length $n$
+1. In CNF every rule is $A \to BC$ (adds one symbol) or $A \to a$ (turns a variable into a terminal).
+2. Growing from 1 symbol to $n$ needs $n - 1$ rules of the first kind; turning $n$ variables into terminals needs $n$ of the second.
+3. $|w| = 90$, so $2 \times 90 - 1 = 179$. **Answer: 179.**
+4. The number of variables (10) does not matter.
+
+### Sources
+- [Lesson: Context-free grammars and PDA](/lessons/context-free-grammars-pda)
+- [Chomsky normal form](https://en.wikipedia.org/wiki/Chomsky_normal_form)
+
+## Q60 | num | Algorithms · DFS forests | 60 | m=2 neg=0 part=CS
+A DFS of an undirected graph with 100 vertices produces a forest with 40 edges. How many connected components does the graph have?
+
+### Method 1: Shortcut, a forest has vertices minus trees edges
+1. DFS builds one spanning tree per component; a forest with $c$ trees on $V$ vertices has $V - c$ edges.
+2. $100 - c = 40$, so $c = 60$. **Answer: 60.**
+
+### Sources
+- [Lesson: Graph traversals](/lessons/graph-traversals)
+
+## Q61 | num | Theory of computation · regular expressions | 44 | m=2 neg=0 part=CS
+Over $\{0, 1\}$, $r = 0^* + 1^*$ and $s = 01^* + 10^*$. How many strings of length at most 5 are in neither $r$ nor $s$?
+
+### Method 1: Shortcut, count what each length loses
+1. Strings of length $L$: $2^L$. $r$ takes the all-0 and all-1 strings (for $L \ge 1$: 2; for $L = 0$: just the empty string).
+2. $s$ takes $01^{L-1}$ and $10^{L-1}$ (2 strings for $L \ge 1$). For $L = 1$ these are 0 and 1, already in $r$; for $L \ge 2$ they are new.
+3. Neither: $L = 0$: 0; $L = 1$: 0; $L = 2$: $4 - 4 = 0$; $L = 3$: $8 - 4 = 4$; $L = 4$: $16 - 4 = 12$; $L = 5$: $32 - 4 = 28$.
+4. Total $4 + 12 + 28 = 44$. **Answer: 44.**
+
+### Check it by computer
+```python
+import re
+from itertools import product
+r, s = re.compile('0*|1*'), re.compile('01*|10*')
+print(sum(1 for L in range(6) for t in product('01', repeat=L)
+          if not r.fullmatch(''.join(t)) and not s.fullmatch(''.join(t))))  # 44
+```
+
+### Sources
+- [Lesson: Finite automata](/lessons/finite-automata)
+
+## Q62 | num | Operating systems · paging | 6596 | m=2 neg=0 part=CS
+Pages are 2 KB; addresses start at 0. Pages 0, 1, 2, 3 are in frames 1, 3, 2, 0. What is the physical address (decimal) of virtual address 2500?
+
+### Method 1: Shortcut, page number and offset
+1. $2500 = 1 \times 2048 + 452$: page 1, offset 452.
+2. Page 1 is in frame 3, which starts at $3 \times 2048 = 6144$.
+3. Physical address $= 6144 + 452 = 6596$. **Answer: 6596.**
+
+### Check it by computer
+```python
+frame = {0: 1, 1: 3, 2: 2, 3: 0}
+p, off = divmod(2500, 2048)
+print(frame[p] * 2048 + off)  # 6596
+```
+
+### Sources
+- [Lesson: Processes and threads](/lessons/processes-and-threads)
+- [Paging](https://en.wikipedia.org/wiki/Memory_paging)
+
+## Q63 | num | Probability · conditional probability | 0.370..0.380 | m=2 neg=0 part=CS
+A bag holds 10 red and 15 blue balls; two are drawn without replacement. Given that the first is red, what is the probability that both are red (3 decimals)?
+
+### Method 1: Shortcut, the condition just removes one red ball
+1. After a red ball is drawn, 9 red remain among 24 balls.
+2. $P = 9/24 = 0.375$. **Answer: 0.375** (the key accepts 0.370 to 0.380).
+3. $\frac{10}{25} \cdot \frac{9}{24} = 0.15$ is the unconditional chance of two reds; the question already gives the first draw.
+
+### Check it by computer
+```python
+from fractions import Fraction
+both = Fraction(10, 25) * Fraction(9, 24)
+first = Fraction(10, 25)
+print(both / first, float(both / first))  # 3/8 0.375
+```
+
+### Sources
+- [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
+
+## Q64 | num | Digital logic · multiplexers | 4 | m=2 neg=0 part=CS
+Three 2-to-1 multiplexers: M1 has inputs X1 (on 0) and X2 (on 1) with select A, output Q1; M2 has X3 (on 0) and X4 (on 1) with select B, output Q2; M3 takes Q1 (on 0) and Q2 (on 1) with select C, output Y. With X1 = 1, X2 = 1, X3 = 0, X4 = 0, how many combinations of A, B, C give Y = 1?
+
+### Method 1: Shortcut, A and B do not matter
+1. M1 chooses between 1 and 1, so Q1 = 1 for either A. M2 chooses between 0 and 0, so Q2 = 0 for either B.
+2. Y = Q1 = 1 exactly when C = 0; A and B are free.
+3. That is $2 \times 2 = 4$ combinations. **Answer: 4.**
+
+### Check it by computer
+```python
+from itertools import product
+X1, X2, X3, X4 = 1, 1, 0, 0
+print(sum((X4 if B else X3) if C else (X2 if A else X1) for A, B, C in product([0, 1], repeat=3)))  # 4
+```
+
+### Sources
+- [Lesson: Combinational circuits](/lessons/combinational-circuits)
+- [Multiplexer](https://en.wikipedia.org/wiki/Multiplexer)
+
+## Q65 | num | Computer networks · IP fragmentation | 6 | m=2 neg=0 part=CS
+A 1420-byte IP datagram (20-byte header) crosses two links through one router: the first link has MTU 542 bytes, the second 360 bytes. How many fragments reach the receiver?
+
+### Method 1: Shortcut, data per fragment is a multiple of 8
+1. Data to carry: $1420 - 20 = 1400$ bytes.
+2. First link: room for $542 - 20 = 522$, rounded down to a multiple of 8: 520. Fragments carry 520, 520, 360.
+3. Second link: room for $360 - 20 = 340$, rounded down to 336. The 520-byte pieces split into 336 + 184; the 360-byte piece splits into 336 + 24.
+4. Fragments are not reassembled at the router, so the receiver gets $2 + 2 + 2 = 6$. **Answer: 6.**
+5. Fragmenting the original 1400 bytes directly for MTU 360 would give 5; that ignores the first link.
+
+### Check it by computer
+```python
+def frag(data, mtu):
+    room = (mtu - 20) // 8 * 8
+    out = []
+    while data > 0:
+        out.append(min(room, data)); data -= out[-1]
+    return out
+first = frag(1400, 542)
+print(first, sum(len(frag(d, 360)) for d in first))  # [520, 520, 360] 6
+```
+
+### Sources
+- [Lesson: IPv4, ARP, DHCP, ICMP and NAT](/lessons/ipv4-arp-dhcp-icmp-nat)
+- [IP fragmentation](https://en.wikipedia.org/wiki/IP_fragmentation)

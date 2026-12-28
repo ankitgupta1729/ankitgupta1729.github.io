@@ -7,9 +7,9 @@ title: GATE 2024, Data Science and Artificial Intelligence (DA)
 paper: https://gate2025.iitr.ac.in/doc/download/2024/DA24S1.pdf
 source: official
 status: verified
-key: Every answer was checked against the final answer key of GATE 2024 (organised by IISc Bengaluru), as republished by IIT Roorkee at https://gate2025.iitr.ac.in/doc/download/2024/DAFinalAnswerKey.pdf (listed on https://gate2025.iitr.ac.in/download.html); all 65 answers agree with it, and Q59 was given marks to all.
+key: Every answer was checked against the final answer key of GATE 2024 (organised by IISc Bengaluru), as republished by IIT Roorkee at https://gate2025.iitr.ac.in/doc/download/2024/DAFinalAnswerKey.pdf (listed on https://gate2025.iitr.ac.in/download.html); all 65 answers agree with it. Q59 was given marks to all, and Q14 keeps the key's answer with a note on its wording.
 marking: 65 questions for 100 marks in 3 hours. General Aptitude (Q1 to Q10) carries 15 marks and the DA subject part (Q11 to Q65) 85 marks. A wrong MCQ loses 1/3 of a mark (1-mark questions) or 2/3 (2-mark questions, shown here as 0.66); MSQ and numerical-answer questions have no negative marks and no partial credit.
-notes: GATE 2024 was the first year of the DA paper. Questions are restated in our own words; open the official paper for the exact wording and the figures. Options are listed in the paper's order, so (a) here is the paper's (A). The figures of Q2, Q9, Q42, Q43, Q51, Q53 and Q63 were read from the official paper and are described in words.
+notes: GATE 2024 was the first year of the DA paper. Questions are restated in our own words; open the official paper for the exact wording and the figures. Options are listed in the paper's order, so (a) here is the paper's (A). The figures of Q2, Q9, Q42, Q43, Q51, Q53 and Q63 were read from the official paper and are described in words; in Q53 some point positions are read only roughly from the figure, which does not change the answer.
 ---
 
 ## Q1 | mcq | General aptitude · analogy | d | m=1 neg=0.33 part=GA
@@ -717,3 +717,690 @@ print(round(np.linalg.det(M @ M + 12 * M), 6))  # 0.0 (up to rounding)
 ### Sources
 - [Lesson: Systems of equations and determinants](/lessons/systems-of-equations-and-determinants)
 - [Determinant: multiplicativity](https://en.wikipedia.org/wiki/Determinant#Multiplicativity_and_matrix_groups)
+
+## Q36 | mcq | Probability · waiting for a pattern | c | m=2 neg=0.66 part=DA
+A fair six-sided die is thrown again and again. What is the expected number of throws until two throws in a row both show an even number?
+- 2
+- 4
+- 6
+- 8
+
+### Method 1: Shortcut, the formula for $k$ successes in a row
+1. Each throw is even with probability $p = 1/2$. For $k$ successes in a row the expected wait is $\frac{1 - p^k}{(1 - p)p^k}$; for $k = 2$ that is $\frac{1 + p}{p^2}$.
+2. With $p = 1/2$: $\frac{3/2}{1/4} = 6$. **Answer (c).**
+
+### Method 2: First-step equations
+1. Let $E_0$ be the expected remaining throws with no even run going, and $E_1$ after one even.
+2. $E_0 = 1 + \frac12 E_1 + \frac12 E_0$ and $E_1 = 1 + \frac12 \cdot 0 + \frac12 E_0$.
+3. The first gives $E_0 = 2 + E_1$; substituting, $E_1 = 1 + 1 + \frac12 E_1$, so $E_1 = 4$ and $E_0 = 6$.
+4. 4 is $E_1$, the wait once you already have one even: a likely slip.
+
+### Check it by computer
+```python
+import random
+random.seed(0); tot = 0; N = 200000
+for _ in range(N):
+    n = run = 0
+    while run < 2:
+        n += 1; run = run + 1 if random.randint(1, 6) % 2 == 0 else 0
+    tot += n
+print(round(tot / N, 2))  # about 6
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Geometric distribution](https://en.wikipedia.org/wiki/Geometric_distribution)
+
+## Q37 | mcq | Calculus · smooth gluing | a | m=2 neg=0.66 part=DA
+$f(x) = -x$ for $x < -2$, $f(x) = ax^2 + bx + c$ for $-2 \le x \le 2$, and $f(x) = x$ for $x > 2$. Which $a, b, c$ make $f$ continuous and differentiable everywhere?
+- $a = 1/4$, $b = 0$, $c = 1$
+- $a = 1/2$, $b = 0$, $c = 0$
+- $a = 0$, $b = 0$, $c = 0$
+- $a = 1$, $b = 1$, $c = -4$
+
+### Method 1: Shortcut, match value and slope at $x = 2$, use symmetry
+1. The outer pieces make $f(x) = |x|$, an even function, so take $b = 0$.
+2. Slope at $x = 2$: $2a \cdot 2 = 1$, so $a = 1/4$. Value at $x = 2$: $a \cdot 4 + c = 2$, so $c = 1$. **Answer (a).**
+3. Check $x = -2$: value $1 + 1 = 2 = -(-2)$ and slope $2 \cdot \frac14 \cdot (-2) = -1$, which matches $-x$.
+
+### Method 2: Test the options
+1. (b) gives value $2$ at $x = 2$ but slope $2$, not 1. (c) gives value 0, a jump. (d) gives value $4 + 2 - 4 = 2$ at $x = 2$ but $4 - 2 - 4 = -2$ at $x = -2$, a jump. Only (a) passes.
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [Differentiable function](https://en.wikipedia.org/wiki/Differentiable_function)
+
+## Q38 | mcq | Programming · recursion on a tree | d | m=2 neg=0.66 part=DA
+What does this Python program print?
+```python
+def count(child_dict, i):
+    if i not in child_dict.keys():
+        return 1
+    ans = 1
+    for j in child_dict[i]:
+        ans += count(child_dict, j)
+    return ans
+
+child_dict = dict()
+child_dict[0] = [1, 2]
+child_dict[1] = [3, 4, 5]
+child_dict[2] = [6, 7, 8]
+print(count(child_dict, 0))
+```
+- 6
+- 1
+- 8
+- 9
+
+### Method 1: Shortcut, it counts the nodes of the tree
+1. `count` returns 1 for the node itself plus the counts of its children, so it counts the nodes in the subtree rooted at `i`.
+2. Node 0 has children 1 and 2; node 1 has 3, 4, 5; node 2 has 6, 7, 8. Nodes 0 to 8 make 9 nodes. **Answer (d).**
+3. 6 counts only the leaves, 8 forgets the root.
+
+### Check it by computer
+```python
+def count(cd, i):
+    if i not in cd: return 1
+    return 1 + sum(count(cd, j) for j in cd[i])
+print(count({0: [1, 2], 1: [3, 4, 5], 2: [6, 7, 8]}, 0))  # 9
+```
+
+### Sources
+- [Lesson: C programming and recursion](/lessons/c-programming-and-recursion)
+- [Python docs: defining functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions)
+
+## Q39 | mcq | Algorithms · tracing pseudocode | c | m=2 neg=0.66 part=DA
+The function computeS(X) sets $S[1] = 1$, and for $i = 2$ to length($X$) sets $S[i] = 1$ and, if $X[i-1] \le X[i]$, adds $S[i-1]$ to $S[i]$. It returns $S$. What does it return for $X = [6, 3, 5, 4, 10]$?
+- $[1, 1, 2, 3, 4]$
+- $[1, 1, 2, 3, 3]$
+- $[1, 1, 2, 1, 2]$
+- $[1, 1, 2, 1, 5]$
+
+### Method 1: Shortcut, length of the non-decreasing run ending at each place
+1. $S[i]$ counts how long the non-decreasing streak ending at position $i$ is.
+2. 6 (start): 1. 3 < 6: 1. 5 ≥ 3: 2. 4 < 5: 1. 10 ≥ 4: 2. So $S = [1, 1, 2, 1, 2]$. **Answer (c).**
+3. (d) would be the stock-span answer (how many earlier days were lower), a different rule.
+
+### Check it by computer
+```python
+X = [6, 3, 5, 4, 10]; S = [1]
+for i in range(1, len(X)): S.append(1 + (S[i - 1] if X[i - 1] <= X[i] else 0))
+print(S)  # [1, 1, 2, 1, 2]
+```
+
+### Sources
+- [Lesson: Arrays, stacks, queues and lists](/lessons/arrays-stacks-queues-lists)
+- [Pseudocode](https://en.wikipedia.org/wiki/Pseudocode)
+
+## Q40 | mcq | Algorithms · binary search recurrence | a | m=2 neg=0.66 part=DA
+$F(n)$ is the largest number of comparisons binary search makes on a sorted array of size $n$. Which recurrence describes $F(n)$?
+- $F(n) = F(\lfloor n/2 \rfloor) + 1$
+- $F(n) = F(\lfloor n/2 \rfloor) + F(\lceil n/2 \rceil)$
+- $F(n) = F(\lfloor n/2 \rfloor)$
+- $F(n) = F(n - 1) + 1$
+
+### Method 1: Shortcut, one comparison, then one half
+1. Binary search compares with the middle element once and then continues in one half, whose largest size is $\lfloor n/2 \rfloor$.
+2. So $F(n) = F(\lfloor n/2 \rfloor) + 1$, which solves to about $\log_2 n$. **Answer (a).**
+3. (b) searches both halves (that is merge-sort shaped), (c) never counts a comparison, and (d) is linear search.
+
+### Sources
+- [Lesson: Searching and sorting](/lessons/searching-and-sorting)
+- [Binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm)
+
+## Q41 | mcq | Programming · recursive swap | c | m=2 neg=0.66 part=DA
+What does this function do to the list D?
+```python
+def fun(D, s1, s2):
+    if s1 < s2:
+        D[s1], D[s2] = D[s2], D[s1]
+        fun(D, s1 + 1, s2 - 1)
+```
+- Finds the smallest element of D from index s1 to s2, inclusive.
+- Merge-sorts D in place between s1 and s2, inclusive.
+- Reverses D between s1 and s2, inclusive.
+- Swaps the elements at s1 and s2 and leaves the rest unchanged.
+
+### Method 1: Shortcut, swap the ends and move inwards
+1. Each call swaps the two end elements, then recurses on the inner part, until the ends meet. That is exactly how a segment is reversed. **Answer (c).**
+2. (d) would be true without the recursive call; nothing is compared, so (a) and (b) are out.
+
+### Check it by computer
+```python
+def fun(D, s1, s2):
+    if s1 < s2:
+        D[s1], D[s2] = D[s2], D[s1]; fun(D, s1 + 1, s2 - 1)
+D = [1, 2, 3, 4, 5, 6]; fun(D, 1, 4); print(D)  # [1, 5, 4, 3, 2, 6]
+```
+
+### Sources
+- [Lesson: C programming and recursion](/lessons/c-programming-and-recursion)
+- [Python docs: defining functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions)
+
+## Q42 | mcq | Machine learning · single-linkage clustering | a | m=2 neg=0.66 part=DA
+Single-linkage clustering is run on $x_1, \dots, x_5$ with this distance table (rows in order $x_1$ to $x_5$): $x_1$: 0, 1, 4, 3, 6; $x_2$: 1, 0, 3, 5, 3; $x_3$: 4, 3, 0, 2, 5; $x_4$: 3, 5, 2, 0, 1; $x_5$: 6, 3, 5, 1, 0. Which dendrogram is produced? The options are dendrograms: (A) $x_1$ joins $x_2$; $x_4$ joins $x_5$, then $x_3$ joins $\{x_4, x_5\}$; finally the two groups merge. (B) $x_1$ joins $x_2$, then $x_3$ joins $\{x_1, x_2\}$; $x_4$ joins $x_5$; finally the two groups merge. (C) $x_1$ joins $x_2$; $x_3$ joins $x_4$, then $x_5$ joins $\{x_3, x_4\}$; finally the two groups merge. (D) $x_1$ joins $x_2$ and $x_3$ joins $x_4$, these two pairs merge, and $x_5$ joins last.
+- dendrogram (A)
+- dendrogram (B)
+- dendrogram (C)
+- dendrogram (D)
+
+### Method 1: Shortcut, merge the closest pair each time, distance = nearest members
+1. The smallest distances are $d(x_1, x_2) = 1$ and $d(x_4, x_5) = 1$: merge both pairs at height 1.
+2. Now $d(x_3, \{x_4, x_5\}) = \min(2, 5) = 2$, $d(x_3, \{x_1, x_2\}) = \min(4, 3) = 3$ and $d(\{x_1, x_2\}, \{x_4, x_5\}) = \min(3, 6, 5, 3) = 3$. The smallest is 2, so $x_3$ joins $\{x_4, x_5\}$ at height 2.
+3. The last merge is at height 3. This is dendrogram (A). **Answer (a).**
+4. (C) and (D) pair $x_3$ with $x_4$ first, but $d(x_3, x_4) = 2$ is larger than $d(x_4, x_5) = 1$; (B) sends $x_3$ to the wrong side.
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.cluster.hierarchy import linkage
+from scipy.spatial.distance import squareform
+D = np.array([[0,1,4,3,6],[1,0,3,5,3],[4,3,0,2,5],[3,5,2,0,1],[6,3,5,1,0]], float)
+print(linkage(squareform(D), 'single'))  # merges: (0,1)@1, (3,4)@1, (2,{3,4})@2, all@3
+```
+
+### Sources
+- [Hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering)
+- [Stanford IR book: single-link and complete-link clustering](https://nlp.stanford.edu/IR-book/html/htmledition/single-link-and-complete-link-clustering-1.html)
+
+## Q43 | mcq | Machine learning · ReLU networks | a | m=2 neg=0.66 part=DA
+Two networks use ReLU at every neuron, all biases are 0 and $x_1, x_2, x_3 > 0$. Network 1: three inputs feed a hidden layer of 3 neurons $h_1, h_2, h_3$ with weight 1 on each edge present: $x_1$ is joined to $h_1, h_2, h_3$; $x_2$ to $h_1$ and $h_3$ only; $x_3$ to $h_2$ and $h_3$ only. Every $h_j$ feeds both neurons of a second hidden layer with weight 2, and both of those feed the single output neuron with weight 3. Network 2: the inputs go straight to one output neuron with weights $p, q, r$. Which $p, q, r$ make the two networks equal for all positive inputs?
+- $p = 36$, $q = 24$, $r = 24$
+- $p = 24$, $q = 24$, $r = 36$
+- $p = 18$, $q = 36$, $r = 24$
+- $p = 36$, $q = 36$, $r = 36$
+
+### Method 1: Shortcut, with positive inputs ReLU does nothing, so multiply along paths
+1. All weights are positive and all inputs are positive, so every neuron's input is positive and ReLU passes it unchanged. The network is then linear: the weight of $x_i$ is the sum over paths of the product of weights.
+2. From any hidden neuron $h_j$ to the output: 2 paths, each $2 \times 3 = 6$, total 12.
+3. $x_1$ reaches 3 hidden neurons: $p = 3 \times 12 = 36$. $x_2$ and $x_3$ reach 2 each: $q = r = 24$. **Answer (a).**
+4. (d) is what you get if you assume the first layer is fully connected; the figure leaves out two edges.
+
+### Check it by computer
+```python
+import numpy as np
+W1 = np.array([[1, 1, 0], [1, 0, 1], [1, 1, 1]])  # rows h1..h3, columns x1..x3
+W2 = 2 * np.ones((2, 3)); W3 = 3 * np.ones((1, 2))
+relu = lambda z: np.maximum(z, 0)
+x = np.array([0.7, 1.9, 2.3])
+print(W3 @ relu(W2 @ relu(W1 @ x)), np.array([36, 24, 24]) @ x)  # equal
+```
+
+### Sources
+- [Rectifier (neural networks)](https://en.wikipedia.org/wiki/Rectifier_(neural_networks))
+- [GATE 2024 DA official paper (see the figure)](https://gate2025.iitr.ac.in/doc/download/2024/DA24S1.pdf)
+
+## Q44 | mcq | Artificial intelligence · BFS versus DFS | c | m=2 neg=0.66 part=DA
+The start state is 1, and the successors of state $n$ are $n + 1$ and $n + 2$. When there is a choice, unexpanded states are expanded in increasing order, and a state already expanded is not added again. The goal is state 6. Which is true?
+- BFS expands more states than DFS.
+- DFS expands more states than BFS.
+- BFS and DFS expand the same number of states.
+- Neither BFS nor DFS reaches the goal 6.
+
+### Method 1: Shortcut, both walk up one number at a time
+1. BFS: expand 1 (adds 2, 3), expand 2 (adds 4), expand 3 (adds 5), expand 4 (adds 6), expand 5, then reach 6. States expanded before the goal: 1, 2, 3, 4, 5.
+2. DFS (taking the smallest successor first): 1 → 2 → 3 → 4 → 5 → 6. Again 1, 2, 3, 4, 5 are expanded before the goal.
+3. Same count for both. **Answer (c).**
+
+### Check it by computer
+```python
+def search(bfs):
+    fringe, done, order = [1], set(), []
+    while fringe:
+        s = fringe.pop(0)  # front of a queue (BFS) or top of a stack (DFS)
+        if s in done: continue
+        if s == 6: return order
+        done.add(s); order.append(s)
+        new = [t for t in (s + 1, s + 2) if t not in done]
+        fringe = fringe + new if bfs else new + fringe  # DFS puts the smaller successor on top
+    return None
+print(search(True), search(False))  # [1, 2, 3, 4, 5] [1, 2, 3, 4, 5]
+```
+
+### Sources
+- [Lesson: Graph traversals](/lessons/graph-traversals)
+- [UC Berkeley CS188: Introduction to Artificial Intelligence](https://inst.eecs.berkeley.edu/~cs188/)
+
+## Q45 | mcq | Algorithms · sorting passes | b | m=2 neg=0.66 part=DA
+Which of (i) bubble sort, (ii) insertion sort, (iii) selection sort sorts $[4, 3, 2, 1, 5]$ into increasing order after exactly two passes over the array?
+- (i) only
+- (iii) only
+- (i) and (iii) only
+- (ii) and (iii) only
+
+### Method 1: Shortcut, run two passes of each
+1. Bubble sort: pass 1 gives $[3, 2, 1, 4, 5]$, pass 2 gives $[2, 1, 3, 4, 5]$. Not sorted.
+2. Insertion sort: after inserting 3 and then 2, the array is $[2, 3, 4, 1, 5]$. Not sorted.
+3. Selection sort: pass 1 swaps 4 with the minimum 1: $[1, 3, 2, 4, 5]$; pass 2 swaps 3 with 2: $[1, 2, 3, 4, 5]$. Sorted. **Answer (b).**
+
+### Check it by computer
+```python
+def bubble(a, k):
+    a = a[:]
+    for p in range(k):
+        for j in range(len(a) - 1 - p):
+            if a[j] > a[j + 1]: a[j], a[j + 1] = a[j + 1], a[j]
+    return a
+def insertion(a, k):
+    a = a[:]
+    for i in range(1, k + 1):
+        x, j = a[i], i - 1
+        while j >= 0 and a[j] > x: a[j + 1] = a[j]; j -= 1
+        a[j + 1] = x
+    return a
+def selection(a, k):
+    a = a[:]
+    for i in range(k):
+        m = min(range(i, len(a)), key=a.__getitem__); a[i], a[m] = a[m], a[i]
+    return a
+A = [4, 3, 2, 1, 5]
+print(bubble(A, 2), insertion(A, 2), selection(A, 2))
+```
+
+### Sources
+- [Lesson: Searching and sorting](/lessons/searching-and-sorting)
+- [Selection sort](https://en.wikipedia.org/wiki/Selection_sort)
+
+## Q46 | msq | Databases · attribute closure | a;b;d | m=2 neg=0 part=DA
+$R(U, V, W, X, Y, Z)$ has the dependencies $U \to V$, $U \to W$, $WX \to Y$, $WX \to Z$, $V \to X$. Which dependencies follow?
+- $VW \to YZ$
+- $WX \to YZ$
+- $VW \to U$
+- $VW \to Y$
+
+### Method 1: Shortcut, compute the closure of the left side
+1. $\{V, W\}^+$: $V \to X$ adds $X$; then $WX \to Y$ and $WX \to Z$ add $Y, Z$. So $\{V, W\}^+ = \{V, W, X, Y, Z\}$, without $U$.
+2. Hence $VW \to YZ$ (a) and $VW \to Y$ (d) hold, and $VW \to U$ (c) does not.
+3. $WX \to YZ$ (b) is the union of two given dependencies. **Answer (a), (b), (d).**
+
+### Check it by computer
+```python
+F = [('U', 'V'), ('U', 'W'), ('WX', 'Y'), ('WX', 'Z'), ('V', 'X')]
+def closure(s):
+    s = set(s)
+    while True:
+        new = s | {c for l, r in F if set(l) <= s for c in r}
+        if new == s: return ''.join(sorted(s))
+        s = new
+print(closure('VW'), closure('WX'))  # VWXYZ WXYZ
+```
+
+### Sources
+- [Lesson: Normal forms](/lessons/normal-forms)
+- [Functional dependency](https://en.wikipedia.org/wiki/Functional_dependency)
+
+## Q47 | msq | Linear algebra · subspaces | a;c | m=2 neg=0 part=DA
+Which of these are subspaces of $\mathbb{R}^3$?
+- $\{\alpha(1, 1, 0)^\top + \beta(1, 0, 0)^\top : \alpha, \beta \in \mathbb{R}\}$
+- $\{\alpha^2(1, 2, 0)^\top + \beta^2(1, 0, 1)^\top : \alpha, \beta \in \mathbb{R}\}$
+- $\{x : 5x_1 + 2x_3 = 0 \text{ and } 4x_1 - 2x_2 + 3x_3 = 0\}$
+- $\{x : 5x_1 + 2x_3 + 4 = 0\}$
+
+### Method 1: Shortcut, spans and homogeneous equations are subspaces
+1. (a) is the span of two vectors: a subspace (the plane $x_3 = 0$).
+2. (b) only allows non-negative coefficients $\alpha^2, \beta^2$. It contains $(1, 2, 0)$ but not $-(1, 2, 0)$, so it is not closed under scaling by $-1$.
+3. (c) is the solution set of homogeneous linear equations (the null space of a matrix): a subspace.
+4. (d) does not contain the zero vector ($0 + 0 + 4 \neq 0$). **Answer (a), (c).**
+
+### Sources
+- [Lesson: Vector spaces, basis and rank](/lessons/vector-spaces-basis-rank)
+- [Linear subspace](https://en.wikipedia.org/wiki/Linear_subspace)
+
+## Q48 | msq | Linear algebra · solutions of linear systems | b;d | m=2 neg=0 part=DA
+Which statements are true? (Everything is real.)
+- There are $M \in \mathbb{R}^{3\times3}$ and $p, q \in \mathbb{R}^3$ with $Mx = p$ having exactly one solution and $Mx = q$ infinitely many.
+- There are $M \in \mathbb{R}^{3\times3}$ and $p, q \in \mathbb{R}^3$ with $Mx = p$ having no solution and $Mx = q$ infinitely many.
+- There are $M \in \mathbb{R}^{2\times3}$ and $p, q \in \mathbb{R}^2$ with $Mx = p$ having exactly one solution and $Mx = q$ infinitely many.
+- There are $M \in \mathbb{R}^{3\times2}$ and $p, q \in \mathbb{R}^3$ with $Mx = p$ having exactly one solution and $Mx = q$ no solution.
+
+### Method 1: Shortcut, the null space decides uniqueness for every right side
+1. When $Mx = b$ has a solution, the solutions are one particular solution plus the null space. So "exactly one" happens only if the null space is $\{0\}$, and then no right side can give infinitely many.
+2. (a) is false by this. (c) is false too: a $2\times3$ matrix always has a non-zero null space, so never exactly one solution.
+3. (b): take a singular $M$, e.g. $\operatorname{diag}(1, 1, 0)$, $p = (0, 0, 1)$ (no solution) and $q = 0$ (infinitely many). True.
+4. (d): take $M$ with columns $(1, 0, 0)$ and $(0, 1, 0)$. The null space is $\{0\}$; $p = (1, 1, 0)$ has one solution and $q = (0, 0, 1)$ none. True. **Answer (b), (d).**
+
+### Sources
+- [Lesson: Systems of equations and determinants](/lessons/systems-of-equations-and-determinants)
+- [Rouché–Capelli theorem](https://en.wikipedia.org/wiki/Rouch%C3%A9%E2%80%93Capelli_theorem)
+
+## Q49 | msq | Linear algebra · orthogonal projections | b;c;d | m=2 neg=0 part=DA
+$M$ is the matrix of the orthogonal projection of $\mathbb{R}^3$ onto a subspace $U$. Which are true?
+- If $U$ is 1-dimensional, the null space of $M$ is 1-dimensional.
+- If $U$ is 2-dimensional, the null space of $M$ is 1-dimensional.
+- $M^2 = M$
+- $M^3 = M$
+
+### Method 1: Shortcut, rank plus nullity is 3, and projecting twice changes nothing
+1. The range of $M$ is $U$ and its null space is $U^\perp$, so nullity $= 3 - \dim U$. For $\dim U = 1$ the null space has dimension 2, so (a) is false; for $\dim U = 2$ it is 1, so (b) is true.
+2. A vector already in $U$ stays put when projected again, so $M^2 = M$ (c), and then $M^3 = M^2 M = M M = M$ (d). **Answer (b), (c), (d).**
+
+### Check it by computer
+```python
+import numpy as np
+A = np.array([[1., 0], [1, 1], [0, 2]]); M = A @ np.linalg.inv(A.T @ A) @ A.T  # project onto a plane
+print(3 - np.linalg.matrix_rank(M), np.allclose(M @ M, M), np.allclose(M @ M @ M, M))  # 1 True True
+```
+
+### Sources
+- [Lesson: Inner products and projections](/lessons/inner-products-and-projections)
+- [Projection (linear algebra)](https://en.wikipedia.org/wiki/Projection_(linear_algebra))
+
+## Q50 | msq | Calculus · local extrema | a;b | m=2 neg=0 part=DA
+$f(x) = \frac{x^4}{4} - \frac{2x^3}{3} - \frac{3x^2}{2} + 1$ on $\mathbb{R}$. Which are true?
+- $x = 0$ is a local maximum of $f$.
+- $x = 3$ is a local minimum of $f$.
+- $x = -1$ is a local maximum of $f$.
+- $x = 0$ is a local minimum of $f$.
+
+### Method 1: Shortcut, factor $f'$ and check the sign of $f''$
+1. $f'(x) = x^3 - 2x^2 - 3x = x(x - 3)(x + 1)$, so the critical points are $-1, 0, 3$.
+2. $f''(x) = 3x^2 - 4x - 3$: $f''(0) = -3 < 0$ (local maximum), $f''(3) = 12 > 0$ (local minimum), $f''(-1) = 4 > 0$ (local minimum).
+3. So (a) and (b) are true; (c) calls a minimum a maximum, and (d) contradicts (a). **Answer (a), (b).**
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x'); f = x**4/4 - 2*x**3/3 - 3*x**2/2 + 1
+print([(c, sp.diff(f, x, 2).subs(x, c)) for c in sp.solve(sp.diff(f, x), x)])  # f'' at -1, 0, 3: 4, -3, 12
+```
+
+### Sources
+- [Lesson: Maxima and minima](/lessons/maxima-and-minima)
+- [MIT OCW 18.01 Single Variable Calculus](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/)
+
+## Q51 | msq | Algorithms · topological sort | b;d | m=2 neg=0 part=DA
+A DAG has the edges $P \to Q$, $R \to Q$, $Q \to S$, $Q \to V$, $S \to U$ and $V \to T$. Which orderings are valid topological orders?
+- P Q R S T U V
+- P R Q V S U T
+- P Q R S V U T
+- P R Q S V T U
+
+### Method 1: Shortcut, Q must come after both P and R
+1. $Q$ has two parents, $P$ and $R$, so both must appear before $Q$. (a) and (c) put $Q$ before $R$: invalid.
+2. Check (b): P, R, Q, then V and S (both children of Q), then U after S and T after V. Valid.
+3. Check (d): P, R, Q, S, V, then T after V and U after S. Valid. **Answer (b), (d).**
+
+### Check it by computer
+```python
+E = [('P','Q'),('R','Q'),('Q','S'),('Q','V'),('S','U'),('V','T')]
+opts = {'a': 'PQRSTUV', 'b': 'PRQVSUT', 'c': 'PQRSVUT', 'd': 'PRQSVTU'}
+print([k for k, o in opts.items() if all(o.index(u) < o.index(v) for u, v in E)])  # ['b', 'd']
+```
+
+### Sources
+- [Lesson: Graph traversals](/lessons/graph-traversals)
+- [Topological sorting](https://en.wikipedia.org/wiki/Topological_sorting)
+
+## Q52 | msq | Data structures · binary tree counts | a;b;c | m=2 neg=0 part=DA
+For a rooted binary tree, let $H$ be its height (a single node has height 0), $I$ the number of internal nodes, $L$ the number of leaves and $N$ the number of nodes. Which always hold?
+- $L \le I + 1$
+- $H + 1 \le N \le 2^{H+1} - 1$
+- $H \le I \le 2^H - 1$
+- $H \le L \le 2^{H-1}$
+
+### Method 1: Shortcut, test the path and the complete tree
+1. (a): in a full binary tree $L = I + 1$; a node with one child adds an internal node without adding a leaf, so $L \le I + 1$ always. True.
+2. (b): a tree of height $H$ has at least the $H + 1$ nodes of its longest path and at most $1 + 2 + \dots + 2^H = 2^{H+1} - 1$ nodes. True.
+3. (c): the longest path has $H$ internal nodes, and all internal nodes sit on levels $0$ to $H - 1$, which hold at most $2^H - 1$ nodes. True.
+4. (d): a path of 4 nodes has $H = 3$ but $L = 1$, so $H \le L$ fails; a complete tree of height 2 has $L = 4 > 2^{1}$. False. **Answer (a), (b), (c).**
+
+### Check it by computer
+```python
+from functools import lru_cache
+@lru_cache(None)
+def trees(n):  # all binary trees with n nodes as (H, I, L)
+    if n == 0: return [None]
+    out = []
+    for k in range(n):
+        for l in trees(k):
+            for r in trees(n - 1 - k):
+                kids = [t for t in (l, r) if t]
+                if not kids: out.append((0, 0, 1))
+                else: out.append((1 + max(t[0] for t in kids), 1 + sum(t[1] for t in kids), sum(t[2] for t in kids)))
+    return out
+ok = {c: True for c in 'abcd'}
+for n in range(1, 10):
+    for H, I, L in trees(n):
+        ok['a'] &= L <= I + 1; ok['b'] &= H + 1 <= n <= 2**(H + 1) - 1
+        ok['c'] &= H <= I <= 2**H - 1; ok['d'] &= H <= L <= 2**(H - 1)
+print(ok)  # a, b, c True; d False
+```
+
+### Sources
+- [Lesson: Trees, BSTs and heaps](/lessons/trees-bst-heaps)
+- [Binary tree: properties](https://en.wikipedia.org/wiki/Binary_tree#Properties_of_binary_trees)
+
+## Q53 | msq | Machine learning · linear separability | a;d | m=2 neg=0 part=DA
+Four small 2D datasets with circles and squares (coordinates read from the official figure, some only roughly). (i) circles at $(1, 3)$, $(2, 3)$, $(1, 2)$; squares at $(2, 1)$, $(3, 1)$ and about $(2, 0.3)$. (ii) a circle at $(2, 2)$ surrounded by squares at $(2, 3)$, $(1, 2)$, $(3, 2)$, $(2, 1)$. (iii) squares at $(1, 3)$ and $(3, 1)$, circles at $(1, 1)$ and $(3, 3)$. (iv) squares at about $(1, 2.2)$, $(1, 1.2)$, $(2.2, 2.6)$; circles at about $(2, 0.5)$, $(3, 0.6)$, $(3, 1.6)$. Which datasets are linearly separable?
+- (i) is linearly separable.
+- (ii) is linearly separable.
+- (iii) is linearly separable.
+- (iv) is linearly separable.
+
+### Method 1: Shortcut, look for a surrounded point or an XOR pattern
+1. (ii): the circle sits inside the convex hull of the squares (it is the midpoint of $(1, 2)$ and $(3, 2)$), so no line can separate it. Not separable.
+2. (iii): the classes sit on opposite corners of a square, the XOR pattern. The two diagonals cross, so the convex hulls meet. Not separable.
+3. (i): circles are up and to the left, squares down and to the right; the line $y = x + 0.5$ has all circles above and all squares below. Separable.
+4. (iv): squares are up and to the left, circles down and to the right; the line $y = x - 0.2$ splits them. **Answer (a), (d).**
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.optimize import linprog
+def separable(P, N):  # find w, b with w.p + b >= 1 and w.n + b <= -1
+    A = [[-x, -y, -1] for x, y in P] + [[x, y, 1] for x, y in N]
+    return linprog(np.zeros(3), A_ub=A, b_ub=-np.ones(len(A)), bounds=[(None, None)] * 3).status == 0
+D = {'i': ([(1, 3), (2, 3), (1, 2)], [(2, 1), (3, 1), (2, 0.3)]),
+     'ii': ([(2, 2)], [(2, 3), (1, 2), (3, 2), (2, 1)]),
+     'iii': ([(1, 1), (3, 3)], [(1, 3), (3, 1)]),
+     'iv': ([(2, 0.5), (3, 0.6), (3, 1.6)], [(1, 2.2), (1, 1.2), (2.2, 2.6)])}
+print({k: separable(*v) for k, v in D.items()})  # i True, ii False, iii False, iv True
+```
+
+### Sources
+- [Linear separability](https://en.wikipedia.org/wiki/Linear_separability)
+- [GATE 2024 DA official paper (see the figure)](https://gate2025.iitr.ac.in/doc/download/2024/DA24S1.pdf)
+
+## Q54 | msq | Logic · translating an exception | a;c | m=2 neg=0 part=DA
+Predicates game(ball, rugby) ("the ball is used in rugby") and shape(ball, round). Which pairs of sentences express "All balls are round except balls used in rugby"?
+$s_1$: $\forall\, ball\; \neg game(ball, rugby) \Rightarrow shape(ball, round)$;
+$s_2$: $\forall\, ball\; \neg shape(ball, round) \Rightarrow game(ball, rugby)$;
+$s_3$: $\forall\, ball\; game(ball, rugby) \Rightarrow \neg shape(ball, round)$;
+$s_4$: $\forall\, ball\; shape(ball, round) \Rightarrow \neg game(ball, rugby)$.
+- $s_1 \wedge s_3$
+- $s_1 \wedge s_2$
+- $s_2 \wedge s_3$
+- $s_3 \wedge s_4$
+
+### Method 1: Shortcut, the sentence says two things
+1. "All balls not used in rugby are round" is $s_1$. Its contrapositive "a ball that is not round is used in rugby" is $s_2$, the same statement.
+2. The word "except" also says rugby balls are not round: $s_3$. Its contrapositive is $s_4$, again the same statement.
+3. So the meaning is ($s_1$ or $s_2$) together with ($s_3$ or $s_4$): $s_1 \wedge s_3$ and $s_2 \wedge s_3$ both work. **Answer (a), (c).**
+4. $s_1 \wedge s_2$ says only the first half twice, and $s_3 \wedge s_4$ only the second half twice.
+
+### Sources
+- [Lesson: Propositional and first-order logic](/lessons/propositional-and-first-order-logic)
+- [Contraposition](https://en.wikipedia.org/wiki/Contraposition)
+
+## Q55 | msq | Databases · choosing indexes | a;b | m=2 neg=0 part=DA
+Relations Movie(ID, CustomerRating), Genre(ID, Name) and Movie_Genre(MovieID, GenreID). The query selects all rows of Movie, Genre and Movie_Genre with Movie.CustomerRating > 3.4, Genre.Name = "Comedy", Movie_Genre.MovieID = Movie.ID and Movie_Genre.GenreID = Genre.ID. Which indexing choices can speed it up?
+- A B+ tree index on all the attributes.
+- A hash index on Genre.Name and B+ tree indexes on the rest.
+- A hash index on Movie.CustomerRating and B+ tree indexes on the rest.
+- A hash index on all the attributes.
+
+### Method 1: Shortcut, hash indexes only answer equality
+1. The condition CustomerRating > 3.4 is a range. A B+ tree keeps keys in order and can scan a range; a hash index scatters keys and cannot.
+2. Equality tests (Name = "Comedy" and the join conditions) can use either kind.
+3. (a) and (b) keep a B+ tree on CustomerRating, so every condition can use an index. (c) and (d) put a hash index on CustomerRating, which is useless for "> 3.4". **Answer (a), (b).**
+
+### Sources
+- [Lesson: Indexing and B+ trees](/lessons/indexing-b-plus-trees)
+- [PostgreSQL docs: index types](https://www.postgresql.org/docs/current/indexes-types.html)
+
+## Q56 | num | Probability · two uniforms | 0.125 | m=2 neg=0 part=DA
+$X \sim U[1, 3]$ and $Y \sim U[2, 4]$ are independent. Find $P(X \ge Y)$ to three decimal places.
+
+### Method 1: Shortcut, area in the rectangle
+1. $(X, Y)$ is uniform on the $2 \times 2$ square $[1, 3] \times [2, 4]$, area 4.
+2. $X \ge Y$ needs both in $[2, 3]$ with $x \ge y$: a right triangle with legs 1, area $1/2$.
+3. $P = \frac{1/2}{4} = 0.125$. **Answer 0.125.**
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(0); X = rng.uniform(1, 3, 10**6); Y = rng.uniform(2, 4, 10**6)
+print(round((X >= Y).mean(), 3))  # about 0.125
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution)
+
+## Q57 | num | Probability · exponential mean and variance | 0.2 | m=2 neg=0 part=DA
+$X$ has density $\lambda e^{-\lambda x}$ for $x \ge 0$ (and 0 otherwise), $\lambda > 0$. If $5\,E[X] = \operatorname{Var}(X)$, find $\lambda$ to one decimal place.
+
+### Method 1: Shortcut, use the two exponential facts
+1. $E[X] = 1/\lambda$ and $\operatorname{Var}(X) = 1/\lambda^2$.
+2. $5/\lambda = 1/\lambda^2$ gives $\lambda = 1/5 = 0.2$. **Answer 0.2.**
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Exponential distribution](https://en.wikipedia.org/wiki/Exponential_distribution)
+
+## Q58 | num | Probability · Bayes' theorem | 0.25 | m=2 neg=0 part=DA
+$P(\bar T) = 0.6$, $P(S \mid T) = 0.3$ and $P(S \mid \bar T) = 0.6$. Find $P(T \mid S)$ to two decimal places.
+
+### Method 1: Shortcut, Bayes in one line
+1. $P(T) = 0.4$, so $P(S \cap T) = 0.4 \times 0.3 = 0.12$ and $P(S \cap \bar T) = 0.6 \times 0.6 = 0.36$.
+2. $P(T \mid S) = \frac{0.12}{0.12 + 0.36} = 0.25$. **Answer 0.25.**
+
+### Sources
+- [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
+- [Bayes' theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem)
+
+## Q59 | num | Probability · conditional expectation | 1 | m=2 neg=0 part=DA note="Marks to all (MTA): the given f(x, y) integrates to 4, not 1, so it is not a valid density; every candidate got the marks."
+$X$ and $Y$ have joint density $f(x, y) = 2xy$ for $0 < x < 2$, $0 < y < x$, and 0 otherwise. Find $E[Y \mid X = 1.5]$.
+
+### Method 1: Shortcut, the conditional density only needs the shape in $y$
+1. First a check: $\int_0^2 \int_0^x 2xy \, dy\, dx = \int_0^2 x^3 \, dx = 4$, so the given function is not a valid joint density. This is why the official key gives marks to all.
+2. The conditional density of $Y$ given $X = 1.5$ is proportional to $f(1.5, y) \propto y$ on $0 < y < 1.5$, and the constant factor cancels.
+3. $E[Y \mid X = 1.5] = \frac{\int_0^{1.5} y \cdot y\, dy}{\int_0^{1.5} y \, dy} = \frac{1.5^3/3}{1.5^2/2} = \frac{2}{3}(1.5) = 1$. **Answer 1** (marks to all).
+
+### Check it by computer
+```python
+import sympy as sp
+x, y = sp.symbols('x y', positive=True)
+print(sp.integrate(2*x*y, (y, 0, x), (x, 0, 2)), sp.integrate(y * y, (y, 0, 1.5)) / sp.integrate(y, (y, 0, 1.5)))  # 4 1.0
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Conditional expectation](https://en.wikipedia.org/wiki/Conditional_expectation)
+
+## Q60 | num | Calculus · limits | 0.5 | m=2 neg=0 part=DA
+Evaluate $\lim_{x \to 0} \frac{\ln\big((x^2 + 1)\cos x\big)}{x^2}$.
+
+### Method 1: Shortcut, split the log and use first-order expansions
+1. $\ln\big((1 + x^2)\cos x\big) = \ln(1 + x^2) + \ln\cos x$.
+2. Near 0, $\ln(1 + x^2) \approx x^2$ and $\ln\cos x \approx \ln(1 - x^2/2) \approx -x^2/2$.
+3. The sum is about $x^2/2$, so the limit is $1/2 = 0.5$. **Answer 0.5.**
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x')
+print(sp.limit(sp.log((x**2 + 1) * sp.cos(x)) / x**2, x, 0))  # 1/2
+```
+
+### Sources
+- [Lesson: Mean value theorem and Taylor](/lessons/mean-value-theorem-and-taylor)
+- [Taylor series](https://en.wikipedia.org/wiki/Taylor_series)
+
+## Q61 | num | Linear algebra · singular values of a rank-one matrix | 55 | m=2 neg=0 part=DA
+$u = (1, 2, 3, 4, 5)^\top$ and $M = uu^\top$. Find $\sigma_1 + \sigma_2 + \sigma_3 + \sigma_4 + \sigma_5$, the sum of the singular values of $M$.
+
+### Method 1: Shortcut, a rank-one symmetric matrix has one non-zero singular value
+1. $M u = u(u^\top u) = \|u\|^2 u$, and $M$ kills every vector orthogonal to $u$. So $M$ has rank 1 and its only non-zero eigenvalue is $\|u\|^2$.
+2. $M$ is symmetric and positive semidefinite, so its singular values equal its eigenvalues: $\|u\|^2, 0, 0, 0, 0$.
+3. $\|u\|^2 = 1 + 4 + 9 + 16 + 25 = 55$. **Answer 55.**
+
+### Check it by computer
+```python
+import numpy as np
+u = np.arange(1, 6); print(round(np.linalg.svd(np.outer(u, u), compute_uv=False).sum(), 6))  # 55.0
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+- [Singular value decomposition](https://en.wikipedia.org/wiki/Singular_value_decomposition)
+
+## Q62 | num | Machine learning · information gain | 0.12..0.13 | m=2 neg=0 part=DA
+Ten matches, listed as (Pitch, Format, Winner), with Pitch S (spin-friendly) or F (pace-friendly) and Format T (Test) or O (one-day): 1 (S, T, Green), 2 (S, T, Blue), 3 (F, O, Blue), 4 (S, O, Blue), 5 (F, T, Green), 6 (F, O, Blue), 7 (S, O, Green), 8 (F, T, Blue), 9 (F, O, Blue), 10 (S, O, Green). Find the information gain of splitting on Pitch, with Winner as the target, to two decimal places.
+
+### Method 1: Shortcut, parent entropy minus weighted child entropy
+1. Winners: 4 Green, 6 Blue. $H = -0.4\log_2 0.4 - 0.6\log_2 0.6 \approx 0.971$.
+2. Pitch S (matches 1, 2, 4, 7, 10): 3 Green, 2 Blue, entropy $\approx 0.971$. Pitch F (matches 3, 5, 6, 8, 9): 1 Green, 4 Blue, entropy $\approx 0.722$.
+3. Gain $= 0.971 - \frac{5}{10}(0.971) - \frac{5}{10}(0.722) \approx 0.971 - 0.846 = 0.125$, about 0.12 or 0.13 depending on rounding; the key accepts 0.12 to 0.13. **Answer 0.12 to 0.13.**
+
+### Check it by computer
+```python
+from math import log2
+H = lambda *c: -sum(p / sum(c) * log2(p / sum(c)) for p in c if p)
+print(round(H(4, 6) - 0.5 * H(3, 2) - 0.5 * H(1, 4), 4))  # 0.1245
+```
+
+### Sources
+- [Information gain (decision tree)](https://en.wikipedia.org/wiki/Information_gain_(decision_tree))
+- [Entropy (information theory)](https://en.wikipedia.org/wiki/Entropy_(information_theory))
+
+## Q63 | num | Machine learning · k-nearest neighbours | 5 | m=2 neg=0 part=DA
+Five labelled points: circles at $(1, 1)$ and $(1, 2)$, squares at $(2, 3)$, $(3, 3)$ and $(3, 2)$. A new point (a diamond) sits at $(2, 1)$. With Euclidean distance, what is the smallest odd $k$ for which k-nearest neighbours labels the diamond a square?
+
+### Method 1: Shortcut, sort the distances
+1. Distances from $(2, 1)$: circle $(1, 1)$: 1; circle $(1, 2)$: $\sqrt2$; square $(3, 2)$: $\sqrt2$; square $(2, 3)$: 2; square $(3, 3)$: $\sqrt5$.
+2. $k = 1$: the nearest is a circle. $k = 3$: the nearest three are the circle at distance 1 and the two points at $\sqrt2$ (one circle, one square): 2 circles to 1 square, so circle.
+3. $k = 5$: all points, 3 squares to 2 circles, so square. **Answer 5.**
+
+### Check it by computer
+```python
+import math
+pts = [((1, 1), 'c'), ((1, 2), 'c'), ((2, 3), 's'), ((3, 3), 's'), ((3, 2), 's')]
+order = sorted(pts, key=lambda p: math.dist(p[0], (2, 1)))
+print([k for k in (1, 3, 5) if [l for _, l in order[:k]].count('s') > k / 2])  # [5]
+```
+
+### Sources
+- [k-nearest neighbors algorithm](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm)
+- [GATE 2024 DA official paper (see the figure)](https://gate2025.iitr.ac.in/doc/download/2024/DA24S1.pdf)
+
+## Q64 | num | Artificial intelligence · Bayesian network joint probability | 0.125 | m=2 neg=0 part=DA
+Four binary variables with network $U \to V$, $U \to W$, $V \to Z$, $W \to Z$. $P(U = 1) = 0.5$. $P(V = 1 \mid U) = 0.5$ for both values of $U$. $W$ copies $U$: $P(W = 1 \mid U = 1) = 1$ and $P(W = 1 \mid U = 0) = 0$. $P(Z = 1 \mid V, W)$ is 0.5 when $V = W$ and 0 when $V \neq W$. Find $P(U = 1, V = 1, W = 1, Z = 1)$ to three decimal places.
+
+### Method 1: Shortcut, multiply along the network
+1. $P(U{=}1, V{=}1, W{=}1, Z{=}1) = P(U{=}1)\,P(V{=}1 \mid U{=}1)\,P(W{=}1 \mid U{=}1)\,P(Z{=}1 \mid V{=}1, W{=}1)$.
+2. $= 0.5 \times 0.5 \times 1 \times 0.5 = 0.125$. **Answer 0.125.**
+
+### Sources
+- [Bayesian network](https://en.wikipedia.org/wiki/Bayesian_network)
+- [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
+
+## Q65 | num | Probability · covariance of indicators | 0.062..0.063 | m=2 neg=0 part=DA
+Two fair coins are tossed. $X = 1$ if both show heads (else 0), and $Y = 1$ if at least one shows heads (else 0). Find $\operatorname{Cov}(X, Y)$ to three decimal places.
+
+### Method 1: Shortcut, $X = 1$ forces $Y = 1$
+1. $E[X] = 1/4$ and $E[Y] = 3/4$.
+2. Whenever $X = 1$, $Y = 1$ too, so $XY = X$ and $E[XY] = 1/4$.
+3. $\operatorname{Cov}(X, Y) = \frac14 - \frac14 \cdot \frac34 = \frac1{16} = 0.0625$. **Answer 0.062 to 0.063.**
+
+### Check it by computer
+```python
+from itertools import product
+o = list(product((0, 1), repeat=2)); X = [a * b for a, b in o]; Y = [max(a, b) for a, b in o]
+E = lambda v: sum(v) / 4
+print(E([x * y for x, y in zip(X, Y)]) - E(X) * E(Y))  # 0.0625
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Covariance](https://en.wikipedia.org/wiki/Covariance)
