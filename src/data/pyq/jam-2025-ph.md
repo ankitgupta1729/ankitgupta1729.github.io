@@ -697,7 +697,7 @@ A logic circuit has three two-input NAND gates in a chain. Gate 1 takes P and Q.
 
 ### Method 1: Shortcut, if $Q = 0$ every gate outputs 1
 1. A NAND gate with any input 0 gives 1. If $Q = 0$, gate 3 has an input 0, so $Y = 1$: (a) and (c) are out.
-2. With $Q = 1$ each gate is just a NOT of its other input: $Y = \overline{\overline{\overline{P}}} = \overline P$... more carefully, gate 1 gives $\overline P$, gate 2 gives $P$, gate 3 gives $\overline P$.
+2. With $Q = 1$ each NAND acts as a NOT on its other input: gate 1 gives $\overline P$, gate 2 gives $P$, gate 3 gives $\overline P$.
 3. So with $Q = 1$, $Y = 0$ exactly when $P = 1$. **Answer (d).**
 
 ### Method 2: Boolean algebra
@@ -756,6 +756,35 @@ for p, q in [((1,0,0),(0,1,0)), ((2,2,0),(0,0,1)), ((1,1,0),(0,1,0)), ((1,1,2),(
 - [Miller index](https://en.wikipedia.org/wiki/Miller_index)
 - [NPTEL: Introduction to solid state physics](https://nptel.ac.in/courses/115105099)
 
+## Q34 | msq | Optics · Newton's lens formula | a;c | m=2 neg=0 part=B
+A thin convex lens of focal length $f$ forms an image I of an object O. Let $x_O$ be the distance of the object from the first focal point and $x_I$ the distance of the image from the second focal point. Which graphs are correct? The options, in words:
+- $|x_Ox_I|$ plotted against $|x_I|$ is a horizontal straight line
+- $1/|x_I|$ plotted against $|x_O|$ is a straight line through the origin with slope $f$
+- $|x_I|$ plotted against $1/|x_O|$ is a straight line through the origin with slope $f^2$
+- $|x_I|$ plotted against $|x_O|$ is a straight line through the origin with slope $f$
+
+### Method 1: Shortcut, Newton's form of the lens equation
+1. Measured from the focal points, the thin-lens equation becomes $x_Ox_I = f^2$ (Newton's formula).
+2. So $|x_Ox_I| = f^2$ is a constant whatever $|x_I|$ is: graph (a) is right.
+3. $|x_I| = f^2\cdot\dfrac{1}{|x_O|}$: a straight line through the origin with slope $f^2$ against $1/|x_O|$. Graph (c) is right. **Answer (a), (c).**
+4. (b): $1/|x_I| = |x_O|/f^2$, so the slope is $1/f^2$, not $f$. (d): $|x_I|$ against $|x_O|$ is a hyperbola, not a straight line.
+
+### Method 2: Derive Newton's formula
+1. With $u = f + x_O$ and $v = f + x_I$ (both measured from the lens), $\dfrac1u + \dfrac1v = \dfrac1f$ gives $f(u + v) = uv$.
+2. Substituting: $f(2f + x_O + x_I) = f^2 + f(x_O + x_I) + x_Ox_I$, which leaves $x_Ox_I = f^2$.
+
+### Check it by computer
+```python
+f = 10.0
+for u in (12.0, 15.0, 30.0):
+    v = 1 / (1/f - 1/u)
+    print(round((u - f) * (v - f), 6))   # always 100 = f**2
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Lens (optics)](https://en.wikipedia.org/wiki/Lens)
+
 ## Q35 | msq | Waves · travelling waves | a;c;d | m=2 neg=0 part=B
 Which of these, with $A_0, B_0, a, b$ positive constants, describe travelling waves?
 - $\psi(x,t) = A_0(x + t)^2$
@@ -805,6 +834,60 @@ For a linear dielectric, with $\mathbf E$ the field, $\mathbf P$ the polarisatio
 ### Sources
 - [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
 - [Electric displacement field](https://en.wikipedia.org/wiki/Electric_displacement_field)
+
+## Q38 | msq | Thermodynamics · zeroth law | a;d | m=2 neg=0 part=B
+Three gases $G_1, G_2, G_3$ have states $(P_1,V_1)$, $(P_2,V_2)$, $(P_3,V_3)$. When $G_1$ and $G_2$ are in thermal equilibrium, $P_1V_1 - P_2V_2 + \alpha P_2 = 0$. When $G_1$ and $G_3$ are in thermal equilibrium, $P_3V_3 - P_1V_1 + \dfrac{\beta P_1V_1}{V_3} = 0$. Here $\alpha, \beta$ are constants. Which relations hold when all three are in thermal equilibrium?
+- $P_3V_3 - (P_2V_2 - \alpha P_2)\left(1 - \dfrac{\beta}{V_3}\right) = 0$
+- $P_3V_3 + (P_2V_2 + \alpha P_2)\left(1 + \dfrac{\beta}{V_3}\right) = 0$
+- $P_1V_1 = P_2V_2 = P_3V_3$
+- $P_3V_3 + P_1V_1\left(\dfrac{\beta}{V_3} - 1\right) = 0$
+
+### Method 1: Shortcut, substitute one condition into the other
+1. Condition (II) rearranged is $P_3V_3 = P_1V_1\left(1 - \dfrac{\beta}{V_3}\right)$, which is option (d) written differently. (d) true.
+2. Condition (I) gives $P_1V_1 = P_2V_2 - \alpha P_2$. Put it into (II): $P_3V_3 = (P_2V_2 - \alpha P_2)\left(1 - \dfrac{\beta}{V_3}\right)$, which is (a). (a) true. By the zeroth law this also is the $G_2$–$G_3$ equilibrium condition.
+3. (b) has the signs of both brackets flipped and would make $P_3V_3$ negative; (c) would hold only if $\alpha = \beta = 0$ (three ideal gases with equal amounts). **Answer (a), (d).**
+
+### Check it by computer
+```python
+import sympy as sp
+P1, V1, P2, V2, V3, a, b = sp.symbols('P1 V1 P2 V2 V3 alpha beta', positive=True)
+P1V1 = P2*V2 - a*P2                      # from (I)
+P3V3 = P1V1*(1 - b/V3)                   # from (II)
+print(sp.simplify(P3V3 - (P2*V2 - a*P2)*(1 - b/V3)))   # 0, so (a) holds
+```
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Zeroth law of thermodynamics](https://en.wikipedia.org/wiki/Zeroth_law_of_thermodynamics)
+
+## Q39 | msq | Thermodynamics · cyclic processes | b | m=2 neg=0 part=B note="The key reads 'total heat absorbed' as the net heat over the cycle; read as heat taken in only, (C) would also fit. See step 4."
+A sample of monatomic ideal gas goes round a cycle: from A $(P_1, V_1)$ it expands adiabatically to B $(P_2, V_2)$; it is then compressed at constant pressure $P_2$ to C $(P_2, V_1)$; finally its pressure is raised at constant volume back to A. Which statements are correct?
+- The work done along AB is $(P_1V_1 - P_2V_2)$
+- The total work done in the cycle is $\tfrac32(P_1V_1 - P_2V_2) + P_2(V_1 - V_2)$
+- The total heat absorbed in the cycle is $\tfrac32(P_1 - P_2)V_1$
+- The total change in internal energy in the cycle is $\tfrac52P_2(V_2 - V_1)$
+
+### Method 1: Shortcut, add the work leg by leg
+1. AB is adiabatic, so the work done by the gas equals the drop in internal energy: $W_{AB} = \tfrac32(P_1V_1 - P_2V_2)$ for a monatomic gas. (a) leaves out the $\tfrac32$: false.
+2. BC at constant pressure: $W_{BC} = P_2(V_1 - V_2)$ (negative, a compression). CA at constant volume: $W_{CA} = 0$.
+3. Total work $= \tfrac32(P_1V_1 - P_2V_2) + P_2(V_1 - V_2)$: (b) true. Over a full cycle $\Delta U = 0$, so (d) is false. **Answer (b).**
+4. Net heat over the cycle equals the net work, the expression in (b), not (c). The expression in (c) is the heat taken in on the leg C to A alone ($\tfrac32V_1\Delta P$); the official key treats "total heat absorbed" as the net heat, so (c) is marked wrong.
+
+### Check it by computer
+```python
+P1, V1 = 1.0, 1.0
+V2 = 2.0
+P2 = P1 * (V1/V2)**(5/3)          # adiabatic A to B
+W_AB = 1.5*(P1*V1 - P2*V2)
+W_BC = P2*(V1 - V2)
+Q_CA = 1.5*(P1 - P2)*V1
+Q_BC = 2.5*P2*(V1 - V2)
+print(round(W_AB + W_BC, 4), round(Q_CA + Q_BC, 4))   # net work = net heat
+```
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Adiabatic process](https://en.wikipedia.org/wiki/Adiabatic_process)
 
 ## Q40 | msq | Solid state physics · X-ray diffraction | b | m=2 neg=0 part=B
 For a body-centred cubic (bcc) lattice, which values of $h^2 + k^2 + l^2$ can give an observed X-ray diffraction peak?
@@ -1009,6 +1092,47 @@ print(round(math.pi / (2 * math.sqrt(3)), 3))   # 0.907
 - [Circle packing](https://en.wikipedia.org/wiki/Circle_packing)
 - [Hexagonal lattice](https://en.wikipedia.org/wiki/Hexagonal_lattice)
 
+## Q51 | num | Electronics · BJT saturation | 20 | m=2 neg=0 part=C
+An npn transistor is in common-emitter connection. The collector goes through a 3 kΩ resistor to a 5 V supply; the base is driven from a 1 V source through a resistor $R_{BB}$; the emitter is earthed. Take $V_{BE} = 0.68$ V, $V_{CE}^{sat} = 0.2$ V and $\beta = 100$. For the transistor to be in saturation, what is the largest allowed $R_{BB}$, in kΩ (an integer)?
+
+### Method 1: Shortcut, saturation needs $\beta I_B \ge I_{C,sat}$
+1. In saturation the collector current is set by the outside circuit: $I_{C,sat} = \dfrac{5 - 0.2}{3\ \text{k}\Omega} = 1.6$ mA.
+2. Saturation needs at least $I_{B,min} = I_{C,sat}/\beta = 16\ \mu$A of base current.
+3. $I_B = \dfrac{1 - 0.68}{R_{BB}} \ge 16\ \mu$A gives $R_{BB} \le \dfrac{0.32}{16\times10^{-6}} = 20$ kΩ. **Answer 20.**
+4. A larger $R_{BB}$ gives less base current, and the transistor drops back into the active region.
+
+### Check it by computer
+```python
+Ic = (5 - 0.2) / 3e3
+print(round((1 - 0.68) / (Ic / 100) / 1e3, 3))   # 20.0
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Bipolar junction transistor: regions of operation](https://en.wikipedia.org/wiki/Bipolar_junction_transistor#Regions_of_operation)
+
+## Q52 | num | Electronics · Zener regulator | 1.78..1.82 | m=2 neg=0 part=C
+A 10 V source feeds, through a 1 kΩ series resistor, a Zener diode ($V_Z = 3.7$ V, connected in reverse) with a load resistor $R_L$ in parallel with it. With $R_L = 1$ kΩ the load current is $I_1$; when $R_L$ is lowered to 500 Ω the load current becomes $I_2$. Find $I_2/I_1$ to two decimal places.
+
+### Method 1: Shortcut, first check whether the Zener is on
+1. With the Zener removed, $R_L = 1$ kΩ would get $10\times\dfrac{1}{2} = 5$ V, more than 3.7 V, so the Zener conducts and holds the load at 3.7 V: $I_1 = 3.7$ mA.
+2. With $R_L = 500$ Ω and no Zener, the load would get $10\times\dfrac{0.5}{1.5} = 3.33$ V, less than 3.7 V. The Zener now stays off, so it does nothing.
+3. Then the circuit is just 1.5 kΩ in series: $I_2 = \dfrac{10}{1500} = 6.67$ mA.
+4. $\dfrac{I_2}{I_1} = \dfrac{6.667}{3.7} \approx 1.80$. **Answer 1.80 (key range 1.78 to 1.82).**
+5. The trap: assuming the Zener still regulates gives $I_2 = 7.4$ mA and a ratio of 2.
+
+### Check it by computer
+```python
+def load_current(RL, Vs=10, Rs=1000, Vz=3.7):
+    V_open = Vs * RL / (Rs + RL)
+    return (Vz if V_open > Vz else V_open) / RL
+print(round(load_current(500) / load_current(1000), 3))   # 1.802
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Zener diode](https://en.wikipedia.org/wiki/Zener_diode)
+
 ## Q53 | num | Thermodynamics · entropy of the universe | 0.90..1.10 | m=2 neg=0 part=C
 1 kg of water at 27 °C is put in contact with a reservoir at 37 °C until it reaches 37 °C, and then with a reservoir at 47 °C until it reaches 47 °C. With $c_p = 1$ cal g$^{-1}$ K$^{-1}$, find the total entropy change of water plus reservoirs, in cal/K, to two decimal places.
 
@@ -1115,6 +1239,25 @@ print(600e-9 / (2 * 1.25 * 1e-3) / 1e-5)   # 24.0
 ### Sources
 - [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
 - [Thin-film interference](https://en.wikipedia.org/wiki/Thin-film_interference)
+
+## Q59 | num | Solid state physics · interplanar spacing | 2.3..2.5 | m=2 neg=0 part=C
+An orthorhombic crystal has lattice constants $a = 3.0$ Å, $b = 3.2$ Å and $c = 4.0$ Å. Find the spacing $d_{101}$ between successive (101) planes, in Å, to one decimal place.
+
+### Method 1: Shortcut, the orthorhombic spacing formula
+1. For an orthorhombic lattice $\dfrac{1}{d_{hkl}^2} = \dfrac{h^2}{a^2} + \dfrac{k^2}{b^2} + \dfrac{l^2}{c^2}$.
+2. For (101): $\dfrac{1}{d^2} = \dfrac{1}{9} + \dfrac{1}{16} = \dfrac{25}{144}$, so $d = \dfrac{12}{5} = 2.4$ Å. **Answer 2.4 (key range 2.3 to 2.5).**
+3. The value of $b$ does not enter, because $k = 0$. Notice the 3-4-5 triangle: $d_{101}$ is the height of a right triangle with legs 3 and 4 onto its hypotenuse 5.
+
+### Check it by computer
+```python
+a, b, c = 3.0, 3.2, 4.0
+h, k, l = 1, 0, 1
+print((h*h/a**2 + k*k/b**2 + l*l/c**2) ** -0.5)   # 2.4
+```
+
+### Sources
+- [Miller index](https://en.wikipedia.org/wiki/Miller_index)
+- [NPTEL: Introduction to solid state physics](https://nptel.ac.in/courses/115105099)
 
 ## Q60 | num | Kinetic theory · mean free path | 0.70..1.20 | m=2 neg=0 part=C
 A chamber at 27 °C holds a gas whose molecules have diameter 0.35 nm. To what pressure must it be pumped so that the mean free path is 1 km? Give the answer in units of $10^{-5}$ Pa to two decimal places, with $k_B = 1.38\times10^{-23}$ J/K.

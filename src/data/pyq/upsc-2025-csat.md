@@ -1097,3 +1097,361 @@ Find X in the series 1, 3, 6, 11, 18, X, 42.
 
 ### Sources
 - [Lesson: Sequences and series](/lessons/sequences-and-series)
+
+## Q61 | mcq | Comprehension · main idea | a | m=2.5 neg=0.83
+**Passage (Q61 and Q62), summarised.** No democracy has grown economically without corporate capitalism. It modernises the economy and drives the move from village to city and from farming to industry and services, which comes with growth. It creates jobs; the author holds that a country's unemployment cannot be fixed without more push to private business. Big companies can work at scale and compete at home and abroad. A strong corporate base also brings the State more revenue, which can pay for welfare of the marginalised and a more level playing field of opportunity.
+
+Which statement best reflects the critical message?
+- Corporate capitalism is important for a State's economic growth and also for democracy.
+- Corporate capitalism is essential for a modern State to achieve its political goals.
+- No State can ensure its economic survival for long without corporate capitalism.
+- Corporate capitalism and democracy depend on each other for their continued existence.
+
+### Method 1: Shortcut, match the opening claim and the payoff
+1. The passage opens by tying democracy's growth to corporate capitalism and then lists its economic benefits, including welfare that widens opportunity. (a) covers both growth and democracy.
+2. (b) shifts to "political goals"; (c) talks of any State's "survival", broader than democracies' growth; (d) adds that capitalism depends on democracy, which the passage never says. **Answer (a).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+- [Lesson: Indian economy](/lessons/indian-economy)
+
+## Q62 | mcq | Comprehension · assumptions | c | m=2.5 neg=0.83
+Same passage as Q61 (corporate capitalism). Which assumptions are valid? I. Corporate capitalism promotes growth of the labour force and creates more jobs. II. Poor and marginalised people benefit from corporate capitalism through a trickle-down effect.
+- I only
+- II only
+- Both I and II
+- Neither I nor II
+
+### Method 1: Shortcut, both are links in the author's chain
+1. The passage says corporate capitalism "generates jobs" and is the only fix for unemployment: I is assumed.
+2. It says corporate growth raises State revenue, which is spent on the marginalised: the benefit reaches the poor indirectly, which is the trickle-down idea. II is assumed. **Answer (c).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+
+## Q63 | mcq | Comprehension · inference | c | m=2.5 neg=0.83
+**Passage (one sentence), summarised.** A network of voluntary associations works as a "buffer" between the relatively powerless individual and the potentially powerful State.
+
+Which statement best explains it?
+- It stresses that the State cannot enforce its will against the opposition of certain groups within it.
+- It is a cooperative body that promotes the welfare and personal growth of its members.
+- It takes individuals out of isolation and gives them a chance to take part in a shared effort.
+- It allows citizens to hold a variety of loyalties and allegiances.
+
+### Method 1: Shortcut, what makes a weak individual less weak
+1. A buffer protects the individual by putting something between him and the State. Associations do this by joining isolated individuals into groups that can act together: option (c).
+2. (a) overstates the State's weakness; (b) describes an association's internal purpose, not the buffer role; (d) is about loyalties, not protection. **Answer (c).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+- [Wikipedia: Civil society](https://en.wikipedia.org/wiki/Civil_society)
+
+## Q64 | mcq | Quantitative aptitude · number of factors | c | m=2.5 neg=0.83
+I. Some natural number, when increased by 50%, keeps the same number of factors. II. Some natural number, when increased by 150%, keeps the same number of factors. Which is/are correct?
+- I only
+- II only
+- Both I and II
+- Neither I nor II
+
+### Method 1: Shortcut, one example each
+1. I: 12 increased by 50% is 18. $12 = 2^2 \cdot 3$ and $18 = 2 \cdot 3^2$ both have 6 factors. True.
+2. II: 2 increased by 150% is 5. Both are prime, with 2 factors. True. **Answer (c).**
+
+### Check it by computer
+```python
+nd = lambda n: sum(1 for d in range(1, n + 1) if n % d == 0)
+print([n for n in range(2, 60, 2) if nd(n) == nd(3 * n // 2)][:3], [n for n in range(2, 60, 2) if nd(n) == nd(5 * n // 2)][:3])
+```
+
+### Sources
+- [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
+
+## Q65 | mcq | Reasoning · directions | c | m=2.5 neg=0.83
+Seven places A to G are joined by roads AB, AC, CD, DE, BF, EG and FG. A is 6 km south of B; A is 10 km west of C; D is 5 km east of E; C is 6 km north of D; F is 9 km west of B; F is 12 km north of G. How far does a person travel going from D to F along these roads?
+- 20 km
+- 25 km
+- 31 km
+- 37 km
+
+### Method 1: Shortcut, put the places on a grid
+1. Take A at (0, 0), east as $x$ and north as $y$. Then B (0, 6), C (10, 0), D (10, −6), E (5, −6), F (−9, 6), G (−9, −6).
+2. Route D, C, A, B, F: $6 + 10 + 6 + 9 = 31$ km.
+3. Route D, E, G, F: $5 + 14 + 12 = 31$ km. Both possible routes give 31. **Answer (c).**
+
+```figure The seven places on a grid. Both routes from D to F (through C, A, B or through E, G) measure 31 km.
+<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of places A to G with road lengths: the route D C A B F and the route D E G F are both 31 kilometres">
+<rect width="560" height="300" fill="#f7f8fe"/>
+<g stroke="#2a3bd1" stroke-width="3" fill="none">
+<line x1="250" y1="150" x2="250" y2="60"/>
+<line x1="250" y1="150" x2="400" y2="150"/>
+<line x1="400" y1="150" x2="400" y2="240"/>
+<line x1="400" y1="240" x2="325" y2="240"/>
+<line x1="250" y1="60" x2="115" y2="60"/>
+<line x1="325" y1="240" x2="115" y2="240"/>
+<line x1="115" y1="60" x2="115" y2="240"/>
+</g>
+<g fill="#e8553a"><circle cx="250" cy="150" r="6"/><circle cx="250" cy="60" r="6"/><circle cx="400" cy="150" r="6"/><circle cx="400" cy="240" r="6"/><circle cx="325" cy="240" r="6"/><circle cx="115" cy="60" r="6"/><circle cx="115" cy="240" r="6"/></g>
+<g font-family="sans-serif" font-size="15" fill="#1b2160" font-weight="bold">
+<text x="232" y="170">A</text><text x="258" y="52">B</text><text x="410" y="145">C</text><text x="410" y="258">D</text><text x="318" y="262">E</text><text x="95" y="52">F</text><text x="95" y="262">G</text>
+</g>
+<g font-family="sans-serif" font-size="13" fill="#64748b">
+<text x="258" y="110">6</text><text x="318" y="143">10</text><text x="408" y="200">6</text><text x="356" y="232">5</text><text x="175" y="52">9</text><text x="210" y="232">14</text><text x="122" y="155">12</text>
+</g>
+<text x="440" y="60" font-family="sans-serif" font-size="13" fill="#1b2160">N up, E right</text>
+</svg>
+```
+
+### Sources
+- [Lesson: Spatial reasoning](/lessons/spatial-reasoning)
+
+## Q66 | mcq | Reasoning · coding | b | m=2.5 neg=0.83
+In a code, 64 is written as 343 and 216 as 729. How is 512 written?
+- 1000
+- 1331
+- 1728
+- 2197
+
+### Method 1: Shortcut, cubes with the base raised by 3
+1. $64 = 4^3 \to 7^3 = 343$ and $216 = 6^3 \to 9^3 = 729$: the cube root goes up by 3.
+2. $512 = 8^3 \to 11^3 = 1331$. **Answer (b).**
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+
+## Q67 | mcq | Quantitative aptitude · remainders | a | m=2.5 neg=0.83
+What is the remainder when $9^3 + 9^4 + 9^5 + \cdots + 9^{100}$ is divided by 6?
+- 0
+- 1
+- 2
+- 3
+
+### Method 1: Shortcut, every term leaves 3
+1. Any power $9^k$ is odd and a multiple of 3, so it leaves remainder 3 on division by 6.
+2. There are $100 - 3 + 1 = 98$ terms: total remainder $98 \times 3 = 294$, a multiple of 6. **Answer (a).**
+
+### Check it by computer
+```python
+print(sum(pow(9, k, 6) for k in range(3, 101)) % 6)  # 0
+```
+
+### Sources
+- [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
+
+## Q68 | mcq | Reasoning · data sufficiency | d | m=2.5 neg=0.83
+**Data sufficiency (Q68 to Q70, Q73, Q74).** Each item has a question and two statements. Options: (a) one statement alone answers it but the other alone does not; (b) either statement alone answers it; (c) both together answer it but neither alone does; (d) as stated in each item (here: it can be answered even without the statements).
+
+Question: what is the smallest 1-digit number with exactly 4 distinct factors? I: 2 is one of its factors. II: 3 is one of its factors.
+- (a)
+- (b)
+- (c)
+- (d) answerable even without the statements
+
+### Method 1: Shortcut, just check 1 to 9
+1. Numbers with exactly 4 factors up to 9: 6 (1, 2, 3, 6) and 8 (1, 2, 4, 8). The smallest is 6.
+2. The question answers itself; neither statement is needed. **Answer (d).**
+
+### Sources
+- [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
+
+## Q69 | mcq | Reasoning · data sufficiency | d | m=2.5 neg=0.83
+Data sufficiency (options as in Q68; (d) means answerable even without the statements). P, Q, R, S are distinct non-zero digits with $PP \times PQ = RRSS$, $P \le 3$ and $Q \le 4$. What is $Q$? I: $R = 1$. II: $S = 2$.
+- (a)
+- (b)
+- (c)
+- (d) answerable even without the statements
+
+### Method 1: Shortcut, only $P = 3$ makes four digits
+1. $P = 1$: $11 \times 14 = 154$ at most; $P = 2$: $22 \times 24 = 528$ at most. Neither is a 4-digit number, so $P = 3$.
+2. $33 \times 31 = 1023$, $33 \times 32 = 1056$, $33 \times 34 = 1122$ ($Q = 3$ is barred). Only 1122 has the form RRSS.
+3. $Q = 4$ without using either statement. **Answer (d).**
+
+### Check it by computer
+```python
+print([(p, q, (11*p) * (10*p + q)) for p in range(1, 4) for q in range(1, 5) if p != q and len(set(str((11*p) * (10*p + q)))) == 2 and str((11*p) * (10*p + q))[::2] == str((11*p) * (10*p + q))[1::2]])
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+
+## Q70 | mcq | Reasoning · data sufficiency | d | m=2.5 neg=0.83
+Data sufficiency (options (a) to (c) as in Q68; here (d) means it cannot be answered even with both statements). How is Q related to P? I: P has two sisters, R and S. II: R's father is Q's brother.
+- (a)
+- (b)
+- (c)
+- (d) cannot be answered even with both statements
+
+### Method 1: Shortcut, the gender of Q is missing
+1. I alone does not mention Q; II alone does not mention P.
+2. Together: R's father is also P's father, and he is Q's brother, so Q is P's father's sibling, an uncle or an aunt.
+3. Q's gender is never given, so the relation cannot be named. **Answer (d).**
+
+### Sources
+- [Lesson: Arrangements and puzzles](/lessons/arrangements-and-puzzles)
+
+## Q71 | mcq | Comprehension · main idea | b | m=2.5 neg=0.83
+**Passage (Q71), summarised.** One inflation number is an aggregate over many goods and services whose prices rise by different amounts. It is built by giving each item a weight: production weights for the Wholesale Price Index (WPI), the consumption basket for the Consumer Price Index (CPI). But people differ: the poor, the middle classes and the rich buy very different baskets, so the CPI differs for each class, and a single composite index has to average the baskets.
+
+Which statement best reflects the most logical, rational and crucial message?
+- WPI alone should be used to measure price rise and CPI should be dropped.
+- The present way of calculating inflation does not correctly measure the price rise of individual items.
+- Inflation data under-represent services in the consumption basket.
+- Knowing the inflation rate is of no real use to anyone in the country.
+
+### Method 1: Shortcut, an average hides the parts
+1. The passage's point is that one averaged number cannot show how prices of particular items, or prices faced by particular groups, actually moved. (b) says this.
+2. (a) is a drastic step the passage never suggests; (c) brings in services as a special case, never discussed; (d) is an extreme dismissal. **Answer (b).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+- [Lesson: Indian economy](/lessons/indian-economy)
+
+## Q72 | mcq | Comprehension · main idea | d | m=2.5 neg=0.83
+**Passage (Q72), summarised.** Trust is commonly understood as being open to harm from others. Entrepreneurship means trusting others and being willing to risk betrayal. Trust in expert systems lies at the heart of global behaviour; trust has become a prized "commodity" in social markets and shapes how goods and services are judged in a global market. Trusting someone also means thinking well of them and expecting them to be, or become, competent in some ways.
+
+Which statement best reflects the crux?
+- Trustworthiness cannot be expected in entrepreneurship.
+- Trustworthy people are the most vulnerable people.
+- No economic activity is possible without exposure to betrayal.
+- Trust is important though it carries risk.
+
+### Method 1: Shortcut, keep both sides of the passage
+1. The passage says trust exposes us to harm and also that it is central to enterprise and global markets. (d) holds both ideas.
+2. (a) inverts the passage; (b) confuses being trusting with being trustworthy; (c) generalises to "no economic activity", which is too broad. **Answer (d).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+
+## Q73 | mcq | Reasoning · data sufficiency | d | m=2.5 neg=0.83
+Data sufficiency (options (a) to (c) as in Q68; here (d) means it cannot be answered even with both statements). In a football match, team P was 3 goals behind team Q with 10 minutes left. Does P win? I: P scored 4 goals in the last 10 minutes. II: Q scored 4 goals in the whole match.
+- (a)
+- (b)
+- (c)
+- (d) cannot be answered even with both statements
+
+### Method 1: Shortcut, Q may also have scored late
+1. I alone: P gains 4 goals, but Q may have scored in those 10 minutes too.
+2. II alone says nothing about P.
+3. Together: if Q had all 4 goals already (P on 1), P ends on 5 and wins. If Q had 3 then and scored once more (P on 0), P ends on 4 against 4, a draw. Both fit. **Answer (d).**
+
+### Sources
+- [Lesson: Arrangements and puzzles](/lessons/arrangements-and-puzzles)
+
+## Q74 | mcq | Reasoning · data sufficiency | b | m=2.5 neg=0.83
+Data sufficiency (options as in Q68; (d) means answerable even without the statements). Is $(p + q)^2 - 4pq$ positive, where $p, q$ are natural numbers? I: $p < q$. II: $p > q$.
+- (a)
+- (b)
+- (c)
+- (d) answerable even without the statements
+
+### Method 1: Shortcut, it is a perfect square
+1. $(p + q)^2 - 4pq = (p - q)^2$, which is positive exactly when $p \ne q$.
+2. Without statements, $p = q$ is possible (value 0), so we cannot answer; (d) fails.
+3. I alone gives $p \ne q$: yes. II alone gives $p \ne q$: yes. Either alone suffices. **Answer (b).**
+
+### Sources
+- [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
+
+## Q75 | mcq | Quantitative aptitude · ratios | d | m=2.5 neg=0.83
+In a T20 match, X, Y and Z scored 37 runs in all, and X's runs : Y's runs = Y's runs : Z's runs. Value-I, Value-II and Value-III are the runs of X, Y and Z. Which is correct?
+- Value-I < Value-II < Value-III
+- Value-III < Value-II < Value-I
+- Value-I < Value-III < Value-II
+- Cannot be determined due to insufficient data
+
+### Method 1: Shortcut, the order can be reversed
+1. $X : Y = Y : Z$ means $Y^2 = XZ$: the runs form a geometric progression.
+2. With a total of 37 in whole numbers, 9, 12, 16 works ($12^2 = 144 = 9 \times 16$), and so does 16, 12, 9.
+3. The first gives (a), the second (b); the data cannot choose. **Answer (d).**
+
+### Check it by computer
+```python
+print([(x, y, 37 - x - y) for x in range(1, 37) for y in range(1, 37) if 37 - x - y > 0 and y * y == x * (37 - x - y)])
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q76 | mcq | Quantitative aptitude · maxima | c | m=2.5 neg=0.83
+$p + q = 10$ with $p, q$ integers. Value-I is the maximum of $pq$ when $p, q$ are positive integers. Value-II is the maximum of $pq$ when $p \ge -6$ and $q \ge -4$. Which is correct?
+- Value-I < Value-II
+- Value-II < Value-I
+- Value-I = Value-II
+- Cannot be determined due to insufficient data
+
+### Method 1: Shortcut, the peak is at 5 and 5 either way
+1. $pq = p(10 - p)$ is largest at $p = 5$, giving 25, and falls as $p$ moves away from 5.
+2. $p = q = 5$ is allowed under both sets of conditions; allowing negatives only adds smaller (even negative) products.
+3. Both maxima are 25. **Answer (c).**
+
+### Check it by computer
+```python
+print(max(p * (10 - p) for p in range(1, 10)), max(p * (10 - p) for p in range(-6, 15)))  # 25 25
+```
+
+### Sources
+- [Lesson: Maxima and minima](/lessons/maxima-and-minima)
+
+## Q77 | mcq | Quantitative aptitude · averages | c | m=2.5 neg=0.83
+Take a set of 11 numbers. Value-I is the least possible average when they are consecutive integers each at least $-5$. Value-II is the least possible product when they are consecutive non-negative integers. Which is correct?
+- Value-I < Value-II
+- Value-II < Value-I
+- Value-I = Value-II
+- Cannot be determined due to insufficient data
+
+### Method 1: Shortcut, both are zero
+1. The average of 11 consecutive integers is the middle one. Starting as low as allowed, at $-5$, the set is $-5$ to $5$ with average 0.
+2. Any 11 consecutive non-negative integers have a product of at least 0, and starting at 0 makes it exactly 0.
+3. $0 = 0$. **Answer (c).**
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q78 | mcq | Quantitative aptitude · averages | a | m=2.5 neg=0.83
+Three numbers $p, q, r$ have average $k$. $p$ is as much above the average as $q$ is below it. What is $r$?
+- $k$
+- $k - 1$
+- $k + 1$
+- $\frac{k}{2}$
+
+### Method 1: Shortcut, deviations from the mean add to zero
+1. Deviations from the average always sum to zero. $p$'s and $q$'s cancel, so $r$'s deviation is 0.
+2. $r = k$. **Answer (a).**
+
+### Method 2: Algebra
+1. $p = k + d$, $q = k - d$, and $p + q + r = 3k$, so $r = 3k - 2k = k$.
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q79 | mcq | Quantitative aptitude · inequalities | a | m=2.5 neg=0.83
+Let $x$ be a real number between 0 and 1. Which is/are correct? I. $x^2 > x^3$. II. $x > \sqrt{x}$.
+- I only
+- II only
+- Both I and II
+- Neither I nor II
+
+### Method 1: Shortcut, test $x = \frac14$
+1. Between 0 and 1, higher powers are smaller: $x^2 > x^3$ (divide by $x^2 > 0$: $1 > x$). I is true.
+2. $x = \frac14$: $\sqrt{x} = \frac12 > \frac14$, so II is false. **Answer (a).**
+
+### Sources
+- [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
+
+## Q80 | mcq | Quantitative aptitude · divisibility | c | m=2.5 neg=0.83
+Two natural numbers differ by 10. What can be said about the natural numbers divisible by 5 that lie between them?
+- There is only one such number.
+- There are only two such numbers.
+- There can be more than one such number.
+- No such number exists.
+
+### Method 1: Shortcut, try one pair on multiples of 5 and one off them
+1. 5 and 15: only 10 lies strictly between. 4 and 14: both 5 and 10 lie between.
+2. So the count is not always one or always two, but it can be more than one. (d) is false since 10 lies between 5 and 15. **Answer (c).**
+
+### Check it by computer
+```python
+print({sum(1 for m in range(a + 1, a + 10) if m % 5 == 0) for a in range(1, 50)})  # {1, 2}
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
