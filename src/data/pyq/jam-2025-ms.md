@@ -419,3 +419,456 @@ $X \sim \text{Exp}(\lambda)$ and $Y = \min\{X, 2\}$, with distribution functions
 ### Sources
 - [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
 - [Cumulative distribution function](https://en.wikipedia.org/wiki/Cumulative_distribution_function)
+
+## Q21 | mcq | Sampling distributions · the chi distribution | a | m=2 neg=0.67 part=A
+$X_1, \dots, X_5$ are i.i.d. $N(0, \sigma^2)$ and $c$ satisfies $E\left(c\sqrt{\sum_{i=1}^5 X_i^2}\right) = \sigma$. Find $c$.
+- $\sqrt{\frac{9\pi}{128}}$
+- $\sqrt{\frac{9\pi}{64}}$
+- $\sqrt{\frac{9}{128\pi}}$
+- $\sqrt{\frac{3}{64\pi}}$
+
+### Method 1: Shortcut, the mean of a $\chi_5$ variable
+1. $\sqrt{\sum X_i^2} = \sigma R$ where $R^2 \sim \chi^2_5$, and $E(R) = \sqrt2\,\dfrac{\Gamma(3)}{\Gamma(5/2)}$.
+2. $\Gamma(\frac52) = \frac34\sqrt\pi$, so $E(R) = \sqrt2\cdot\dfrac{2}{\frac34\sqrt\pi} = \dfrac{8\sqrt2}{3\sqrt\pi}$.
+3. $c = \dfrac{1}{E(R)} = \dfrac{3\sqrt\pi}{8\sqrt2} = \sqrt{\dfrac{9\pi}{128}} \approx 0.470$. **Answer (a).**
+4. Option (b) is $\sqrt2$ times too big (it drops the $\sqrt2$ in $E(R)$); (c) and (d) put $\pi$ on the wrong side.
+
+### Method 2: Integrate the $\chi^2_5$ density directly
+1. $E(\sqrt W)$ for $W \sim \chi^2_5$ is $\int_0^\infty w^{1/2}\dfrac{w^{3/2}e^{-w/2}}{2^{5/2}\Gamma(5/2)}\,dw = \dfrac{2^3\,\Gamma(3)}{2^{5/2}\Gamma(5/2)} = \dfrac{8\sqrt2}{3\sqrt\pi}$, the same value.
+
+### Check it by computer
+```python
+from math import gamma, sqrt, pi
+ER = sqrt(2) * gamma(3) / gamma(2.5)
+print(1 / ER, sqrt(9 * pi / 128))
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Chi distribution](https://en.wikipedia.org/wiki/Chi_distribution)
+
+## Q22 | mcq | Testing of hypotheses · UMP test for the Laplace scale | d | m=2 neg=0.67 part=A
+$X_1, \dots, X_n$ is a sample from $f(x;\theta) = \dfrac{1}{2\theta}e^{-|x|/\theta}$, $x \in \mathbb{R}$, $\theta > 0$. The UMP level-$\alpha$ test of $H_0: \theta = 2$ against $H_1: \theta > 2$ ($0 < \alpha < 1$) has critical region
+- $\left\{2\sum|x_i| < \chi^2_{2n, 1-\alpha}\right\}$
+- $\left\{2\sum|x_i| > \chi^2_{2n, \alpha}\right\}$
+- $\left\{\sum|x_i| < \chi^2_{2n, 1-\alpha}\right\}$
+- $\left\{\sum|x_i| > \chi^2_{2n, \alpha}\right\}$
+
+### Method 1: Shortcut, monotone likelihood ratio in $T = \sum|X_i|$, and $2T/\theta \sim \chi^2_{2n}$
+1. The likelihood is $(2\theta)^{-n}e^{-T/\theta}$, increasing in $T$ for larger $\theta$, so the UMP test for $\theta > 2$ rejects for large $T$.
+2. Each $|X_i|$ is exponential with mean $\theta$, so $2T/\theta \sim \chi^2_{2n}$. At $\theta = 2$ this is just $T \sim \chi^2_{2n}$.
+3. Size $\alpha$: reject when $T > \chi^2_{2n,\alpha}$, the upper $\alpha$ point. **Answer (d).**
+4. (a) and (c) reject for small $T$, which suits $\theta < 2$. (b) uses $2T$, which under $H_0$ is $2\chi^2_{2n}$, so its size is not $\alpha$.
+
+### Sources
+- [Lesson: Hypothesis testing and confidence intervals](/lessons/hypothesis-testing-and-confidence)
+- [Laplace distribution](https://en.wikipedia.org/wiki/Laplace_distribution)
+
+## Q23 | mcq | Probability · lognormal moments | a | m=2 neg=0.67 part=A
+$(X, Y) \sim N_2(0, 0, 1, 1, 0.25)$. The correlation coefficient between $e^X$ and $e^{2Y}$ is
+- $\dfrac{e^3 - e^{5/2}}{\left(e^5(e-1)(e^4-1)\right)^{1/2}}$
+- $\dfrac{e^3 - e^{5/2}}{\left(e^4(e-1)(e^8-1)\right)^{1/2}}$
+- $\dfrac{e^2 - e^{5/2}}{\left(e^5(e-1)(e^4-1)\right)^{1/2}}$
+- $\dfrac{e^{3/2} - e^{5/2}}{\left(e^5(e^2-1)(e^4-1)\right)^{1/2}}$
+
+### Method 1: Shortcut, $E(e^{U}) = e^{\mathrm{Var}(U)/2}$ for centred normal $U$
+1. $X + 2Y$ is normal with variance $1 + 4 + 2\cdot2\cdot0.25 = 6$, so $E(e^{X+2Y}) = e^3$.
+2. $E(e^X) = e^{1/2}$ and $E(e^{2Y}) = e^2$, so $\mathrm{Cov} = e^3 - e^{5/2}$.
+3. $\mathrm{Var}(e^X) = E(e^{2X}) - (Ee^X)^2 = e^2 - e = e(e-1)$ and $\mathrm{Var}(e^{2Y}) = E(e^{4Y}) - (E e^{2Y})^2 = e^8 - e^4 = e^4(e^4 - 1)$.
+4. The product of variances is $e^5(e-1)(e^4-1)$, giving option (a). **Answer (a).**
+5. (b) mixes up the variance of $e^{2Y}$; (c) and (d) get $E(e^{X+2Y})$ wrong.
+
+### Check it by computer
+```python
+import numpy as np
+# exact moments by Gauss-Hermite quadrature: X = Z1, Y = 0.25 Z1 + sqrt(1 - 0.0625) Z2
+z, w = np.polynomial.hermite_e.hermegauss(80)
+w = w / w.sum()
+Z1, Z2 = np.meshgrid(z, z); W = np.outer(w, w)
+X, Y = Z1, 0.25*Z1 + np.sqrt(1 - 0.0625)*Z2
+E = lambda f: (W * f).sum()
+U, V = np.exp(X), np.exp(2*Y)
+corr = (E(U*V) - E(U)*E(V)) / np.sqrt((E(U*U) - E(U)**2) * (E(V*V) - E(V)**2))
+e = np.e
+print(corr, (e**3 - e**2.5) / np.sqrt(e**5 * (e - 1) * (e**4 - 1)))
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Log-normal distribution](https://en.wikipedia.org/wiki/Log-normal_distribution)
+
+## Q24 | mcq | Large-sample theory · CLT with Slutsky | c | m=2 neg=0.67 part=A
+$X_1, X_2, \dots$ are i.i.d. $U(-1, 1)$ and $Y_n = \sqrt{3n}\,\dfrac{\sum_{i=1}^n X_i}{\sum_{i=1}^n X_i^4}$. As $n \to \infty$, $Y_n$ converges in distribution to
+- an $N(0, 1)$ random variable
+- a random variable degenerate at 0
+- an $N(0, 25)$ random variable
+- an $N(0, 0.04)$ random variable
+
+### Method 1: Shortcut, split into a CLT part and an LLN part
+1. Write $Y_n = \sqrt3\cdot\dfrac{\frac{1}{\sqrt n}\sum X_i}{\frac1n\sum X_i^4}$.
+2. $E(X) = 0$ and $\mathrm{Var}(X) = \frac13$, so the numerator tends to $N(0, \frac13)$ and $\sqrt3$ times it to $N(0,1)$.
+3. $E(X^4) = \frac15$, so the denominator tends to $\frac15$ in probability.
+4. By Slutsky, $Y_n \to 5\,N(0,1) = N(0, 25)$. **Answer (c).**
+5. $N(0, 0.04)$ divides by 5 instead of multiplying; $N(0,1)$ forgets the denominator altogether.
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(4)
+n = 2000
+X = rng.uniform(-1, 1, size=(5000, n))
+Y = np.sqrt(3*n) * X.sum(1) / (X**4).sum(1)
+print(Y.var())  # close to 25
+```
+
+### Sources
+- [Lesson: Central limit theorem](/lessons/central-limit-theorem)
+- [Slutsky's theorem](https://en.wikipedia.org/wiki/Slutsky%27s_theorem)
+
+## Q25 | mcq | Probability · bivariate normal expectations | a | m=2 neg=0.67 part=A
+$(X, Y) \sim N_2(0, 0, 1, 1, 0.5)$. Find $E\left(e^{-XY}\right)$.
+- $\frac{2}{\sqrt5}$
+- $\frac{2}{\sqrt3}$
+- $\frac{1}{\sqrt2}$
+- $\frac12$
+
+### Method 1: Shortcut, condition on $X$
+1. Given $X = x$, $Y \sim N(0.5x, 0.75)$, so $E(e^{-xY} \mid X = x) = e^{-0.5x^2 + 0.375x^2} = e^{-x^2/8}$.
+2. For $X \sim N(0,1)$, $E(e^{-X^2/8}) = (1 + \frac{2}{8})^{-1/2} = (1.25)^{-1/2}$, using $E(e^{-tX^2}) = (1 + 2t)^{-1/2}$.
+3. $(1.25)^{-1/2} = \sqrt{\frac45} = \frac{2}{\sqrt5} \approx 0.894$. **Answer (a).**
+4. The general formula is $E(e^{tXY}) = \left((1 - \rho t)^2 - t^2\right)^{-1/2}$; with $t = -1$, $\rho = 0.5$ it gives the same $1.25^{-1/2}$.
+
+### Check it by computer
+```python
+from scipy.integrate import dblquad
+import numpy as np
+r = 0.5
+pdf = lambda y, x: np.exp(-(x*x - 2*r*x*y + y*y) / (2*(1 - r*r))) / (2*np.pi*np.sqrt(1 - r*r))
+val = dblquad(lambda y, x: np.exp(-x*y) * pdf(y, x), -12, 12, -12, 12)[0]
+print(val, 2/np.sqrt(5))
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Multivariate normal: conditional distributions](https://en.wikipedia.org/wiki/Multivariate_normal_distribution#Conditional_distributions)
+
+## Q26 | mcq | Estimation · sufficiency and ancillarity | d | m=2 neg=0.67 part=A
+$(X_i, Y_i)$, $i = 1, \dots, n$, is a random sample from $N_2(0, 0, 1, 1, \rho)$ with $\rho$ unknown. Which statement is NOT correct?
+- $\left(\sum X_i^2, \sum Y_i^2, \sum X_iY_i\right)$ is sufficient for $\rho$
+- $\left(\sum X_i^2, \sum Y_i^2, \sum X_iY_i\right)$ is not minimal sufficient for $\rho$
+- $\sum X_i^2$ is ancillary for $\rho$
+- $\left(\sum X_i^2, \sum Y_i^2\right)$ is ancillary for $\rho$
+
+### Method 1: Shortcut, read the exponent, then test the joint law of $X^2$ and $Y^2$
+1. The joint density is proportional to $(1-\rho^2)^{-n/2}\exp\left(-\dfrac{\sum X_i^2 + \sum Y_i^2 - 2\rho\sum X_iY_i}{2(1-\rho^2)}\right)$.
+2. So $\left(\sum X_i^2 + \sum Y_i^2,\ \sum X_iY_i\right)$ is sufficient and in fact minimal sufficient. The triple is sufficient (a) but carries more than needed, so it is not minimal (b). Both are correct.
+3. $\sum X_i^2 \sim \chi^2_n$ whatever $\rho$ is: (c) is correct.
+4. But $\mathrm{Cov}(X_i^2, Y_i^2) = 2\rho^2$ depends on $\rho$, so the joint law of $\left(\sum X_i^2, \sum Y_i^2\right)$ depends on $\rho$: it is not ancillary. **Answer (d).**
+5. The trap: each coordinate alone is ancillary, but a pair of ancillary statistics need not be ancillary together.
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Ancillary statistic](https://en.wikipedia.org/wiki/Ancillary_statistic)
+
+## Q27 | mcq | Estimation · UMVUE in a multinomial | c | m=2 neg=0.67 part=A
+$(Y_1, Y_2, Y_3)$ has pmf $\dfrac{n!}{y_1!\,y_2!\,y_3!}\,p^{y_1}(2p)^{y_2}(1 - 3p)^{y_3}$ for non-negative integers with $y_1 + y_2 + y_3 = n$, where $0 \le p \le \frac13$ (and $0^0 = 1$). If $\hat p$ is the MLE of $p$, which is true?
+- $E(\hat p) > p$
+- $\hat p$ is unbiased but not the UMVUE of $p$
+- $\hat p$ is the UMVUE of $p$
+- $E(\hat p) < p$
+
+### Method 1: Shortcut, everything depends on $T = Y_1 + Y_2$
+1. The likelihood is $2^{y_2}\,p^{T}(1 - 3p)^{n - T}$ with $T = y_1 + y_2$; it is maximised at $3p = T/n$, so $\hat p = \dfrac{T}{3n}$ (inside $[0, \frac13]$ automatically).
+2. $T \sim \text{Bin}(n, 3p)$, so $E(\hat p) = \dfrac{3np}{3n} = p$: unbiased, ruling out (a) and (d).
+3. $T$ is a complete sufficient statistic (binomial family), and $\hat p$ is an unbiased function of it, so by Lehmann–Scheffé it is the UMVUE. **Answer (c).**
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Lehmann–Scheffé theorem](https://en.wikipedia.org/wiki/Lehmann%E2%80%93Scheff%C3%A9_theorem)
+
+## Q28 | mcq | Sampling distributions · Student's t | b | m=2 neg=0.67 part=A
+$X_1, \dots, X_n$ ($n > 3$) are i.i.d. $N(0,1)$, $\bar X$ is the sample mean and $S^2 = \frac{1}{n-1}\sum(X_i - \bar X)^2$. Find $\mathrm{Var}(\bar X / S)$.
+- $\dfrac{n-3}{n(n-1)}$
+- $\dfrac{n-1}{n(n-3)}$
+- $\dfrac{n-1}{n(n-2)}$
+- $\dfrac{n-2}{n(n-1)}$
+
+### Method 1: Shortcut, $\sqrt n\,\bar X/S \sim t_{n-1}$
+1. With $\mu = 0$ and $\sigma = 1$, $T = \sqrt n\,\bar X / S$ has the $t_{n-1}$ distribution.
+2. $\mathrm{Var}(t_\nu) = \dfrac{\nu}{\nu - 2}$, so $\mathrm{Var}(T) = \dfrac{n-1}{n-3}$ (finite since $n > 3$).
+3. $\mathrm{Var}(\bar X/S) = \dfrac1n\cdot\dfrac{n-1}{n-3}$. **Answer (b).**
+4. (a) turns the fraction upside down; (c) uses $\nu - 1$ in place of $\nu - 2$.
+
+### Check it by computer
+```python
+from scipy.stats import t
+n = 8
+print(t(n - 1).var() / n, (n - 1) / (n * (n - 3)))
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Student's t-distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution)
+
+## Q29 | mcq | Probability · Poisson approximation | d | m=2 neg=0.67 part=A
+$(X_i, Y_i)$, $i = 1, \dots, 200$, are i.i.d. and uniform on the disc $x^2 + y^2 \le 25$ (density $\frac{1}{25\pi}$ there). $M$ counts the $i$ with $X_i^2 + Y_i^2 \le 0.25$. $P(M \ge 1)$ is closest to
+- $\Phi(0.5)$
+- $1 - e^{-1}$
+- $\Phi(3)$
+- $1 - e^{-2}$
+
+### Method 1: Shortcut, ratio of areas, then Poisson
+1. Each point falls in the small disc (radius 0.5) with probability $\dfrac{\pi(0.25)}{25\pi} = 0.01$.
+2. $M \sim \text{Bin}(200, 0.01)$, close to Poisson with mean 2.
+3. $P(M \ge 1) = 1 - (0.99)^{200} \approx 0.866 \approx 1 - e^{-2} = 0.865$. **Answer (d).**
+4. $\Phi(0.5) \approx 0.69$, $1 - e^{-1} \approx 0.63$ (mean 1), $\Phi(3) \approx 0.999$: all far off.
+
+### Check it by computer
+```python
+from math import exp
+print(1 - 0.99**200, 1 - exp(-2))
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Poisson limit theorem](https://en.wikipedia.org/wiki/Poisson_limit_theorem)
+
+## Q30 | mcq | Large-sample theory · convergence to a constant | c | m=2 neg=0.67 part=A
+$X_n \sim \text{Bin}(n, p_n)$ with $p_n \in (0, 1)$. Which condition implies that $X_n$ converges in distribution to 0?
+- $\lim p_n = 0$
+- $\lim P(X_n = k) = 0$ for each $k \in \mathbb{N}$
+- $\lim E(X_n) = 0$
+- $\sup_n \mathrm{Var}(X_n) < \infty$
+
+### Method 1: Shortcut, Markov's inequality
+1. $X_n \ge 0$, so $P(X_n \ge 1) \le E(X_n) = np_n$. If $np_n \to 0$ then $P(X_n = 0) \to 1$: $X_n \to 0$. **Answer (c).**
+2. (a) fails: $p_n = 2/n$ gives $X_n \to$ Poisson(2), not 0.
+3. (b) fails: $p_n = \frac12$ makes every $P(X_n = k) \to 0$ while $X_n \to \infty$; the condition is silent about $k = 0$.
+4. (d) fails: $p_n = 2/n$ again has variance below 2 for every $n$.
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Markov's inequality](https://en.wikipedia.org/wiki/Markov%27s_inequality)
+
+## Q31 | msq | Real analysis · recursive sequences | a;c | m=2 part=B
+$x_1 = -10$ and $x_n = \frac23\left(x_{n-1} + \dfrac{2}{x_{n-1}}\right)$ for $n \ge 2$. Which statements are correct?
+- $\{x_n\}$ converges
+- $\{x_n\}$ diverges
+- $x_{2025} - x_{2024}$ is positive
+- $x_{2025} - x_{2024}$ is negative
+
+### Method 1: Shortcut, find the fixed point and show the sequence climbs to it
+1. A limit $L$ must satisfy $L = \frac23(L + \frac2L)$, that is $L^2 = 4$. Starting negative, the terms stay negative, so the candidate is $L = -2$.
+2. Let $g(x) = \frac23 x + \frac{4}{3x}$. Then $g(x) - x = \dfrac{4 - x^2}{3x} > 0$ for $x < -2$: each step moves right.
+3. Also $g(x) + 2 = \dfrac{2(x+1)(x+2)}{3x} < 0$ for $x < -2$: the step never overshoots $-2$.
+4. So $x_n$ is increasing and bounded above by $-2$: it converges (to $-2$), and every difference $x_{n+1} - x_n$ is positive. **Answer (a), (c).**
+5. The first steps: $-10, -6.8, -4.73, -3.72, -3.20, \dots$
+
+### Check it by computer
+```python
+x = -10.0
+xs = [x]
+for n in range(2, 2026):
+    x = 2/3 * (x + 2/x)
+    xs.append(x)
+print(xs[:5], xs[-1], xs[2024] - xs[2023] >= 0)
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Monotone convergence theorem](https://en.wikipedia.org/wiki/Monotone_convergence_theorem)
+
+## Q32 | msq | Linear algebra · consistency of linear systems | c | m=2 part=B
+For real $a, b$ consider $x + y + 3z = 5$, $ax - y + 4z = 11$, $2x + by + z = 3$. Which statements are correct?
+- The system has a unique solution for only finitely many pairs $(a, b)$
+- The system has no solution for only finitely many pairs $(a, b)$
+- The system has infinitely many solutions for only finitely many pairs $(a, b)$
+- For $a = b = 1$ the system has no solution
+
+### Method 1: Shortcut, the determinant and Cramer's numerators
+1. $\det A = 3ab - a - 4b + 13$. It is non-zero for all pairs off a curve, so a unique solution holds for infinitely many pairs: (a) is wrong. At $a = b = 1$, $\det A = 11 \ne 0$: unique solution, so (d) is wrong.
+2. Rows 1 and 3 of $A$ are never parallel, so the rank of $A$ is at least 2. Infinitely many solutions need $\det A = 0$ and all three Cramer numerators zero.
+3. Replacing columns by $(5, 11, 3)^T$ gives numerators $13b + 5$, $4a - 27$ and $5ab - 3a - 11b + 29$. These vanish together only at $a = \frac{27}{4}$, $b = -\frac{5}{13}$, where $\det A = 0$ as well. So exactly one pair gives infinitely many solutions: (c) is correct. **Answer (c).**
+4. Every other point on the curve $\det A = 0$ (infinitely many pairs) gives no solution, so (b) is wrong.
+
+### Check it by computer
+```python
+import sympy as sp
+a, b = sp.symbols('a b')
+A = sp.Matrix([[1, 1, 3], [a, -1, 4], [2, b, 1]]); c = sp.Matrix([5, 11, 3])
+dets = [A.det()] + [A.copy().col_insert(j, c).col_del(j + 1).det() for j in range(3)]
+dets = [sp.expand(d) for d in dets]
+print(dets, sp.solve(dets, [a, b], dict=True))
+```
+
+### Sources
+- [Lesson: Systems of equations and determinants](/lessons/systems-of-equations-and-determinants)
+- [Rouché–Capelli theorem](https://en.wikipedia.org/wiki/Rouch%C3%A9%E2%80%93Capelli_theorem)
+
+## Q33 | msq | Real analysis · derivatives at infinity | d | m=2 part=B
+$f:(0,\infty)\to(0,\infty)$ is continuously differentiable and $\lim_{x\to\infty} f(x) = 0$. Which statements must be correct?
+- $\lim_{x\to\infty} f'(x)$ exists and equals 0
+- $\limsup_{x\to\infty} f'(x) = 0$
+- $\liminf_{x\to\infty} f'(x) = 0$
+- $\liminf_{x\to\infty} |f'(x)| = 0$
+
+### Method 1: Shortcut, a mean value argument for (d), a wiggly example against the rest
+1. (d): if $|f'(x)| \ge c > 0$ for all large $x$, then $f'$ keeps one sign (it is continuous), and the mean value theorem makes $f$ change by at least $c$ on every unit interval. That contradicts $f \to 0$. So (d) holds.
+2. Against (a), (b), (c): take $f(x) = \dfrac{2 + \sin(x^3)}{x}$. It is positive and tends to 0, but $f'(x) = 3x\cos(x^3) - \dfrac{2 + \sin(x^3)}{x^2}$ swings between about $+3x$ and $-3x$.
+3. So $\limsup f' = +\infty$ and $\liminf f' = -\infty$, and $\lim f'$ does not exist. **Answer (d).**
+
+### Sources
+- [Lesson: Mean value theorem and Taylor](/lessons/mean-value-theorem-and-taylor)
+- [Mean value theorem](https://en.wikipedia.org/wiki/Mean_value_theorem)
+
+## Q34 | msq | Probability · multinomial MGF | a;c;d | m=2 part=B
+$(X, Y)$ has joint MGF $M(s, t) = \left(\frac14 + \frac12 e^s + \frac14 e^t\right)^2$ for all real $s, t$. Which are correct?
+- $E(X) = 1$
+- $E(Y^2) = \frac38$
+- $\mathrm{Cov}(X, Y) = -\frac14$
+- $\mathrm{Var}(X) = \frac12$
+
+### Method 1: Shortcut, recognise a multinomial with $n = 2$
+1. The MGF is that of a multinomial with 2 trials and cell probabilities $\frac14$ (neither), $\frac12$ (counted by $X$), $\frac14$ (counted by $Y$).
+2. $E(X) = 2\cdot\frac12 = 1$ (a correct) and $\mathrm{Var}(X) = 2\cdot\frac12\cdot\frac12 = \frac12$ (d correct).
+3. $\mathrm{Cov}(X, Y) = -n p_X p_Y = -2\cdot\frac12\cdot\frac14 = -\frac14$ (c correct).
+4. $E(Y^2) = \mathrm{Var}(Y) + (EY)^2 = 2\cdot\frac14\cdot\frac34 + \frac14 = \frac58$, not $\frac38$; $\frac38$ is just the variance. **Answer (a), (c), (d).**
+
+### Check it by computer
+```python
+import sympy as sp
+s, t = sp.symbols('s t')
+M = (sp.Rational(1, 4) + sp.exp(s)/2 + sp.exp(t)/4)**2
+d = lambda e: sp.simplify(e.subs({s: 0, t: 0}))
+EX, EY = d(sp.diff(M, s)), d(sp.diff(M, t))
+print(EX, d(sp.diff(M, t, 2)), d(sp.diff(M, s, t)) - EX*EY, d(sp.diff(M, s, 2)) - EX**2)
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Multinomial distribution](https://en.wikipedia.org/wiki/Multinomial_distribution)
+
+## Q35 | msq | Probability · joint densities | a;d | m=2 part=B
+$(X, Y)$ has density $f(x, y) = c(x + y)$ for $0 \le x, y \le 1$ and 0 otherwise. Which are correct?
+- $c = 1$
+- $X$ and $Y$ are independent
+- the density of $X$ is $2x$ on $[0, 1]$
+- $X + Y$ has a probability density function
+
+### Method 1: Shortcut, integrate once
+1. $\int_0^1\int_0^1 (x + y)\,dx\,dy = \frac12 + \frac12 = 1$, so $c = 1$: (a) correct.
+2. The marginal of $X$ is $\int_0^1 (x + y)\,dy = x + \frac12$, not $2x$: (c) wrong.
+3. $f(x, y) = x + y$ is not $(x + \frac12)(y + \frac12)$, so they are not independent: (b) wrong.
+4. $(X, Y)$ has a joint density, so any smooth non-degenerate function such as $X + Y$ has a density too: (d) correct. **Answer (a), (d).**
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Joint probability distribution](https://en.wikipedia.org/wiki/Joint_probability_distribution)
+
+## Q36 | msq | Sampling distributions · t and F from normal samples | a;b;c | m=2 part=B
+$X_1, \dots, X_{20}$ is a random sample from $N(\mu, \sigma^2)$. Let $P = \frac{1}{10}\sum_{i=1}^{10} X_i$ and $Q = \frac19\sum_{i=1}^{10}(X_i - P)^2$ (both use only the first ten). Which are correct?
+- $\dfrac{X_{11} + P - X_{12} - X_{20}}{\sqrt Q} \sim \sqrt{\dfrac{31}{10}}\;t_9$
+- $\dfrac{P - X_{15}}{\sqrt{9Q + (X_{18} - \mu)^2}} \sim \dfrac{\sqrt{11}}{10}\;t_{10}$
+- $\dfrac{(X_{12} - X_{20})^2}{Q} \sim 2\,F_{1,9}$
+- $\dfrac{P - X_{14}}{\sqrt Q} \sim \dfrac{\sqrt{11}}{10}\;t_9$
+
+### Method 1: Shortcut, normal numerator over an independent chi-square, then match constants
+1. $P$, $Q$ come from $X_1, \dots, X_{10}$; $9Q/\sigma^2 \sim \chi^2_9$ is independent of $P$ and of every $X_j$ with $j \ge 11$.
+2. (a): the numerator has mean $\mu + \mu - \mu - \mu = 0$ and variance $\sigma^2(1 + \frac1{10} + 1 + 1) = \frac{31}{10}\sigma^2$. Dividing by $\sqrt Q$ gives $\sqrt{\frac{31}{10}}\,t_9$. Correct.
+3. (b): $P - X_{15} \sim N(0, \frac{11}{10}\sigma^2)$, and $\frac{9Q + (X_{18} - \mu)^2}{\sigma^2} \sim \chi^2_{10}$. So the ratio is $\sqrt{\frac{11}{10}}\,\dfrac{Z}{\sqrt{\chi^2_{10}}} = \sqrt{\frac{11}{10}}\cdot\dfrac{t_{10}}{\sqrt{10}} = \dfrac{\sqrt{11}}{10}t_{10}$. Correct.
+4. (c): $\frac{(X_{12} - X_{20})^2}{2\sigma^2} \sim \chi^2_1$ and $Q/\sigma^2 \sim \chi^2_9/9$, so the ratio is $2F_{1,9}$. Correct.
+5. (d): $P - X_{14} \sim N(0, \frac{11}{10}\sigma^2)$, so the ratio is $\sqrt{\frac{11}{10}}\,t_9$, not $\frac{\sqrt{11}}{10}t_9$; the extra $\sqrt{10}$ belongs only when the denominator is an unscaled chi-square, as in (b). **Answer (a), (b), (c).**
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(5)
+X = rng.normal(3, 2, size=(400000, 20)); mu = 3
+P = X[:, :10].mean(1); Q = X[:, :10].var(1, ddof=1)
+B = (P - X[:, 14]) / np.sqrt(9*Q + (X[:, 17] - mu)**2)
+D = (P - X[:, 13]) / np.sqrt(Q)
+print(B.var(), 11/100 * 10/8)   # Var of (sqrt(11)/10) t10
+print(D.var(), 11/10 * 9/7)     # Var of sqrt(11/10) t9, not 11/100 * 9/7
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Student's t-distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution)
+
+## Q37 | msq | Estimation · consistency and completeness | a;b;d | m=2 part=B
+$X_1, \dots, X_n$ ($n > 1$) is a sample from $N(\theta, \theta)$ (mean and variance both $\theta > 0$). Let $T_n = \frac1n\sum X_i$ and $S_n^2 = \frac1n\sum(X_i - T_n)^2$. Which are correct?
+- $T_n S_n^2$ is consistent for $\theta^2$
+- $T_n^4 S_n^{-4}$ is consistent for $\theta^2$
+- $\left(\sum X_i, \sum X_i^2\right)$ is a complete statistic
+- $\sum X_i^2$ is a complete sufficient statistic for $\theta$
+
+### Method 1: Shortcut, both $T_n$ and $S_n^2$ tend to $\theta$
+1. By the law of large numbers $T_n \to \theta$ and $S_n^2 \to \theta$ in probability. Continuous functions carry this over.
+2. (a): $T_nS_n^2 \to \theta\cdot\theta = \theta^2$. (b): $T_n^4/S_n^4 \to \theta^4/\theta^2 = \theta^2$. Both correct.
+3. The density is proportional to $\theta^{-1/2}\exp\left(-\dfrac{x^2}{2\theta} + x - \dfrac\theta2\right)$; the $x$ term does not involve $\theta$, so the family is a one-parameter exponential family in $\sum X_i^2$. That statistic is complete and sufficient: (d) correct.
+4. (c) fails: $E\left(T_n - \frac{n}{n-1}S_n^2\right) = \theta - \theta = 0$ for every $\theta$, yet this function of $\left(\sum X_i, \sum X_i^2\right)$ is not 0. **Answer (a), (b), (d).**
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Completeness (statistics)](https://en.wikipedia.org/wiki/Completeness_(statistics))
+
+## Q38 | msq | Estimation · sufficient statistics | a;b;d | m=2 part=B
+$X_1, \dots, X_n$ ($n > 1$) is a sample from $f(x;\theta) = \theta x^{\theta - 1}$ on $(0, 1)$, $\theta > 0$. Which are sufficient for $\theta$?
+- $(X_1, \dots, X_n)$
+- $(X_{(1)}, \dots, X_{(n)})$, the order statistics
+- $\sum X_i$
+- $\prod X_i$
+
+### Method 1: Shortcut, factorisation
+1. The likelihood is $\theta^n\left(\prod x_i\right)^{\theta - 1}$, so $\prod X_i$ is sufficient (indeed minimal sufficient): (d).
+2. The whole sample is always sufficient: (a). The order statistics determine $\prod X_i$, so they are sufficient too: (b).
+3. $\sum X_i$ does not determine $\prod X_i$ (for $n = 2$, the samples $(0.5, 0.5)$ and $(0.2, 0.8)$ have equal sums but different products, and the likelihood ratio between them depends on $\theta$). **Answer (a), (b), (d).**
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Sufficient statistic](https://en.wikipedia.org/wiki/Sufficient_statistic)
+
+## Q39 | msq | Regression · least squares with a balanced design | a;b;c | m=2 part=B
+$Y_i = \beta_0 + \beta_1 x_i + \varepsilon_i$ with $x_i = (-1)^i$, $i = 1, \dots, 20$; the errors are uncorrelated with mean 0 and variance $\sigma^2 > 0$. $\hat\beta_0, \hat\beta_1$ are the least squares estimators and $\hat Y_i = \hat\beta_0 + \hat\beta_1 x_i$. Which are correct?
+- $\mathrm{Cov}(\hat\beta_0, \hat\beta_1) = 0$
+- $\mathrm{Var}(\hat\beta_0) = \mathrm{Var}(\hat\beta_1)$
+- $\mathrm{Var}(\hat\beta_0) = \mathrm{Cov}(\hat Y_i, \hat\beta_0)$ for every $i$
+- $\mathrm{Var}(\hat\beta_1) = \mathrm{Cov}(\hat Y_i, \hat\beta_1)$ for every $i$
+
+### Method 1: Shortcut, $\bar x = 0$ and $\sum x_i^2 = 20$
+1. $\bar x = 0$ (ten $+1$'s and ten $-1$'s) and $S_{xx} = 20$. So $\hat\beta_0 = \bar Y$ and $\hat\beta_1 = \frac{1}{20}\sum x_iY_i$.
+2. $\mathrm{Cov}(\hat\beta_0, \hat\beta_1) = -\bar x\sigma^2/S_{xx} = 0$: (a) correct. $\mathrm{Var}(\hat\beta_0) = \sigma^2/20 = \sigma^2/S_{xx} = \mathrm{Var}(\hat\beta_1)$: (b) correct.
+3. $\mathrm{Cov}(\hat Y_i, \hat\beta_0) = \mathrm{Var}(\hat\beta_0) + x_i\,\mathrm{Cov}(\hat\beta_1, \hat\beta_0) = \mathrm{Var}(\hat\beta_0)$: (c) correct.
+4. $\mathrm{Cov}(\hat Y_i, \hat\beta_1) = x_i\,\mathrm{Var}(\hat\beta_1) = \pm\mathrm{Var}(\hat\beta_1)$, negative for odd $i$: (d) wrong. **Answer (a), (b), (c).**
+
+### Sources
+- [Lesson: Linear regression](/lessons/linear-regression)
+- [Simple linear regression](https://en.wikipedia.org/wiki/Simple_linear_regression)
+
+## Q40 | msq | Estimation · geometric distribution | a;c;d | m=2 part=B
+$Y_1, \dots, Y_n$ are i.i.d. with $P(Y = y) = \theta(1-\theta)^y$ for $y = 0, 1, 2, \dots$, $0 < \theta < 1$. Let $\hat\theta$ be the method of moments estimator of $\theta$. Which are correct?
+- $\hat\theta$ is also the MLE of $\theta$
+- $\hat\theta$ is unbiased for $\theta$
+- $\hat\theta$ is consistent for $\theta$
+- $1/\hat\theta$ is unbiased for $1/\theta$
+
+### Method 1: Shortcut, $E(Y) = \frac{1-\theta}{\theta}$ gives $\hat\theta = \frac{1}{1 + \bar Y}$
+1. Solving $\bar Y = \frac{1-\theta}{\theta}$ gives $\hat\theta = \dfrac{1}{1 + \bar Y}$.
+2. The log-likelihood $n\log\theta + n\bar Y\log(1 - \theta)$ is maximised at the same value: (a) correct.
+3. $\bar Y \to \frac{1-\theta}{\theta}$, so $\hat\theta \to \theta$: (c) correct.
+4. $1/\hat\theta = 1 + \bar Y$ has mean $1 + \frac{1-\theta}{\theta} = \frac1\theta$: (d) correct.
+5. $\hat\theta$ is a strictly convex function of $\bar Y$, so by Jensen $E(\hat\theta) > \frac{1}{1 + E\bar Y} = \theta$: biased, (b) wrong. **Answer (a), (c), (d).**
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(6)
+theta, n = 0.3, 5
+Y = rng.geometric(theta, size=(400000, n)) - 1   # numpy counts trials; shift to failures
+th = 1 / (1 + Y.mean(1))
+print(th.mean(), (1 / th).mean(), 1 / theta)  # first is above 0.3; second matches 1/theta
+```
+
+### Sources
+- [Lesson: Estimation and MLE](/lessons/estimation-mle)
+- [Geometric distribution](https://en.wikipedia.org/wiki/Geometric_distribution)

@@ -55,7 +55,7 @@ Select the answer:
 - [Lesson: Indian economy](/lessons/indian-economy)
 - [Reserve Bank of India: Annual Report](https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx)
 
-## Q3 | mcq | Polity · government agencies | a | m=2 neg=0.66
+## Q3 | mcq | Polity · government agencies | a | m=2 neg=0.66 note="Disputed: many coaching keys gave (b); UPSC's final key gives (a)."
 A table lists three agencies, each with a function and a parent body. How many rows are correctly matched?
 1. Directorate of Enforcement: enforces the Fugitive Economic Offenders Act, 2018; under the Internal Security Division I of the Ministry of Home Affairs
 2. Directorate of Revenue Intelligence: enforces the Customs Act, 1962; under the Department of Revenue, Ministry of Finance
@@ -71,8 +71,8 @@ A table lists three agencies, each with a function and a parent body. How many r
 3. UPSC's final key accepts only one correct row, so it treats row 3 as wrong as well. **Answer (a).**
 
 ### Method 2: Why row 3 is the doubtful one
-1. The Directorate General of Systems and Data Management is a CBIC directorate that runs the indirect-tax IT systems; CBIC's data analytics and risk targeting are done mainly by the Directorate General of Analytics and Risk Management.
-2. Several coaching keys read row 3 as correct and chose "only two". The official final key says "only one"; we follow it, but note that the wording of row 3 is the point of dispute.
+1. Row 3 names a directorate under the Department of Revenue whose work is the tax departments' IT systems and data; within CBIC, risk-based analytics for targeting evaders is led by the Directorate General of Analytics and Risk Management, and published descriptions of the two bodies overlap.
+2. Many coaching keys read row 3 as correct and chose "only two". UPSC's final key says "only one", so it treats row 3 as wrongly matched. We follow the official key, but this is the most disputed question in the paper.
 
 ### Sources
 - [Directorate of Enforcement](https://enforcementdirectorate.gov.in/)
@@ -755,7 +755,7 @@ Which are correct?
 
 ### Method 1: Shortcut, oceans give half, air holds far more
 1. NOAA estimates that roughly half of Earth's oxygen comes from the ocean, mostly from phytoplankton and cyanobacteria such as Prochlorococcus: statement 2 is right, and so the rain forests do not beat the oceans (statement 1 wrong).
-2. Air is about 21 per cent oxygen, around 280 mg per litre at room temperature, while well-aerated surface water holds only about 8 to 10 mg per litre. Water holds far less, so statement 3 is wrong. **Answer (b).**
+2. Air is about 21 per cent oxygen, around 270 mg per litre at room temperature, while well-aerated surface water holds only about 8 to 10 mg per litre. Water holds far less, so statement 3 is wrong. **Answer (b).**
 
 ### Check it by computer
 ```python
@@ -1299,7 +1299,7 @@ Which are correct?
 3. NEFT became 24x7 in December 2019 and RTGS in December 2020, so both run all days. Statement 3 is wrong. **Answer (a).**
 
 ### Sources
-- [RBI: RTGS FAQs](https://www.rbi.org.in/commonman/English/Scripts/FAQs.aspx?Id=3510)
+- [Reserve Bank of India: payment systems](https://www.rbi.org.in/)
 - [Lesson: Indian economy](/lessons/indian-economy)
 
 ## Q69 | mcq | Economy · digital payments | b | m=2 neg=0.66
@@ -1400,3 +1400,478 @@ Gandhi always opposed untouchability. After which event did he make the uplift o
 ### Sources
 - [Poona Pact](https://en.wikipedia.org/wiki/Poona_Pact)
 - [Lesson: Modern Indian history](/lessons/modern-indian-history)
+
+## Q75 | mcq | Medieval history · trade and agriculture | c | m=2 neg=0.66
+How many of these fruits did the Portuguese bring to India in the 16th and 17th centuries?
+1. Papaya
+2. Pineapple
+3. Guava
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, all three are from the Americas
+1. Papaya, pineapple and guava are native to tropical America, so they could only reach India after Columbus, through the Columbian exchange.
+2. The Portuguese, trading between Brazil and Goa, brought all three in the 16th century, along with chilli, cashew and tobacco. **Answer (c).**
+
+### Sources
+- [Columbian exchange](https://en.wikipedia.org/wiki/Columbian_exchange)
+
+## Q76 | mcq | World geography · time zones | b | m=2 neg=0.66
+How many of these countries have more than four time zones?
+1. United Kingdom
+2. Denmark
+3. New Zealand
+4. Australia
+5. Brazil
+- All the five
+- Only four
+- Only three
+- Only two
+
+### Method 1: Shortcut, count the overseas territories
+1. With their overseas territories, the United Kingdom has 9 time zones, Australia about 9, Denmark 5 (with Greenland and the Faroe Islands) and New Zealand 5 (with the Chatham Islands, Tokelau, Niue and the Cook Islands).
+2. Brazil has exactly four (UTC minus 2 to minus 5), which is not more than four. Four countries. **Answer (b).**
+
+### Sources
+- [List of time zones by country](https://en.wikipedia.org/wiki/List_of_time_zones_by_country)
+- [Lesson: Indian geography](/lessons/indian-geography)
+
+## Q77 | mcq | World geography · International Date Line | a | m=2 neg=0.66
+Consider two statements about Anadyr (Siberia, Russia) and Nome (Alaska, USA), which lie close to each other across the Bering Strait region:
+1. Their people wake up on different days.
+2. When it is Monday in Anadyr, it is Tuesday in Nome.
+
+Which is correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, west of the line is a day ahead
+1. The International Date Line runs between the two towns, so their calendars differ by a day: statement 1 is right.
+2. Anadyr, on the Asian (western) side, is ahead. When it is Monday in Anadyr it is still Sunday in Nome, not Tuesday. Statement 2 is wrong. **Answer (a).**
+
+### Sources
+- [International Date Line](https://en.wikipedia.org/wiki/International_Date_Line)
+
+## Q78 | mcq | Modern history · social reform | a | m=2 neg=0.66
+Who founded the Self-Respect Movement?
+- E. V. Ramasamy Naicker ("Periyar")
+- B. R. Ambedkar
+- Bhaskarrao Jadhav
+- Dinkarrao Javalkar
+
+### Method 1: Shortcut, Tamil Nadu, 1925
+1. Periyar started the Self-Respect Movement in 1925 in the Madras Presidency to fight caste hierarchy and Brahminical dominance.
+2. Jadhav and Javalkar were leaders of the non-Brahmin movement in Maharashtra (Satyashodhak tradition), and Ambedkar led separate movements. **Answer (a).**
+
+### Sources
+- [Self-Respect Movement](https://en.wikipedia.org/wiki/Self-Respect_Movement)
+- [Lesson: Modern Indian history](/lessons/modern-indian-history)
+
+## Q79 | mcq | World geography · resources | c | m=2 neg=0.66
+How many of these country and resource pairs are correctly matched?
+1. Botswana: diamonds
+2. Chile: lithium
+3. Indonesia: nickel
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, each is a world leader in that resource
+1. Botswana is among the top two diamond producers by value; Chile has the world's largest lithium reserves and is the second largest producer; Indonesia is by far the largest nickel producer.
+2. All three are correctly matched. **Answer (c).**
+
+### Sources
+- [USGS Mineral Commodity Summaries](https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries)
+
+## Q80 | mcq | World geography · Europe | d | m=2 neg=0.66
+How many of these region and country pairs are correctly matched?
+1. Mallorca: Italy
+2. Normandy: Spain
+3. Sardinia: France
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, rotate the countries
+1. Mallorca is a Spanish island (Balearic Islands), Normandy is a region of France, and Sardinia is an Italian island.
+2. Every pair is shifted. None. **Answer (d).**
+
+### Sources
+- [Mallorca](https://en.wikipedia.org/wiki/Mallorca)
+- [Sardinia](https://en.wikipedia.org/wiki/Sardinia)
+
+## Q81 | mcq | Science and technology · materials | a | m=2 neg=0.66
+Statement I: some rare earth elements are used in flat-screen televisions and computer monitors.
+Statement II: some rare earth elements are phosphorescent.
+- Both are correct and II explains I
+- Both are correct but II does not explain I
+- I is correct but II is not
+- I is not correct but II is correct
+
+### Method 1: Shortcut, phosphors make the colours
+1. Europium, terbium and yttrium compounds are the red, green and blue phosphors that glow when excited, which is how screens and fluorescent lamps make colour.
+2. So both are right and the glowing property (II) is the reason for the use (I). **Answer (a).**
+
+### Sources
+- [Rare-earth element: applications](https://en.wikipedia.org/wiki/Rare-earth_element)
+- [Lesson: Science and technology for UPSC](/lessons/science-and-technology-upsc)
+
+## Q82 | mcq | Science and technology · railways | a | m=2 neg=0.66
+Which of these statements about Indian Railways are NOT correct?
+1. The National Rail Plan aims to build a "future ready" railway system by 2028.
+2. Kavach was developed together with Germany.
+3. Kavach places RFID tags on the track in station sections.
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, Kavach is home-grown
+1. The National Rail Plan's target year is 2030, not 2028: statement 1 is wrong.
+2. Kavach is an indigenous automatic train protection system developed by the RDSO with Indian firms: statement 2 is wrong.
+3. Kavach does use RFID tags fixed on the track (at stations and at intervals) to tell the locomotive its position: statement 3 is right.
+4. The wrong ones are 1 and 2. **Answer (a).**
+
+### Sources
+- [Kavach (train protection system)](https://en.wikipedia.org/wiki/Kavach_(train_protection_system))
+- [Ministry of Railways](https://indianrailways.gov.in/)
+
+## Q83 | mcq | Science and technology · space | b | m=2 neg=0.66
+How many of these missions encourage and support microgravity research?
+1. Axiom-4
+2. SpaDeX
+3. Gaganyaan
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, the crewed missions
+1. Axiom-4, a private mission to the International Space Station (flown in June 2025 with India's Shubhanshu Shukla aboard), was planned to run dozens of microgravity experiments, including seven from Indian institutions.
+2. Gaganyaan, India's crewed spaceflight programme, is meant to support microgravity experiments in low Earth orbit.
+3. SpaDeX (December 2024) is a technology demonstration of docking two satellites; its purpose is docking, not microgravity research. UPSC's key counts two. **Answer (b).**
+
+### Sources
+- [ISRO: SpaDeX](https://www.isro.gov.in/SPADEX.html)
+- [Axiom Mission 4](https://en.wikipedia.org/wiki/Axiom_Mission_4)
+
+## Q84 | mcq | Science and technology · defence | b | m=2 neg=0.66
+How many of these aircraft and description pairs are correctly matched?
+1. Dornier-228: maritime patrol aircraft
+2. IL-76: supersonic combat aircraft
+3. C-17 Globemaster III: military transport aircraft
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, the IL-76 is a freighter
+1. The Dornier-228 (built by HAL) is used by the Navy and Coast Guard for maritime patrol: right. The C-17 is a heavy-lift transport: right.
+2. The Ilyushin IL-76 is a four-engine subsonic transport (also used as a tanker and AWACS platform), not a supersonic fighter. Two. **Answer (b).**
+
+### Sources
+- [Ilyushin Il-76](https://en.wikipedia.org/wiki/Ilyushin_Il-76)
+- [Dornier 228](https://en.wikipedia.org/wiki/Dornier_228)
+
+## Q85 | mcq | Science and technology · cloud seeding | a | m=2 neg=0.66
+Which chemicals are used in cloud seeding (artificial rain) to cut air pollution?
+- Silver iodide and potassium iodide
+- Silver nitrate and potassium iodide
+- Silver iodide and potassium nitrate
+- Silver nitrate and potassium chloride
+
+### Method 1: Shortcut, iodide crystals mimic ice
+1. Silver iodide has a crystal structure very close to ice, so it serves as nuclei on which supercooled droplets freeze; potassium iodide is used alongside it, and salt (sodium chloride) for warm clouds.
+2. Silver nitrate and potassium nitrate or chloride are not the standard seeding agents. **Answer (a).**
+
+### Sources
+- [Cloud seeding](https://en.wikipedia.org/wiki/Cloud_seeding)
+
+## Q86 | mcq | Polity · President | a | m=2 neg=0.66
+Consider two statements on the President's power of pardon:
+1. Its use can be subject to limited judicial review.
+2. The President can use it without the advice of the Central Government.
+
+Which is correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, Maru Ram and Epuru Sudhakar
+1. In Epuru Sudhakar (2006) the Supreme Court held that pardons under Article 72 can be reviewed on limited grounds such as mala fides or ignoring relevant material: 1 is right.
+2. In Maru Ram (1980) the Court held that the President exercises this power on the advice of the Council of Ministers: 2 is wrong. **Answer (a).**
+
+### Sources
+- [Constitution of India, Article 72](https://www.constitutionofindia.net/articles/article-72-power-of-president-to-grant-pardons-etc-and-to-suspend-remit-or-commute-sentences-in-certain-cases/)
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+
+## Q87 | mcq | Polity · Parliament | c | m=2 neg=0.66
+Consider these statements on the Speaker of the Lok Sabha:
+1. After the House is dissolved, the Speaker stays in office until just before the first meeting of the new House.
+2. The Constitution requires an elected Speaker to resign from his or her party at once.
+3. A Speaker is removed by a resolution passed by a majority of all the then members of the House, after at least 14 days' notice.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, Article 94
+1. The proviso to Article 94 keeps the Speaker in office until immediately before the new House first meets: 1 is right.
+2. Article 94(c) allows removal by a resolution passed by a majority of all the then members, with at least 14 days' notice: 3 is right.
+3. No constitutional provision makes the Speaker leave the party; resigning is only a convention in some countries such as the UK. 2 is wrong. **Answer (c).**
+
+### Sources
+- [Constitution of India, Article 94](https://www.constitutionofindia.net/articles/article-94-vacation-and-resignation-of-and-removal-from-the-offices-of-speaker-and-deputy-speaker/)
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+
+## Q88 | mcq | Polity · anti-defection | d | m=2 neg=0.66
+Consider two statements on disqualification of members:
+1. Under the Tenth Schedule, the President's decision, made on the opinion of the Union Council of Ministers, is final.
+2. The Constitution does not use the term "political party" anywhere.
+
+Which is correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, the Speaker decides defection
+1. Under paragraph 6 of the Tenth Schedule, defection questions are decided by the Speaker or Chairman of the House, not the President. (Other disqualifications under Article 103 are decided by the President on the Election Commission's opinion, not the Council of Ministers.) 1 is wrong.
+2. The Tenth Schedule, added in 1985, defines and uses "political party" repeatedly. 2 is wrong. **Answer (d).**
+
+### Sources
+- [Tenth Schedule (anti-defection law)](https://en.wikipedia.org/wiki/Anti-defection_law_in_India)
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+
+## Q89 | mcq | Polity · minerals law | d | m=2 neg=0.66
+Statement I: State Governments cannot make rules for granting concessions to extract minor minerals in their territory.
+Statement II: the Central Government can notify minerals as minor minerals under the relevant law.
+- Both are correct and II explains I
+- Both are correct but II does not explain I
+- I is correct but II is not
+- I is not correct but II is correct
+
+### Method 1: Shortcut, Sections 3(e) and 15 of the MMDR Act
+1. Section 15 of the MMDR Act, 1957 empowers State Governments to make rules for quarry leases and other concessions for minor minerals: statement I is wrong.
+2. Section 3(e) lets the Central Government declare further minerals as minor minerals by notification (for example 31 minerals in 2015): statement II is right. **Answer (d).**
+
+### Sources
+- [Ministry of Mines](https://mines.gov.in/)
+
+## Q90 | mcq | Environment · international law | a | m=2 neg=0.66
+Which body enacted the Nature Restoration Law to tackle climate change and loss of biodiversity?
+- The European Union
+- The World Bank
+- The OECD
+- The Food and Agriculture Organization
+
+### Method 1: Shortcut, only one of these makes laws
+1. The EU's Nature Restoration Law was finally adopted by the Council in June 2024; it requires member states to restore at least 20 per cent of the EU's land and sea areas by 2030.
+2. The World Bank, OECD and FAO advise and fund but do not legislate. **Answer (a).**
+
+### Sources
+- [Nature Restoration Law](https://en.wikipedia.org/wiki/Nature_Restoration_Law)
+
+## Q91 | mcq | Polity · Panchayati Raj | d | m=2 neg=0.66
+Which of these statements on intermediate-level Panchayats are NOT correct?
+1. They exist in every State.
+2. A member must be at least 30 years old.
+3. The Chief Minister sets up a commission to review their finances and the sharing of taxes.
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, Articles 243B, 243F and 243I
+1. Article 243B lets States with a population under 20 lakh skip the intermediate level: 1 is wrong.
+2. Under Article 243F a person qualified for the State Legislature is eligible, except that 21 years is the minimum age for panchayats: 2 is wrong.
+3. Under Article 243I the Governor, not the Chief Minister, appoints the State Finance Commission: 3 is wrong.
+4. All three are incorrect. **Answer (d).**
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+
+## Q92 | mcq | International relations · regional groups | d | m=2 neg=0.66
+Consider these statements on BIMSTEC:
+1. It is a regional organisation of seven member States (as of January 2025).
+2. It was founded by the Dhaka Declaration of 1999.
+3. Bangladesh, India, Sri Lanka, Thailand and Nepal are its founding members.
+4. India leads the tourism sub-sector within BIMSTEC.
+
+Which are correct?
+- 1 and 2
+- 2 and 3
+- 1 and 4
+- 1 only
+
+### Method 1: Shortcut, Bangkok 1997
+1. BIMSTEC has seven members: Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka and Thailand. Statement 1 is right.
+2. It was founded by the Bangkok Declaration of June 1997, not a Dhaka Declaration of 1999: 2 is wrong.
+3. The founders were Bangladesh, India, Sri Lanka and Thailand; Myanmar joined later in 1997 and Nepal and Bhutan in 2004: 3 is wrong.
+4. Under the 2022 BIMSTEC Charter, India leads the security sector; UPSC's key treats statement 4 as wrong. **Answer (d).**
+
+### Sources
+- [BIMSTEC](https://bimstec.org/)
+- [BIMSTEC (Wikipedia)](https://en.wikipedia.org/wiki/BIMSTEC)
+
+## Q93 | mcq | Current affairs · awards | c | m=2 neg=0.66
+Which of these are on the jury that chooses the Gandhi Peace Prize winner?
+1. The President of India
+2. The Prime Minister of India
+3. The Chief Justice of India
+4. The Leader of the Opposition in the Lok Sabha
+- 2 and 4 only
+- 1, 2 and 3
+- 2, 3 and 4
+- 1 and 3 only
+
+### Method 1: Shortcut, the PM chairs it
+1. The jury is chaired by the Prime Minister and includes the Chief Justice of India, the Leader of the single largest opposition party in the Lok Sabha, the Speaker of the Lok Sabha and an eminent person.
+2. The President presents the award but is not on the jury. **Answer (c).**
+
+### Sources
+- [Ministry of Culture: Gandhi Peace Prize](https://www.indiaculture.gov.in/)
+- [Gandhi Peace Prize](https://en.wikipedia.org/wiki/Gandhi_Peace_Prize)
+
+## Q94 | mcq | Science and technology · navigation | d | m=2 neg=0.66
+GAGAN (GPS-Aided GEO Augmented Navigation) uses ground stations. Which statements about it are correct?
+1. It is designed to improve accuracy and integrity of positioning.
+2. It will support more uniform, high-quality air traffic management.
+3. Its benefits are confined to aviation and do not extend to other modes of transport.
+- 1, 2 and 3
+- 2 and 3 only
+- 1 only
+- 1 and 2 only
+
+### Method 1: Shortcut, a satellite-based augmentation system
+1. GAGAN, built by ISRO and the Airports Authority of India, corrects GPS signals using reference stations and geostationary satellites, improving accuracy and integrity: 1 is right. It was certified for aircraft approaches and improves air traffic management: 2 is right.
+2. Its signals are also used for railways, shipping, road transport, surveying and fisheries alerts, so 3 is wrong. **Answer (d).**
+
+### Sources
+- [GAGAN](https://en.wikipedia.org/wiki/GAGAN)
+- [Lesson: Science and technology for UPSC](/lessons/science-and-technology-upsc)
+
+## Q95 | mcq | Current affairs · technology governance | a | m=2 neg=0.66
+Consider two statements on the AI Action Summit held at the Grand Palais, Paris, in February 2025:
+1. It was co-chaired by India and follows the Bletchley Park (2023) and Seoul (2024) summits.
+2. The USA and the UK, with other countries, signed its declaration on inclusive and sustainable AI.
+
+Which is correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, the two who did not sign
+1. France hosted the summit and India's Prime Minister co-chaired it; it was the third in the series after Bletchley Park and Seoul. Statement 1 is right.
+2. About 60 countries, including India and China, signed the statement on inclusive and sustainable AI, but the USA and the UK declined. Statement 2 is wrong. **Answer (a).**
+
+### Sources
+- [AI Action Summit](https://en.wikipedia.org/wiki/AI_Action_Summit)
+
+## Q96 | mcq | Current affairs · UN years | d | m=2 neg=0.66
+How many of these International Years (declared by the UN) are correctly matched?
+1. International Year of the Woman Farmer: 2026
+2. International Year of Sustainable and Resilient Tourism: 2027
+3. International Year of Peace and Trust: 2025
+4. International Year of Asteroid Awareness and Planetary Defence: 2029
+- Only one
+- Only two
+- Only three
+- All four
+
+### Method 1: Shortcut, check the UN's list
+1. The UN General Assembly has declared 2025 the International Year of Peace and Trust, 2026 the International Year of the Woman Farmer, 2027 the International Year of Sustainable and Resilient Tourism, and 2029 the International Year of Asteroid Awareness and Planetary Defence (the year asteroid Apophis passes close to Earth).
+2. All four match. **Answer (d).**
+
+### Sources
+- [United Nations: International Years](https://www.un.org/en/observances/international-years)
+
+## Q97 | mcq | International relations · BRICS | a | m=2 neg=0.66
+Consider these statements on BRICS:
+1. The 16th BRICS Summit was held in Kazan under Russia's chair.
+2. Indonesia has become a full member.
+3. The theme of the 16th Summit was "Strengthening Multiculturalism for Just Global Development and Security".
+
+Which are correct?
+- 1 and 2
+- 2 and 3
+- 1 and 3
+- 1 only
+
+### Method 1: Shortcut, multilateralism, not multiculturalism
+1. The 16th Summit met in Kazan in October 2024 under Russia's chairship: 1 is right. Indonesia joined as a full member in January 2025: 2 is right.
+2. The theme was "Strengthening Multilateralism for Just Global Development and Security"; the statement swaps in "Multiculturalism", so 3 is wrong. **Answer (a).**
+
+### Sources
+- [16th BRICS summit](https://en.wikipedia.org/wiki/16th_BRICS_summit)
+
+## Q98 | mcq | Polity · Lokpal | a | m=2 neg=0.66
+Consider these statements on the Lokpal:
+1. It covers Indian public servants in India but not those posted outside India.
+2. Its Chairperson and Members cannot be MPs or members of a State or Union Territory legislature, and the Chairperson must be a serving or retired Chief Justice of India.
+3. The Chairperson or a Member must be at least 45 years old on taking office.
+4. It cannot inquire into corruption charges against a sitting Prime Minister.
+
+Which are correct?
+- 3 only
+- 2 and 3
+- 1 and 4
+- None of the statements
+
+### Method 1: Shortcut, the Lokpal and Lokayuktas Act, 2013
+1. The Act applies to public servants in and outside India: 1 is wrong.
+2. The Chairperson may be a former Chief Justice, a former Supreme Court judge, or an eminent person with the required expertise: the "must be CJI" part makes 2 wrong.
+3. A Chairperson or Member must be at least 45 years old: 3 is right.
+4. The Prime Minister is covered, with safeguards (no inquiry into international relations, security or atomic energy, and a full bench must agree): 4 is wrong. **Answer (a).**
+
+### Sources
+- [Lokpal of India](https://lokpal.gov.in/)
+- [Lokpal and Lokayuktas Act, 2013](https://en.wikipedia.org/wiki/Lokpal_and_Lokayuktas_Act,_2013)
+
+## Q99 | mcq | Current affairs · sports | a | m=2 neg=0.66
+Consider these statements on the first Kho Kho World Cup (January 2025):
+1. It was held in Delhi, India.
+2. India's men's team beat Nepal 78 to 40 in the final.
+3. India's women's team beat Nepal 54 to 36 in the final.
+
+Which are correct?
+- 1 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, the scores are swapped
+1. The first Kho Kho World Cup was held at the Indira Gandhi Indoor Stadium, New Delhi: 1 is right.
+2. Both Indian teams beat Nepal in the finals, but the women won 78 to 40 and the men 54 to 36. The statements swap the scores, so 2 and 3 are wrong. **Answer (a).**
+
+### Sources
+- [2025 Kho Kho World Cup](https://en.wikipedia.org/wiki/2025_Kho_Kho_World_Cup)
+
+## Q100 | mcq | Current affairs · sports | b | m=2 neg=0.66
+Consider two statements on chess:
+1. Gukesh Dommaraju became the world's youngest winner after beating Ian Nepomniachtchi in the final of the 45th Chess Olympiad (2024).
+2. Abhimanyu Mishra, an American player, holds the record as the youngest-ever Grandmaster.
+
+Which is correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, Gukesh's title came against Ding Liren
+1. The Olympiad is a team event with no "final"; India won gold in Budapest in 2024. Gukesh became the youngest World Champion by beating Ding Liren (China) in December 2024, and he won the 2024 Candidates (where Nepomniachtchi also played). Statement 1 mixes these up and is wrong.
+2. Abhimanyu Mishra (USA) became a Grandmaster in 2021 aged 12 years, 4 months and 25 days, the youngest ever: 2 is right. **Answer (b).**
+
+### Sources
+- [Abhimanyu Mishra](https://en.wikipedia.org/wiki/Abhimanyu_Mishra)
+- [Gukesh Dommaraju](https://en.wikipedia.org/wiki/Gukesh_Dommaraju)

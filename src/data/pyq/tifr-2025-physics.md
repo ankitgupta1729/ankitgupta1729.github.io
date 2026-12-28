@@ -9,7 +9,7 @@ source: official
 status: verified
 key: TIFR's posted paper is its Final Answer Key, with the correct choice of every question marked in red; every answer here follows it, and the few places where our own working differs are explained in a note.
 marking: 40 multiple-choice questions with four options each. Section A has 25 questions on general physics and mathematics, Section C has 15 harder ones. The posted paper does not print the marks; see TIFR's exam instructions for the scheme.
-notes: This is the PhD paper. Questions are restated in our own words, and figures are described in words; open the official PDF for the exact wording and drawings.
+notes: This is the PhD paper. TIFR gave every candidate full marks on A8, A24, C4 and C11 (typos or ambiguity); for A24 and C4 its key marks no option, so the answers shown there are ours. In A6 the key's option agrees with the exact result only to first order (see its note). Questions are restated in our own words, and figures are described in words; open the official PDF for the exact wording and drawings.
 ---
 
 ## A1 | mcq | Mathematical physics · spherical geometry | a | part=A
@@ -942,3 +942,153 @@ print(abs(C*(LS(2.5, 2) - LS(1.5, 2))))  # 5.0
 ### Sources
 - [Lesson: Angular momentum and spin](/lessons/angular-momentum-and-spin)
 - [Nuclear shell model: spin-orbit interaction](https://en.wikipedia.org/wiki/Nuclear_shell_model)
+
+## C11 | mcq | Electromagnetism · radiation pressure | a | part=C note="Marks to all (MTA): TIFR gave every candidate full marks because of a typo in the options; the key still marks (a)."
+A perfect mirror hangs horizontally from the ceiling on a spring of constant $K$. A plane-wave laser beam of cross-sectional area $A$, with $\vec E(\vec r, t) = E_0\hat z\cos(\vec k\cdot\vec r - \omega t)$, strikes it from below at angle $\theta$ to the vertical and reflects, lifting the mirror by $\Delta x$ (averaged over a cycle). What is $\Delta x$?
+- $\dfrac{E_0^2A\cos\theta}{Kc}\sqrt{\dfrac{\epsilon_0}{\mu_0}}$
+- $\dfrac{E_0^2A\cos^2\theta}{Kc}\sqrt{\dfrac{\epsilon_0}{\mu_0}}$
+- $\dfrac{\epsilon_0E_0^2A}{Kc}\sqrt{\dfrac{\epsilon_0}{\mu_0}}$
+- $\dfrac{2\epsilon_0E_0^2A\cos^2\theta}{Kc}\sqrt{\dfrac{\epsilon_0}{\mu_0}}$
+
+### Method 1: Shortcut, momentum flux of the beam, reversed along the normal
+1. Average intensity: $I = \tfrac12 c\epsilon_0E_0^2 = \tfrac12E_0^2\sqrt{\epsilon_0/\mu_0}$ (because $c\epsilon_0 = \sqrt{\epsilon_0/\mu_0}$).
+2. The beam carries power $IA$ and momentum $IA/c$ per second. On reflection the component along the normal reverses: the push is $2(IA/c)\cos\theta$.
+3. The spring balances it: $K\Delta x = \dfrac{2IA\cos\theta}{c} = \dfrac{E_0^2A\cos\theta}{c}\sqrt{\dfrac{\epsilon_0}{\mu_0}}$. **Answer (a).**
+
+### Method 2: When $\cos^2\theta$ appears, and the MTA
+1. If $A$ meant the lit area on the mirror instead of the beam's cross-section, the beam would carry only $IA\cos\theta$, and the push would have $\cos^2\theta$, as in (b). With $A$ the beam's area, (a) is right. (c) drops the angle and has a stray $\epsilon_0$; (d) has dimensions off by $\epsilon_0$.
+2. TIFR's key marks (a) but gave full marks to everyone, citing a typo in the options.
+
+### Check it by computer
+```python
+import math
+eps0, mu0 = 8.854e-12, 4e-7*math.pi
+c = 1/math.sqrt(eps0*mu0)
+E0, A, K, th = 1e4, 1e-4, 1e-3, math.radians(30)
+I = 0.5*c*eps0*E0**2
+print(f"{2*I*A*math.cos(th)/(c*K):.4e}", f"{E0**2*A*math.cos(th)/(K*c)*math.sqrt(eps0/mu0):.4e}")  # the two agree
+```
+
+### Sources
+- [Lesson: Electrostatics to Maxwell's equations](/lessons/electrostatics-to-maxwell)
+- [Radiation pressure](https://en.wikipedia.org/wiki/Radiation_pressure)
+
+## C12 | mcq | Mechanics · Lagrangian of a double pendulum | a | part=C
+A pendulum is made of two massless rods of length $L$ joined by a hinge $H'$; the top rod hangs from a ceiling hinge $H$, and a mass $m$ hangs at the free end of the lower rod. Both rods swing in the vertical $xy$ plane, at angles $\theta_1$ and $\theta_2$ from the vertical. What is the Lagrangian?
+- $\dfrac{L^2m\left(\dot\theta_1^2 + \dot\theta_2^2 + 2\dot\theta_1\dot\theta_2\cos(\theta_1 - \theta_2)\right)}{2} + gLm(\cos\theta_1 + \cos\theta_2)$
+- $\dfrac{L^2m\left(\dot\theta_1^2 + \dot\theta_2^2\right)}{2} + gLm(\cos\theta_1 + \cos\theta_2)$
+- $\dfrac{L^2m\left(\dot\theta_1^2 + \dot\theta_2^2 + 2\dot\theta_1\dot\theta_2\sin(\theta_1 - \theta_2)\right)}{2} - gLm(\cos\theta_1 + \cos\theta_2)$
+- $\dfrac{L^2m\left(\dot\theta_1^2 + \dot\theta_2^2 - 2\dot\theta_1\dot\theta_2\cos(\theta_1 - \theta_2)\right)}{2} - gLm(\cos\theta_1 + \cos\theta_2)$
+
+### Method 1: Shortcut, only the end mass counts
+1. Position of $m$: $x = L(\sin\theta_1 + \sin\theta_2)$, $y = -L(\cos\theta_1 + \cos\theta_2)$.
+2. Velocity squared: $\dot x^2 + \dot y^2 = L^2\left[\dot\theta_1^2 + \dot\theta_2^2 + 2\dot\theta_1\dot\theta_2\cos(\theta_1 - \theta_2)\right]$.
+3. Potential $V = mgy = -mgL(\cos\theta_1 + \cos\theta_2)$, so $L = T - V$ has $+gLm(\cos\theta_1 + \cos\theta_2)$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) drops the cross term: the two angular velocities add as vectors at an angle $\theta_1 - \theta_2$.
+2. (c) and (d) have the wrong sign of the potential term (they would make the hanging position a maximum), and wrong cross terms.
+
+### Check it by computer
+```python
+import sympy as sp
+t = sp.symbols('t'); L, m, g = sp.symbols('L m g', positive=True)
+th1, th2 = sp.Function('theta1')(t), sp.Function('theta2')(t)
+x = L*(sp.sin(th1) + sp.sin(th2)); y = -L*(sp.cos(th1) + sp.cos(th2))
+Lag = m/2*(sp.diff(x, t)**2 + sp.diff(y, t)**2) - m*g*y
+d1, d2 = sp.diff(th1, t), sp.diff(th2, t)
+opt_a = L**2*m*(d1**2 + d2**2 + 2*d1*d2*sp.cos(th1 - th2))/2 + g*L*m*(sp.cos(th1) + sp.cos(th2))
+print(sp.simplify(sp.expand_trig(Lag - opt_a)))  # 0
+```
+
+### Sources
+- [Lesson: Lagrangian and Hamiltonian mechanics](/lessons/lagrangian-hamiltonian-mechanics)
+- [Double pendulum](https://en.wikipedia.org/wiki/Double_pendulum)
+
+## C13 | mcq | Nuclear physics · alpha decay | a | part=C
+A $^{224}$U nucleus at rest alpha-decays to $^{220}$Th. Atomic masses: $^{224}$U 224.0276 u, $^{220}$Th 220.0158 u, $^4$He 4.0026 u; 1 u corresponds to 931.5 MeV/$c^2$. Estimate the kinetic energy of the alpha particle.
+- 8.4163 MeV
+- 8.5698 MeV
+- 8.7261 MeV
+- 8.1066 MeV
+
+### Method 1: Shortcut, Q value shared by momentum
+1. Q value: $(224.0276 - 220.0158 - 4.0026)\times 931.5 = 0.0092\times 931.5 = 8.5698$ MeV.
+2. The daughter and the alpha fly apart with equal and opposite momenta, so the kinetic energies are in inverse ratio to the masses: $K_\alpha = Q\,\dfrac{M_{\text{Th}}}{M_{\text{Th}} + M_\alpha} \approx 8.5698\times\dfrac{220}{224} = 8.417$ MeV.
+3. The nearest option is 8.4163 MeV (the small difference is rounding of the masses). **Answer (a).**
+
+### Method 2: Why the others fail
+1. 8.5698 MeV (b) is the whole Q value; it forgets the recoil of the thorium.
+2. 8.7261 MeV (c) is larger than Q, impossible. 8.1066 MeV (d) takes away far too much for recoil.
+
+### Check it by computer
+```python
+u = 931.5
+MU, MT, MA = 224.0276*u, 220.0158*u, 4.0026*u
+Q = MU - MT - MA
+K_nonrel = Q*MT/(MT + MA)
+K_rel = (MU**2 + MA**2 - MT**2)/(2*MU) - MA      # exact two-body decay
+print(round(Q, 4), round(K_nonrel, 4), round(K_rel, 4))  # 8.5698 8.4167 8.4165
+```
+
+### Sources
+- [Alpha decay](https://en.wikipedia.org/wiki/Alpha_decay)
+- [Q value (nuclear science)](https://en.wikipedia.org/wiki/Q_value_(nuclear_science))
+
+## C14 | mcq | Experimental physics · combining uncertainties | a | part=C
+Student A counts for 1 minute, five times, getting 25, 35, 30, 23 and 27 counts, and reports the mean count rate (counts per minute). Student B counts once for 5 minutes, gets 145 counts, and reports that rate. The clock used is good to 0.1 minute, and there is no other source of error. What can we conclude?
+- A's reported rate has the larger uncertainty
+- B's reported rate has the larger uncertainty
+- The two uncertainties are identical
+- Nothing can be said about which is larger
+
+### Method 1: Shortcut, same counting error, very different timing error
+1. Counting (Poisson) error depends on the total counts: A has 140, B has 145. Relative errors $1/\sqrt{140} = 8.5\%$ and $1/\sqrt{145} = 8.3\%$, almost the same.
+2. Timing: an error of 0.1 min on a 1-minute interval is 10%, on a 5-minute interval only 2%. Even if A's five timing errors were independent and averaged down, they leave $10\%/\sqrt5 = 4.5\%$.
+3. Adding in quadrature: A $= 28.0 \pm 2.7$ (or $\pm 3.7$ if the clock error is the same every time), B $= 29.0 \pm 2.5$ per minute. A's is larger. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) would need B's timing to be worse, but a longer interval makes the same 0.1-minute error relatively smaller.
+2. (c) ignores the timing error; (d) is wrong because the comparison above is clear whatever reasonable assumption is made about the clock.
+
+### Check it by computer
+```python
+import numpy as np
+A = np.array([25, 35, 30, 23, 27]); rA = A.mean()
+statA = np.sqrt(A.sum())/5
+print(rA, round(float(np.hypot(statA, rA*0.1/np.sqrt(5))), 2), round(float(np.hypot(statA, rA*0.1)), 2))  # 28.0 2.68 3.67
+rB = 145/5
+print(rB, round(float(np.hypot(np.sqrt(145)/5, rB*0.1/5)), 2))  # 29.0 2.48
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Propagation of uncertainty](https://en.wikipedia.org/wiki/Propagation_of_uncertainty)
+
+## C15 | mcq | Molecular physics · rotational levels | a | part=C
+O$_2$ is a linear molecule with bond length 1.2 Å; each oxygen atom has mass $2.7\times10^{-26}$ kg. A neutron hits an O$_2$ molecule and loses energy by exciting a rotational level. Ignoring any transfer of translational energy, what is the best estimate of the smallest energy the neutron must give up?
+- $3.6\times10^{-4}$ eV
+- $7.2\times10^{-4}$ eV
+- $1.8\times10^{-4}$ eV
+- $1.4\times10^{-3}$ eV
+
+### Method 1: Shortcut, the first rotational step is $2B$
+1. Moment of inertia: $I = \mu r^2$ with reduced mass $\mu = m/2 = 1.35\times10^{-26}$ kg, so $I = 1.35\times10^{-26}\times(1.2\times10^{-10})^2 = 1.94\times10^{-46}$ kg m².
+2. Rotational levels $E_J = \dfrac{\hbar^2}{2I}J(J+1)$, with $B = \hbar^2/(2I) = 1.79\times10^{-4}$ eV.
+3. The smallest step, $J = 0 \to 1$, is $2B = 3.6\times10^{-4}$ eV. **Answer (a).**
+
+### Method 2: Why the others fail, and a caveat
+1. $1.8\times10^{-4}$ eV (c) is $B$ itself, not a level spacing. $7.2\times10^{-4}$ eV (b) is $4B$, the $J = 1 \to 2$ step. (d) matches no low step.
+2. Caveat for the curious: for real $^{16}$O$_2$, nuclear-spin statistics allow only odd rotational levels, so the true lowest step would be larger. The question intends the simple rigid rotor, where (a) is right.
+
+### Check it by computer
+```python
+from scipy.constants import hbar, e
+I = (2.7e-26/2)*(1.2e-10)**2
+B = hbar**2/(2*I)/e
+print(f"{B:.2e} {2*B:.2e}")  # 1.79e-04 3.57e-04
+```
+
+### Sources
+- [Rigid rotor](https://en.wikipedia.org/wiki/Rigid_rotor)
+- [Rotational spectroscopy](https://en.wikipedia.org/wiki/Rotational_spectroscopy)
