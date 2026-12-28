@@ -362,3 +362,180 @@ Same proof as A15. Give blanks 7, 8, 9 as letters, then one digit: if $Y$ were a
 ### Sources
 - [Lesson: Sets, relations and lattices](/lessons/sets-relations-lattices)
 - [Wikipedia: Vacuous truth](https://en.wikipedia.org/wiki/Vacuous_truth)
+
+## B1 | long | Trigonometry · sums of inverse tangents | - | m=14 neg=0 part=B note="CMI's draft says the word positive was missing from the exam's wording and that grading takes this into account."
+Let $r_1,\dots,r_7$ be positive numbers, each less than $\tfrac{1}{2026}$, and expand
+$$p(x)=\prod_{i=1}^{7}(x+r_i)=a_0x^7+a_1x^6+a_2x^5+a_3x^4+a_4x^3+a_5x^2+a_6x+a_7.$$
+Prove that
+$$\sum_{i=1}^{7}\tan^{-1}r_i=\tan^{-1}\!\left(\frac{a_1-a_3+a_5-a_7}{a_0-a_2+a_4-a_6}\right).$$
+
+### Method 1: Shortcut, multiply the complex numbers $1+ir_j$
+1. Put $\theta_j=\tan^{-1}r_j$, so $0<\theta_j<r_j<\tfrac1{2026}$ (because $\tan t>t$ on $(0,\tfrac\pi2)$). Then $1+ir_j=\dfrac{\cos\theta_j+i\sin\theta_j}{\cos\theta_j}$ has argument $\theta_j$.
+2. Arguments add under multiplication, so $W=\prod_{j=1}^7(1+ir_j)=\dfrac{e^{i(\theta_1+\dots+\theta_7)}}{\prod\cos\theta_j}$, a positive multiple of $e^{i\Theta}$ with $\Theta=\sum\theta_j$.
+3. Expanding the same product gives $W=\sum_{k=0}^{7}i^k e_k$, where $e_k$ is the sum of all products of $k$ of the $r_j$ ($e_0=1$). By Vieta (expanding $p$), $a_k=e_k$. So $W=(a_0-a_2+a_4-a_6)+i\,(a_1-a_3+a_5-a_7)$.
+4. Hence $\tan\Theta=\dfrac{\operatorname{Im}W}{\operatorname{Re}W}=\dfrac{a_1-a_3+a_5-a_7}{a_0-a_2+a_4-a_6}$, where $\operatorname{Re}W>0$ because $\cos\Theta>0$.
+5. Finally $0<\Theta<\tfrac{7}{2026}<\tfrac\pi2$, and $\tan^{-1}$ returns the angle in $(-\tfrac\pi2,\tfrac\pi2)$, so $\Theta=\tan^{-1}(\tan\Theta)$. This proves the identity.
+6. Why the size bound matters: without it the angles could add up past $\tfrac\pi2$ and $\tan^{-1}$ would return $\Theta$ minus a multiple of $\pi$ instead (the computer check shows this). CMI's note on the missing word positive concerns the step $0<\theta_j$; if the $r_j$ only satisfy $|r_j|<\tfrac1{2026}$, the same argument gives $|\Theta|<\tfrac{7}{2026}$, so the identity still holds.
+
+### Method 2: Induction with the addition formula
+1. Claim: $\tan(\theta_1+\dots+\theta_n)=\dfrac{e_1-e_3+e_5-\cdots}{e_0-e_2+e_4-\cdots}$, with $e_k=e_k(r_1,\dots,r_n)$.
+2. $n=1$ is $\tan\theta_1=r_1$. For the step, write $S=e_1-e_3+\dots$ and $C=e_0-e_2+\dots$ for $n$ numbers; by $\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$, adding $\theta_{n+1}$ gives $\dfrac{S/C+r}{1-(S/C)r}=\dfrac{S+rC}{C-rS}$ with $r=r_{n+1}$.
+3. Using $e_k(n+1)=e_k(n)+r\,e_{k-1}(n)$: $S+rC=e_1(n+1)-e_3(n+1)+\cdots$ and $C-rS=e_0(n+1)-e_2(n+1)+\cdots$. That is the claim for $n+1$ (every denominator is positive, being $\prod\cos\theta_j$ times a cosine of a small angle).
+4. Take $n=7$, use $a_k=e_k$, and finish with the range argument of Method 1, step 5.
+
+### Check it by computer
+```python
+import math, random
+import numpy as np
+def both_sides(r):
+    a = np.poly([-x for x in r])          # a[0..7] of prod(x + r_i)
+    return sum(math.atan(x) for x in r), math.atan((a[1]-a[3]+a[5]-a[7]) / (a[0]-a[2]+a[4]-a[6]))
+random.seed(3)
+print(both_sides([random.uniform(0, 1/2026) for _ in range(7)]))   # equal
+print(both_sides([0.5, 1, 2, 3, 0.2, 0.7, 1.5]))                    # differ by 2*pi: the bound is needed
+```
+
+### Sources
+- [Lesson: Complex numbers and quadratics](/lessons/complex-numbers-quadratics)
+- [Wikipedia: Vieta's formulas](https://en.wikipedia.org/wiki/Vieta%27s_formulas)
+- [Wikipedia: Elementary symmetric polynomial](https://en.wikipedia.org/wiki/Elementary_symmetric_polynomial)
+
+## B2 | long | Calculus · limits of integrals | - | m=14 neg=0 part=B
+Suppose $f'$, $f''$ and $f'''$ exist (on an interval containing $[0,1]$).
+(a) Must $\displaystyle\lim_{n\to\infty} n\int_0^1x^nf(x)\,dx$ exist? Justify, and find it if it does.
+(b) Suppose $\displaystyle\lim_{n\to\infty} n^2\int_0^1x^nf(x)\,dx$ is a real number $a$. Find $f(1)$.
+
+### Method 1: Shortcut, integrate by parts so $x^{n+1}$ meets $f'$
+1. (a) With $u=f$, $dv=x^n\,dx$: $\;n\displaystyle\int_0^1x^nf\,dx=\frac{n}{n+1}f(1)-\frac{n}{n+1}\int_0^1x^{n+1}f'(x)\,dx$.
+2. $f''$ exists, so $f'$ is continuous on $[0,1]$ and hence bounded, say $|f'|\le K$ (extreme value theorem). Then $\left|\int_0^1x^{n+1}f'\right|\le\dfrac{K}{n+2}\to0$.
+3. So the limit exists and equals $f(1)$. **Answer (a): yes, the limit is $f(1)$.**
+4. (b) Same step, multiplied by $n$: $\;n^2\displaystyle\int_0^1x^nf\,dx=\frac{n^2}{n+1}f(1)-\frac{n^2}{(n+1)^2}\cdot(n+1)\int_0^1x^{n+1}f'(x)\,dx$.
+5. Part (a) applied to $f'$ (allowed: $f'''$ exists, so $f''$ is continuous and bounded) gives $(n+1)\int_0^1x^{n+1}f'\,dx\to f'(1)$, so the second term tends to $-f'(1)$, a finite number.
+6. The left side has a finite limit $a$, so $\dfrac{n^2}{n+1}f(1)$ must too. But $\dfrac{n^2}{n+1}\to\infty$, so this forces $f(1)=0$. **Answer (b): $f(1)=0$** (and then $a=-f'(1)$, which was not asked).
+
+### Method 2: Substitute $u=x^{n+1}$ (for (a))
+1. With $u=x^{n+1}$, $du=(n+1)x^n\,dx$: $\;n\displaystyle\int_0^1x^nf(x)\,dx=\frac{n}{n+1}\int_0^1f\!\left(u^{1/(n+1)}\right)du$.
+2. For each $u\in(0,1]$, $u^{1/(n+1)}\to1$, so $f(u^{1/(n+1)})\to f(1)$, and $|f|$ is bounded on $[0,1]$.
+3. By bounded convergence the integral tends to $f(1)$, and $\tfrac{n}{n+1}\to1$: the limit is $f(1)$ again. (This route needs only continuity of $f$; part (b) needs the derivative, as in Method 1.)
+
+### Check it by computer
+```python
+from mpmath import mp, quad, exp, e
+mp.dps = 30
+cuts = [0, 0.9, 0.99, 0.999, 0.9999, 1]
+for n in [100, 1000, 10000]:
+    A = n * quad(lambda x: x**n * exp(x), cuts)               # f = e^x: tends to f(1) = e
+    B = n * n * quad(lambda x: x**n * (x - 1) * exp(x), cuts) # f(1) = 0: tends to -f'(1) = -e
+    print(n, mp.nstr(A, 6), mp.nstr(B, 6))
+print(mp.nstr(e, 6))
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Lesson: Riemann integration](/lessons/riemann-integration)
+- [Wikipedia: Integration by parts](https://en.wikipedia.org/wiki/Integration_by_parts)
+
+## B3 | long | Calculus · intermediate and mean value theorems | - | m=14 neg=0 part=B
+$g$ is differentiable, $g(0)=0$ and $g(1)=1$. You have a black box that, for any real $r$, lists all solutions of $g(x)=r$ and all solutions of $g'(x)=r$. For each positive integer $n$, give with proof a procedure that finds distinct $c_1,\dots,c_n$ in $(0,1)$ with
+$$\sum_{i=1}^n\frac{1}{g'(c_i)}=n.$$
+(Hint on the paper for $n=2$: choose a point $P$ on the graph and join it to $(0,0)$ and $(1,1)$.)
+
+### Method 1: Shortcut, cut the rise into $n$ equal steps, not the run
+1. Set $x_0=0$ and $x_n=1$. For $i=1,\dots,n-1$ in turn, use the black box to list the solutions of $g(x)=\tfrac in$ and take one in $(x_{i-1},1)$. One exists by the intermediate value theorem, since $g$ is continuous with $g(x_{i-1})=\tfrac{i-1}{n}<\tfrac in<1=g(1)$. Now $0=x_0<x_1<\dots<x_n=1$ and $g(x_i)=\tfrac in$.
+2. On each $[x_{i-1},x_i]$ the chord slope is $s_i=\dfrac{1/n}{x_i-x_{i-1}}$. Ask the black box for the solutions of $g'(x)=s_i$ and take one, $c_i$, in $(x_{i-1},x_i)$. One exists by the mean value theorem.
+3. The open intervals $(x_{i-1},x_i)$ do not overlap, so the $c_i$ are distinct, and $g'(c_i)=s_i>0$ is never 0.
+4. Then $\displaystyle\sum_{i=1}^n\frac1{g'(c_i)}=\sum_{i=1}^n n(x_i-x_{i-1})=n(x_n-x_0)=n$. Done.
+
+### Method 2: The case $n=2$ from the hint, then the pattern
+1. Take $P=(t,g(t))$ with $0<t<1$ and write $b=g(t)$. The mean value theorem gives $c_1\in(0,t)$ with $g'(c_1)=\tfrac bt$ and $c_2\in(t,1)$ with $g'(c_2)=\tfrac{1-b}{1-t}$.
+2. Then $\dfrac1{g'(c_1)}+\dfrac1{g'(c_2)}=\dfrac tb+\dfrac{1-t}{1-b}$.
+3. Choosing $b=\tfrac12$ makes this $2t+2(1-t)=2$. So pick $t$ with $g(t)=\tfrac12$: equal steps in height are the key, and Method 1 does the same with $n$ steps.
+
+### Check it by computer
+```python
+import math
+from scipy.optimize import brentq
+g  = lambda x: (math.sin(3*x) + 2*x) / (math.sin(3) + 2)   # g(0)=0, g(1)=1, not monotone
+dg = lambda x: (3*math.cos(3*x) + 2) / (math.sin(3) + 2)
+n = 5
+xs = [0.0]
+for i in range(1, n):
+    xs.append(brentq(lambda x: g(x) - i/n, xs[-1], 1))      # intermediate value step
+xs.append(1.0)
+cs = [brentq(lambda x: dg(x) - (1/n)/(xs[i]-xs[i-1]), xs[i-1], xs[i]) for i in range(1, n+1)]
+print([round(c, 4) for c in cs], round(sum(1/dg(c) for c in cs), 10))   # sum is 5.0
+```
+
+### Sources
+- [Lesson: Mean value theorem and Taylor](/lessons/mean-value-theorem-and-taylor)
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+- [Wikipedia: Mean value theorem](https://en.wikipedia.org/wiki/Mean_value_theorem)
+
+## B4 | long | Algebra · factoring x^2026 - a | - | m=14 neg=0 part=B
+$a$ is a positive integer, and $x^{2026}-a=g(x)h(x)$ where $g$ and $h$ are nonconstant polynomials with integer coefficients. Show that $a=b^2$ for some integer $b$ or $a=c^{1013}$ for some integer $c$ (or both). ($2026=2\times1013$ and 1013 is prime.)
+
+### Method 1: Shortcut, all roots have the same size, so look at the constant term of a factor
+1. The leading coefficients of $g$ and $h$ multiply to 1, so both are $\pm1$; changing the signs of both, take $g$ monic of degree $r$ with $1\le r\le2025$.
+2. Every root of $x^{2026}-a$ has absolute value $a^{1/2026}$, and the roots of $g$ are some of them. So $|g(0)|=$ product of the absolute values of its $r$ roots $=a^{r/2026}$.
+3. $g(0)$ is an integer, so $m=a^{r/2026}$ is a positive integer and $a^r=m^{2026}$.
+4. Compare exponents of any prime $q$: if $q^e$ is the exact power in $a$, then $re$ is a multiple of $2026$. Let $d=\gcd(r,2026)\in\{1,2,1013\}$ (it is not 2026 as $r<2026$). Then $\tfrac{2026}{d}$ divides $e$.
+5. If $d=1013$: every $e$ is even, so $a$ is a square. If $d=2$: every $e$ is a multiple of 1013, so $a=c^{1013}$. If $d=1$: every $e$ is a multiple of 2026, so $a$ is both. Done.
+
+### Method 2: The converse, to see the statement is sharp
+1. If $a=b^2$: $x^{2026}-b^2=(x^{1013}-b)(x^{1013}+b)$.
+2. If $a=c^{1013}$: with $y=x^2$, $y^{1013}-c^{1013}=(y-c)(y^{1012}+cy^{1011}+\dots+c^{1012})$, so $x^2-c$ is a factor.
+3. So $x^{2026}-a$ factors over the integers exactly when $a$ is a square or a 1013th power. The same proof works with any odd prime $p$ in place of 1013; the computer check tries $p=3$.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols("x")
+# Same statement with 1013 replaced by 3: x^6 - a factors over Z exactly for squares and cubes.
+red = [a for a in range(1, 150) if len(sp.factor_list(x**6 - a)[1]) > 1]
+print(red)
+print(red == [a for a in range(1, 150) if round(a**0.5)**2 == a or round(a**(1/3))**3 == a])
+```
+
+### Sources
+- [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
+- [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
+- [Wikipedia: Root of unity](https://en.wikipedia.org/wiki/Root_of_unity)
+
+## B5 | long | Combinatorics · inversions of permutations | - | m=24 neg=0 part=B
+A permutation $f$ of $[n]=\{1,\dots,n\}$ is reducible if $f(\{1,\dots,k\})=\{1,\dots,k\}$ for some $k$ with $1\le k<n$, and irreducible otherwise. (Picture: arrows from $i$ in a left column to $f(i)$ in a right column; reducible means some horizontal line between rows $k$ and $k+1$ is crossed by no arrow. Example: $3\,1\,2\,5\,4$ is reducible with $k=3$.) An inversion is a pair $i<j$ with $f(i)>f(j)$, and $I(f)$ counts them.
+(a) Find, with proof, the largest $I(f)$ for a reducible $f$, and give one $f$ that attains it.
+(b) Find, with proof, the smallest $I(f)$ for an irreducible $f$, and give one $f$ that attains it. The paper suggests two routes: the gap crossing number $C(f)=\sum_i|f(i)-i|$ and what swapping an adjacent out-of-order pair does to $I$ and $C$; or the inversion graph $G(f)$ on $1,\dots,n$ with an edge $\{i,j\}$ for each inversion, whose components should be shown to be blocks of consecutive integers.
+
+### Method 1: Shortcut, count what a reducible split forbids, and use displacement for (b)
+1. (a) Say $f(\{1,\dots,k\})=\{1,\dots,k\}$. Every value in the first block is below every value in the second, so no pair across the split is an inversion. That rules out $k(n-k)$ of the $\binom n2$ pairs: $I(f)\le\binom n2-k(n-k)$.
+2. For $1\le k\le n-1$, $k(n-k)\ge n-1$ (the product is smallest at the ends). So $I(f)\le\binom n2-(n-1)=\binom{n-1}{2}$.
+3. $f=1,\,n,\,n-1,\dots,2$ is reducible ($k=1$) and every pair among its last $n-1$ entries is an inversion: $I=\binom{n-1}2$. **Answer (a): $\binom{n-1}{2}=\tfrac{(n-1)(n-2)}2$.**
+4. (b) Swap an adjacent out-of-order pair $f(i)>f(i+1)$. This removes exactly that one inversion and changes no other pair's order, so $I$ drops by 1. Each of the two moved values shifts by one place, so $C$ changes by at most 2.
+5. Repeating such swaps reaches the identity ($I=C=0$) after exactly $I(f)$ swaps, so $C(f)\le 2I(f)$.
+6. If $f$ is irreducible, each gap between $k$ and $k+1$ is crossed by an arrow going down ($i\le k<f(i)$) and, since $f(\{1..k\})$ and $\{1..k\}$ have the same size, by one going up ($j>k\ge f(j)$). An arrow from $i$ to $f(i)$ crosses exactly $|f(i)-i|$ gaps, so $C(f)\ge2(n-1)$.
+7. Hence $I(f)\ge C(f)/2\ge n-1$. The permutation $2,3,\dots,n,1$ is irreducible (its first $k$ values are $2,\dots,k+1$) and its inversions are exactly the $n-1$ pairs $(i,n)$. **Answer (b): $n-1$.**
+
+### Method 2: The inversion graph for (b)
+1. Let $a<c<b$ with $a,b$ in one component $K$ of $G(f)$ and suppose $c\notin K$. Then $c$ is joined to no vertex of $K$: every $v\in K$ with $v<c$ has $f(v)<f(c)$, and every $v\in K$ with $v>c$ has $f(v)>f(c)$.
+2. Split $K$ into $K_{<}$ (below $c$) and $K_{>}$ (above $c$); both are nonempty ($a$, $b$). For $x\in K_<$, $y\in K_>$: $x<y$ and $f(x)<f(c)<f(y)$, so $\{x,y\}$ is not an edge. Then $K$ would be disconnected, a contradiction. So components are blocks of consecutive integers.
+3. If $G(f)$ is disconnected, the component of 1 is $\{1,\dots,k\}$ with $k<n$, with no edges to the rest: every value on $\{1..k\}$ is below every value on $\{k+1..n\}$, so $f(\{1..k\})=\{1..k\}$ and $f$ is reducible.
+4. So an irreducible $f$ has a connected inversion graph, and a connected graph on $n$ vertices has at least $n-1$ edges: $I(f)\ge n-1$, attained by $2,3,\dots,n,1$ (or $n,1,2,\dots,n-1$).
+5. CMI's draft leaves open whether other irreducible permutations reach $n-1$. A computer search for $n\le7$ finds $2^{n-2}$ of them (for $n=4$: four), so there are many.
+
+### Check it by computer
+```python
+from itertools import permutations
+from math import comb
+inv = lambda f: sum(f[i] > f[j] for i in range(len(f)) for j in range(i+1, len(f)))
+reducible = lambda f: any(set(f[:k]) == set(range(1, k+1)) for k in range(1, len(f)))
+for n in range(2, 8):
+    P = list(permutations(range(1, n+1)))
+    best_red = max(inv(f) for f in P if reducible(f))
+    irr = [inv(f) for f in P if not reducible(f)]
+    print(n, best_red == comb(n-1, 2), min(irr) == n-1, irr.count(n-1))
+```
+
+### Sources
+- [Lesson: Permutation and cyclic groups](/lessons/permutation-and-cyclic-groups)
+- [Lesson: Graph theory](/lessons/graph-theory)
+- [Wikipedia: Inversion (discrete mathematics)](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics))
