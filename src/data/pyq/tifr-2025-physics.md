@@ -330,3 +330,615 @@ A one-dimensional quantum harmonic oscillator is in its ground state at $t = 0$.
 ### Sources
 - [Lesson: The quantum harmonic oscillator](/lessons/harmonic-oscillator-quantum)
 - [Ehrenfest theorem](https://en.wikipedia.org/wiki/Ehrenfest_theorem)
+
+## A13 | mcq | Kinetic theory · pressure and momentum | a | part=A
+Two ideal gases $A$ and $B$ have atomic masses $m_A > m_B$. Equal numbers of moles of each are held at the same temperature in containers of the same volume. Which gas exerts more pressure, and whose molecules have the larger root-mean-square momentum?
+- Same pressure; gas $A$ has the larger RMS momentum
+- Gas $A$ exerts more pressure; gas $B$ has the larger RMS momentum
+- Gas $B$ exerts more pressure; gas $A$ has the larger RMS momentum
+- Same pressure and the same RMS momentum
+
+### Method 1: Shortcut, pressure counts molecules, momentum feels mass
+1. $pV = nRT$ contains no mass. Same $n$, $V$, $T$ give the same pressure.
+2. Equipartition fixes the average kinetic energy: $\langle p^2\rangle/(2m) = \tfrac32 k_BT$, so $p_{\text{rms}} = \sqrt{3mk_BT}$.
+3. Heavier atoms move more slowly but carry more momentum: $p_{\text{rms}} \propto \sqrt m$, so gas $A$ wins. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) and (c) let mass change the pressure. Heavier atoms hit the wall less often but harder; the two effects cancel exactly.
+2. (d) mixes up momentum with kinetic energy: it is the kinetic energy, not the momentum, that is the same for both gases.
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Kinetic theory of gases](https://en.wikipedia.org/wiki/Kinetic_theory_of_gases)
+
+## A14 | mcq | Experimental physics · counting statistics | a | part=A
+A counter collects data for 10 minutes, giving a statistical uncertainty of 2.5%. How much extra counting time is needed to bring the statistical uncertainty down to 0.5%?
+- 240 minutes
+- 40 minutes
+- 250 minutes
+- 50 minutes
+
+### Method 1: Shortcut, Poisson errors shrink as one over root time
+1. With $N$ counts the relative error is $1/\sqrt N$, and $N \propto t$, so the relative error goes as $1/\sqrt t$.
+2. To cut it by a factor $2.5/0.5 = 5$, the time must grow by $5^2 = 25$: from 10 to 250 minutes.
+3. Extra time $= 250 - 10 = 240$ minutes. **Answer (a).**
+
+### Method 2: Why the others fail
+1. 250 minutes (c) is the total time, not the additional time the question asks for.
+2. 40 (b) and 50 (d) scale the time linearly with the error, forgetting the square root.
+
+### Check it by computer
+```python
+t0, e0, e1 = 10, 2.5, 0.5
+total = t0*(e0/e1)**2
+print(total, total - t0)  # 250.0 240.0
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution)
+
+## A15 | mcq | Optics · thin-film interference | a | part=A
+Laser light falls normally on a thin film (in air) whose refractive index $n_s$ is larger than air's. As the wavelength is varied, the transmitted intensity peaks at 633 nm. The film is 118 nm thick. What is the smallest possible $n_s$, approximately?
+- 2.68
+- 5.36
+- 1.34
+- 3.68
+
+### Method 1: Shortcut, transmission peaks where reflection vanishes
+1. With no absorption, a transmission maximum is a reflection minimum.
+2. Reflection at the top face (air to film) adds a half-wave phase flip; reflection at the bottom face (film to air) does not. So the two reflected waves cancel when the extra path is a whole number of wavelengths: $2n_sd = m\lambda$.
+3. The smallest index comes from $m = 1$: $n_s = \lambda/(2d) = 633/236 = 2.68$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. 1.34 (c) uses $2n_sd = \lambda/2$, the condition for a reflection maximum, which would be a transmission minimum.
+2. 5.36 (b) is the $m = 2$ value, allowed but not the smallest; 3.68 (d) matches no order.
+
+### Check it by computer
+```python
+lam, d = 633, 118
+print([round(m*lam/(2*d), 2) for m in (1, 2)], round(lam/(4*d), 2))  # [2.68, 5.36] 1.34
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Thin-film interference](https://en.wikipedia.org/wiki/Thin-film_interference)
+
+## A16 | mcq | Mathematical physics · series expansions | a | part=A
+What is the expansion of $x\,\tanh^{-1}(1/x)$ for large $x$?
+- $1 + \dfrac{1}{3x^2} + \dfrac{1}{5x^4} + \dfrac{1}{7x^6} + \cdots$
+- $1 - \dfrac{1}{3x^2} + \dfrac{1}{5x^4} - \dfrac{1}{7x^6} + \cdots$
+- $x + \dfrac{1}{2x} + \dfrac{1}{4x^3} + \dfrac{1}{6x^5} + \cdots$
+- $1 + \dfrac{1}{2x^2} + \dfrac{1}{4x^4} + \dfrac{1}{6x^6} + \cdots$
+
+### Method 1: Shortcut, the series of artanh
+1. For $|u| < 1$, $\tanh^{-1}u = u + \dfrac{u^3}{3} + \dfrac{u^5}{5} + \dfrac{u^7}{7} + \cdots$ (all signs positive).
+2. Put $u = 1/x$ and multiply by $x$: $1 + \dfrac{1}{3x^2} + \dfrac{1}{5x^4} + \dfrac{1}{7x^6} + \cdots$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) has alternating signs: that is the series of $\tan^{-1}$, not $\tanh^{-1}$.
+2. (c) starts at $x$, but $x\tanh^{-1}(1/x) \to 1$ as $x \to \infty$. (d) has the wrong denominators.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x', positive=True)
+print(sp.series(x*sp.atanh(1/x), x, sp.oo, 8))  # 1/(7*x**6) + 1/(5*x**4) + 1/(3*x**2) + 1 + O(...)
+```
+
+### Sources
+- [Lesson: Mean value theorem and Taylor series](/lessons/mean-value-theorem-and-taylor)
+- [Inverse hyperbolic functions: series](https://en.wikipedia.org/wiki/Inverse_hyperbolic_functions#Series_expansions)
+
+## A17 | mcq | Linear algebra · eigenvalues | a | part=A
+Let $M$ be the $n\times n$ matrix ($n > 4$) with every entry equal to 1. Which describes its eigenvalues?
+- Exactly $n - 1$ equal (degenerate) eigenvalues and one other, non-degenerate eigenvalue
+- Exactly $n - 2$ degenerate eigenvalues and two other non-degenerate ones
+- Exactly 2 degenerate eigenvalues and $n - 2$ other non-degenerate ones
+- No degenerate eigenvalues
+
+### Method 1: Shortcut, rank one
+1. Every row of $M$ is the same, so $M$ has rank 1, and its null space has dimension $n - 1$: the eigenvalue 0 appears $n - 1$ times.
+2. The all-ones vector gives $M\mathbf 1 = n\mathbf 1$, so the remaining eigenvalue is $n$ (check: the trace is $n = 0\cdot(n-1) + n$).
+3. So $n - 1$ degenerate eigenvalues (all 0) and one non-degenerate one ($n$). **Answer (a).**
+
+### Method 2: Why the others fail
+1. A rank-one matrix has only one non-zero eigenvalue, which rules out (b) and (c).
+2. (d) would need $n$ distinct eigenvalues, but 0 is repeated.
+
+### Check it by computer
+```python
+import numpy as np
+print(np.round(np.linalg.eigvalsh(np.ones((6, 6))), 6) + 0)  # [0. 0. 0. 0. 0. 6.]
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+- [Matrix of ones](https://en.wikipedia.org/wiki/Matrix_of_ones)
+
+## A18 | mcq | Special relativity · time dilation | a | part=A
+A spaceship moves at constant speed $v$ along $\hat x'$ relative to an inertial frame $F'$. In the ship's frame $F$, light goes from a source $S$ to a detector $D$ that sits a distance $h$ away along $\hat y$ (across the direction of motion). How long does the light take in frame $F'$?
+- $\dfrac{h/c}{\sqrt{1 - v^2/c^2}}$
+- $\dfrac hc\sqrt{1 - v^2/c^2}$
+- $\dfrac hc\sqrt{\dfrac{1 - v/c}{1 + v/c}}$
+- $\dfrac hc$
+
+### Method 1: Shortcut, the light clock
+1. In the ship the light goes straight across: $t = h/c$. Both events (emission at $S$, arrival at $D$) happen at the same $x$ in $F$, so $t$ is a proper time.
+2. In $F'$ the ship moves while the light crosses, so the light runs along a diagonal: $(ct')^2 = h^2 + (vt')^2$ (the transverse distance $h$ is not contracted).
+3. Solving, $t' = \dfrac{h/c}{\sqrt{1 - v^2/c^2}} = \gamma\,\dfrac hc$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) divides instead of multiplying by $\gamma$; a moving clock runs slow, so the outside time is longer.
+2. (c) is a Doppler factor, which belongs to light sent along the motion. (d) ignores the motion altogether.
+
+### Sources
+- [Time dilation (light clock)](https://en.wikipedia.org/wiki/Time_dilation)
+- [MIT OCW 8.20 Special Relativity](https://ocw.mit.edu/courses/8-20-introduction-to-special-relativity-january-iap-2021/)
+
+## A19 | mcq | Electronics · RC filters | a | part=A
+The signal $V_{in} = V_i\sin(2\pi ft)$ feeds a high-pass filter: a capacitor $C$ in series, with the output $V_{out}$ taken across a resistor $R$ to ground. The output is $V_{out} = V_i|A|\sin(2\pi ft + \phi)$. What is $|A|$?
+- $\left[1 + \left(\dfrac{1}{2\pi RCf}\right)^2\right]^{-1/2}$
+- $\left[1 + \dfrac{1}{2\pi RCf}\right]^{-1}$
+- $\left[1 + \left(\dfrac{1}{2\pi RCf}\right)^2\right]^{-1}$
+- $\left[1 + \dfrac{1}{2\pi RCf}\right]^{-1/2}$
+
+### Method 1: Shortcut, a complex voltage divider
+1. The capacitor's impedance is $1/(i\omega C)$ with $\omega = 2\pi f$, so $A = \dfrac{R}{R + 1/(i\omega C)} = \dfrac{1}{1 - i/(\omega RC)}$.
+2. The magnitude of $1/(1 - iy)$ is $1/\sqrt{1 + y^2}$, with $y = 1/(2\pi RCf)$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. Real and imaginary parts add in quadrature, never directly, so (b) and (d) are out.
+2. (c) is $|A|^2$, the power ratio, not the voltage ratio.
+3. Sanity check: (a) tends to 1 at high $f$ (passes) and to 0 at low $f$ (blocks), as a high-pass filter must.
+
+### Check it by computer
+```python
+import sympy as sp
+f, R, C = sp.symbols('f R C', positive=True)
+A = R/(R + 1/(sp.I*2*sp.pi*f*C))
+print(sp.simplify(sp.Abs(A)**2 - 1/(1 + (1/(2*sp.pi*f*R*C))**2)))  # 0
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [High-pass filter](https://en.wikipedia.org/wiki/High-pass_filter)
+
+## A20 | mcq | Electronics · op-amp peak detector | a | part=A
+An op-amp has its + input at $V_{in}$. Its output drives a diode (pointing away from the op-amp) into the node $V_{out}$, which is fed back to the − input and has a capacitor $C$ to ground. The input is a sine wave of period about 2 whose peaks grow: about $+0.7$, then $-1.2$, $+1.6$, $-1.9$, $+2.1$. Which sketch shows $V_{out}$? (a) a staircase that rises with each positive peak (to about 0.7, then 1.6, then 2.1) and stays flat in between; (b) only the positive half-cycles, dropping to zero between them; (c) only the negative half-cycles; (d) a square wave jumping between the successive peak values, positive and negative.
+- sketch (a)
+- sketch (b)
+- sketch (c)
+- sketch (d)
+
+### Method 1: Shortcut, it is a precision peak detector
+1. When $V_{in} > V_{out}$, the op-amp output rises, the diode conducts and the feedback makes $V_{out}$ follow $V_{in}$ exactly, charging $C$.
+2. When $V_{in}$ falls below $V_{out}$, the op-amp output swings down, the diode is reverse-biased and nothing can discharge $C$. $V_{out}$ holds.
+3. So $V_{out}$ is the largest value of $V_{in}$ so far: a rising staircase with steps at 0.7, 1.6 and 2.1. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) is a half-wave rectifier without the capacitor; the capacitor is what holds the peak.
+2. (c) would need the diode reversed. (d) needs a discharge path, which this circuit doesn't have.
+
+### Check it by computer
+```python
+import numpy as np
+t = np.linspace(0, 5, 5001)
+vin = (0.7 + 0.35*t)*np.sin(np.pi*t)           # a growing sine, period 2
+vout = np.maximum.accumulate(np.maximum(vin, 0))  # ideal peak detector, C starts uncharged
+print([round(float(vout[i]), 2) for i in (1000, 2000, 3000, 4000, 5000)])  # [0.88, 0.88, 1.58, 1.58, 2.28]: steps up, never down
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Peak detector](https://en.wikipedia.org/wiki/Peak_detector)
+
+## A21 | mcq | Electromagnetism · boundary conditions | a | part=A
+Light in a medium ($\epsilon$, $\mu$) meets a flat interface with a second medium ($\epsilon'$, $\mu'$); the normal to the interface is $\hat y$. The angle of incidence is $i$ and of refraction $r$. The electric fields of the incident, reflected and transmitted waves ($E$, $E''$, $E'$) lie in the plane of incidence, and the magnetic fields ($B$, $B''$, $B'$) point along $\hat z$, with directions as drawn in the paper's figure. Which is a correct boundary condition?
+- $\epsilon\,(E\sin i + E''\sin i) = \epsilon' E'\sin r$
+- $\epsilon\,(E\cos i - E''\cos i) = \epsilon' E'\cos r$
+- $E\sin i + E''\sin i = E'\sin r$
+- $\mu\,(B + B'') = \mu' B'$
+
+### Method 1: Shortcut, normal $D$ is continuous
+1. With no free surface charge, the normal component of $\vec D = \epsilon\vec E$ is the same on both sides.
+2. Each $\vec E$ is perpendicular to its own wave vector, and the wave vector makes angle $i$ (or $r$) with the normal. So $\vec E$ makes that angle with the interface, and its normal component is $E\sin i$ (or $E'\sin r$).
+3. With the reflected field drawn as in the figure, the incident and reflected normal parts add: $\epsilon(E\sin i + E''\sin i) = \epsilon'E'\sin r$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) uses tangential $\vec E$, which is continuous by itself, without any $\epsilon$.
+2. (c) drops the permittivities, so it is the condition for $E$, not $D$; the normal $E$ jumps when $\epsilon \ne \epsilon'$.
+3. (d) inverts the rule for $\vec H = \vec B/\mu$: the tangential condition is $(B + B'')/\mu = B'/\mu'$.
+
+### Sources
+- [Lesson: Electrostatics to Maxwell's equations](/lessons/electrostatics-to-maxwell)
+- [Fresnel equations](https://en.wikipedia.org/wiki/Fresnel_equations)
+
+## A22 | mcq | Magnetism · magnetic shielding | a | part=A
+An experiment must sit in (nearly) zero magnetic field, cancelling the Earth's field. How can this be done?
+- Enclose it completely in a sheet of metal of very high magnetic permeability
+- Enclose it completely in a sheet of metal of very high permittivity
+- Place it at the centre of a long solenoid
+- Enclose it completely in a sheet of insulating material
+
+### Method 1: Shortcut, give the field lines an easier path
+1. A high-permeability shell (mu-metal) carries magnetic flux far more easily than air, so the Earth's field lines crowd into the shell walls and go around the inside.
+2. The field in the enclosed space drops sharply. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) and (d): permittivity and insulation act on electric fields, not on a static magnetic field.
+2. (c): the inside of a long solenoid has a strong uniform field of its own. It could cancel one component of the Earth's field if tuned, but it does not give zero field by itself.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [Mu-metal](https://en.wikipedia.org/wiki/Mu-metal)
+
+## A23 | mcq | Statistical mechanics · entropy of mixing | a | part=A
+Particles $A$ and $B$ have the same mass but differ in an internal degree of freedom. A classical ideal gas in volume $V$ at temperature $T$ holds either (X) $2N$ particles of type $A$, or (Y) $N$ of type $A$ and $N$ of type $B$. Which is true?
+- Same pressure; (Y) has more entropy than (X)
+- Same pressure; (X) has more entropy than (Y)
+- (X) has the higher pressure and more entropy
+- (X) has the higher pressure; (Y) has more entropy
+
+### Method 1: Shortcut, pressure counts particles; entropy counts distinguishability
+1. $pV = Nk_BT$ cares only about the total number of particles, $2N$ in both cases. Same pressure.
+2. In (X) all $2N$ particles are identical; in (Y) there are two kinds. Swapping an $A$ with a $B$ gives a new state, so (Y) has more states: the entropy of mixing, $\Delta S = 2Nk_B\ln 2$.
+3. So (Y) has more entropy. **Answer (a).**
+
+### Method 2: Gibbs factors
+1. $S = k_B\ln\left(\dfrac{V^{N_{\text{tot}}}}{\prod_j N_j!}\cdots\right)$: (X) divides by $(2N)!$, (Y) only by $(N!)^2$.
+2. $\ln\dfrac{(2N)!}{(N!)^2} \approx 2N\ln 2$, positive. Options (b), (c), (d) get either the pressure or the sign of the difference wrong.
+
+### Check it by computer
+```python
+from math import lgamma, log
+N = 10**6
+print(round((lgamma(2*N + 1) - 2*lgamma(N + 1))/(2*N*log(2)), 4))  # 1.0 (to leading order)
+```
+
+### Sources
+- [Lesson: Statistical mechanics](/lessons/statistical-mechanics)
+- [Gibbs paradox and mixing entropy](https://en.wikipedia.org/wiki/Gibbs_paradox)
+
+## A24 | mcq | Electromagnetism · field of a moving charge | a | part=A unverified note="Marks to all (MTA): TIFR gave everyone full marks because the question is ambiguous; the key marks no option. Our answer assumes the orbiting particle's mass is unchanged."
+A charge $-q$ orbits a fixed positive charge in a classical circle at non-relativistic speed $v$; the magnetic field it makes at the centre is $B_1$. In a second case a charge $-2q$ orbits the same positive charge at the same speed $v$, making a field $B_2$ at the centre. What is $B_2/B_1$?
+- 1/2
+- 1
+- 2
+- 4
+
+### Method 1: Shortcut, the orbit grows with the charge
+1. Circular orbit: $\dfrac{mv^2}{r} = \dfrac{Qq}{4\pi\epsilon_0r^2}$, so $r = \dfrac{Qq}{4\pi\epsilon_0mv^2} \propto q$ at fixed $v$ and mass $m$.
+2. A point charge moving at speed $v$ gives a field $B = \dfrac{\mu_0qv}{4\pi r^2}$ at a point a distance $r$ away, across its motion.
+3. $B \propto q/r^2 \propto q/q^2 = 1/q$. Doubling $q$ halves the field: $B_2/B_1 = 1/2$. **Answer (a)**, assuming the same orbiting mass.
+
+### Method 2: Where the ambiguity lies
+1. The question does not say whether the second particle has the same mass. If instead the radius were the same, $B \propto q$ and the ratio would be 2 (c).
+2. Because the data do not fix the answer, TIFR awarded full marks to everyone.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [Biot–Savart law: point charge](https://en.wikipedia.org/wiki/Biot%E2%80%93Savart_law)
+
+## A25 | mcq | Signals · Fourier series of a chopped beam | a | part=A
+A fan has two blades, each a quarter of a disc, filling two opposite quadrants; it spins at frequency $f$. A thin light beam of intensity $I_0$ passes near the outer edge, so the blades cut it on and off, and a detector gives a voltage $V$ proportional to the transmitted intensity. Which expression best describes the signal?
+- $V_0\left[\dfrac12 + \displaystyle\sum_n \dfrac{4}{\pi n}\sin(2\pi nft)\right]$, $n = 2, 6, 10, 14, \ldots$
+- $V_0\displaystyle\sum_n \left[\cos^2(2\pi nft) - \sin^2(2\pi nft)\right]$, $n = 2, 6, 10, \ldots$
+- $V_0\left[\dfrac12 + \dfrac12\sin(4\pi ft)\right]$
+- $V_0\cos^2(4\pi ft)$
+
+### Method 1: Shortcut, a square wave at twice the rotation frequency
+1. Two blades pass per turn, each blocking a quarter turn, so the beam is on for a quarter turn and off for a quarter turn: a 0-or-$V_0$ square wave of frequency $2f$ and 50% duty cycle.
+2. A square wave of frequency $F$ that is on for the first half of each period is $\tfrac12 + \sum_{k\ \text{odd}}\dfrac{2}{\pi k}\sin(2\pi kFt)$.
+3. With $F = 2f$ and $n = 2k$: $\dfrac{2}{\pi k} = \dfrac{4}{\pi n}$ and $n = 2, 6, 10, \ldots$ **Answer (a).**
+
+### Method 2: Why the others fail
+1. (c) and (d) are smooth single tones; the blade edges cut the beam sharply, which needs many harmonics.
+2. (b) has no average (DC) part, yet the light is on half the time, so the average signal is $V_0/2$.
+
+### Check it by computer
+```python
+import numpy as np
+f = 1.0
+t = np.linspace(0, 1/(2*f), 200001)[:-1]           # one period of the square wave
+s = (t < 1/(4*f)).astype(float)                    # on for the first quarter turn
+print(round(float(s.mean()), 3), [(n, round(float(2*np.mean(s*np.sin(2*np.pi*n*f*t))), 4), round(4/(np.pi*n), 4)) for n in (2, 6, 10)])
+# 0.5 [(2, 0.6366, 0.6366), (6, 0.2122, 0.2122), (10, 0.1273, 0.1273)]
+```
+
+### Sources
+- [Lesson: Fourier series and transforms](/lessons/fourier-series-and-transforms)
+- [Square wave: Fourier series](https://en.wikipedia.org/wiki/Square_wave)
+
+## C1 | mcq | Probability · bivariate Gaussian | a | part=C
+Two random variables have the joint density $P(x, y) = \dfrac{1}{2\pi\sqrt{1 - a^2}}\exp\left[\dfrac{2axy - x^2 - y^2}{2(1 - a^2)}\right]$ with $0 < a < 1$. In the rotated coordinates $z = x - y$, $u = x + y$, what is the distribution of $z$?
+- A Gaussian with mean 0 and standard deviation $\sqrt{2(1 - a)}$
+- A Gaussian with mean $\sqrt a$ and standard deviation $\sqrt{2(1 - a)}$
+- A Gaussian with mean 0 and standard deviation $\sqrt{2(1 - a^2)}$
+- Not a Gaussian distribution
+
+### Method 1: Shortcut, read off the covariance
+1. This is the standard bivariate normal: means 0, variances 1, correlation $a$.
+2. Any linear combination of jointly Gaussian variables is Gaussian. $z = x - y$ has mean 0 and variance $\text{Var}\,x + \text{Var}\,y - 2\,\text{Cov}(x,y) = 2 - 2a$.
+3. So $z$ is Gaussian with standard deviation $\sqrt{2(1 - a)}$. **Answer (a).**
+
+### Method 2: Change variables directly
+1. With $x = (u + z)/2$, $y = (u - z)/2$: $x^2 + y^2 = (u^2 + z^2)/2$ and $xy = (u^2 - z^2)/4$.
+2. The exponent becomes $-\dfrac{u^2}{4(1 + a)} - \dfrac{z^2}{4(1 - a)}$: it separates, and the $z$ part is a Gaussian of variance $2(1 - a)$.
+3. (b) invents a mean (the density is symmetric under $x, y \to -x, -y$), (c) uses $1 - a^2$, which is the conditional variance, and (d) is wrong because Gaussians stay Gaussian under linear maps.
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(1); a = 0.6
+s = rng.multivariate_normal([0, 0], [[1, a], [a, 1]], 400000)
+z = s[:, 0] - s[:, 1]
+print(round(float(z.mean()), 2), round(float(z.std()), 2), round(np.sqrt(2*(1 - a)), 2))  # 0.0 0.89 0.89
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Multivariate normal distribution](https://en.wikipedia.org/wiki/Multivariate_normal_distribution)
+
+## C2 | mcq | Quantum mechanics · perturbation theory | a | part=C
+A particle of mass $m$ is in the oscillator $\hat H = \dfrac{\hat p^2}{2m} + \dfrac{m\omega^2\hat x^2}{2}$. A small term $\Delta\hat H = \lambda\sin\hat x$ is added, with $\lambda \ll \hbar\omega$. To leading order, how big is the relative change in the ground-state energy?
+- $O\!\left(\dfrac{\lambda^2}{(\hbar\omega)^2}\right)$
+- $O\!\left(\dfrac{\lambda}{\hbar\omega}\right)$
+- $O(1)$
+- The ground-state energy does not change
+
+### Method 1: Shortcut, parity kills first order
+1. The ground state is even in $x$ and $\sin x$ is odd, so $\langle 0|\lambda\sin\hat x|0\rangle = 0$: no first-order shift.
+2. Second order is $-\sum_n \dfrac{|\langle n|\lambda\sin\hat x|0\rangle|^2}{E_n - E_0}$, which is not zero (odd states like $n = 1$ couple) and is negative.
+3. Relative to $E_0 = \hbar\omega/2$, the change is of order $\lambda^2/(\hbar\omega)^2$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) would need a non-zero first-order term, which parity forbids.
+2. (d) forgets second order: the perturbation does mix in odd states and lowers the energy. (c) would mean the small perturbation changes the energy by a finite fraction.
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+N = 1500; x = np.linspace(-12, 12, N); h = x[1] - x[0]   # units hbar = m = omega = 1
+def E0(lam):
+    d = 1/h**2 + 0.5*x**2 + lam*np.sin(x); e = -0.5/h**2*np.ones(N - 1)
+    return eigh_tridiagonal(d, e, select='i', select_range=(0, 0))[0][0]
+base = E0(0)
+print([round(float((E0(l) - base)/base/l**2), 3) for l in (0.01, 0.02, 0.04)])  # about -0.615 each time: change grows as lambda^2
+```
+
+### Sources
+- [Lesson: Perturbation theory](/lessons/perturbation-theory)
+- [Perturbation theory (quantum mechanics)](https://en.wikipedia.org/wiki/Perturbation_theory_(quantum_mechanics))
+
+## C3 | mcq | Gravitation · stable circular orbits | a | part=C
+A relativistic particle moving under gravity has the effective potential $V_{\text{eff}}(r) = -\dfrac{GMm}{r} + \dfrac{l^2}{2mr^2} - \dfrac{GMl^2}{mc^2r^3}$, the last term being the relativistic correction. What is the smallest radius at which a stable circular orbit exists for some angular momentum $l$?
+- $6GM/c^2$
+- $3GM/c^2$
+- $2GM/c^2$
+- There are no stable circular orbits
+
+### Method 1: Shortcut, the innermost stable circular orbit
+1. Circular orbits sit where $V'_{\text{eff}} = 0$; they are stable where $V''_{\text{eff}} > 0$. The innermost stable one is where the minimum and maximum merge: $V' = V'' = 0$.
+2. Write $R_s = 2GM/c^2$ and $\ell = l/(mc)$. $V' = 0$ gives $GM r^2 - c^2\ell^2 r + 3GM\ell^2 = 0$ (in units with $m = 1$), a quadratic in $r$.
+3. The two roots merge when the discriminant vanishes: $c^4\ell^4 = 12G^2M^2\ell^2$, and then $r = c^2\ell^2/(2GM) = 6GM/c^2$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. $3GM/c^2$ (b) is the photon sphere, where only unstable circular light orbits exist.
+2. $2GM/c^2$ (c) is the Schwarzschild radius, the horizon itself. (d) is wrong because large orbits are plainly stable (they become Newtonian).
+
+### Check it by computer
+```python
+import sympy as sp
+r, l, G, M, m, c = sp.symbols('r l G M m c', positive=True)
+V = -G*M*m/r + l**2/(2*m*r**2) - G*M*l**2/(m*c**2*r**3)
+sol = sp.solve([sp.diff(V, r), sp.diff(V, r, 2)], [r, l], dict=True)
+print([sp.simplify(s[r]) for s in sol])  # [6*G*M/c**2]
+```
+
+### Sources
+- [Lesson: Lagrangian and Hamiltonian mechanics](/lessons/lagrangian-hamiltonian-mechanics)
+- [Innermost stable circular orbit](https://en.wikipedia.org/wiki/Innermost_stable_circular_orbit)
+
+## C4 | mcq | Mathematical physics · contour integration | a | part=C unverified note="Marks to all (MTA): TIFR gave everyone full marks because the question is ambiguous (the sign of x is not given); the key marks no option. Our answer takes x > 0."
+What is $\displaystyle\int_{-\infty}^{+\infty} dk\,\dfrac{e^{-ikx}}{k^2 + 1}$?
+- $\pi e^{-x}$
+- $\pi e^{x}$
+- $-\pi e^{-x}$
+- $-\pi e^{x}$
+
+### Method 1: Shortcut, close the contour on the decaying side
+1. For $x > 0$, $e^{-ikx}$ decays in the lower half plane, so close the contour there (clockwise). The only pole inside is $k = -i$.
+2. Residue of $\dfrac{e^{-ikx}}{(k - i)(k + i)}$ at $k = -i$: $\dfrac{e^{-x}}{-2i}$. Clockwise gives $-2\pi i$ times this: $\pi e^{-x}$.
+3. In general the answer is $\pi e^{-|x|}$, which is $\pi e^{-x}$ for $x > 0$. **Answer (a)**, for $x > 0$.
+
+### Method 2: Why TIFR gave marks to all
+1. The integrand's real part is even in $x$, so the integral is $\pi e^{-|x|}$: it equals (a) for $x > 0$ and (b) for $x < 0$. Since the question did not fix the sign of $x$, both could be defended.
+2. (c) and (d) are negative, but the integral at $x = 0$ is $\int dk/(k^2 + 1) = \pi > 0$, so they are wrong for every $x$.
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.integrate import quad
+for x in (0.5, 2.0):
+    val = 2*quad(lambda k: 1/(k**2 + 1), 0, np.inf, weight='cos', wvar=x)[0]  # even integrand; the sine part gives 0
+    print(x, round(val, 5), round(np.pi*np.exp(-x), 5))  # the two agree
+```
+
+### Sources
+- [Lesson: Complex analysis](/lessons/complex-analysis)
+- [Residue theorem](https://en.wikipedia.org/wiki/Residue_theorem)
+
+## C5 | mcq | Statistical mechanics · ideal Fermi gas | a | part=C
+A non-relativistic gas of fermions is held at fixed density $n$. Which sketch best shows its chemical potential $\mu$ against temperature $T$? (a) starts at a positive value with zero slope, falls through zero and keeps falling without limit; (b) starts negative and rises through zero to a positive plateau; (c) starts positive, falls through zero and levels off at a negative constant; (d) starts positive and decays towards zero from above.
+- sketch (a)
+- sketch (b)
+- sketch (c)
+- sketch (d)
+
+### Method 1: Shortcut, Fermi energy at the start, classical gas at the end
+1. At $T = 0$, $\mu = E_F > 0$. The Sommerfeld expansion gives $\mu = E_F\left[1 - \tfrac{\pi^2}{12}(k_BT/E_F)^2\right]$: a flat start that bends down.
+2. At high $T$ the gas becomes classical: $\mu = k_BT\ln(n\lambda_T^3)$ with $\lambda_T \propto T^{-1/2}$, so $n\lambda_T^3 \to 0$ and $\mu \to -\infty$, roughly like $-\tfrac32 k_BT\ln T$.
+3. So $\mu$ falls from $E_F$, crosses zero (near $T \approx T_F$) and keeps falling: sketch (a). **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) rises with $T$, the wrong way: heating spreads particles to higher energies, and keeping $n$ fixed then needs a lower $\mu$.
+2. (c) and (d) level off, but the classical limit has no floor.
+
+### Check it by computer
+```python
+import mpmath as mp, numpy as np
+from scipy.optimize import brentq
+c = 4/(3*np.sqrt(np.pi))           # density condition in units E_F = k T_F = 1
+def mu(t):
+    g = lambda m: float(mp.re(-mp.polylog(1.5, -mp.e**(m/t))))*t**1.5 - c
+    return brentq(g, -50*t - 5, 5)
+print([round(mu(t), 3) for t in (0.05, 0.5, 0.99, 2, 5)])  # [0.998, 0.743, -0.002, -2.461, -13.375]
+```
+
+### Sources
+- [Lesson: Statistical mechanics](/lessons/statistical-mechanics)
+- [Fermi gas](https://en.wikipedia.org/wiki/Fermi_gas)
+
+## C6 | mcq | Solid state · reciprocal lattice | a | part=C
+A triangular lattice with lattice constant $a$ has primitive vectors $\vec a_1 = a\hat x$ and $\vec a_2 = a\left(-\tfrac12\hat x + \tfrac{\sqrt3}{2}\hat y\right)$ (as in the paper's figure, $\vec a_2$ points up and to the left). What are the primitive reciprocal-lattice vectors?
+- $\vec b_1 = \dfrac{2\pi}{a}\hat x + \dfrac{2\pi}{a\sqrt3}\hat y$, $\ \vec b_2 = \dfrac{4\pi}{a\sqrt3}\hat y$
+- $\vec b_1 = \dfrac{2\pi}{a\sqrt3}\hat x + \dfrac{2\pi}{a}\hat y$, $\ \vec b_2 = \dfrac{4\pi}{a\sqrt3}\hat y$
+- $\vec b_1 = \dfrac{2\pi}{a}\hat x - \dfrac{2\pi}{a\sqrt3}\hat y$, $\ \vec b_2 = \dfrac{4\pi}{a\sqrt3}\hat x$
+- $\vec b_1 = \dfrac{2\pi}{a\sqrt3}\hat x - \dfrac{2\pi}{a}\hat y$, $\ \vec b_2 = \dfrac{4\pi}{a\sqrt3}\hat x$
+
+### Method 1: Shortcut, solve $\vec a_i\cdot\vec b_j = 2\pi\delta_{ij}$
+1. $\vec b_2\cdot\vec a_1 = 0$ forces $\vec b_2 \parallel \hat y$; then $\vec b_2\cdot\vec a_2 = 2\pi$ gives $b_{2y}\,a\sqrt3/2 = 2\pi$, so $\vec b_2 = \dfrac{4\pi}{a\sqrt3}\hat y$.
+2. $\vec b_1\cdot\vec a_1 = 2\pi$ gives $b_{1x} = 2\pi/a$. Then $\vec b_1\cdot\vec a_2 = 0$: $-\tfrac12\cdot\tfrac{2\pi}{a}\,a + b_{1y}\tfrac{\sqrt3}{2}a = 0$, so $b_{1y} = \dfrac{2\pi}{a\sqrt3}$.
+3. That is option (a). **Answer (a).**
+
+### Method 2: Why the others fail
+1. (c) and (d) put $\vec b_2$ along $\hat x$, which is not perpendicular to $\vec a_1$.
+2. (b) swaps the components of $\vec b_1$; then $\vec b_1\cdot\vec a_1 = 2\pi/\sqrt3 \ne 2\pi$.
+
+### Check it by computer
+```python
+import numpy as np
+a1 = np.array([1, 0]); a2 = np.array([-0.5, np.sqrt(3)/2])      # a = 1
+b1 = 2*np.pi*np.array([1, 1/np.sqrt(3)]); b2 = 4*np.pi/np.sqrt(3)*np.array([0, 1])
+print(np.round(np.array([b1 @ a1, b1 @ a2, b2 @ a1, b2 @ a2])/(2*np.pi), 6) + 0)  # [1. 0. 0. 1.]
+```
+
+### Sources
+- [Lesson: Vector spaces, basis and rank](/lessons/vector-spaces-basis-rank)
+- [Reciprocal lattice](https://en.wikipedia.org/wiki/Reciprocal_lattice)
+
+## C7 | mcq | Quantum mechanics · momentum-space wavefunction | a | part=C
+A free particle in three dimensions ($\hat H = \hat{\vec p}^2/2m$) starts in the normalised state $\psi(\vec r, 0) = (\gamma/\pi)^{3/4}e^{-\gamma r^2/2}$. What is the probability density for finding it with energy $E$ at time $t$? (Useful: $\int_{-\infty}^{\infty}\dfrac{dx}{\sqrt{2\pi}}e^{-ikx}e^{-\gamma x^2/2} = \dfrac{1}{\sqrt\gamma}e^{-k^2/(2\gamma)}$.)
+- $\dfrac{4\pi m}{\hbar^3}(\gamma\pi)^{-3/2}\sqrt{2mE}\,e^{-2mE/(\gamma\hbar^2)}$
+- $\dfrac{4\pi m}{\hbar^3}(\gamma\pi)^{-3/2}\sqrt{\dfrac{2m\hbar}{t}}\,e^{-2mE/(\gamma\hbar^2)}$
+- $\dfrac{2m}{\hbar}\dfrac{1}{\sqrt{2mE}}(\gamma\pi)^{-1/2}e^{-2mE/(\gamma\hbar^2)}$
+- $\dfrac{2\pi m}{\hbar^2}(\gamma\pi)^{-1}e^{-2mE/(\gamma\hbar^2)}$
+
+### Method 1: Shortcut, energy is conserved, so use the $t = 0$ momentum spread
+1. $\hat H$ commutes with $\hat{\vec p}$, so the momentum distribution, and hence the energy distribution, does not change with time: the answer cannot contain $t$.
+2. The Fourier transform (with the given integral, in each direction) is $\phi(\vec p) = (\pi\gamma\hbar^2)^{-3/4}e^{-p^2/(2\gamma\hbar^2)}$, so $|\phi|^2 = (\pi\gamma)^{-3/2}\hbar^{-3}e^{-p^2/(\gamma\hbar^2)}$.
+3. Shells in momentum space: $P(E)\,dE = |\phi|^2\,4\pi p^2\,dp$ with $p = \sqrt{2mE}$ and $dp = (m/p)\,dE$. So $P(E) = 4\pi m\,p\,|\phi|^2 = \dfrac{4\pi m}{\hbar^3}(\gamma\pi)^{-3/2}\sqrt{2mE}\,e^{-2mE/(\gamma\hbar^2)}$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) depends on $t$, which a conserved quantity cannot.
+2. (c) is a one-dimensional result (density of states $\propto 1/\sqrt E$), and (d) a two-dimensional one (constant density of states). In three dimensions the shell area brings a factor $\sqrt E$.
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.integrate import quad
+m = hbar = 1.0; g = 0.7
+P = lambda E: 4*np.pi*m/hbar**3*(g*np.pi)**-1.5*np.sqrt(2*m*E)*np.exp(-2*m*E/(g*hbar**2))
+print(round(quad(P, 0, np.inf)[0], 6), round(quad(lambda E: E*P(E), 0, np.inf)[0], 6), round(3*g*hbar**2/(4*m), 6))
+# 1.0 0.525 0.525  (normalised, and the mean energy equals <p^2>/2m computed in position space)
+```
+
+### Sources
+- [Lesson: Particle in a box](/lessons/particle-in-a-box)
+- [Momentum-space wavefunction](https://en.wikipedia.org/wiki/Position_and_momentum_spaces)
+
+## C8 | mcq | Special relativity · threshold energy | a | part=C
+Two particles, each of mass $m$ and momentum of size $p$, collide head-on and produce two heavier particles, each of mass $\alpha m$ with $\alpha > 1$. What is the smallest $p$ that allows this?
+- $\sqrt{\alpha^2 - 1}\,mc$
+- $(\alpha - 1)\,mc$
+- $2\alpha mc$
+- $(\sqrt\alpha - 1)^2\,mc$
+
+### Method 1: Shortcut, the lab is already the centre-of-momentum frame
+1. Equal and opposite momenta mean zero total momentum: this is the CM frame.
+2. At threshold the products are created at rest, so the energy available, $2\sqrt{p^2c^2 + m^2c^4}$, must equal $2\alpha mc^2$.
+3. $p^2c^2 = (\alpha^2 - 1)m^2c^4$, so $p = \sqrt{\alpha^2 - 1}\,mc$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. Test $\alpha = 2$: each incoming particle needs energy $2mc^2$. (a) gives $p = \sqrt3\,mc$ and energy $\sqrt{3 + 1}\,mc^2 = 2mc^2$, as needed; (b) gives $p = mc$ and energy only $\sqrt2\,mc^2$, too little.
+2. (c) and (d) also fail this check: they give the wrong energy at $\alpha = 2$.
+
+### Check it by computer
+```python
+import math
+m = c = 1.0
+for alpha in (1.5, 2.0, 3.0):
+    p = math.sqrt(alpha**2 - 1)*m*c
+    print(alpha, round(math.sqrt(p**2*c**2 + m**2*c**4), 6))  # equals alpha*m*c**2
+```
+
+### Sources
+- [Four-momentum and invariant mass](https://en.wikipedia.org/wiki/Invariant_mass)
+- [MIT OCW 8.20 Special Relativity](https://ocw.mit.edu/courses/8-20-introduction-to-special-relativity-january-iap-2021/)
+
+## C9 | mcq | Statistical physics · biased random walk | a | part=C
+A particle on a one-dimensional lattice of spacing $a$ hops one site per step: right with probability $p$, left with probability $q = 1 - p$. Starting at $x = 0$, what is $\langle(x - \langle x\rangle)^2\rangle$ after $N$ steps?
+- $4Na^2pq$
+- $4Na^2(p - q)$
+- $2Na^2pq$
+- $2Na^2(p - q)$
+
+### Method 1: Shortcut, variances of independent steps add
+1. One step is $+a$ or $-a$: mean $a(p - q)$, mean square $a^2$.
+2. Variance of one step: $a^2 - a^2(p - q)^2 = a^2\left[(p + q)^2 - (p - q)^2\right] = 4a^2pq$.
+3. $N$ independent steps: $4Na^2pq$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) and (d) can be negative (for $p < q$), impossible for a variance.
+2. (c) is half the right value; check $p = q = \tfrac12$: the unbiased walk has variance $Na^2$, which (a) gives and (c) does not.
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(0); p, N = 0.7, 100
+x = np.where(rng.random((200000, N)) < p, 1, -1).sum(axis=1)   # a = 1
+print(round(float(x.var()), 1), round(4*N*p*(1 - p), 1))  # 84.4 84.0 (sampling noise aside, they agree)
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Random walk](https://en.wikipedia.org/wiki/Random_walk)
+
+## C10 | mcq | Nuclear physics · spin-orbit splitting | a | part=C
+In the nuclear shell model, states are labelled $nL_j$ with $\vec J = \vec L + \vec S$, and the spin-orbit term is $\hat H_{so} = C\,\vec L\cdot\vec S$. With $C = -2$ MeV (and $\hbar = 1$), what is the energy difference between $1d_{5/2}$ and $1d_{3/2}$?
+- 5 MeV
+- 2 MeV
+- 3 MeV
+- 4 MeV
+
+### Method 1: Shortcut, the splitting is $C(2l+1)/2$
+1. $\vec L\cdot\vec S = \tfrac12\left[j(j+1) - l(l+1) - s(s+1)\right]$.
+2. For $l = 2$, $s = \tfrac12$: $j = 5/2$ gives $\tfrac12(35/4 - 6 - 3/4) = 1$; $j = 3/2$ gives $\tfrac12(15/4 - 6 - 3/4) = -3/2$. The difference is $5/2 = (2l+1)/2$.
+3. Energy difference $= |C|\times 5/2 = 5$ MeV (with $C < 0$, the $d_{5/2}$ level lies lower, as in real nuclei). **Answer (a).**
+
+### Method 2: Why the others fail
+1. 2 MeV (b) is $|C|$ itself; 3 and 4 MeV are $|C|$ times the wrong factor ($3/2$ or 2).
+2. Only the full difference $(2l+1)/2 = 5/2$ in $\vec L\cdot\vec S$ gives 5 MeV.
+
+### Check it by computer
+```python
+LS = lambda j, l, s=0.5: 0.5*(j*(j + 1) - l*(l + 1) - s*(s + 1))
+C = -2.0
+print(abs(C*(LS(2.5, 2) - LS(1.5, 2))))  # 5.0
+```
+
+### Sources
+- [Lesson: Angular momentum and spin](/lessons/angular-momentum-and-spin)
+- [Nuclear shell model: spin-orbit interaction](https://en.wikipedia.org/wiki/Nuclear_shell_model)

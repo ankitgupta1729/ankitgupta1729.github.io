@@ -719,3 +719,684 @@ Which are correct?
 ### Sources
 - [IEA: India emissions](https://www.iea.org/countries/india/emissions)
 - [Lesson: Environment and ecology](/lessons/environment-and-ecology)
+
+## Q39 | mcq | Biology · plant forms | b | m=2 neg=0.66
+How many of these plant and description pairs are correctly matched?
+1. Cassava: woody shrub
+2. Ginger: herb with a pseudostem
+3. Malabar spinach: herbaceous climber
+4. Mint: annual shrub
+5. Papaya: woody shrub
+- Only two
+- Only three
+- Only four
+- All the five
+
+### Method 1: Shortcut, check the two odd ones
+1. Cassava is a woody perennial shrub: right. Ginger's upright "stem" is made of rolled leaf sheaths, a pseudostem, rising from an underground rhizome: right. Malabar spinach (Basella) is a soft-stemmed twining vine: right.
+2. Mint is a perennial herb that spreads by runners, not an annual shrub: wrong.
+3. Papaya is a short-lived, soft-wooded, tree-like giant herb with a single unbranched trunk, not a woody shrub: wrong. Three. **Answer (b).**
+
+### Sources
+- [Carica papaya](https://en.wikipedia.org/wiki/Papaya)
+- [Mentha](https://en.wikipedia.org/wiki/Mentha)
+
+## Q40 | mcq | Environment · oxygen cycle | b | m=2 neg=0.66
+Consider these statements about Earth:
+1. Rain forests produce more oxygen than the oceans.
+2. Marine phytoplankton and photosynthetic bacteria produce about 50 per cent of the world's oxygen.
+3. Well-oxygenated surface water holds several times more oxygen than the same volume of air.
+
+Which are correct?
+- 1 and 2
+- 2 only
+- 1 and 3
+- None of the above
+
+### Method 1: Shortcut, oceans give half, air holds far more
+1. NOAA estimates that roughly half of Earth's oxygen comes from the ocean, mostly from phytoplankton and cyanobacteria such as Prochlorococcus: statement 2 is right, and so the rain forests do not beat the oceans (statement 1 wrong).
+2. Air is about 21 per cent oxygen, around 280 mg per litre at room temperature, while well-aerated surface water holds only about 8 to 10 mg per litre. Water holds far less, so statement 3 is wrong. **Answer (b).**
+
+### Check it by computer
+```python
+# Oxygen in 1 litre of air at 25 C, 1 atm (ideal gas), versus ~8.3 mg/L dissolved at saturation
+P, V, R, T = 101325*0.2095, 1e-3, 8.314, 298.15
+mg_air = P*V/(R*T)*32*1000
+print(round(mg_air), "mg/L in air vs about 8 mg/L in water")
+```
+
+### Sources
+- [NOAA: How much oxygen comes from the ocean?](https://oceanservice.noaa.gov/facts/ocean-oxygen.html)
+- [Lesson: Environment and ecology](/lessons/environment-and-ecology)
+
+## Q41 | mcq | Science and technology · vehicles | c | m=2 neg=0.66
+How many of these are alternative powertrain vehicles?
+1. Full battery electric vehicles
+2. Hydrogen fuel cell vehicles
+3. Fuel cell and electric hybrid vehicles
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, anything other than a plain combustion engine
+1. "Alternative powertrain" means a drive system other than the conventional petrol or diesel engine alone.
+2. Battery electric, fuel cell and fuel-cell-battery hybrid vehicles all drive the wheels by electric motors from non-conventional sources. All three. **Answer (c).**
+
+### Sources
+- [Alternative fuel vehicle](https://en.wikipedia.org/wiki/Alternative_fuel_vehicle)
+- [Lesson: Science and technology for UPSC](/lessons/science-and-technology-upsc)
+
+## Q42 | mcq | Science and technology · drones | d | m=2 neg=0.66
+Consider these statements on unmanned aerial vehicles (UAVs):
+1. Every type can land vertically.
+2. Every type can hover automatically.
+3. Every type can run on a battery alone.
+
+How many are correct?
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, think of a fixed-wing drone
+1. Fixed-wing UAVs (like small aircraft) need forward speed to fly, so they can neither hover nor land vertically. Statements 1 and 2 fail.
+2. Large UAVs such as the MQ-9 Reaper run on fuel engines, so not every type is battery-only. Statement 3 fails. None. **Answer (d).**
+
+### Sources
+- [Unmanned aerial vehicle](https://en.wikipedia.org/wiki/Unmanned_aerial_vehicle)
+
+## Q43 | mcq | Science and technology · batteries | c | m=2 neg=0.66
+How many of these elements are usually used in the cathodes of electric vehicle batteries?
+1. Cobalt
+2. Graphite
+3. Lithium
+4. Nickel
+- Only one
+- Only two
+- Only three
+- All the four
+
+### Method 1: Shortcut, graphite goes on the other side
+1. Common EV cathodes are lithium metal oxides such as NMC (lithium nickel manganese cobalt oxide) and NCA (lithium nickel cobalt aluminium oxide). So cobalt, lithium and nickel are cathode elements.
+2. Graphite is the usual anode material. Three. **Answer (c).**
+
+### Sources
+- [Lithium-ion battery](https://en.wikipedia.org/wiki/Lithium-ion_battery)
+- [Lesson: Science and technology for UPSC](/lessons/science-and-technology-upsc)
+
+## Q44 | mcq | Environment · plastics | c | m=2 neg=0.66
+How many of these contain plastic?
+1. Cigarette butts
+2. Eyeglass lenses
+3. Car tyres
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, plastics hide in all three
+1. Cigarette filters are made of cellulose acetate, a plastic; butts are among the most common litter items on beaches.
+2. Most spectacle lenses today are plastic (CR-39 or polycarbonate) rather than glass.
+3. Tyres use synthetic rubbers and polymer fibres (nylon, polyester), and their wear is a major source of microplastics. All three. **Answer (c).**
+
+### Sources
+- [UNEP: plastic pollution](https://www.unep.org/plastic-pollution)
+- [Lesson: Environment and ecology](/lessons/environment-and-ecology)
+
+## Q45 | mcq | Science and technology · energy | b | m=2 neg=0.66
+How many of these can be produced using coal gasification?
+1. Ethanol
+2. Nitroglycerine
+3. Urea
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, syngas gives fuels and fertiliser
+1. Gasification turns coal into syngas (carbon monoxide and hydrogen). Syngas can be converted to methanol and ethanol, and its hydrogen makes ammonia, which with CO2 gives urea (as at the Talcher Fertilizers project). So 1 and 3.
+2. Nitroglycerine is made by nitrating glycerol with nitric and sulphuric acids; it is not a coal gasification product. Two. **Answer (b).**
+
+### Sources
+- [Ministry of Coal: coal gasification](https://coal.gov.in/)
+- [Coal gasification](https://en.wikipedia.org/wiki/Coal_gasification)
+
+## Q46 | mcq | Science and technology · defence | b | m=2 neg=0.66
+What do CL-20, HMX and LLM-105 have in common?
+- They are alternatives to hydrofluorocarbon refrigerants
+- They are explosives used in military weapons
+- They are high-energy fuels for cruise missiles
+- They are fuels for rocket propulsion
+
+### Method 1: Shortcut, recognise HMX
+1. HMX (octogen) is a well-known high explosive used in warheads and plastic explosives.
+2. CL-20 (hexanitrohexaazaisowurtzitane) is one of the most powerful non-nuclear explosives, and LLM-105 is an insensitive high explosive. All three are military explosives. **Answer (b).**
+3. Some are added to propellants, but none is mainly a fuel or a refrigerant.
+
+### Sources
+- [HMX](https://en.wikipedia.org/wiki/HMX)
+- [Hexanitrohexaazaisowurtzitane (CL-20)](https://en.wikipedia.org/wiki/Hexanitrohexaazaisowurtzitane)
+
+## Q47 | mcq | Science and technology · computing | c | m=2 neg=0.66
+Consider these statements:
+1. The Majorana 1 chip is expected to enable quantum computing.
+2. Majorana 1 was introduced by Amazon Web Services (AWS).
+3. Deep learning is a subset of machine learning.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, Majorana 1 is Microsoft's
+1. Majorana 1, announced in February 2025, is Microsoft's quantum chip built on "topological qubits": statement 1 is right, 2 is wrong (AWS announced a different chip, Ocelot, the same month).
+2. Deep learning (many-layered neural networks) is a branch of machine learning, itself a branch of AI: statement 3 is right. **Answer (c).**
+
+### Sources
+- [Majorana 1](https://en.wikipedia.org/wiki/Majorana_1)
+- [Lesson: Science and technology for UPSC](/lessons/science-and-technology-upsc)
+
+## Q48 | mcq | Biology · immunology | d | m=2 neg=0.66
+Consider these statements on monoclonal antibodies:
+1. They are man-made proteins.
+2. They boost immune function because they bind to specific antigens.
+3. They are used to treat viral infections such as Nipah.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, lab-made antibodies against one target
+1. Monoclonal antibodies are made in the laboratory from a single clone of cells, so all copies bind one specific antigen: 1 and 2 are right (binding marks the target for the immune system).
+2. India obtained the monoclonal antibody m102.4 for use against Nipah during the Kerala outbreaks of 2018 and 2023, and mAbs are used against RSV, Ebola and COVID-19: 3 is right. **Answer (d).**
+
+### Sources
+- [Lesson: Immunity and disease](/lessons/immunity-and-disease)
+- [Monoclonal antibody](https://en.wikipedia.org/wiki/Monoclonal_antibody)
+
+## Q49 | mcq | Biology · viruses | d | m=2 neg=0.66
+How many of these statements are correct?
+1. No virus can survive in ocean water.
+2. No virus can infect bacteria.
+3. No virus can change the transcription in its host cells.
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, all three "no" claims are false
+1. Sea water holds around ten million virus particles per millilitre; marine viruses are the most abundant biological entities in the ocean.
+2. Bacteriophages are viruses that infect bacteria.
+3. Viruses routinely take over host transcription to make their own proteins. None is correct. **Answer (d).**
+
+### Sources
+- [Marine viruses](https://en.wikipedia.org/wiki/Marine_viruses)
+- [Bacteriophage](https://en.wikipedia.org/wiki/Bacteriophage)
+
+## Q50 | mcq | Environment · pollution control | a | m=2 neg=0.66
+Statement I: activated carbon is a good tool for removing pollutants from industrial effluent and cleaning up contaminated sites.
+Statement II: activated carbon has a very large surface area and can adsorb heavy metals strongly.
+Statement III: activated carbon can easily be made from carbon-rich waste.
+- Both II and III are correct, and both explain I
+- Both II and III are correct, but only one of them explains I
+- Only one of II and III is correct, and that one explains I
+- Neither II nor III is correct
+
+### Method 1: Shortcut, effective and cheap
+1. One gram of activated carbon can have a surface area of over 500 square metres, so it adsorbs dyes, organics and heavy metals well: II is right and explains why it works.
+2. It can be made from coconut shells, rice husk, sawdust and other carbon-rich wastes, so it is cheap and plentiful: III is right and explains why it is "attractive".
+3. Both explain I. **Answer (a).**
+
+### Sources
+- [Activated carbon](https://en.wikipedia.org/wiki/Activated_carbon)
+- [Lesson: Environment and ecology](/lessons/environment-and-ecology)
+
+## Q51 | mcq | Polity · ordinances | c | m=2 neg=0.66
+Consider these statements on ordinances:
+1. An ordinance can amend any Central Act.
+2. An ordinance can abridge a Fundamental Right.
+3. An ordinance can come into force from a back date.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, an ordinance is as strong as an Act, no stronger
+1. Under Article 123 an ordinance has the same force as an Act of Parliament, so it can amend or repeal a Central Act and can be made retrospective, like a law: 1 and 3 are right.
+2. Article 13 counts ordinances as "law", and no law can take away or abridge Fundamental Rights: 2 is wrong. **Answer (c).**
+
+### Sources
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+- [Constitution of India, Article 123](https://www.constitutionofindia.net/articles/article-123-power-of-president-to-promulgate-ordinances-during-recess-of-parliament/)
+
+## Q52 | mcq | Polity · States | c | m=2 neg=0.66
+How many of these State and description pairs are correctly matched?
+1. Arunachal Pradesh: its capital is named after a fort, and the State has two National Parks
+2. Nagaland: came into being through a Constitutional Amendment Act
+3. Tripura: first a Part C State, a centrally administered territory after the 1956 reorganisation, and later a full State
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, recall how each became a State
+1. Itanagar takes its name from the Ita Fort, and Arunachal has two national parks, Namdapha and Mouling: right.
+2. Nagaland was created in 1963 under the State of Nagaland Act, 1962, together with the Constitution (Thirteenth Amendment) Act, 1962, which added Article 371A for it; UPSC's key accepts the pair as right.
+3. Tripura was a Part C State (1949), a Union Territory from 1956, and a State from 21 January 1972 under the North-Eastern Areas (Reorganisation) Act, 1971: right. **Answer (c).**
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+- [Nagaland](https://en.wikipedia.org/wiki/Nagaland)
+
+## Q53 | mcq | Polity · constitutional bodies | a | m=2 neg=0.66
+How many of these bodies were set up under provisions of the Constitution of India?
+1. The Inter-State Council
+2. The National Security Council
+3. Zonal Councils
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, constitutional, statutory or executive
+1. The Inter-State Council was set up in 1990 by Presidential order under Article 263: constitutional.
+2. The National Security Council (1998) was created by an executive decision, and the Zonal Councils (1957) by the States Reorganisation Act, 1956, a statute.
+3. Only one. **Answer (a).**
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+- [Inter-State Council Secretariat](https://interstatecouncil.gov.in/)
+
+## Q54 | mcq | Polity · Governor | a | m=2 neg=0.66
+Consider two statements:
+1. The Constitution expressly says that the Governor acts in his or her discretion in certain matters.
+2. The President can, on his or her own, reserve a State bill for consideration without the Governor sending it.
+
+Which is correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, Articles 163 and 200
+1. Article 163(1) says the Council of Ministers aids and advises the Governor "except in so far as he is by or under this Constitution required to exercise his functions... in his discretion". Discretion is expressly mentioned: 1 is right.
+2. Under Articles 200 and 201 only the Governor reserves a State bill for the President; the President cannot pull a bill in on his or her own. 2 is wrong. **Answer (a).**
+
+### Sources
+- [Constitution of India, Article 163](https://www.constitutionofindia.net/articles/article-163-council-of-ministers-to-aid-and-advise-governor/)
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+
+## Q55 | mcq | Polity · Fundamental Rights and DPSP | c | m=2 neg=0.66
+How many of these provisions and their parts of the Constitution are correctly matched?
+1. Separating the judiciary from the executive in public services: Directive Principles of State Policy
+2. Valuing and preserving the rich heritage of our composite culture: Fundamental Duties
+3. Ban on employing children below 14 in factories: Fundamental Rights
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, name the articles
+1. Article 50 (a Directive Principle) asks the State to separate the judiciary from the executive.
+2. Article 51A(f) (a Fundamental Duty) asks citizens to value and preserve the heritage of our composite culture.
+3. Article 24 (a Fundamental Right against exploitation) bans employing children below 14 in factories, mines and hazardous work. All three. **Answer (c).**
+
+### Sources
+- [Lesson: Fundamental Rights and DPSP](/lessons/fundamental-rights-and-dpsp)
+
+## Q56 | mcq | Polity · Scheduled Areas | d | m=2 neg=0.66
+If an area is declared a Scheduled Area under the Fifth Schedule:
+1. the State Government loses its executive power there, and a local body takes over all administration;
+2. the Union Government can, on the Governor's recommendation, take over all administration of the area in some circumstances.
+
+Which is correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, the State still runs it, the Union can direct
+1. Under the Fifth Schedule the State's executive power extends to Scheduled Areas; the Governor gets special powers (to adapt laws, make regulations) and a Tribes Advisory Council advises. No local body takes over: 1 is wrong.
+2. The Union's executive power extends only to giving directions to the State about administering these areas, not to taking over their whole administration: 2 is wrong. **Answer (d).**
+
+### Sources
+- [Fifth Schedule of the Constitution of India](https://en.wikipedia.org/wiki/Fifth_Schedule_of_the_Constitution_of_India)
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+
+## Q57 | mcq | Polity · government bodies | d | m=2 neg=0.66
+How many of these organisation and ministry pairs are correctly matched?
+1. National Automotive Board: Ministry of Commerce and Industry
+2. Coir Board: Ministry of Heavy Industries
+3. National Centre for Trade Information: Ministry of Micro, Small and Medium Enterprises
+- Only one
+- Only two
+- All the three
+- None
+
+### Method 1: Shortcut, the ministries are shuffled
+1. The National Automotive Board works under the Ministry of Heavy Industries.
+2. The Coir Board is a statutory body under the Ministry of MSME.
+3. The National Centre for Trade Information is under the Ministry of Commerce and Industry. All three pairs are wrong. **Answer (d).**
+
+### Sources
+- [Coir Board](https://coirboard.gov.in/)
+- [Ministry of Heavy Industries](https://heavyindustries.gov.in/)
+
+## Q58 | mcq | Polity · amendment procedure | a | m=2 neg=0.66
+A constitutional amendment needs ratification by at least half the State Legislatures before it goes to the President. Which of these subjects need it?
+1. Any of the Lists in the Seventh Schedule (here, List I)
+2. The extent of the executive power of a State
+3. The conditions of the Governor's office
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, the proviso to Article 368(2)
+1. The proviso lists: election of the President (Articles 54, 55), extent of Union and State executive power (73, 162), Supreme Court and High Courts, distribution of legislative powers, any of the Lists in the Seventh Schedule, representation of States in Parliament, and Article 368 itself.
+2. Items 1 and 2 are there. The Governor's conditions of office (Article 158) are not. **Answer (a).**
+
+### Sources
+- [Constitution of India, Article 368](https://www.constitutionofindia.net/articles/article-368-power-of-parliament-to-amend-the-constitution-and-procedure-therefor/)
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+
+## Q59 | mcq | Polity · immunities | d | m=2 neg=0.66
+Consider these statements:
+1. The Governor is not answerable to any court for exercising the powers and duties of the office.
+2. No criminal proceedings can be started or continued against a Governor during the term of office.
+3. Members of a State Legislature cannot be sued in court for anything they say in the House.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, Articles 361 and 194
+1. Article 361(1) gives the President and Governors immunity for official acts; 361(2) bars criminal proceedings against them during their term. Statements 1 and 2 are right.
+2. Article 194(2) protects State legislators from court proceedings for anything said or any vote given in the Legislature. Statement 3 is right. **Answer (d).**
+
+### Sources
+- [Constitution of India, Article 361](https://www.constitutionofindia.net/articles/article-361-protection-of-president-and-governors-and-rajpramukhs/)
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+
+## Q60 | mcq | Economy · regulators | b | m=2 neg=0.66
+How many of these are regulated by the Petroleum and Natural Gas Regulatory Board (PNGRB)?
+1. Production of crude oil
+2. Refining, storage and distribution of petroleum
+3. Marketing and sale of petroleum products
+4. Production of natural gas
+- Only one
+- Only two
+- Only three
+- All the four
+
+### Method 1: Shortcut, PNGRB starts after the wellhead
+1. The PNGRB Act, 2006 covers refining, processing, storage, transport, distribution, marketing and sale of petroleum, petroleum products and natural gas, and expressly excludes the production of crude oil and natural gas (which the Directorate General of Hydrocarbons oversees).
+2. So items 2 and 3 only. **Answer (b).**
+
+### Sources
+- [Petroleum and Natural Gas Regulatory Board](https://pngrb.gov.in/)
+- [Lesson: Indian economy](/lessons/indian-economy)
+
+## Q61 | mcq | Economy · budget | d | m=2 neg=0.66
+A government's figures (in Rs crore) are: revenue expenditure 80,000; revenue receipts 60,000; borrowings 10,000; interest payments 6,000. Which statements are correct?
+1. The revenue deficit is Rs 20,000 crore.
+2. The fiscal deficit is Rs 10,000 crore.
+3. The primary deficit is Rs 4,000 crore.
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, three subtractions
+1. Revenue deficit = revenue expenditure minus revenue receipts = 80,000 minus 60,000 = 20,000.
+2. Fiscal deficit = the government's borrowing requirement = 10,000.
+3. Primary deficit = fiscal deficit minus interest = 10,000 minus 6,000 = 4,000. All three. **Answer (d).**
+
+### Method 2: A caution on the data
+1. In a real budget the fiscal deficit includes the revenue deficit, so a fiscal deficit (10,000) below the revenue deficit (20,000) would need large non-debt capital receipts (such as disinvestment) to cover the gap. The question simply takes borrowings as the fiscal deficit, and the key accepts all three.
+
+### Check it by computer
+```python
+rev_exp, rev_rec, borrow, interest = 80000, 60000, 10000, 6000
+print(rev_exp - rev_rec, borrow, borrow - interest)
+```
+
+### Sources
+- [NCERT Class 12 Macroeconomics, Chapter 5: Government Budget](https://ncert.nic.in/textbook.php?leec2=5-6)
+- [Lesson: Indian economy](/lessons/indian-economy)
+
+## Q62 | mcq | International relations · connectivity | a | m=2 neg=0.66
+The International North-South Transport Corridor (INSTC), of which India is a founding member, will connect:
+- India to Central Asia and Europe via Iran
+- India to Central Asia via China
+- India to South-East Asia via Bangladesh and Myanmar
+- India to Europe via Azerbaijan
+
+### Method 1: Shortcut, Mumbai to Bandar Abbas to Russia
+1. The INSTC, agreed by India, Iran and Russia in 2000, links Mumbai by sea to Bandar Abbas (and Chabahar) in Iran, then by rail and road through Iran, the Caspian region and Central Asia to Russia and on to Europe.
+2. Azerbaijan is one route within it but not the defining link, and the corridor avoids China and Myanmar. **Answer (a).**
+
+### Sources
+- [International North-South Transport Corridor](https://en.wikipedia.org/wiki/International_North%E2%80%93South_Transport_Corridor)
+
+## Q63 | mcq | Economy · energy | d | m=2 neg=0.66
+Statement I: of the two biggest ethanol producers, Brazil and the USA, Brazil produces more.
+Statement II: unlike the USA, where corn is the main feedstock, Brazil makes ethanol mainly from sugarcane.
+- Both are correct and II explains I
+- Both are correct but II does not explain I
+- I is correct but II is not
+- I is not correct but II is correct
+
+### Method 1: Shortcut, the USA leads
+1. The USA is the world's largest fuel ethanol producer (over half of world output, around 15 billion gallons a year), with Brazil second. Statement I is wrong.
+2. US ethanol comes mainly from corn and Brazil's mainly from sugarcane. Statement II is right. **Answer (d).**
+
+### Sources
+- [Ethanol fuel](https://en.wikipedia.org/wiki/Ethanol_fuel)
+
+## Q64 | mcq | Environment · heat stress | c | m=2 neg=0.66
+A World Bank report warned that India could become one of the first places where wet-bulb temperatures routinely exceed 35 degrees C. Which implications does this carry?
+1. Peninsular India will most likely suffer floods, tropical cyclones and droughts.
+2. The survival of animals, humans included, will be affected, because losing body heat by sweating becomes hard.
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, what wet-bulb 35 means
+1. Wet-bulb temperature combines heat and humidity. At about 35 degrees C, sweat can no longer evaporate fast enough to cool the body, so even a healthy person at rest cannot survive for long: statement 2 is right.
+2. The World Bank report (Climate Investment Opportunities in India's Cooling Sector, 2022) set this risk alongside the wider climate threats of floods, cyclones and droughts facing the peninsula, and UPSC's key accepts statement 1 too. **Answer (c).**
+
+### Sources
+- [Wet-bulb temperature](https://en.wikipedia.org/wiki/Wet-bulb_temperature)
+- [Lesson: Environment and ecology](/lessons/environment-and-ecology)
+
+## Q65 | mcq | Economy · budget | a | m=2 neg=0.66
+A country's fiscal deficit is Rs 50,000 crore. It receives Rs 10,000 crore as non-debt capital receipts, and its interest payments are Rs 1,500 crore. What is its gross primary deficit?
+- Rs 48,500 crore
+- Rs 51,500 crore
+- Rs 58,500 crore
+- None of the above
+
+### Method 1: Shortcut, primary deficit = fiscal deficit minus interest
+1. The fiscal deficit is already what is left after counting non-debt capital receipts, so the Rs 10,000 crore is a distractor.
+2. Gross primary deficit = 50,000 minus 1,500 = 48,500. **Answer (a).**
+3. (b) adds interest instead of subtracting it; (c) wrongly adds the non-debt receipts back in.
+
+### Check it by computer
+```python
+fiscal_deficit, interest = 50000, 1500
+print(fiscal_deficit - interest)
+```
+
+### Sources
+- [Lesson: Indian economy](/lessons/indian-economy)
+- [NCERT Class 12 Macroeconomics, Chapter 5: Government Budget](https://ncert.nic.in/textbook.php?leec2=5-6)
+
+## Q66 | mcq | Economy · fiscal federalism | c | m=2 neg=0.66
+Which of these were recommendations of the Fifteenth Finance Commission?
+1. Grants of Rs 4,800 crore from 2022 to 2023 through 2025 to 2026 to reward States for better educational outcomes
+2. 45 per cent of the net proceeds of Union taxes to go to the States
+3. Rs 45,000 crore as performance-based incentives to States for agricultural reforms
+4. Bringing back tax effort as a criterion to reward fiscal performance
+
+Select the answer:
+- 1, 2 and 3
+- 1, 2 and 4
+- 1, 3 and 4
+- 2, 3 and 4
+
+### Method 1: Shortcut, the States' share was 41 per cent
+1. The Fifteenth Finance Commission (2021 to 2026) set the States' share of the divisible pool at 41 per cent (42 per cent less 1 for the new UTs of Jammu and Kashmir and Ladakh). Item 2 is wrong, which removes every option but (c).
+2. Its report did recommend Rs 4,800 crore of grants for education outcomes, Rs 45,000 crore of incentives for agricultural reforms, and gave a 2.5 per cent weight to tax effort in the devolution formula. **Answer (c).**
+
+### Sources
+- [Fifteenth Finance Commission](https://en.wikipedia.org/wiki/Fifteenth_Finance_Commission)
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+
+## Q67 | mcq | Economy · international institutions | c | m=2 neg=0.66
+Consider these statements on the International Bank for Reconstruction and Development (IBRD):
+1. It gives loans and guarantees to middle-income countries.
+2. It works on its own, with no partners, to help developing countries cut poverty.
+3. It was set up to help Europe rebuild after the Second World War.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, "single-handedly" is the trap
+1. The IBRD, created at Bretton Woods in 1944, first lent for post-war European reconstruction (its first loan went to France in 1947): 3 is right. Today it lends to middle-income and creditworthy poorer countries: 1 is right.
+2. It works as part of the World Bank Group alongside IDA, IFC, MIGA and ICSID and with many partners: 2 is wrong. **Answer (c).**
+
+### Sources
+- [World Bank: IBRD](https://www.worldbank.org/en/who-we-are/ibrd)
+
+## Q68 | mcq | Economy · payment systems | a | m=2 neg=0.66
+Consider these statements on RTGS and NEFT:
+1. RTGS settles each payment at once, while NEFT takes some time.
+2. RTGS charges the customer for incoming transfers, but NEFT does not.
+3. RTGS works only at restricted hours on some days, but NEFT does not.
+
+Which are correct?
+- 1 only
+- 1 and 2
+- 1 and 3
+- 3 only
+
+### Method 1: Shortcut, both now run round the clock
+1. RTGS settles transactions one by one in real time; NEFT settles in half-hourly batches. Statement 1 is right.
+2. Neither system charges for incoming (inward) transfers. Statement 2 is wrong.
+3. NEFT became 24x7 in December 2019 and RTGS in December 2020, so both run all days. Statement 3 is wrong. **Answer (a).**
+
+### Sources
+- [RBI: RTGS FAQs](https://www.rbi.org.in/commonman/English/Scripts/FAQs.aspx?Id=3510)
+- [Lesson: Indian economy](/lessons/indian-economy)
+
+## Q69 | mcq | Economy · digital payments | b | m=2 neg=0.66
+Besides India, how many of these countries accepted UPI for merchant payments (as of May 2025)?
+1. United Arab Emirates
+2. France
+3. Germany
+4. Singapore
+5. Bangladesh
+- Only two
+- Only three
+- Only four
+- All five
+
+### Method 1: Shortcut, list where NIPL has launched
+1. NPCI International has launched UPI merchant acceptance in the UAE, France (starting at the Eiffel Tower in February 2024) and Singapore, as well as Bhutan, Nepal, Sri Lanka and Mauritius.
+2. Germany and Bangladesh did not have UPI merchant payments at the time. Three. **Answer (b).**
+
+### Sources
+- [NPCI International](https://www.npci.org.in/)
+- [Unified Payments Interface](https://en.wikipedia.org/wiki/Unified_Payments_Interface)
+
+## Q70 | mcq | Economy · energy schemes | d | m=2 neg=0.66
+Consider these statements on the PM Surya Ghar Muft Bijli Yojana:
+1. It aims to put rooftop solar on one crore homes.
+2. The Ministry of New and Renewable Energy aims to train grassroots workers to install, run, maintain and repair rooftop solar.
+3. Its capacity-building part aims to create more than three lakh skilled workers by fresh training and up-skilling.
+
+Which are correct?
+- 1 and 2 only
+- 1 and 3 only
+- 2 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, all three are from the scheme's guidelines
+1. Launched in February 2024, the scheme aims to give one crore households rooftop solar with up to 300 units of free electricity a month.
+2. MNRE's capacity-building component plans training at the grassroots and a target of over three lakh skilled workers, including solar PV technicians. All three. **Answer (d).**
+
+### Sources
+- [PM Surya Ghar portal](https://pmsuryaghar.gov.in/)
+- [PM Surya Ghar Muft Bijli Yojana](https://en.wikipedia.org/wiki/PM_Surya_Ghar_Muft_Bijli_Yojana)
+
+## Q71 | mcq | Modern history · Gandhi | b | m=2 neg=0.66
+On which occasion did Gandhi say that "sedition has become my religion"?
+- The Champaran Satyagraha
+- Breaking the salt law at Dandi
+- The Second Round Table Conference in London
+- The launch of the Quit India Movement
+
+### Method 1: Shortcut, open defiance of the law
+1. The remark belongs to the Salt Satyagraha of 1930, when Gandhi openly broke the salt law; he declared that disaffection towards the British Government, i.e. sedition, had become his religion.
+2. At Champaran (1917) he offered to obey the court; at the Round Table (1931) he negotiated; Quit India (1942) is remembered for "Do or Die". **Answer (b).**
+
+### Sources
+- [Salt March](https://en.wikipedia.org/wiki/Salt_March)
+- [Lesson: Modern Indian history](/lessons/modern-indian-history)
+
+## Q72 | mcq | Ancient history · Harappan civilisation | c | m=2 neg=0.66
+The "Dancing Girl" figurine from Mohenjo-daro is made of:
+- Carnelian
+- Clay
+- Bronze
+- Gold
+
+### Method 1: Shortcut, the lost-wax masterpiece
+1. The Dancing Girl, about 10.5 cm tall, was cast in bronze by the lost-wax method around 2500 BCE.
+2. It is now in the National Museum, New Delhi. **Answer (c).**
+
+### Sources
+- [Dancing Girl (prehistoric sculpture)](https://en.wikipedia.org/wiki/Dancing_Girl_(prehistoric_sculpture))
+
+## Q73 | mcq | Modern history · national movement | b | m=2 neg=0.66
+Who gave legal defence to those arrested after the Chauri Chaura incident (1922)?
+- C. R. Das
+- Madan Mohan Malaviya and Krishna Kant
+- Saifuddin Kitchlew and Khwaja Hasan Nizami
+- M. A. Jinnah
+
+### Method 1: Shortcut, the Allahabad High Court appeal
+1. Of 172 people sentenced to death by the sessions court, the appeal in the Allahabad High Court was argued by Madan Mohan Malaviya (assisted by Krishna Kant Malaviya); the court confirmed the death sentence for 19 and reduced the rest.
+2. C. R. Das was himself in jail at the time, and the others played no role in the defence. **Answer (b).**
+
+### Sources
+- [Chauri Chaura incident](https://en.wikipedia.org/wiki/Chauri_Chaura_incident)
+- [Lesson: Modern Indian history](/lessons/modern-indian-history)
+
+## Q74 | mcq | Modern history · Gandhi | a | m=2 neg=0.66
+Gandhi always opposed untouchability. After which event did he make the uplift of "Harijans" part of his political and social programme?
+- The Poona Pact
+- The Gandhi-Irwin Pact (Delhi Pact)
+- The arrest of Congress leaders at the start of Quit India
+- The Government of India Act, 1935
+
+### Method 1: Shortcut, 1932 to 1934
+1. After the Communal Award (1932) Gandhi fasted in Yerwada jail, which led to the Poona Pact (September 1932) with Ambedkar.
+2. Straight after, he founded the Harijan Sevak Sangh (1932), started the weekly Harijan (1933) and toured India on the Harijan cause (1933 to 1934). **Answer (a).**
+
+### Sources
+- [Poona Pact](https://en.wikipedia.org/wiki/Poona_Pact)
+- [Lesson: Modern Indian history](/lessons/modern-indian-history)
