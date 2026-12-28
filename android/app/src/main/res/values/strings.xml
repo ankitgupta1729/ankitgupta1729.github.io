@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Polymath</string>
+    <string name="launch_url" translatable="false">https://ankitgupta1729.github.io/?source=android</string>
+    <string name="manifest_url" translatable="false">https://ankitgupta1729.github.io/manifest.webmanifest</string>
+    <string name="s_poly">Ask Poly</string>
+    <string name="s_tests">Mock tests</string>
+    <string name="s_cards">Flashcards</string>
+    <string name="s_lab">3D lab</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://ankitgupta1729.github.io\"}}]</string>
+</resources>

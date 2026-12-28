@@ -1,0 +1,36 @@
+plugins { id "com.android.application" }
+
+// The signing key is never in this repository. The release build reads it from the environment, see android/README.md.
+def keyFile = System.getenv("POLYMATH_KEY_FILE")
+
+android {
+    namespace "io.github.ankitgupta1729.polymath"
+    compileSdk 36
+    defaultConfig {
+        applicationId "io.github.ankitgupta1729.polymath" // can never change once the app is on Google Play
+        minSdk 23
+        targetSdk 36
+        versionCode((System.getenv("POLYMATH_VERSION_CODE") ?: "1") as int) // must go up with every upload to Google Play
+        versionName System.getenv("POLYMATH_VERSION_NAME") ?: "1.0.0"
+    }
+    signingConfigs {
+        if (keyFile) upload {
+            storeFile file(keyFile)
+            storeType "PKCS12"
+            storePassword System.getenv("POLYMATH_KEY_PASSWORD")
+            keyAlias "polymath"
+            keyPassword System.getenv("POLYMATH_KEY_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            if (keyFile) signingConfig signingConfigs.upload
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0" }

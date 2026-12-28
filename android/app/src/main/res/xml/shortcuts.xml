@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="poly" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_poly" android:shortcutLongLabel="@string/s_poly">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.ankitgupta1729.polymath" android:targetClass="io.github.ankitgupta1729.polymath.LauncherActivity" android:data="https://ankitgupta1729.github.io/assistant/" />
+    </shortcut>
+    <shortcut android:shortcutId="tests" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_tests" android:shortcutLongLabel="@string/s_tests">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.ankitgupta1729.polymath" android:targetClass="io.github.ankitgupta1729.polymath.LauncherActivity" android:data="https://ankitgupta1729.github.io/mock-tests/" />
+    </shortcut>
+    <shortcut android:shortcutId="cards" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_cards" android:shortcutLongLabel="@string/s_cards">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.ankitgupta1729.polymath" android:targetClass="io.github.ankitgupta1729.polymath.LauncherActivity" android:data="https://ankitgupta1729.github.io/flashcards/" />
+    </shortcut>
+    <shortcut android:shortcutId="lab" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_lab" android:shortcutLongLabel="@string/s_lab">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.ankitgupta1729.polymath" android:targetClass="io.github.ankitgupta1729.polymath.LauncherActivity" android:data="https://ankitgupta1729.github.io/3d/" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,69 @@
+# The Polymath Android app: a small app that opens this site full screen, so it updates whenever the site does.
+# A push to the android-app branch builds a test copy and tries it on an emulated phone. "Run workflow" builds the
+# signed file for Google Play, using a key that only the owner holds (see android/README.md).
+name: Android app
+on:
+  workflow_dispatch:
+    inputs:
+      version_name: { description: "Version people see, such as 1.0.0", required: true, default: "1.0.0" }
+      version_code: { description: "Whole number, one higher than the last upload", required: true, default: "1" }
+  push:
+    branches: [android-app]
+    paths: ["android/**", ".github/workflows/android.yml"]
+permissions:
+  contents: read
+concurrency: { group: "android-${{ github.event_name }}", cancel-in-progress: true }
+jobs:
+  test:
+    if: github.event_name == 'push' && github.repository == 'ankitgupta1729/ankitgupta1729.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: android }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Build
+        working-directory: android
+        run: ./gradlew --no-daemon -q assembleDebug bundleRelease lintDebug && ls -la app/build/outputs/apk/debug app/build/outputs/bundle/release
+      - name: Try it on an emulated phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          bash android/test/emulator.sh
+      - name: Keep the results on their own branch
+        if: always()
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p out; cp android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/bundle/release/*.aab android/app/build/reports/lint-results-debug.txt out/ 2>/dev/null || true
+          cd out; git init -q -b android-test-results; git add -A
+          git -c user.name=polymath-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Test results for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" android-test-results
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'ankitgupta1729/ankitgupta1729.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: android }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Build and sign
+        working-directory: android
+        env:
+          KEY: ${{ secrets.POLYMATH_UPLOAD_KEY }}
+          POLYMATH_KEY_PASSWORD: ${{ secrets.POLYMATH_KEY_PASSWORD }}
+          POLYMATH_VERSION_NAME: ${{ inputs.version_name }}
+          POLYMATH_VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          [ -n "$KEY" ] && [ -n "$POLYMATH_KEY_PASSWORD" ] || { echo "::error::Add the two secrets first: android/README.md, step 1."; exit 1; }
+          export POLYMATH_KEY_FILE="$RUNNER_TEMP/upload.p12"; printf %s "$KEY" | base64 -d > "$POLYMATH_KEY_FILE"
+          ./gradlew --no-daemon -q bundleRelease assembleRelease
+          mkdir ../up && cp app/build/outputs/bundle/release/app-release.aab ../up/Polymath-$POLYMATH_VERSION_NAME.aab
+          cp app/build/outputs/apk/release/app-release.apk ../up/Polymath-$POLYMATH_VERSION_NAME.apk
+          echo "### Upload key fingerprint (SHA-256)" >> "$GITHUB_STEP_SUMMARY"
+          keytool -list -v -storetype PKCS12 -keystore "$POLYMATH_KEY_FILE" -storepass:env POLYMATH_KEY_PASSWORD | grep SHA256: >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$POLYMATH_KEY_FILE"
+      - uses: actions/upload-artifact@v4
+        with: { name: Polymath-for-Google-Play, path: up/, if-no-files-found: error }
