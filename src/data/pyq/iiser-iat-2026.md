@@ -188,3 +188,196 @@ A girl is born with all the primary oocytes she will ever have. At what stage of
 ### Sources
 - [Lesson: Human reproduction and health](/lessons/human-reproduction-and-health)
 - [NCERT Biology Class 12, Human reproduction](https://ncert.nic.in/textbook.php)
+
+## C1 | mcq | Coordination chemistry · spin-only magnetic moment | a | m=4 neg=1 part=Chemistry
+All four complexes are octahedral. Which has the largest spin-only magnetic moment?
+- [Cr(H₂O)₄(OH)₂]
+- [V(H₂O)₄I₂]⁺
+- [Fe(NH₃)₄(CN)₂]⁺
+- [Co(NH₃)₄Cl₂]
+
+### Method 1: Shortcut, count unpaired electrons from the oxidation state and the ligand field
+1. Cr: the complex is neutral with two OH⁻, so Cr(II), d⁴. Water and hydroxide are weak-field ligands, so it is high spin: 4 unpaired, $\mu = \sqrt{4\cdot 6} \approx 4.90$ BM.
+2. V: charge +1 with two I⁻, so V(III), d²: 2 unpaired, $\sqrt{8} \approx 2.83$ BM.
+3. Fe: charge +1 with two CN⁻, so Fe(III), d⁵. Cyanide and ammonia together make a strong field, so it is low spin: 1 unpaired, $\sqrt{3} \approx 1.73$ BM.
+4. Co: neutral with two Cl⁻, so Co(II), d⁷, high spin with ammonia and chloride: 3 unpaired, $\sqrt{15} \approx 3.87$ BM.
+5. The largest is the chromium complex. **Answer (a).**
+6. The trap is (c): Fe(III) would have 5 unpaired electrons only if it were high spin, but CN⁻ pairs them.
+
+### Check it by computer
+```python
+import math
+for name, n in [("Cr(II) d4 HS", 4), ("V(III) d2", 2), ("Fe(III) d5 LS", 1), ("Co(II) d7 HS", 3)]:
+    print(name, round(math.sqrt(n * (n + 2)), 2))
+```
+
+### Sources
+- [Lesson: Periodic table and coordination compounds](/lessons/periodic-table-and-coordination-compounds)
+- [Wikipedia: Spin states (d electrons)](https://en.wikipedia.org/wiki/Spin_states_(d_electrons))
+
+## C2 | mcq | Redox · balancing dichromate | a | m=4 neg=1 part=Chemistry
+How many H⁺ ions and how many electrons are needed to reduce one Cr₂O₇²⁻ ion to Cr³⁺ in acidic solution?
+- 14, 6
+- 6, 14
+- 7, 3
+- 7, 6
+
+### Method 1: Shortcut, balance the half-reaction
+1. Cr goes from +6 to +3: 3 electrons per Cr, so 6 for two Cr atoms.
+2. Seven oxygens become 7 H₂O, which need 14 H⁺: $\mathrm{Cr_2O_7^{2-} + 14H^+ + 6e^- \to 2Cr^{3+} + 7H_2O}$.
+3. Charge check: left $-2 + 14 - 6 = +6$, right $2 \times 3 = +6$. **Answer (a).**
+4. (b) swaps the numbers; (c) and (d) count one chromium or forget the second set of oxygens.
+
+### Sources
+- [Lesson: Mole concept and stoichiometry](/lessons/mole-concept-and-stoichiometry)
+- [NCERT Chemistry Class 11, Redox reactions](https://ncert.nic.in/textbook.php)
+
+## C3 | mcq | Chemical bonding · molecular orbital theory | a | m=4 neg=1 part=Chemistry
+Which molecule's bond order goes up when it loses an electron from its highest occupied molecular orbital?
+- F₂
+- N₂
+- C₂
+- B₂
+
+### Method 1: Shortcut, bond order rises only if the HOMO is antibonding
+1. Bond order $= \tfrac12$(bonding − antibonding electrons). Removing an antibonding electron raises it by ½; removing a bonding electron lowers it.
+2. F₂ (14 valence electrons) has its HOMO in $\pi^*2p$, which is antibonding. F₂⁺ has bond order 1.5 against 1 for F₂. **Answer (a).**
+3. N₂'s HOMO is $\sigma 2p$, C₂'s and B₂'s are $\pi 2p$: all bonding, so their bond orders fall (3 → 2.5, 2 → 1.5, 1 → 0.5).
+
+### Sources
+- [Lesson: Chemical bonding](/lessons/chemical-bonding)
+- [LibreTexts: Molecular orbital theory](https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)/09%3A_Molecular_Geometry_and_Bonding_Theories/9.08%3A_Second-Row_Diatomic_Molecules)
+
+## C4 | mcq | Coordination chemistry · π donation and back-bonding | a | m=4 neg=1 part=Chemistry
+Metal-ligand π bonds form in Mn₂(CO)₁₀ and in [MnO₄]⁻. In which direction is the electron pair donated in each?
+- Mn₂(CO)₁₀: metal to ligand; [MnO₄]⁻: ligand to metal
+- Mn₂(CO)₁₀: ligand to metal; [MnO₄]⁻: ligand to metal
+- Mn₂(CO)₁₀: metal to ligand; [MnO₄]⁻: metal to ligand
+- Mn₂(CO)₁₀: ligand to metal; [MnO₄]⁻: metal to ligand
+
+### Method 1: Shortcut, a low-valent metal gives, a high-valent metal takes
+1. In Mn₂(CO)₁₀ manganese is in oxidation state 0 with filled d orbitals. CO has empty $\pi^*$ orbitals, so the metal donates into them (back-bonding): metal → ligand.
+2. In [MnO₄]⁻ manganese is +7 (d⁰): its d orbitals are empty. The oxide ions have filled p orbitals, so they donate into the metal: ligand → metal (a π-donor ligand). **Answer (a).**
+3. Each other option reverses at least one direction, which would need electrons that the donor does not have.
+
+### Sources
+- [Lesson: Periodic table and coordination compounds](/lessons/periodic-table-and-coordination-compounds)
+- [Wikipedia: Pi backbonding](https://en.wikipedia.org/wiki/Pi_backbonding)
+
+## C5 | mcq | Chemical bonding · bond energy trends | a | m=4 neg=1 part=Chemistry
+Compare bond energies: (1) C=S with C=Te, and (2) Cl–Cl with F–F.
+- C=S > C=Te and Cl–Cl > F–F
+- C=Te > C=S and Cl–Cl > F–F
+- C=Te > C=S and F–F > Cl–Cl
+- C=S > C=Te and F–F > Cl–Cl
+
+### Method 1: Shortcut, bigger atoms overlap worse, except fluorine's lone pairs
+1. Going down group 16, the p orbitals get larger and more diffuse, so the π overlap with carbon's 2p falls sharply: C=S is stronger than C=Te.
+2. F–F is unusually weak (about 159 kJ/mol) because the short bond pushes the lone pairs of the two small F atoms together. Cl–Cl is about 243 kJ/mol. So Cl–Cl > F–F. **Answer (a).**
+3. The trap is (d): expecting bond strength to fall steadily down group 17, which fails at fluorine.
+
+### Sources
+- [Lesson: Chemical bonding](/lessons/chemical-bonding)
+- [Wikipedia: Bond-dissociation energy](https://en.wikipedia.org/wiki/Bond-dissociation_energy)
+
+## C6 | mcq | Organic chemistry · SN1 reactions | a | m=4 neg=1 part=Chemistry
+tert-Butyl bromide reacts with hydroxide ion to give tert-butyl alcohol. Which statement about this reaction is NOT correct?
+- The rate falls when the solvent is changed from ethanol to a 1:1 mixture of ethanol and water
+- The rate does not change when the hydroxide concentration is raised
+- The slow step is the ionisation of tert-butyl bromide
+- The rate is proportional to the concentration of tert-butyl bromide
+
+### Method 1: Shortcut, a tertiary halide goes SN1, and polar solvents speed SN1
+1. The tertiary carbon is too crowded for backside attack, and the tertiary carbocation is stable, so the reaction is SN1: slow ionisation to (CH₃)₃C⁺ and Br⁻, then fast capture by OH⁻.
+2. Rate $= k[\text{t-BuBr}]$: (b), (c) and (d) are all correct.
+3. The ionisation step creates charges, and a more polar, protic solvent stabilises them. Adding water makes the solvent more polar, so the rate rises, not falls. Statement (a) is the incorrect one. **Answer (a).**
+
+### Sources
+- [Lesson: Organic reactions](/lessons/organic-reactions)
+- [Wikipedia: SN1 reaction](https://en.wikipedia.org/wiki/SN1_reaction)
+
+## C11 | mcq | Mole concept · dilution and mixing | a | m=4 neg=1 part=Chemistry
+100 mL of 1.0 M NaOH is diluted with water to 1.0 L. Half of it is thrown away, and 100 mL of 0.5 M NaOH is added to what is left. What is the final concentration?
+- 0.17 M
+- 0.10 M
+- 0.50 M
+- 0.33 M
+
+### Method 1: Shortcut, track moles, then volume
+1. Moles of NaOH at first: $0.100 \times 1.0 = 0.10$ mol in 1.0 L.
+2. Keeping half leaves 0.05 mol in 0.50 L.
+3. Adding $0.100 \times 0.5 = 0.05$ mol in 0.10 L gives 0.10 mol in 0.60 L.
+4. $0.10/0.60 = 0.167$ M. **Answer (a).**
+5. (b) forgets the added solution; (c) and (d) come from adding molarities or volumes wrongly.
+
+### Check it by computer
+```python
+mol = 0.100 * 1.0 / 2 + 0.100 * 0.5
+vol = 1.0 / 2 + 0.100
+print(round(mol / vol, 3))  # 0.167
+```
+
+### Sources
+- [Lesson: Mole concept and stoichiometry](/lessons/mole-concept-and-stoichiometry)
+- [OpenStax Chemistry 2e, Solution concentration](https://openstax.org/books/chemistry-2e/pages/3-3-molarity)
+
+## C13 | mcq | Atomic structure · Bohr model | a | m=4 neg=1 part=Chemistry
+Find the ratio of the electron's speed in the fourth orbit of Be³⁺ to its speed in the second orbit of He⁺.
+- 1:1
+- 1:2
+- 3:2
+- 6:1
+
+### Method 1: Shortcut, Bohr speed goes as Z/n
+1. In the Bohr model $v_n = 2.19\times10^6\,\dfrac{Z}{n}$ m/s.
+2. Be³⁺: $Z = 4$, $n = 4$, so $Z/n = 1$. He⁺: $Z = 2$, $n = 2$, so $Z/n = 1$.
+3. The speeds are equal. **Answer (a).**
+4. (b) and (c) come from using $Z/n^2$ (the energy rule) or $n^2/Z$ (the radius rule) instead.
+
+### Sources
+- [Lesson: Hydrogen atom](/lessons/hydrogen-atom)
+- [OpenStax University Physics 3, Bohr's model of the hydrogen atom](https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom)
+
+## C14 | mcq | Solutions · deviations from Raoult's law | a | m=4 neg=1 part=Chemistry
+Two volatile liquids X and Y attract each other (X–Y) more strongly than they attract their own kind (X–X, Y–Y). For an equimolar solution with total vapour pressure $p_{total}$, and pure vapour pressures $p^\circ_X$, $p^\circ_Y$, which is true?
+- $p_{total} < (p^\circ_X + p^\circ_Y)/2$
+- $p_{total} = (p^\circ_X + p^\circ_Y)/2$
+- $p_{total} = p^\circ_X + p^\circ_Y$
+- $p_{total} > (p^\circ_X + p^\circ_Y)/2$
+
+### Method 1: Shortcut, stronger mixed attraction means negative deviation
+1. An ideal equimolar solution would have $p = \tfrac12 p^\circ_X + \tfrac12 p^\circ_Y$ by Raoult's law.
+2. When X–Y attraction is stronger, molecules escape less easily than in the pure liquids, so the vapour pressure is lower than the ideal value (negative deviation, like acetone and chloroform). **Answer (a).**
+3. (b) is the ideal case, (d) is a positive deviation (weaker mixed attraction), and (c) adds full pressures, which no mixture does.
+
+### Sources
+- [Lesson: Chemical thermodynamics and equilibrium](/lessons/chemical-thermodynamics-and-equilibrium)
+- [Wikipedia: Raoult's law](https://en.wikipedia.org/wiki/Raoult%27s_law)
+
+## C15 | mcq | Chemical kinetics · Arrhenius equation | a | m=4 neg=1 part=Chemistry
+A first-order reaction (rate constant in s⁻¹) has $k = 5.0\times10^{-5}\ \mathrm{s^{-1}}$ at 600 K and $E_a = 191.47$ kJ/mol. At what temperature is its half-life 152 s? Take $A$ and $E_a$ as constant and $R = 8.314$ J K⁻¹ mol⁻¹.
+- 680 K
+- 640 K
+- 760 K
+- 720 K
+
+### Method 1: Shortcut, find the new k, then use the two-temperature Arrhenius form
+1. The unit s⁻¹ means first order, so $k_2 = \ln 2 / 152 = 4.56\times10^{-3}\ \mathrm{s^{-1}}$.
+2. $\ln(k_2/k_1) = \ln 91.2 = 4.513$.
+3. $\dfrac{1}{T_2} = \dfrac{1}{600} - \dfrac{R}{E_a}\ln\dfrac{k_2}{k_1} = 0.0016667 - \dfrac{8.314 \times 4.513}{191470} = 0.0016667 - 0.0001960 = 0.0014707$.
+4. $T_2 = 680$ K. **Answer (a).**
+
+### Method 2: Check an option
+1. At 680 K, $\ln(k_2/k_1) = \dfrac{E_a}{R}\left(\dfrac{1}{600} - \dfrac{1}{680}\right) = 23030 \times 1.961\times10^{-4} = 4.516$, so $k_2 = 4.57\times10^{-3}$ and $t_{1/2} = 0.693/k_2 \approx 152$ s. It fits.
+
+### Check it by computer
+```python
+import math
+k1, Ea, R = 5e-5, 191470, 8.314
+k2 = math.log(2) / 152
+print(round(1 / (1/600 - R * math.log(k2 / k1) / Ea)))  # 680
+```
+
+### Sources
+- [Lesson: Chemical kinetics and electrochemistry](/lessons/chemical-kinetics-and-electrochemistry)
+- [OpenStax Chemistry 2e, The Arrhenius equation](https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory)
