@@ -7,7 +7,7 @@ title: JEST 2025, Physics
 paper: https://www.physicsbyfiziks.com/wp-content/uploads/2025/08/JEST-Physics-2025_Question-Paper.pdf
 source: unofficial
 status: unverified
-key: No official key could be checked: JEST's 2025 answer key is no longer on jest.org.in, so every answer here is our own worked solution, compared with two coaching-centre keys (Physics by fiziks and S. N. Bose Physics Learning Centre). We agree with both on 47 of the 50 questions; A23, B3 and C9 carry notes.
+key: No official key could be checked: JEST's 2025 answer key is no longer on jest.org.in, so every answer here is our own worked solution, compared with two coaching-centre keys (Physics by fiziks and S. N. Bose Physics Learning Centre). We agree with both on 46 questions and with the fiziks key on B13 (a figure question we could not match in the other copy); A23, B3 and C9 carry notes where the keys differ.
 marking: 50 questions, 100 marks, 3 hours. Section A, 25 multiple-choice questions, +1 or −1/3. Section B, 15 multiple-choice questions, +3 or −1. Section C, 10 numerical-answer questions, +3, no negative marks.
 notes: JEST no longer posts the 2025 paper, so this follows a public copy made by the coaching centre Physics by fiziks; another public copy (S. N. Bose Physics Learning Centre) has the same questions in a different order. Questions are numbered A1 to A25, B1 to B15 and C1 to C10 as in that copy, and restated in our own words with their exact data; figures are described in words. Several of these questions reappear in JEST's own sample paper for JEST 2026.
 ---
@@ -656,3 +656,299 @@ print(round(2*VT*math.log(2)*1e3, 1), "mV")  # 35.9
 ### Sources
 - [Lesson: Basic electronics](/lessons/basic-electronics)
 - [Shockley diode equation](https://en.wikipedia.org/wiki/Shockley_diode_equation)
+
+## B11 | mcq | Electrostatics · charge density from a potential | b | m=3 neg=1 part=B
+The time-averaged electrostatic potential of a neutral hydrogen atom is $\Phi(r) = \dfrac{q}{4\pi\epsilon_0}\dfrac{e^{-\alpha r}}{r}\left(1 + \dfrac{\alpha r}{2}\right)$. Which classical charge distribution produces it?
+- $-\dfrac{q}{8\pi}\alpha^3 e^{-\alpha r}$
+- $-\dfrac{q}{8\pi}\alpha^3 e^{-\alpha r} + q\,\delta^3(\vec r)$
+- $\dfrac{q}{8\pi}\alpha^3 e^{-\alpha r}\left(1 + \dfrac{\alpha r}{2}\right) - q\,\delta^3(\vec r)$
+- $q\,e^{-\alpha r}\left(1 + \dfrac{\alpha r}{2}\right)$
+
+### Method 1: Shortcut, a neutral atom needs a point nucleus plus a cloud
+1. Near $r = 0$, $\Phi \approx \dfrac{q}{4\pi\epsilon_0 r}$: a point charge $q$ at the origin, the term $q\,\delta^3(\vec r)$.
+2. Far away $\Phi$ dies exponentially, so the total charge is zero: the rest must be a negative cloud of total charge $-q$.
+3. Only option (b) has $+q$ at the centre and a negative cloud; check the cloud's charge: $\int_0^\infty \dfrac{q\alpha^3}{8\pi} e^{-\alpha r} 4\pi r^2 dr = \dfrac{q\alpha^3}{8\pi}\cdot\dfrac{8\pi}{\alpha^3} = q$. **Answer (b).**
+
+### Method 2: Poisson's equation
+1. For $r > 0$, $\rho = -\epsilon_0 \nabla^2\Phi = -\dfrac{\epsilon_0}{r^2}\dfrac{d}{dr}\left(r^2 \dfrac{d\Phi}{dr}\right)$, which works out to $-\dfrac{q\alpha^3}{8\pi}e^{-\alpha r}$.
+2. The $1/r$ behaviour at the origin adds the point charge $q\,\delta^3(\vec r)$.
+
+### Check it by computer
+```python
+import sympy as sp
+r, a, q = sp.symbols('r alpha q', positive=True)
+phi = q/(4*sp.pi)*sp.exp(-a*r)/r*(1 + a*r/2)     # units with epsilon_0 = 1
+rho = -sp.diff(r**2*sp.diff(phi, r), r)/r**2
+print(sp.simplify(rho))                            # cloud for r > 0
+print(sp.limit(-4*sp.pi*r**2*sp.diff(phi, r), r, 0))  # charge enclosed by a tiny sphere: q
+```
+
+### Sources
+- [Lesson: Electrostatics to Maxwell's equations](/lessons/electrostatics-to-maxwell)
+- [Poisson's equation](https://en.wikipedia.org/wiki/Poisson%27s_equation)
+
+## B12 | mcq | Thermodynamics · stability and entropy | d | m=3 neg=1 part=B
+An isolated system has energy $E$, volume $V$ and particle number $N$, and entropy $S(E, V, N)$. For small changes $\Delta E$ and $\Delta V$, which condition expresses stable thermal equilibrium?
+- $S(E + \Delta E, V + \Delta V, N) + S(E - \Delta E, V - \Delta V, N) + 2S(E, V, N) < 0$
+- $S(E + \Delta E, V + \Delta V, N) - S(E - \Delta E, V - \Delta V, N) - 2S(E, V, N) < 0$
+- $-S(E + \Delta E, V + \Delta V, N) + S(E - \Delta E, V - \Delta V, N) - 2S(E, V, N) < 0$
+- $S(E + \Delta E, V + \Delta V, N) + S(E - \Delta E, V - \Delta V, N) - 2S(E, V, N) < 0$
+
+### Method 1: Shortcut, entropy is at a maximum
+1. Split the system into two equal halves and move $\Delta E$, $\Delta V$ from one to the other. Stability means the total entropy must go down.
+2. That is $S(E + \Delta E, V + \Delta V) + S(E - \Delta E, V - \Delta V) < 2S(E, V)$: $S$ is concave. **Answer (d).**
+3. This is a second difference: to second order it equals $\Delta^2 S < 0$. Options (b) and (c) are first differences with an extra $-2S$, and (a) is negative only if $S$ itself is negative.
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Thermodynamic equilibrium: stability](https://en.wikipedia.org/wiki/Thermodynamic_equilibrium)
+
+## B13 | mcq | Electronics · logic gates | d | m=3 neg=1 part=B
+A circuit has four two-input NAND gates. Gate 1 takes $P$ and $Q$. Gate 2 takes $P$ and the output of gate 1; gate 3 takes $Q$ and the output of gate 1. Gate 4 takes the outputs of gates 2 and 3 and gives $Y$. Time is measured in equal steps: $P$ is high during $0$ to $1$, $2$ to $3$, $4$ to $5$, $6$ to $7$, $8$ to $9$ and low in between; $Q$ is high during $0$ to $2$, $4$ to $6$, $8$ to $10$ and low in between. Which waveform is $Y$ (options as drawn in the paper, read on the same time steps)?
+- high during $0$ to $1$, $3$ to $5$ and $7$ to $9$
+- high during $0$ to $1$, $2$ to $3$, $4$ to $5$, $6$ to $7$, $8$ to $9$ (the same as $P$)
+- high during $2$ to $4$ and $6$ to $8$
+- high during $1$ to $3$ and $5$ to $7$
+
+### Method 1: Shortcut, four NANDs in this pattern make XOR
+1. Let $N = \overline{PQ}$. Gate 2 gives $\overline{P N}$, gate 3 gives $\overline{Q N}$, and gate 4 gives $Y = PN + QN = (P + Q)\overline{PQ} = P \oplus Q$.
+2. $Y$ is high exactly when $P$ and $Q$ differ. Step by step: $0$ to $1$ both high (0), $1$ to $2$ only $Q$ (1), $2$ to $3$ only $P$ (1), $3$ to $4$ both low (0), and the pattern repeats every 4 steps.
+3. So $Y$ is high during $1$ to $3$ and $5$ to $7$. **Answer (d).**
+4. Option (a) is XNOR (high when they agree), (b) is just $P$, and (c) is the right shape shifted by one step.
+
+### Check it by computer
+```python
+P = [1, 0]*5                    # steps 0..9
+Q = ([1, 1, 0, 0]*3)[:10]
+nand = lambda a, b: 1 - a*b
+Y = []
+for p, q in zip(P, Q):
+    n = nand(p, q)
+    Y.append(nand(nand(p, n), nand(q, n)))
+print([t for t, y in enumerate(Y) if y])  # steps 1, 2, 5, 6, 9 are high: 1 to 3, 5 to 7, ...
+```
+
+### Sources
+- [Lesson: Boolean algebra and K-maps](/lessons/boolean-algebra-k-maps)
+- [NAND logic: XOR](https://en.wikipedia.org/wiki/NAND_logic#XOR)
+
+## B14 | mcq | Special relativity · velocity transformation | c | m=3 neg=1 part=B note="Options (c) and (d) have the same value; both coaching keys give (c)."
+In frame $S$ a particle has velocity components $v_x = v_y = v_z = c/2$. Frame $S'$ moves at $c/2$ relative to $S$ along the common $x$ axis. What is the ratio of $v_y$ (measured in $S$) to $v'_y$ (measured in $S'$)?
+- $\cos(\pi/3)$
+- $\sin(\pi/6)$
+- $\cos(\pi/6)$
+- $\sin(\pi/3)$
+
+### Method 1: Shortcut, transverse velocity formula
+1. $v'_y = \dfrac{v_y\sqrt{1 - u^2/c^2}}{1 - uv_x/c^2}$ with $u = c/2$.
+2. $\sqrt{1 - 1/4} = \tfrac{\sqrt3}{2}$ and $1 - \tfrac14 = \tfrac34$, so $v'_y = v_y \cdot \dfrac{\sqrt3/2}{3/4} = \dfrac{2}{\sqrt3}v_y$.
+3. $\dfrac{v_y}{v'_y} = \dfrac{\sqrt3}{2} = \cos(\pi/6)$. **Answer (c).**
+4. Option (d), $\sin(\pi/3)$, is the same number, $\sqrt3/2$. The paper lists both, so the intended answer is ambiguous in print; (c) is the one the coaching keys give. Options (a) and (b) equal $\tfrac12$.
+
+### Check it by computer
+```python
+import math
+u, vx, vy = 0.5, 0.5, 0.5     # in units of c
+vyp = vy*math.sqrt(1 - u*u)/(1 - u*vx)
+print(vy/vyp, math.cos(math.pi/6), math.sin(math.pi/3))
+```
+
+### Sources
+- [Lesson: Kinematics and Newton's laws](/lessons/kinematics-and-newtons-laws)
+- [Velocity-addition formula](https://en.wikipedia.org/wiki/Velocity-addition_formula)
+
+## B15 | mcq | Quantum mechanics · perturbation theory | c | m=3 neg=1 part=B
+A one-dimensional harmonic oscillator of mass $m$ and angular frequency $\omega$ gets a perturbation $\lambda x^4$ ($\lambda > 0$). Using $\hat x = \sqrt{\dfrac{\hbar}{2m\omega}}(\hat a + \hat a^\dagger)$, what is the lowest-order correction to the ground-state energy?
+- $\dfrac{3\lambda}{2}\left(\dfrac{\hbar}{m\omega}\right)^2$
+- $\dfrac{5\lambda}{4}\left(\dfrac{\hbar}{m\omega}\right)^2$
+- $\dfrac{3\lambda}{4}\left(\dfrac{\hbar}{m\omega}\right)^2$
+- $\dfrac{5\lambda}{2}\left(\dfrac{\hbar}{m\omega}\right)^2$
+
+### Method 1: Shortcut, Gaussian fourth moment
+1. The ground state is a Gaussian with $\langle x^2\rangle = \sigma^2 = \dfrac{\hbar}{2m\omega}$, and for a Gaussian $\langle x^4\rangle = 3\sigma^4$.
+2. First-order correction: $\lambda\langle x^4\rangle = 3\lambda\left(\dfrac{\hbar}{2m\omega}\right)^2 = \dfrac{3\lambda}{4}\left(\dfrac{\hbar}{m\omega}\right)^2$. **Answer (c).**
+
+### Method 2: Ladder operators
+1. $\langle 0|(\hat a + \hat a^\dagger)^4|0\rangle$ counts the paths of four steps up or down that start and end at $|0\rangle$ and never go below it, weighted by $\sqrt{n}$ factors: $1 + 2 = 3$.
+2. Multiply by $\left(\dfrac{\hbar}{2m\omega}\right)^2$ and $\lambda$ to get the same result. Option (a) forgets the $1/4$ from squaring the $1/2$.
+
+### Check it by computer
+```python
+import numpy as np
+n = 10
+a = np.diag(np.sqrt(np.arange(1, n)), 1)
+X = a + a.T
+print((np.linalg.matrix_power(X, 4))[0, 0])   # 3, so <x^4> = 3 (hbar/2 m w)^2
+```
+
+### Sources
+- [Lesson: Perturbation theory](/lessons/perturbation-theory)
+- [Lesson: The quantum harmonic oscillator](/lessons/harmonic-oscillator-quantum)
+
+## C1 | num | Atomic physics · reduced mass | 272 | m=3 part=C
+Take the proton mass $m_p \approx 1836\,m_e$ and the deuteron mass $m_d \approx 3670\,m_e$, where $m_e$ is the electron mass. By what fraction (in parts per million, to the nearest integer) does the ground-state energy of deuterium differ from that of hydrogen?
+
+### Method 1: Shortcut, energy is proportional to the reduced mass
+1. $E_1 \propto \mu = \dfrac{m_e M}{m_e + M} = \dfrac{m_e}{1 + m_e/M}$.
+2. $\dfrac{\mu_D}{\mu_H} - 1 = \dfrac{1 + 1/1836}{1 + 1/3670} - 1 \approx \dfrac{1}{1836} - \dfrac{1}{3670} = 544.7 - 272.5 = 272.2$ ppm. **Answer 272.**
+
+### Check it by computer
+```python
+mp, md = 1836, 3670
+muH, muD = mp/(mp + 1), md/(md + 1)
+print(round((muD/muH - 1)*1e6))  # 272
+```
+
+### Sources
+- [Lesson: The hydrogen atom](/lessons/hydrogen-atom)
+- [Reduced mass](https://en.wikipedia.org/wiki/Reduced_mass)
+
+## C2 | num | AC circuits · power in an RC circuit | 3444 | m=3 part=C
+A $10\ \text{k}\Omega$ resistor and a $0.5\ \mu\text{F}$ capacitor are in series across a $220\ \text{V}$ (rms), $50\ \text{Hz}$ supply. What average power, in mW to the nearest integer, is dissipated?
+
+### Method 1: Shortcut, only the resistor dissipates
+1. $X_C = \dfrac{1}{2\pi f C} = \dfrac{1}{2\pi \cdot 50 \cdot 0.5\times10^{-6}} = 6366\ \Omega$.
+2. $Z = \sqrt{R^2 + X_C^2} = \sqrt{10^8 + 4.053\times10^7} = 11855\ \Omega$, so $I_{\text{rms}} = 220/11855 = 18.56\ \text{mA}$.
+3. $P = I_{\text{rms}}^2 R = (0.01856)^2 \times 10^4 = 3.444\ \text{W} = 3444\ \text{mW}$. **Answer 3444.**
+
+### Method 2: Power factor
+1. $P = \dfrac{V_{\text{rms}}^2 R}{R^2 + X_C^2} = \dfrac{48400 \times 10^4}{1.4053\times10^8} = 3.444\ \text{W}$, the same.
+
+### Check it by computer
+```python
+import math
+R, C, f, V = 1e4, 0.5e-6, 50, 220
+Xc = 1/(2*math.pi*f*C)
+print(round(V**2*R/(R**2 + Xc**2)*1e3))  # 3444
+```
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [AC power](https://en.wikipedia.org/wiki/AC_power)
+
+## C3 | num | Special relativity · time dilation | 233 | m=3 part=C
+A muon lives on average $2200\ \text{ns}$ in its rest frame. It is created moving at $c/3$. How far, in metres to the nearest integer, does it travel on average before decaying?
+
+### Method 1: Shortcut, distance $= \gamma v\tau$
+1. $\gamma = 1/\sqrt{1 - 1/9} = \dfrac{3}{2\sqrt2} = 1.0607$.
+2. Distance $= \gamma v \tau = 1.0607 \times 10^8\ \text{m/s} \times 2.2\times10^{-6}\ \text{s} = 233.3\ \text{m}$ (with $c = 3\times10^8$ m/s). **Answer 233.**
+3. Without time dilation one gets $220\ \text{m}$, a common slip.
+
+### Check it by computer
+```python
+import math
+c, tau = 3e8, 2.2e-6
+g = 1/math.sqrt(1 - 1/9)
+print(round(g*(c/3)*tau))  # 233
+```
+
+### Sources
+- [Time dilation of moving particles](https://en.wikipedia.org/wiki/Time_dilation#Time_dilation_of_moving_particles)
+- [Lesson: Kinematics and Newton's laws](/lessons/kinematics-and-newtons-laws)
+
+## C4 | num | Optics · single-slit diffraction | 1 | m=3 part=C
+The Fraunhofer pattern of a single slit of width $a$ is $I = A_0^2\left(\dfrac{\sin\beta}{\beta}\right)^2$ with $\beta = \dfrac{\pi a\sin\theta}{\lambda}$, where $\theta$ is the angle from the incident direction. For $a = 1\ \text{mm}$ and $\lambda = 5000\ \text{Å}$, what is the angular separation, in milliradians, between the first minima on the two sides of the central maximum?
+
+### Method 1: Shortcut, minima at $a\sin\theta = \pm\lambda$
+1. The first zeros are at $\beta = \pm\pi$, so $\sin\theta = \pm\lambda/a = \pm 5\times10^{-4}$.
+2. The separation is $2\theta \approx 2\lambda/a = 10^{-3}\ \text{rad} = 1\ \text{mrad}$. **Answer 1.**
+3. The trap is to give the half-width, $0.5$ mrad.
+
+### Sources
+- [Lesson: Optics, rays and waves](/lessons/optics-ray-and-wave)
+- [Diffraction: single slit](https://en.wikipedia.org/wiki/Diffraction#Single-slit_diffraction)
+
+## C5 | num | Thermodynamics · entropy change on heating | 6 | m=3 part=C
+A current of $10\ \text{A}$ flows for $1\ \text{s}$ through a thermally insulated $25\ \Omega$ resistor that starts at $23°\text{C}$. The resistor has mass $10\ \text{g}$ and specific heat $836\ \text{J kg}^{-1}\text{K}^{-1}$. What is its entropy change, in $\text{J K}^{-1}$, to the nearest whole number?
+
+### Method 1: Shortcut, heat it reversibly in your head
+1. Heat produced: $I^2Rt = 100 \times 25 \times 1 = 2500\ \text{J}$. Heat capacity: $mc = 0.01 \times 836 = 8.36\ \text{J/K}$.
+2. Temperature rise $2500/8.36 = 299.0\ \text{K}$: from $296.15\ \text{K}$ to $595.2\ \text{K}$.
+3. Entropy is a state function, so use a reversible path: $\Delta S = mc\ln\dfrac{T_f}{T_i} = 8.36 \ln\dfrac{595.2}{296.15} = 5.84 \approx 6\ \text{J/K}$. **Answer 6.**
+4. Dividing the heat by the initial temperature ($2500/296 = 8.4$) overestimates, because the resistor warms up as it absorbs heat.
+
+### Check it by computer
+```python
+import math
+mc, Ti = 0.01*836, 296.15
+Tf = Ti + 100*25*1/mc
+print(round(mc*math.log(Tf/Ti), 2))  # 5.84
+```
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Entropy: heating a body](https://en.wikipedia.org/wiki/Entropy#Classical_thermodynamics)
+
+## C6 | num | Mechanics · pendulum in an electric field | 2 | m=3 part=C
+A simple pendulum of length $l$ with a bob of mass $m$ has period $T_1$. The bob is now given a charge $+Q$ and made to swing just above an infinite sheet with surface charge density $+\sigma$, where $\dfrac{Q\sigma}{mg\epsilon_0} = \dfrac32$. If the new period is $T_2$, find $T_2/T_1$ (ignore radiation).
+
+### Method 1: Shortcut, a weaker effective gravity
+1. The sheet's field is $\sigma/2\epsilon_0$, uniform and upward, so the bob feels an upward force $\dfrac{Q\sigma}{2\epsilon_0} = \dfrac34 mg$.
+2. Effective gravity: $g_{\text{eff}} = g - \dfrac34 g = \dfrac g4$.
+3. $T \propto 1/\sqrt{g_{\text{eff}}}$, so $T_2/T_1 = \sqrt{4} = 2$. **Answer 2.**
+4. Using $\sigma/\epsilon_0$ (the field near a conductor) would give an upward force $\tfrac32 mg$ and an upside-down pendulum; the sheet here is a plain charged sheet.
+
+### Sources
+- [Lesson: Electrostatics to Maxwell's equations](/lessons/electrostatics-to-maxwell)
+- [Pendulum: period](https://en.wikipedia.org/wiki/Pendulum_(mechanics))
+
+## C7 | num | Complex analysis · residues | 0 | m=3 part=C
+Find $I = \dfrac{3}{2\pi}\oint_C \dfrac{dz}{1 + z^2}$, where $C$ is the circle of radius 2 centred at the origin.
+
+### Method 1: Shortcut, the residues cancel
+1. The poles are at $z = \pm i$, both inside $|z| = 2$.
+2. Residues: at $i$, $\dfrac{1}{2i}$; at $-i$, $-\dfrac{1}{2i}$. They sum to $0$.
+3. So $\oint_C = 2\pi i \times 0 = 0$ and $I = 0$. **Answer 0.**
+
+### Method 2: Large circle
+1. For a rational function that falls like $1/z^2$, the integral over any circle enclosing all poles equals the integral over a huge circle, where it tends to $0$.
+
+### Sources
+- [Lesson: Complex analysis](/lessons/complex-analysis)
+- [Residue theorem](https://en.wikipedia.org/wiki/Residue_theorem)
+
+## C8 | num | Quantum mechanics · free particle | 2 | m=3 part=C
+The wave function of a free particle in one dimension obeys $\dfrac{d^2\psi}{dx^2} = -4\psi$, in units with $\hbar = 1$. What is the magnitude of the particle's momentum?
+
+### Method 1: Shortcut, read off $k$
+1. Solutions are $e^{\pm 2ix}$, so $k = 2$.
+2. $|p| = \hbar k = 2$. **Answer 2.**
+3. Equivalently, $\hat p^2\psi = -\hbar^2\psi'' = 4\psi$, so $p^2 = 4$.
+
+### Sources
+- [Lesson: Particle in a box](/lessons/particle-in-a-box)
+- [Free particle](https://en.wikipedia.org/wiki/Free_particle)
+
+## C9 | num | Linear algebra · minimal polynomial | 8 | m=3 part=C note="Both coaching keys give 6, which does not fit the question as printed; we give 8. JEST's own key could not be checked."
+A $3\times3$ matrix $M$ satisfies $M^2 - 3M + 2I = 0$ and has trace 6. Find $\det M$.
+
+### Method 1: Shortcut, eigenvalues are 1 or 2
+1. $M^2 - 3M + 2I = (M - I)(M - 2I) = 0$, so every eigenvalue is 1 or 2, and $M$ is diagonalisable.
+2. Three eigenvalues from $\{1, 2\}$ summing to 6 must all be 2. Then $M = 2I$ and $\det M = 2^3 = 8$. **Answer 8.**
+
+### Method 2: About the published keys
+1. Both coaching keys print 6. No choice of eigenvalues from $\{1, 2\}$ gives trace 6 and determinant 6; the possible traces are 3, 4, 5, 6 with determinants 1, 2, 4, 8.
+2. So either the keys carry a slip or the original question differed from the public copies. JEST's own key could not be checked, so we give the answer the printed question leads to.
+
+### Check it by computer
+```python
+from itertools import combinations_with_replacement
+from math import prod
+print({sum(e): prod(e) for e in combinations_with_replacement([1, 2], 3)})  # trace: det
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+- [Minimal polynomial](https://en.wikipedia.org/wiki/Minimal_polynomial_(linear_algebra))
+
+## C10 | num | Thermodynamics · Carnot efficiency | 327 | m=3 part=C
+A heat engine works between a hot source and a sink at $27°\text{C}$. Its maximum possible efficiency is 50%. What is the source temperature in $°\text{C}$?
+
+### Method 1: Shortcut, Carnot
+1. $\eta_{\max} = 1 - \dfrac{T_C}{T_H}$, with temperatures in kelvin: $0.5 = 1 - \dfrac{300}{T_H}$.
+2. $T_H = 600\ \text{K} = 327°\text{C}$. **Answer 327.**
+3. Doing it in Celsius ($27/0.5 = 54$) is the classic mistake.
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Carnot's theorem](https://en.wikipedia.org/wiki/Carnot%27s_theorem_(thermodynamics))
