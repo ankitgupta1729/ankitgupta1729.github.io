@@ -8,7 +8,7 @@ android {
     compileSdk 36
     defaultConfig {
         applicationId "io.github.ankitgupta1729.polymath" // can never change once the app is on Google Play
-        minSdk 23
+        minSdk 24
         targetSdk 36
         versionCode((System.getenv("POLYMATH_VERSION_CODE") ?: "1") as int) // must go up with every upload to Google Play
         versionName System.getenv("POLYMATH_VERSION_NAME") ?: "1.0.0"
