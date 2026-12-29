@@ -6,6 +6,7 @@ import { RELEASES, BUILT, day } from "../lib/releases";
 // built by .github/workflows/desktop.yml and published on GitHub Releases.
 const REL = "https://github.com/ankitgupta1729/ankitgupta1729.github.io/releases/download/desktop-v1/";
 const PAGE = "https://github.com/ankitgupta1729/ankitgupta1729.github.io/releases/tag/desktop-v1";
+const STORE = "https://apps.microsoft.com/detail/9p6tcct6jpp7"; // Polymath Study on the Microsoft Store (Windows)
 const DESKTOP = true; // set to false if the desktop builds are ever unavailable
 const platforms = [
   { id: "windows", name: "Windows", icon: "monitor", web: ["Open this site in Microsoft Edge or Google Chrome.", "Press the Install button on this page, or the install icon at the right of the address bar (a screen with a down arrow).", "Polymath appears in the Start menu, and you can pin it to the taskbar."], extra: "In Firefox on Windows, recent versions can also add a site to the taskbar as a web app.", files: [["Polymath-Windows-x64.msi", "Installer (.msi, 4 MB)"]], first: "Windows may say it protected your PC, because the app isn't signed with a paid certificate. Choose More info, then Run anyway." },
@@ -61,6 +62,7 @@ const perks: [string, string, string][] = [
           <p class="mt-4 font-semibold text-gray-900 dark:text-white">Web app</p>
           <ol class="mt-2 grid gap-2">{p.web.map((s, i) => <li class="flex gap-3"><b class="grid size-7 shrink-0 place-items-center rounded-full bg-brand-50 text-sm text-brand-700 dark:bg-white/10 dark:text-brand-200">{i + 1}</b><span>{s}</span></li>)}</ol>
           {p.extra && <p class="mt-3 text-gray-600 dark:text-gray-300">{p.extra}</p>}
+          {p.id === "windows" && <><p class="mt-5 font-semibold text-gray-900 dark:text-white">Microsoft Store</p><p class="mt-1">Free, and checked and signed by Microsoft. In the Store it's called Polymath Study.</p><div class="mt-2"><a class="btn btn-primary" href={STORE} data-ext target="_blank" rel="noopener"><Icon name="monitor" />Get it from the Microsoft Store</a></div></>}
           {DESKTOP && p.files.length > 0 && <><p class="mt-5 font-semibold text-gray-900 dark:text-white">Desktop app</p><div class="mt-2 flex flex-wrap gap-3">{p.files.map(([f, l]) => <a class="btn btn-primary" href={REL + f} data-ext data-file={f}><Icon name="download" />{l}</a>)}</div><p class="mt-3 text-sm text-gray-600 dark:text-gray-300"><b>First time:</b> {p.first}</p></>}
         </article>))}</div>
       {DESKTOP && <p class="mt-6 text-gray-600 dark:text-gray-300">All desktop files, with their SHA-256 checksums, are on the <a class="link" href={PAGE} data-ext target="_blank" rel="noopener">GitHub release page</a>. They are built in the open by GitHub Actions from this site's code.</p>}
@@ -99,7 +101,7 @@ const perks: [string, string, string][] = [
   <section class="wrap grid gap-10 py-14 lg:grid-cols-2">
     <div><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Questions</h2>
       <div class="mt-5 grid gap-3">{[
-        ["Is there an app in the App Store or Google Play?", "Not yet. The web app installs straight from the browser and works the same way, without a store account, and Android makes it a real app in the app drawer."],
+        ["Is Polymath in an app store?", "On Windows, yes: Polymath Study is free on the Microsoft Store. It isn't in Apple's App Store or Google Play. The web app installs straight from the browser and works the same way, without a store account, and Android makes it a real app in the app drawer."],
         ["Web app or desktop app?", "The web app is smaller and installs in one click from Chrome, Edge or Safari. The desktop app suits computers where you'd rather not use those browsers, or want a file to install."],
         ["Why does my computer warn me about the desktop app?", "Code-signing certificates cost money every year, and this site is free. The apps are built openly on GitHub, and each file's checksum is listed on the release page."],
         ["Does it work offline?", "Pages you have opened, the notebook, flashcards, whiteboard and your progress work offline. New articles, news, videos and shared posts need a connection."],
