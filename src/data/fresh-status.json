@@ -45,9 +45,7 @@
  },
  "Compound Interest": {
   "ok": "2026-12-29",
-  "n": 10,
-  "bad": "2026-12-29",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Cryptography Engineering": {
   "ok": "2026-12-29",
@@ -103,9 +101,7 @@
  },
  "History Today": {
   "ok": "2026-12-29",
-  "n": 10,
-  "bad": "2026-12-29",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Hugging Face": {
   "ok": "2026-12-29",
@@ -213,7 +209,9 @@
  },
  "Podcast: Houston We Have a Podcast": {
   "ok": "2026-12-29",
-  "n": 267
+  "n": 267,
+  "bad": "2026-12-29",
+  "why": "HTTP 429"
  },
  "Podcast: Machine Learning Street Talk": {
   "ok": "2026-12-29",
@@ -225,7 +223,9 @@
  },
  "Podcast: NASA's Curious Universe": {
   "ok": "2026-12-29",
-  "n": 98
+  "n": 98,
+  "bad": "2026-12-29",
+  "why": "HTTP 429"
  },
  "Podcast: Philosophy Bites": {
   "ok": "2026-12-29",
@@ -459,6 +459,6 @@
  },
  "eLife digests": {
   "ok": "2026-12-29",
-  "n": 50
+  "n": 99
  }
 }
