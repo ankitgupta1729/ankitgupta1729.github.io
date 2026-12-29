@@ -12,6 +12,22 @@
    [
     "The Gradient",
     "https://thegradient.pub/rss/"
+   ],
+   [
+    "Epoch AI",
+    "https://epochai.substack.com/feed"
+   ],
+   [
+    "Import AI",
+    "https://importai.substack.com/feed"
+   ],
+   [
+    "Interconnects",
+    "https://www.interconnects.ai/feed"
+   ],
+   [
+    "Simon Willison",
+    "https://simonwillison.net/atom/everything/"
    ]
   ],
   "arxiv": "(cat:cs.AI OR cat:cs.CL) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
@@ -161,6 +177,10 @@
    [
     "John D. Cook",
     "https://www.johndcook.com/blog/feed/"
+   ],
+   [
+    "Lean community",
+    "https://leanprover-community.github.io/blog/rss.xml"
    ]
   ],
   "arxiv": "(cat:math.HO OR cat:math.PR OR cat:math.CO OR cat:math.NT OR cat:math.AG OR cat:math.AP) AND (ti:survey OR ti:tutorial OR ti:introduction OR ti:review OR ti:overview OR ti:\"lecture notes\")"
