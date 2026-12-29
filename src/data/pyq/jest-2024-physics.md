@@ -9,7 +9,7 @@ source: official
 status: verified
 key: JEST 2024's final physics answer key, published by the organising institute IIST after candidates' challenges (it reproduces the whole paper with the right options marked); every answer here was checked against it, and the questions where that key accepts two answers or was withdrawn carry notes.
 marking: 50 questions, 100 marks, 3 hours. Part A, 25 multiple-choice questions, +1 or −1/3. Part B, 15 multiple-choice questions, +3 or −1. Part C, 10 numerical-answer questions, +3, no negative marks.
-notes: These are JEST 2024's own questions, as printed in the final answer key that IIST posted at events.iist.ac.in (that PDF is no longer online); the paper link is a public copy of the same document by S. N. Bose Physics Learning Centre. Questions are restated in our own words with their exact data, numbered A1 to A25, B1 to B15 and C1 to C10 as in the paper, and figures are described in words.
+notes: These are JEST 2024's own questions, as printed in the final answer key that IIST posted at events.iist.ac.in (that PDF is no longer online); the paper link is a public copy of the same document by S. N. Bose Physics Learning Centre. Questions are restated in our own words with their exact data, numbered A1 to A25, B1 to B15 and C1 to C10 as in the paper, and figures are described in words. Question B13 (the output of a logic circuit) is left out: JEST withdrew it and gave every candidate the 3 marks, because the circuit's inputs are not labelled in the figure, so its answer cannot be fixed.
 ---
 
 ## A1 | mcq | Electrostatics · stability of equilibrium | a | m=1 neg=0.33 part=A
@@ -366,6 +366,23 @@ Which of these cannot be a valid fundamental relation $U(S, V, N)$? ($U_0$, $\al
 - [Lesson: Laws of thermodynamics](/lessons/thermodynamics-laws)
 - [Fundamental thermodynamic relation](https://en.wikipedia.org/wiki/Fundamental_thermodynamic_relation)
 
+## A20 | mcq | Electronics · Zener clipper | a | m=1 neg=0.33 part=A hint="The four options are sketches of output waveforms, described in words."
+An a.c. sine source $V_{\text{in}}$ feeds a series resistor $R$; across the output are two identical Zener diodes connected in series back to back (pointing in opposite directions), and in parallel with them a load $R_L = 10R$, across which $V_{\text{out}}$ is taken. The input amplitude is twice the Zener breakdown voltage. What does $V_{\text{out}}$ look like?
+- a sine wave flattened at the top and at the bottom, symmetric about zero
+- an undistorted sine wave
+- a triangular wave
+- a constant (d.c.) level
+
+### Method 1: Shortcut, back-to-back Zeners clip both halves
+1. Without the diodes the load would see $V_{\text{in}}\dfrac{R_L}{R + R_L} = \dfrac{10}{11}V_{\text{in}}$, peaking at $\dfrac{10}{11}\times 2V_Z \approx 1.8\,V_Z$.
+2. In each half-cycle one diode is forward biased (about $0.7$ V) and the other breaks down at $V_Z$, so the pair limits the output to about $\pm(V_Z + 0.7\ \text{V})$, below $1.8\,V_Z$ for any practical Zener.
+3. So the output follows the sine near zero and is flattened at the same level on top and bottom. **Answer (a).**
+4. An undistorted sine would need the peak to stay below the clipping level; a triangle or a d.c. level would need a different circuit (an integrator or a regulator with a d.c. input).
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Clipper (electronics)](https://en.wikipedia.org/wiki/Clipper_(electronics))
+
 ## A21 | mcq | Thermodynamics · entropy of melting | a | m=1 neg=0.33 part=A
 The latent heat of fusion of ice is $80\ \text{cal/g}$. What is the entropy change when $10\ \text{g}$ of ice at $0\,^\circ\text{C}$ melts into water at the same temperature?
 - $2.93\ \text{cal K}^{-1}$
@@ -601,3 +618,305 @@ A particle of energy $E > 0$ comes in from the right ($x > 0$) on $V(x) = \alpha
 ### Sources
 - [Lesson: Particle in a box](/lessons/particle-in-a-box)
 - [Delta potential: transmission and reflection](https://en.wikipedia.org/wiki/Delta_potential)
+
+## B8 | mcq | Kinetic theory · moments of the Maxwell distribution | a | m=3 neg=1 part=B note="The first option is printed garbled in the copies we could read; the key marks it, and it is meant to be the square root of (√15 k_BT/m), the value derived here."
+Molecules of an ideal gas at $\beta = 1/k_BT$ have speed distribution $P(v) = Cv^2 e^{-\beta m v^2/2}$, with $C$ a normalising constant. What is $\langle v^4\rangle^{1/4}$?
+- $\sqrt{\sqrt{15}\,k_BT/m}$
+- $\sqrt{4k_BT/m}$
+- $\sqrt{3k_BT/m}$
+- $\sqrt{11k_BT/(\pi m)}$
+
+### Method 1: Shortcut, Gaussian moments
+1. Each velocity component is Gaussian with variance $\sigma^2 = k_BT/m$, and $v^4 = (v_x^2 + v_y^2 + v_z^2)^2$.
+2. $\langle v_x^4\rangle = 3\sigma^4$ and $\langle v_x^2 v_y^2\rangle = \sigma^4$, so $\langle v^4\rangle = 3\cdot 3\sigma^4 + 6\sigma^4 = 15\sigma^4$.
+3. $\langle v^4\rangle^{1/4} = 15^{1/4}\sigma = \sqrt{\sqrt{15}\,k_BT/m} \approx 1.97\sqrt{k_BT/m}$. **Answer (a).**
+4. $\sqrt{3k_BT/m}$ is $\langle v^2\rangle^{1/2}$ (the rms speed), a different average; $\sqrt{4k_BT/m}$ and $\sqrt{11k_BT/(\pi m)}$ do not come from this distribution's moments.
+
+### Check it by computer
+```python
+import sympy as sp
+v, b, m = sp.symbols('v beta m', positive=True)
+P = v**2*sp.exp(-b*m*v**2/2)
+print(sp.simplify(sp.integrate(v**4*P, (v, 0, sp.oo))/sp.integrate(P, (v, 0, sp.oo))))  # 15/(beta^2 m^2)
+```
+
+### Sources
+- [Lesson: Statistical mechanics](/lessons/statistical-mechanics)
+- [Maxwell–Boltzmann distribution](https://en.wikipedia.org/wiki/Maxwell%E2%80%93Boltzmann_distribution)
+
+## B9 | mcq | Oscillations · time spent in a region | a | m=3 neg=1 part=B
+A classical particle in simple harmonic motion moves between $x = -a$ and $x = a$. A snapshot is taken at a random time. What is the probability of finding it in $(a/2, a)$?
+- $\dfrac13$
+- $\dfrac16$
+- $\dfrac14$
+- $\dfrac25$
+
+### Method 1: Shortcut, the phase is uniform
+1. Write $x = a\sin\phi$ with $\phi$ uniform over $[0, 2\pi)$.
+2. $x > a/2$ when $\phi \in (\pi/6, 5\pi/6)$, an interval of $2\pi/3$.
+3. Probability $= \dfrac{2\pi/3}{2\pi} = \dfrac13$. **Answer (a).**
+4. The particle is slow near the turning point, so the outer half of the range gets more than a quarter of the time; $\tfrac14$ is the trap of assuming uniform position.
+
+### Method 2: Probability density
+1. $p(x) = \dfrac{1}{\pi\sqrt{a^2 - x^2}}$; $\displaystyle\int_{a/2}^{a} p\,dx = \frac{1}{\pi}\left[\arcsin\frac{x}{a}\right]_{1/2}^{1} = \frac{1}{\pi}\left(\frac{\pi}{2} - \frac{\pi}{6}\right) = \frac13$.
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [Simple harmonic motion](https://en.wikipedia.org/wiki/Simple_harmonic_motion)
+
+## B10 | mcq | Thermodynamics · entropy in two processes | a | m=3 neg=1 part=B
+An ideal gas with $\gamma = c_p/c_v = 3/2$ expands reversibly and isothermally to twice its volume. It is then heated reversibly at constant volume until the entropy change of this second step equals that of the first. What is the ratio of the final to the initial temperature?
+- $\sqrt2$
+- $2$
+- $3$
+- $\dfrac32$
+
+### Method 1: Shortcut, equate the two entropy changes
+1. Isothermal step: $\Delta S_1 = nR\ln 2$, at fixed temperature $T_i$.
+2. $\gamma = 3/2$ gives $c_v = \dfrac{R}{\gamma - 1} = 2R$. Isochoric step: $\Delta S_2 = n\cdot 2R\ln\dfrac{T_f}{T_i}$.
+3. $2\ln(T_f/T_i) = \ln 2$, so $T_f/T_i = \sqrt2$. **Answer (a).**
+4. Answer (b) comes from forgetting $c_v = 2R$ and using $c_v = R$.
+
+### Sources
+- [Lesson: Laws of thermodynamics](/lessons/thermodynamics-laws)
+- [Entropy of an ideal gas](https://en.wikipedia.org/wiki/Ideal_gas#Entropy)
+
+## B11 | mcq | Special relativity · relative velocity and length contraction | a | m=3 neg=1 part=B
+Two trains, each of proper length $L_0$, approach each other, each with speed $v$ in the ground frame. What length does an observer on one train measure for the other train?
+- $L_0\dfrac{c^2 - v^2}{c^2 + v^2}$
+- $L_0\sqrt{\dfrac{c^2 - v^2}{c^2 + v^2}}$
+- $L_0\sqrt{1 - \dfrac{v^2}{4c^2}}$
+- $L_0\sqrt{1 - \dfrac{v^2}{c^2}}$
+
+### Method 1: Shortcut, add the velocities relativistically
+1. Relative speed: $u = \dfrac{2v}{1 + v^2/c^2}$.
+2. $1 - \dfrac{u^2}{c^2} = \dfrac{(1 + v^2/c^2)^2 - 4v^2/c^2}{(1 + v^2/c^2)^2} = \left(\dfrac{1 - v^2/c^2}{1 + v^2/c^2}\right)^2$.
+3. $L = L_0\sqrt{1 - u^2/c^2} = L_0\dfrac{c^2 - v^2}{c^2 + v^2}$. **Answer (a).**
+4. (d) is the length seen from the ground; (b) forgets that the square root of a perfect square removes the root.
+
+### Sources
+- [Lesson: Kinematics and Newton's laws](/lessons/kinematics-and-newtons-laws)
+- [Velocity-addition formula](https://en.wikipedia.org/wiki/Velocity-addition_formula)
+
+## B12 | mcq | Electrostatics · superposition with a cavity | a | m=3 neg=1 part=B note="The final key accepts both (a) and (b) because of a possible alternate reading: if only points inside the remaining charge (r ≤ R) are considered, the field is largest at r = R."
+An infinitely long cylinder of radius $R$ has uniform volume charge density $\rho$. A sphere of radius $R$, centred on the axis, is cut out of it (so the sphere touches the cylinder's surface). In the plane through the sphere's centre perpendicular to the axis, at what distance $r$ from the axis is the electric field largest?
+- $r = \dfrac43 R$
+- $r = R$
+- $r = \dfrac23 R$
+- $r = \dfrac32 R$
+
+### Method 1: Shortcut, cylinder minus sphere
+1. Treat the hole as a full cylinder plus a sphere of charge $-\rho$. In the central plane both fields are radial.
+2. For $r \le R$: $E = \dfrac{\rho r}{2\varepsilon_0} - \dfrac{\rho r}{3\varepsilon_0} = \dfrac{\rho r}{6\varepsilon_0}$, rising to $\dfrac{\rho R}{6\varepsilon_0}$ at $r = R$.
+3. For $r \ge R$: $E = \dfrac{\rho R^2}{2\varepsilon_0 r} - \dfrac{\rho R^3}{3\varepsilon_0 r^2}$. Setting $dE/dr = 0$: $-\dfrac{R^2}{2r^2} + \dfrac{2R^3}{3r^3} = 0$, so $r = \dfrac43 R$.
+4. There $E = \dfrac{\rho R}{\varepsilon_0}\left(\dfrac38 - \dfrac{3}{16}\right) = \dfrac{3\rho R}{16\varepsilon_0} > \dfrac{\rho R}{6\varepsilon_0}$. The maximum is outside the cylinder, at $\tfrac43 R$. **Answer (a).**
+
+### Check it by computer
+```python
+import numpy as np
+R = 1.0
+E = lambda r: r/6 if r <= R else R**2/(2*r) - R**3/(3*r**2)
+rs = np.linspace(0.01, 4, 40001)
+print(rs[np.argmax([E(r) for r in rs])])   # about 1.3333
+```
+
+### Sources
+- [Lesson: Electrostatics to Maxwell's equations](/lessons/electrostatics-to-maxwell)
+- [Gauss's law](https://en.wikipedia.org/wiki/Gauss%27s_law)
+
+## B14 | mcq | Complex analysis · a standard integral | a | m=3 neg=1 part=B
+Evaluate $\displaystyle\int_0^\infty \frac{dx}{1 + x^3}$.
+- $\dfrac{2\pi}{3\sqrt3}$
+- $\dfrac{\pi}{3\sqrt3}$
+- $\dfrac{2\pi}{\sqrt3}$
+- $\dfrac{\pi}{3}$
+
+### Method 1: Shortcut, the formula $\int_0^\infty \frac{dx}{1 + x^n} = \frac{\pi/n}{\sin(\pi/n)}$
+1. With $n = 3$: $\dfrac{\pi/3}{\sin(\pi/3)} = \dfrac{\pi/3}{\sqrt3/2} = \dfrac{2\pi}{3\sqrt3} \approx 1.209$. **Answer (a).**
+
+### Method 2: Contour round a wedge
+1. Integrate $1/(1 + z^3)$ round the sector $0 \le \arg z \le 2\pi/3$. On the slanted edge $z = re^{2\pi i/3}$ and $z^3 = r^3$, so that edge gives $-e^{2\pi i/3}I$.
+2. The only pole inside is $z_0 = e^{i\pi/3}$, residue $\dfrac{1}{3z_0^2}$. So $I(1 - e^{2\pi i/3}) = \dfrac{2\pi i}{3}e^{-2\pi i/3}$.
+3. Simplifying gives $I = \dfrac{\pi}{3\sin(\pi/3)} = \dfrac{2\pi}{3\sqrt3}$, the same.
+
+### Check it by computer
+```python
+from scipy.integrate import quad
+import numpy as np
+print(quad(lambda x: 1/(1 + x**3), 0, np.inf)[0], 2*np.pi/(3*np.sqrt(3)))
+```
+
+### Sources
+- [Lesson: Complex analysis](/lessons/complex-analysis)
+- [Residue theorem](https://en.wikipedia.org/wiki/Residue_theorem)
+
+## B15 | mcq | Electronics · inverting amplifier | a | m=3 neg=1 part=B hint="Circuit in words: an op-amp with its non-inverting input grounded; the input goes through 10 kΩ to the inverting input, with 25 kΩ from the output back to the inverting input."
+In an inverting amplifier, the input $V_i = 0.5\ \text{V}$ is fed through a $10\ \text{k}\Omega$ resistor to the inverting input of an ideal op-amp, a $25\ \text{k}\Omega$ resistor connects the output to the inverting input, and the non-inverting input is grounded. Find the output $V_o$ and the current $I$ in the $10\ \text{k}\Omega$ resistor.
+- $V_o = -1.25\ \text{V}$, $I = 50\ \mu\text{A}$
+- $V_o = -0.4\ \text{V}$, $I = 50\ \mu\text{A}$
+- $V_o = -0.4\ \text{V}$, $I = 20\ \mu\text{A}$
+- $V_o = -1.25\ \text{V}$, $I = 20\ \mu\text{A}$
+
+### Method 1: Shortcut, virtual ground
+1. The inverting input sits at 0 V (virtual ground), so $I = \dfrac{0.5}{10\ \text{k}\Omega} = 50\ \mu\text{A}$.
+2. The same current flows through $25\ \text{k}\Omega$ to the output: $V_o = -IR_f = -50\ \mu\text{A}\times 25\ \text{k}\Omega = -1.25\ \text{V}$. **Answer (a).**
+3. $-0.4$ V comes from swapping the resistors (gain $10/25$); $20\ \mu\text{A}$ comes from dividing by $25\ \text{k}\Omega$.
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Operational amplifier applications](https://en.wikipedia.org/wiki/Operational_amplifier_applications#Inverting_amplifier)
+
+## C1 | num | Statistical mechanics · two bosons in three levels | 36 | m=3 part=C note="The final key accepts 36 or 15. 15 is what one gets per particle if the two particles are treated as distinguishable (average −15ε/35 each); for identical bosons the answer is 36."
+Two non-interacting identical bosons share three non-degenerate single-particle states of energy $-\varepsilon$, $0$ and $\varepsilon$, at a temperature with $e^{-\varepsilon/k_BT} = \tfrac12$. The mean energy of the system is $\langle E\rangle = -\dfrac{n}{35}\varepsilon$. Find the integer $n$.
+
+### Method 1: Shortcut, list the six two-boson states
+1. Identical bosons: each unordered pair of levels is one state. Energies (in units of $\varepsilon$): $(-,-) = -2$, $(-,0) = -1$, $(-,+) = 0$, $(0,0) = 0$, $(0,+) = 1$, $(+,+) = 2$.
+2. Weights $2^{-E/\varepsilon}$: $4, 2, 1, 1, \tfrac12, \tfrac14$; their sum is $Z = \tfrac{35}{4}$.
+3. $\sum E\,w = (-8 - 2 + 0 + 0 + \tfrac12 + \tfrac12)\varepsilon = -9\varepsilon$, so $\langle E\rangle = -\dfrac{9}{35/4}\varepsilon = -\dfrac{36}{35}\varepsilon$. **Answer 36.**
+
+### Check it by computer
+```python
+x, lv = 0.5, [-1, 0, 1]
+states = [(a, b) for a in lv for b in lv if a <= b]      # bosons: unordered pairs
+w = [x**(a + b) for a, b in states]
+print(35*sum((a + b)*wi for (a, b), wi in zip(states, w))/sum(w))   # -36.0
+```
+
+### Sources
+- [Lesson: Statistical mechanics](/lessons/statistical-mechanics)
+- [Bose–Einstein statistics](https://en.wikipedia.org/wiki/Bose%E2%80%93Einstein_statistics)
+
+## C2 | num | Electromagnetism · displacement current | 2 | m=3 part=C
+A thin wire runs along the $z$-axis from $-\infty$ to $0$ and carries a steady current $I$ in the $+z$ direction. It is neutral everywhere except at $z = 0$, where the arriving charge piles up as a growing point charge. Find $\left|\dfrac{4}{\mu_0 I}\oint \vec B\cdot d\vec l\right|$ round the circle $x^2 + y^2 = 1$ in the plane $z = 0$.
+
+### Method 1: Shortcut, use a hemisphere with no current through it
+1. Ampère–Maxwell: $\oint \vec B\cdot d\vec l = \mu_0 I_{\text{through}} + \mu_0\varepsilon_0 \dfrac{d\Phi_E}{dt}$ for any surface bounded by the loop.
+2. Take the upper hemisphere: no wire passes through it. The point charge $q(t)$ at its centre sends half its flux through it: $\Phi_E = \dfrac{q}{2\varepsilon_0}$, and $\dfrac{dq}{dt} = I$.
+3. $\oint \vec B\cdot d\vec l = \mu_0\varepsilon_0 \cdot \dfrac{I}{2\varepsilon_0} = \dfrac{\mu_0 I}{2}$, so $\dfrac{4}{\mu_0 I}\cdot\dfrac{\mu_0 I}{2} = 2$. **Answer 2.**
+
+### Method 2: Biot–Savart for the half-line
+1. At the end plane of a semi-infinite wire, at distance $s$, $B = \dfrac{\mu_0 I}{4\pi s}$ (half the infinite-wire value).
+2. Round a circle of radius 1: $\oint B\,dl = \dfrac{\mu_0 I}{4\pi}\cdot 2\pi = \dfrac{\mu_0 I}{2}$, the same.
+
+### Sources
+- [Lesson: Electrostatics to Maxwell's equations](/lessons/electrostatics-to-maxwell)
+- [Displacement current](https://en.wikipedia.org/wiki/Displacement_current)
+
+## C3 | num | Linear algebra · angle of a rotation matrix | 4 | m=3 part=C
+$R = \dfrac13\begin{pmatrix} 2 & -1 & 2 \\ 2 & 2 & -1 \\ -1 & 2 & 2 \end{pmatrix}$ is a rotation by angle $\phi$. Find $\sec^2\phi$.
+
+### Method 1: Shortcut, the trace is $1 + 2\cos\phi$
+1. $\operatorname{tr} R = \dfrac{2 + 2 + 2}{3} = 2 = 1 + 2\cos\phi$, so $\cos\phi = \tfrac12$.
+2. $\sec^2\phi = 4$. **Answer 4.**
+
+### Check it by computer
+```python
+import numpy as np
+R = np.array([[2, -1, 2], [2, 2, -1], [-1, 2, 2]])/3
+print(np.allclose(R @ R.T, np.eye(3)), round(np.linalg.det(R), 6), 1/((np.trace(R) - 1)/2)**2)
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+- [Rotation matrix: determining the angle](https://en.wikipedia.org/wiki/Rotation_matrix#Determining_the_angle)
+
+## C4 | num | Quantum mechanics · ladder operators | 12 | m=3 part=C
+A harmonic oscillator (mass $m$, frequency $\omega$) is in $|\psi\rangle = \dfrac{1}{\sqrt2}\left(|287\rangle + |288\rangle\right)$. With $L_0 = \sqrt{\hbar/m\omega}$ and $\hat x = \dfrac{L_0}{\sqrt2}(a + a^\dagger)$, find $\langle\hat x\rangle/L_0$.
+
+### Method 1: Shortcut, only the cross terms survive
+1. $\langle 288|a^\dagger|287\rangle = \sqrt{288}$ and $\langle 287|a|288\rangle = \sqrt{288}$; diagonal terms vanish.
+2. $\langle a + a^\dagger\rangle = \tfrac12\left(\sqrt{288} + \sqrt{288}\right) = \sqrt{288} = 12\sqrt2$.
+3. $\langle\hat x\rangle = \dfrac{L_0}{\sqrt2}\cdot 12\sqrt2 = 12L_0$. **Answer 12.**
+
+### Sources
+- [Lesson: The quantum harmonic oscillator](/lessons/harmonic-oscillator-quantum)
+- [Ladder operators](https://en.wikipedia.org/wiki/Creation_and_annihilation_operators)
+
+## C5 | num | Quantum mechanics · symmetry and mean position | 2 | m=3 part=C
+A particle in an infinite well with walls at $x = 0$ and $x = 1$ has $\psi(x) = N\left[x\ln x + (1 - x)\ln(1 - x)\right]$ inside. Position measurements on many identical copies average $1/n$ for an integer $n$. Find $n$.
+
+### Method 1: Shortcut, $\psi$ is symmetric about the centre
+1. Replacing $x$ by $1 - x$ swaps the two terms, so $\psi(1 - x) = \psi(x)$ and $|\psi|^2$ is symmetric about $x = \tfrac12$.
+2. Hence $\langle x\rangle = \tfrac12$ and $n = 2$. **Answer 2.**
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.integrate import quad
+f = lambda t: t*np.log(t) + (1 - t)*np.log(1 - t)
+print(quad(lambda t: t*f(t)**2, 0, 1)[0]/quad(lambda t: f(t)**2, 0, 1)[0])   # 0.5
+```
+
+### Sources
+- [Lesson: Particle in a box](/lessons/particle-in-a-box)
+- [Expectation value (quantum mechanics)](https://en.wikipedia.org/wiki/Expectation_value_(quantum_mechanics))
+
+## C6 | num | Gravitation · small oscillations | 4 | m=3 part=C
+A point mass $m$ moves along the $x$-axis, attracted by two fixed masses $M$ at $(0, a)$ and $(0, -a)$. Give the period of small oscillations about the origin in units of $\pi\sqrt{a^3/(8GM)}$.
+
+### Method 1: Shortcut, linearise the restoring force
+1. Each mass pulls with $\dfrac{GMm}{x^2 + a^2}$; the $x$-components add to $F = -\dfrac{2GMm\,x}{(x^2 + a^2)^{3/2}} \approx -\dfrac{2GMm}{a^3}x$.
+2. $\omega^2 = \dfrac{2GM}{a^3}$, so $T = 2\pi\sqrt{\dfrac{a^3}{2GM}} = 2\pi\cdot 2\sqrt{\dfrac{a^3}{8GM}} = 4\pi\sqrt{\dfrac{a^3}{8GM}}$. **Answer 4.**
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [Small oscillations (harmonic approximation)](https://en.wikipedia.org/wiki/Harmonic_oscillator)
+
+## C7 | num | Atomic physics · hydrogen ground state | 4 | m=3 part=C
+The hydrogen ground state is $\psi_{100} \propto e^{-r/a_0}$. With $\langle r\rangle$ the mean and $r_{mp}$ the most probable value of $r$, compute $\dfrac83\cdot\dfrac{\langle r\rangle}{r_{mp}}$.
+
+### Method 1: Shortcut, two standard results
+1. Radial probability $P(r) \propto r^2 e^{-2r/a_0}$; it peaks where $2r - 2r^2/a_0 = 0$: $r_{mp} = a_0$.
+2. $\langle r\rangle = \dfrac{\int r^3 e^{-2r/a_0}dr}{\int r^2 e^{-2r/a_0}dr} = \dfrac{3!/(2/a_0)^4}{2!/(2/a_0)^3} = \dfrac32 a_0$.
+3. $\dfrac83\cdot\dfrac32 = 4$. **Answer 4.**
+
+### Sources
+- [Lesson: The hydrogen atom](/lessons/hydrogen-atom)
+- [Hydrogen atom](https://en.wikipedia.org/wiki/Hydrogen_atom)
+
+## C8 | num | Electromagnetism · flux of a curl | 0 | m=3 part=C hint="Figure in words: a unit cube in the first octant with a corner at the origin; the shaded face is the bottom face, lying in the xy-plane."
+The vector potential is $\vec A = 6\,\hat i + yz^2\,\hat j + (3y + z)\,\hat k$. For the unit cube $0 \le x, y, z \le 1$, find the outward magnetic flux through the five faces other than the bottom face (the one in the $xy$-plane).
+
+### Method 1: Shortcut, the closed-surface flux of $\vec B$ is zero
+1. $\nabla\cdot\vec B = 0$, so the flux out of all six faces is 0, and the five faces carry minus the flux out of the bottom face.
+2. $\vec B = \nabla\times\vec A = \left(\partial_y A_z - \partial_z A_y,\ \partial_z A_x - \partial_x A_z,\ \partial_x A_y - \partial_y A_x\right) = (3 - 2yz,\ 0,\ 0)$.
+3. On the bottom face the normal is $-\hat k$ and $B_z = 0$, so its flux is 0. The five faces carry $0$ too. **Answer 0.**
+
+### Method 2: Face by face
+1. Only the faces $x = 1$ and $x = 0$ see $B_x$: $\displaystyle\int_0^1\!\!\int_0^1 (3 - 2yz)\,dy\,dz = 3 - \tfrac12 = \tfrac52$ out of $x = 1$ and $\tfrac52$ into $x = 0$.
+2. They cancel, and every other face has zero normal component.
+
+### Sources
+- [Lesson: Electrostatics to Maxwell's equations](/lessons/electrostatics-to-maxwell)
+- [Magnetic vector potential](https://en.wikipedia.org/wiki/Magnetic_vector_potential)
+
+## C9 | num | Semiconductors · intrinsic conductivity | 24 | m=3 part=C
+An intrinsic semiconductor at 300 K has electron density $n_e = 2.5\times10^{20}\ \text{m}^{-3}$, electron mobility $0.4\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$ and hole mobility $0.2\ \text{m}^2\text{V}^{-1}\text{s}^{-1}$. With $e = 1.6\times10^{-19}$ C, find the conductivity in mho/m.
+
+### Method 1: Shortcut, intrinsic means $n = p$
+1. $\sigma = n_i e(\mu_e + \mu_h) = 2.5\times10^{20}\times 1.6\times10^{-19}\times 0.6$.
+2. $= 40\times 0.6 = 24\ \text{mho/m}$. **Answer 24.**
+3. The trap is counting electrons only, which gives 16.
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Electrical mobility](https://en.wikipedia.org/wiki/Electron_mobility)
+
+## C10 | num | Optics · two-lens system | 25 | m=3 part=C
+An object 10 mm tall stands 150 mm to the left of a thin lens of focal length $+50$ mm. A thin lens of focal length $-100$ mm is placed to the right of the first. The final real image is 100 mm to the right of the second lens. Find the separation of the lenses in mm.
+
+### Method 1: Shortcut, work from both ends
+1. First lens: $\dfrac1v = \dfrac1{50} - \dfrac1{150} = \dfrac{2}{150}$, so its image is 75 mm to its right.
+2. Second lens, working backwards from $v_2 = +100$ mm: $\dfrac{1}{u_2} = \dfrac{1}{v_2} - \dfrac{1}{f_2} = \dfrac{1}{100} + \dfrac{1}{100}$, so $u_2 = +50$ mm: its object is 50 mm to its right (a virtual object).
+3. The first image is that object: $75 = d + 50$, so $d = 25$ mm. **Answer 25.**
+
+### Check it by computer
+```python
+v1 = 1/(1/50 - 1/150)          # 75 mm
+u2 = 1/(1/100 + 1/100)          # 50 mm beyond lens 2
+print(v1 - u2)                  # 25
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Thin lens](https://en.wikipedia.org/wiki/Lens#Thin_lens_equation)

@@ -426,3 +426,412 @@ In a Newton's rings set-up seen in reflected light of wavelength 580 nm (in vacu
 ### Sources
 - [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
 - [Newton's rings](https://en.wikipedia.org/wiki/Newton%27s_rings)
+
+## Q21 | mcq | Optics · wave plates | a | m=2 neg=0.66 part=A
+Linearly polarised light of vacuum wavelength $\lambda_0 = 600$ nm falls normally on a birefringent plate with $n_e - n_o = 0.05$. Whatever the angle between the light's polarisation and the optic axis, the light that comes out is still linearly polarised. What is the smallest thickness of the plate, in $\mu$m?
+- 6
+- 3
+- 2
+- 1
+
+### Method 1: Shortcut, it must be a half-wave plate
+1. Linear in, linear out for every orientation means the phase difference between the two components is a multiple of $\pi$. A quarter-wave plate would turn most inputs elliptical, so the thinnest choice is a half-wave plate.
+2. Half-wave: $(n_e - n_o)\,t = \lambda_0/2$, so $t = \dfrac{600\text{ nm}}{2\times0.05} = 6000$ nm $= 6\ \mu$m. **Answer (a).**
+3. (b) is the quarter-wave thickness, which fails the "any angle" condition; (c) and (d) are not multiples of a half-wave retardation.
+
+### Check it by computer
+```python
+print(600e-9 / (2 * 0.05) * 1e6)   # 6.0 micrometres
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Waveplate](https://en.wikipedia.org/wiki/Waveplate)
+
+## Q22 | mcq | Electromagnetism · intensity of waves | a | m=2 neg=0.66 part=A
+A laser beam of power 15.7 mW has a circular cross-section of diameter 4 mm. The amplitude of its magnetic field is written as $A/\sqrt{\varepsilon_0c^3}$ (SI units). Find $A$.
+- 50
+- 35.4
+- 100
+- 70.8
+
+### Method 1: Shortcut, write intensity in terms of $B_0$
+1. Intensity $I = \dfrac{P}{\pi r^2} = \dfrac{15.7\times10^{-3}}{\pi(2\times10^{-3})^2} \approx 1249$ W/m$^2$ (note $15.7 \approx 5\pi$, so $I \approx 1250$).
+2. For a plane wave $I = \tfrac12\varepsilon_0cE_0^2$ and $E_0 = cB_0$, so $I = \tfrac12\varepsilon_0c^3B_0^2$.
+3. $B_0 = \dfrac{\sqrt{2I}}{\sqrt{\varepsilon_0c^3}}$, so $A = \sqrt{2\times1250} = 50$. **Answer (a).**
+4. (b) is $50/\sqrt2$ (drops the factor 2 from the time average); (c) and (d) double those, as if the beam radius were 4 mm instead of the diameter.
+
+### Check it by computer
+```python
+import math
+I = 15.7e-3 / (math.pi * 2e-3**2)
+print(I, math.sqrt(2 * I))   # 1249.4 49.99
+```
+
+### Sources
+- [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
+- [Poynting vector](https://en.wikipedia.org/wiki/Poynting_vector)
+
+## Q23 | mcq | Electrostatics · boundary conditions | c | m=2 neg=0.66 part=A
+The plane $z = 0$ separates two linear dielectrics: medium 1 with $\varepsilon_{r1} = 4$ and medium 2 with $\varepsilon_{r2} = 3$. There is no free charge on the interface. In medium 1, $\mathbf E_1 = 3\hat x + 2\hat y + 4\hat z$. Find $\mathbf D_2$ in medium 2.
+- $(3\hat x + 4\hat y + 6\hat z)\varepsilon_0$
+- $(3\hat x + 6\hat y + 8\hat z)\varepsilon_0$
+- $(9\hat x + 6\hat y + 16\hat z)\varepsilon_0$
+- $(4\hat x + 2\hat y + 3\hat z)\varepsilon_0$
+
+### Method 1: Shortcut, tangential E and normal D carry across
+1. Tangential $\mathbf E$ is continuous: $E_{2x} = 3$, $E_{2y} = 2$, so $D_{2x} = 3\varepsilon_0\cdot3 = 9\varepsilon_0$ and $D_{2y} = 3\varepsilon_0\cdot2 = 6\varepsilon_0$.
+2. With no free surface charge, normal $\mathbf D$ is continuous: $D_{2z} = D_{1z} = 4\varepsilon_0\cdot4 = 16\varepsilon_0$.
+3. $\mathbf D_2 = (9\hat x + 6\hat y + 16\hat z)\varepsilon_0$. **Answer (c).**
+4. The others mix up which component keeps $\mathbf E$ and which keeps $\mathbf D$, or use one permittivity for all three components.
+
+### Sources
+- [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
+- [Interface conditions for electromagnetic fields](https://en.wikipedia.org/wiki/Interface_conditions_for_electromagnetic_fields)
+
+## Q24 | mcq | Fluids · Torricelli's law | d | m=2 neg=0.66 part=A
+A tank standing on the ground is filled with water to height $h$. A small hole is made in its side at height $h_1 < h$ above the ground, and the jet lands on the ground a horizontal distance $D$ from the tank. Which statement is correct?
+- The speed of the water leaving the hole is $\sqrt{2gh_1}$
+- $D = 2(h - h_1)$
+- $D$ is largest when $h_1 = \tfrac23h$
+- The largest possible value of $D$ is $h$
+
+### Method 1: Shortcut, $D = 2\sqrt{h_1(h - h_1)}$
+1. Torricelli: the jet leaves horizontally with $v = \sqrt{2g(h - h_1)}$ (depth below the surface, not height above the ground). So (a) is wrong.
+2. It falls $h_1$ in time $t = \sqrt{2h_1/g}$, so $D = vt = 2\sqrt{h_1(h - h_1)}$. So (b) is wrong.
+3. $h_1(h - h_1)$ is largest at $h_1 = h/2$ (not $2h/3$, so (c) is wrong), giving $D_{max} = 2\sqrt{h^2/4} = h$. **Answer (d).**
+
+### Check it by computer
+```python
+import sympy as sp
+h, h1 = sp.symbols('h h1', positive=True)
+D = 2 * sp.sqrt(h1 * (h - h1))
+best = sp.solve(sp.diff(D, h1), h1)[0]
+print(best, sp.simplify(D.subs(h1, best)))   # h/2 h
+```
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [Torricelli's law](https://en.wikipedia.org/wiki/Torricelli%27s_law)
+
+## Q25 | mcq | Fluids · continuity and Bernoulli | a | m=2 neg=0.66 part=A note="The key's answer treats the fluid as speeding up as it falls through the pipe while still filling the area A₀ just above the mesh; for a pipe that is completely full, continuity alone would give A₀v₀/n per hole. See step 4."
+An incompressible fluid flows down a vertical pipe of height $h$ and cross-section $A_0$. A thin mesh with $n$ circular holes, each of area $A_h$, closes the bottom of the pipe. The fluid enters the top of the pipe with speed $v_0$. What is the volume flow rate through one hole of the mesh?
+- $\dfrac{A_0}{n}\sqrt{v_0^2 + 2gh}$
+- $\dfrac{A_0}{n}\sqrt{v_0^2 + gh}$
+- $n(A_0 - A_h)\sqrt{v_0^2 + 2gh}$
+- $n(A_0 - A_h)\sqrt{v_0^2 + gh_0}$
+
+### Method 1: Shortcut, energy for the speed, then share the flow among $n$ holes
+1. Falling through height $h$, the fluid gains speed: $v^2 = v_0^2 + 2gh$ (Bernoulli along a streamline at the same pressure).
+2. Just above the mesh, the flow rate across the pipe's area is $A_0\sqrt{v_0^2 + 2gh}$.
+3. All of it leaves through the $n$ identical holes, so each carries $\dfrac{A_0}{n}\sqrt{v_0^2 + 2gh}$. **Answer (a).**
+4. A caution on the model: if the pipe ran completely full, continuity would force the same speed $v_0$ all the way down and the flow per hole would be $A_0v_0/n$; the expected answer assumes the fluid accelerates under gravity at a pressure that does not change along the pipe. (b) has the wrong energy factor ($gh$ instead of $2gh$); (c) and (d) multiply by $n$, giving no flow "per hole", and (d) uses an undefined $h_0$.
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [Bernoulli's principle](https://en.wikipedia.org/wiki/Bernoulli%27s_principle)
+
+## Q26 | mcq | Classical mechanics · bouncing ball | b | m=2 neg=0.66 part=A
+A ball is dropped from height $h$ onto the ground; the coefficient of restitution is $e$. The total time until it stops bouncing is proportional to
+- $\dfrac{2+e}{1-e}$
+- $\dfrac{1+e}{1-e}$
+- $\dfrac{1-e}{1+e}$
+- $\dfrac{2-e}{1+e}$
+
+### Method 1: Shortcut, a geometric series of flight times
+1. First fall takes $t_0 = \sqrt{2h/g}$. After the $k$-th bounce the speed is $e^k$ times the first impact speed, so each up-and-down flight takes $2t_0e^k$.
+2. Total: $T = t_0\left(1 + 2e + 2e^2 + \dots\right) = t_0\left(1 + \dfrac{2e}{1-e}\right) = t_0\,\dfrac{1+e}{1-e}$. **Answer (b).**
+3. (a) counts the first fall twice; (c) inverts the ratio, which would make a perfectly elastic ball ($e\to1$) stop at once; (d) has no such pole at $e = 1$.
+
+### Check it by computer
+```python
+e, t0 = 0.6, 1.0
+print(t0 + sum(2*t0*e**k for k in range(1, 400)), t0*(1 + e)/(1 - e))   # 4.0 4.0
+```
+
+### Sources
+- [Lesson: Kinematics and Newton's laws](/lessons/kinematics-and-newtons-laws)
+- [Coefficient of restitution](https://en.wikipedia.org/wiki/Coefficient_of_restitution)
+
+## Q27 | mcq | Kinetic theory · mean free time | a | m=2 neg=0.66 part=A
+A cylinder with a piston holds $N$ atoms of an ideal gas. Let $t_{avg}$ be the average time between successive collisions of one atom with the others. The temperature $T$ is raised at constant pressure. Then $t_{avg}$ is proportional to
+- $\sqrt T$
+- $1/\sqrt T$
+- $T$
+- $1/T$
+
+### Method 1: Shortcut, mean free path over mean speed
+1. Mean free path $\lambda = \dfrac{1}{\sqrt2\,n\sigma}$ with number density $n = P/kT$. At fixed $P$, $\lambda \propto T$.
+2. Mean speed $\bar v \propto \sqrt T$.
+3. $t_{avg} = \lambda/\bar v \propto T/\sqrt T = \sqrt T$. **Answer (a).**
+4. (b) is the answer at constant volume (fixed $n$); (c) and (d) forget the speed or the density.
+
+### Sources
+- [Lesson: Statistical mechanics](/lessons/statistical-mechanics)
+- [Mean free path](https://en.wikipedia.org/wiki/Mean_free_path)
+
+## Q28 | mcq | Thermodynamics · specific heats | c | m=2 neg=0.66 part=A
+Each particle of a gas has three translational and three rotational degrees of freedom. What is $C_p/C_v$?
+- $5/3$
+- $7/5$
+- $4/3$
+- $3/2$
+
+### Method 1: Shortcut, $\gamma = 1 + 2/f$
+1. By equipartition $C_v = \tfrac f2R$ with $f = 3 + 3 = 6$, so $C_v = 3R$ and $C_p = 4R$.
+2. $\gamma = 4R/3R = 4/3$. **Answer (c).**
+3. (a) is a monatomic gas ($f = 3$), (b) a rigid linear molecule ($f = 5$), (d) would need $f = 4$.
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Heat capacity ratio](https://en.wikipedia.org/wiki/Heat_capacity_ratio)
+
+## Q29 | mcq | Waves · superposition | c | m=2 neg=0.66 part=A
+Two travelling waves $y_1 = A_0\sin(kx - \omega t)$ and $y_2 = A_0\sin(\alpha kx - \beta\omega t)$ are superposed. Which statement is correct?
+- For $\alpha = \beta = 1$ the result is a standing wave
+- For $\alpha = \beta = -1$ the result is a standing wave
+- For $\alpha = \beta = 2$ the carrier frequency of the result is $\tfrac32\omega$
+- For $\alpha = \beta = 2$ the carrier frequency of the result is $3\omega$
+
+### Method 1: Shortcut, sum-to-product
+1. With $\theta = kx - \omega t$ and $\alpha = \beta = 2$: $\sin\theta + \sin2\theta = 2\sin\tfrac{3\theta}{2}\cos\tfrac{\theta}{2}$.
+2. The fast factor $\sin\tfrac32(kx - \omega t)$ is the carrier, with angular frequency $\tfrac32\omega$; the slow factor $\cos\tfrac12(\ldots)$ is the envelope. **Answer (c).**
+3. (a): $y_1 + y_2 = 2A_0\sin(kx - \omega t)$, still travelling. (b): $y_2 = -y_1$, the waves cancel completely, which is not a standing wave (a standing wave needs $\alpha = 1$, $\beta = -1$). (d) adds the frequencies instead of averaging them.
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [Beat (acoustics)](https://en.wikipedia.org/wiki/Beat_(acoustics))
+
+## Q30 | mcq | Optics · dispersion | a | m=2 neg=0.66 part=A
+A medium has refractive index $n(\lambda) = n_0 + \dfrac{a}{\lambda^2} - \dfrac{b}{\lambda^4}$, with constants $n_0, a, b$. At which wavelength are the group and phase velocities equal?
+- $\sqrt{2b/a}$
+- $\sqrt{b/(2a)}$
+- $\sqrt{3b/a}$
+- $\sqrt{b/(3a)}$
+
+### Method 1: Shortcut, $v_g = v_p$ needs $dn/d\lambda = 0$
+1. $v_g = v_p\left(1 + \dfrac{\lambda}{n}\dfrac{dn}{d\lambda}\right)$, so the two are equal where $dn/d\lambda = 0$.
+2. $\dfrac{dn}{d\lambda} = -\dfrac{2a}{\lambda^3} + \dfrac{4b}{\lambda^5} = 0 \Rightarrow \lambda^2 = \dfrac{2b}{a}$.
+3. $\lambda = \sqrt{2b/a}$. **Answer (a).**
+4. (b) inverts the factor 2; (c) and (d) would come from wrong powers in the derivative.
+
+### Check it by computer
+```python
+import sympy as sp
+lam, a, b, n0 = sp.symbols('lam a b n0', positive=True)
+print(sp.solve(sp.diff(n0 + a/lam**2 - b/lam**4, lam), lam))   # [sqrt(2)*sqrt(b)/sqrt(a)]
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Group velocity](https://en.wikipedia.org/wiki/Group_velocity)
+
+## Q31 | msq | Electronics · semiconductors | a;b;c | m=2 neg=0 part=B
+Doping a pure silicon crystal with which element(s) makes it $n$-type?
+- P
+- As
+- Sb
+- In
+
+### Method 1: Shortcut, group 15 donates, group 13 accepts
+1. Silicon has 4 valence electrons. A group 15 atom (5 valence electrons) in its place has one electron left over, which is easily freed: a donor, giving an $n$-type crystal.
+2. Phosphorus, arsenic and antimony are all in group 15. **Answer (a), (b), (c).**
+3. Indium is in group 13 (3 valence electrons): it leaves a hole, an acceptor, so it makes $p$-type silicon.
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Doping (semiconductor)](https://en.wikipedia.org/wiki/Doping_(semiconductor))
+
+## Q32 | msq | Electronics · op-amp circuits | a;b | m=2 neg=0 part=B
+Two ideal op-amps (figure in the paper). Op-amp 1: $v_{in}$ drives its + input; its − input goes to ground through $R_1$, with $R_2$ from its output back to its − input. Op-amp 2: the output of op-amp 1 feeds its − input through $R_2$, with feedback $R_1$ from its output; its + input is fed from $v_{in}$ through $R_3$ and is tied to ground by another $R_3$. The output $v_{out}$ of op-amp 2 drives a load $R_L$. Which statements are correct?
+- $v_{out}$ is out of phase with $v_{in}$
+- The gain is unity when $R_1 = R_2$
+- $v_{out}$ is in phase with $v_{in}$
+- $v_{out}$ is zero
+
+### Method 1: Shortcut, a non-inverting stage feeding a difference amplifier
+1. Op-amp 1 is non-inverting: $v_1 = v_{in}\left(1 + \dfrac{R_2}{R_1}\right)$.
+2. The $R_3$–$R_3$ divider puts $v_+ = v_{in}/2$ on op-amp 2.
+3. Op-amp 2 (inverting gain $R_1/R_2$ for $v_1$, non-inverting gain $1 + R_1/R_2$ for $v_+$): $v_{out} = \dfrac{v_{in}}{2}\left(1 + \dfrac{R_1}{R_2}\right) - \dfrac{R_1}{R_2}\,v_{in}\left(1 + \dfrac{R_2}{R_1}\right) = -\dfrac{v_{in}}{2}\left(1 + \dfrac{R_1}{R_2}\right)$.
+4. The minus sign means $v_{out}$ is $180^\circ$ out of phase with $v_{in}$, and with $R_1 = R_2$ the gain is $-\tfrac12\cdot2 = -1$, magnitude 1. **Answer (a), (b).**
+5. (c) contradicts the sign; (d) would need $R_1/R_2 = -1$, impossible.
+
+### Check it by computer
+```python
+import sympy as sp
+vin, R1, R2 = sp.symbols('v_in R1 R2', positive=True)
+v1 = vin * (1 + R2/R1)
+vout = (vin/2) * (1 + R1/R2) - (R1/R2) * v1
+print(sp.simplify(vout), sp.simplify(vout.subs(R2, R1)))   # -v_in*(R1 + R2)/(2*R2)  -v_in
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Operational amplifier applications](https://en.wikipedia.org/wiki/Operational_amplifier_applications)
+
+## Q33 | msq | Oscillations · damped motion | c;d | m=2 neg=0 part=B
+A mass of 5 kg on a spring ($k = 80$ N/m) lies along the $y$-axis on a horizontal table; the other end of the spring is fixed. The damping coefficient is $b = 40$ N s/m. The mass is pulled 0.5 m from equilibrium and released from rest. Ignore the spring's mass. Which statements are correct?
+- The motion is underdamped
+- $y(t) = \tfrac12(1 + t)e^{-4t}$
+- The motion is critically damped
+- $y(t) = \tfrac12(1 + 4t)e^{-4t}$
+
+### Method 1: Shortcut, compare $b^2$ with $4mk$
+1. $b^2 = 1600$ and $4mk = 4\times5\times80 = 1600$: equal, so the motion is critically damped, not underdamped.
+2. Critical damping: $y = (A + Bt)e^{-\gamma t}$ with $\gamma = b/2m = 4$ s$^{-1}$.
+3. $y(0) = 0.5$ gives $A = 0.5$; $\dot y(0) = B - 4A = 0$ gives $B = 2$. So $y = 0.5(1 + 4t)e^{-4t}$. **Answer (c), (d).**
+4. (b) has the right form but its velocity at $t = 0$ is $0.5 - 2 = -1.5$ m/s, not zero.
+
+### Check it by computer
+```python
+import sympy as sp
+t = sp.symbols('t')
+y = sp.Function('y')
+sol = sp.dsolve(5*y(t).diff(t, 2) + 40*y(t).diff(t) + 80*y(t), y(t),
+                ics={y(0): sp.Rational(1, 2), y(t).diff(t).subs(t, 0): 0})
+print(sp.simplify(sol.rhs))   # (4*t + 1)*exp(-4*t)/2
+```
+
+### Sources
+- [Lesson: Differential equations](/lessons/differential-equations)
+- [Damping](https://en.wikipedia.org/wiki/Damping)
+
+## Q34 | msq | Modern physics · Compton scattering | a;b | m=2 neg=0 part=B
+X-rays ($\lambda = 1.024$ Å) and $\gamma$-rays ($\lambda = 0.049$ Å) are Compton scattered by free electrons at rest. Let $\lambda'$ be the scattered wavelength at angle $\theta$ and $\Delta\lambda = \lambda' - \lambda$. Use $h = 6.63\times10^{-34}$ J s, $m_e = 9.11\times10^{-31}$ kg, $c = 3\times10^8$ m/s. Which statements are correct?
+- For the $\gamma$-rays, $\lambda'_{max} \approx 0.098$ Å
+- For the X-rays, $(\Delta\lambda)_{max}$ occurs at $\theta = 180^\circ$
+- For the X-rays, $(\Delta\lambda)_{max} \approx 1.049$ Å
+- For the $\gamma$-rays, $\lambda' \approx 0.049$ Å at $\theta = 90^\circ$
+
+### Method 1: Shortcut, $\Delta\lambda = \lambda_C(1 - \cos\theta)$ is the same for every wavelength
+1. Compton wavelength $\lambda_C = h/m_ec = 0.02426$ Å. The shift $\lambda_C(1 - \cos\theta)$ is largest at $\theta = 180^\circ$, where it is $2\lambda_C = 0.0485$ Å. So (b) is true.
+2. $\gamma$-rays: $\lambda'_{max} = 0.049 + 0.0485 = 0.0975 \approx 0.098$ Å. So (a) is true. **Answer (a), (b).**
+3. (c) is wrong: the largest shift for X-rays is 0.0485 Å; 1.0725 Å is the largest $\lambda'$, and 1.049 Å is neither.
+4. (d) is wrong: at $90^\circ$ the shift is $\lambda_C$, so $\lambda' = 0.049 + 0.024 = 0.073$ Å.
+
+### Check it by computer
+```python
+lc = 6.63e-34 / (9.11e-31 * 3e8) * 1e10   # in angstrom
+print(round(lc, 5), round(0.049 + 2*lc, 4), round(2*lc, 4), round(0.049 + lc, 4))
+# 0.02426 0.0975 0.0485 0.0733
+```
+
+### Sources
+- [Compton scattering](https://en.wikipedia.org/wiki/Compton_scattering)
+- [MIT OCW 8.04: Quantum Physics I](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/)
+
+## Q35 | msq | Gravitation · parabolic orbits | b;c | m=2 neg=0 part=B
+A particle of mass $m$, energy $E$ and angular momentum $L$ moves on a parabolic path around a planet of mass $M$. Its closest distance to the planet is $r_m$. Which statements are correct?
+- $E > 0$
+- $E = 0$
+- $L = \sqrt{2GMm^2r_m}$
+- $L = \sqrt{2GM^2mr_m}$
+
+### Method 1: Shortcut, a parabola is the zero-energy orbit
+1. Orbits with $E<0$ are ellipses, $E>0$ hyperbolas, and exactly $E = 0$ a parabola. So (b) is true, (a) false.
+2. At closest approach the velocity is perpendicular to the radius. $E = 0$ gives $\tfrac12mv^2 = GMm/r_m$, so $v = \sqrt{2GM/r_m}$.
+3. $L = mvr_m = m\sqrt{2GMr_m} = \sqrt{2GMm^2r_m}$. **Answer (b), (c).**
+4. (d) has the masses swapped; check units: $GMm^2r$ has units of $(\text{angular momentum})^2$, $GM^2mr$ does not.
+
+### Sources
+- [Lesson: Lagrangian and Hamiltonian mechanics](/lessons/lagrangian-hamiltonian-mechanics)
+- [Parabolic trajectory](https://en.wikipedia.org/wiki/Parabolic_trajectory)
+
+## Q36 | msq | Special relativity · Lorentz transformation | a;d | m=2 neg=0 part=B
+Frame $S'$ moves relative to frame $S$ with speed $v = 0.6c$ along the negative $x$-direction; the origins coincide at $t = t' = 0$. Two events happen at the same time in $S'$ at points on the $x'$-axis that are $\Delta x' = 5$ m apart. Let $\Delta t$ and $\Delta x$ be the sizes of the time and space separations in $S$ (take $c = 3\times10^8$ m/s). Which statements are correct?
+- $\Delta t = 12.5$ ns
+- $\Delta t = 4.2$ ns
+- $\Delta x = 10.6$ m
+- $\Delta x = 6.25$ m
+
+### Method 1: Shortcut, transform from $S'$ with $\Delta t' = 0$
+1. $\gamma = 1/\sqrt{1 - 0.36} = 1.25$. The inverse transformation gives $\Delta x = \gamma(\Delta x' \pm v\Delta t')$ and $\Delta t = \gamma(\Delta t' \pm v\Delta x'/c^2)$; the sign depends on the direction, but only magnitudes are asked.
+2. With $\Delta t' = 0$: $\Delta x = \gamma\Delta x' = 6.25$ m.
+3. $|\Delta t| = \gamma v\Delta x'/c^2 = 1.25\times0.6\times5/(3\times10^8) = 12.5$ ns. **Answer (a), (d).**
+4. (c) and (b) come from mixing up length contraction with the transformation of an event pair: the events are not the two ends of a rod measured simultaneously in $S$, so $\Delta x$ is not $\Delta x'/\gamma = 4$ m either.
+
+### Check it by computer
+```python
+g = 1 / (1 - 0.6**2) ** 0.5
+print(g * 5, g * 0.6 * 5 / 3e8 * 1e9)   # 6.25 m, 12.5 ns
+```
+
+### Sources
+- [Lesson: Kinematics and Newton's laws](/lessons/kinematics-and-newtons-laws)
+- [Relativity of simultaneity](https://en.wikipedia.org/wiki/Relativity_of_simultaneity)
+
+## Q37 | msq | Electronics · LCR resonance | b;d | m=2 neg=0 part=B
+A series LCR circuit (figure in the paper: $L$, $C$ and $R$ in series with an AC source $V_{in}$; $V_R$ is the voltage across $R$ and $I$ the current) has resonance frequency $\omega_0$. Which statements are correct?
+- $\omega_0$ depends on $L$, $C$ and $R$
+- At $\omega = \omega_0$, $V_R$ and $I$ are in phase
+- The amplitude of $V_R$ at $\omega = \omega_0/2$ does not depend on $R$
+- The amplitude of $V_R$ at $\omega = \omega_0$ does not depend on $L$ and $C$
+
+### Method 1: Shortcut, at resonance the reactances cancel
+1. $\omega_0 = 1/\sqrt{LC}$, with no $R$. So (a) is false.
+2. Across a resistor, voltage and current are always in phase (Ohm's law), so (b) is true at any frequency, $\omega_0$ included.
+3. At $\omega_0$ the impedance is just $R$, so $I_0 = V_{in}/R$ and $V_R = I_0R = V_{in}$, independent of $L$ and $C$ (and of $R$). (d) is true. **Answer (b), (d).**
+4. At $\omega_0/2$ the reactance $X = \omega L - 1/\omega C$ is not zero, so $V_R = V_{in}R/\sqrt{R^2 + X^2}$ depends on $R$; (c) is false.
+
+### Sources
+- [Lesson: Electrostatics, current and magnetism](/lessons/electrostatics-current-magnetism)
+- [RLC circuit](https://en.wikipedia.org/wiki/RLC_circuit)
+
+## Q38 | msq | Thermodynamics · heat engine cycles | a;b;c | m=2 neg=0 part=B note="Marks to all (MTA): JAM gave every candidate these marks. The figure draws 2→3 and 4→1 at constant pressure while the text calls them constant-volume steps; under either reading (a), (b) and (c) hold, which is our answer."
+The $P$-$V$ diagram of an engine (figure in the paper) is a cycle 1 → 2 → 3 → 4 → 1 with temperatures $T_1, T_2, T_3, T_4$ at the four corners. The text says 1→2 and 3→4 are adiabatic and 2→3 and 4→1 are isochoric; the figure draws 2→3 as a horizontal line at the upper pressure $P_2$ and 4→1 at the lower pressure $P_1$, with 1→2 and 3→4 as curves. $\gamma = C_p/C_v$. Which statements are correct?
+- $T_1T_3 = T_2T_4$
+- The efficiency of the engine is $1 - \left(\dfrac{P_1}{P_2}\right)^{(\gamma-1)/\gamma}$
+- The change in entropy over the whole cycle is zero
+- $T_1T_2 = T_3T_4$
+
+### Method 1: Shortcut, both adiabats have the same compression ratio
+1. Adiabatic: $T\propto P^{(\gamma-1)/\gamma}$. Reading the figure (a Brayton cycle), 1→2 and 4→3 both run between pressures $P_1$ and $P_2$, so $\dfrac{T_2}{T_1} = \dfrac{T_3}{T_4} = \left(\dfrac{P_2}{P_1}\right)^{(\gamma-1)/\gamma}$, which gives $T_1T_3 = T_2T_4$. (a) is true.
+2. Efficiency $= 1 - \dfrac{T_4 - T_1}{T_3 - T_2} = 1 - \dfrac{T_1}{T_2} = 1 - \left(\dfrac{P_1}{P_2}\right)^{(\gamma-1)/\gamma}$. (b) is true.
+3. Entropy is a state function, so over any closed cycle the working gas's entropy change is zero. (c) is true. **Answer (a), (b), (c).**
+4. (d) does not follow from either reading.
+5. Reading the text instead (an Otto cycle with volumes $V_1 > V_2$): $T_2/T_1 = T_3/T_4 = (V_1/V_2)^{\gamma-1}$, so (a) still holds, and with $P_1$, $P_2$ the pressures at points 1 and 2, $T_1/T_2 = (P_1/P_2)^{(\gamma-1)/\gamma}$ along the adiabat 1→2, so (b) holds too. The clash between text and figure is why marks went to all.
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Brayton cycle](https://en.wikipedia.org/wiki/Brayton_cycle)
+
+## Q39 | msq | Waves · Doppler effect | a;b | m=2 neg=0 part=B
+A whistle S of frequency $f$ oscillates along the $x$-axis: $x(t) = a\sin\omega t$, velocity $v(t) = v_0\cos\omega t$. An observer P sits on the $y$-axis at distance $L$ from the origin. Let $v_{PS}(t)$ be the component of the source's velocity along the line from S to P. Which options are correct?
+- $v_{PS}(t) = \dfrac{\tfrac12av_0\sin2\omega t}{\sqrt{a^2\sin^2\omega t + L^2}}$
+- The observed frequency equals $f$ when the source is at $x = 0$ and at $x = \pm a$
+- The observed frequency equals $f$ when the source is at $x = \pm a/2$
+- $v_{PS}(t) = \dfrac{\tfrac12av_0\sin2\omega t}{\sqrt{a^2 + L^2}}$
+
+### Method 1: Shortcut, project the velocity onto the line of sight
+1. The source at $(x, 0)$ sees the observer at $(0, L)$; the cosine of the angle between the $x$-axis and the line S–P has size $x/\sqrt{x^2 + L^2}$.
+2. $v_{PS} = v\cdot\dfrac{x}{\sqrt{x^2 + L^2}} = \dfrac{v_0\cos\omega t\cdot a\sin\omega t}{\sqrt{a^2\sin^2\omega t + L^2}} = \dfrac{\tfrac12av_0\sin2\omega t}{\sqrt{a^2\sin^2\omega t + L^2}}$. So (a) is true and (d), which freezes the distance at its largest value, is false.
+3. The heard frequency equals $f$ when $v_{PS} = 0$, i.e. $\sin2\omega t = 0$: either $\sin\omega t = 0$ ($x = 0$, where the motion is across the line of sight) or $\cos\omega t = 0$ ($x = \pm a$, where the source is momentarily at rest). **Answer (a), (b).**
+4. At $x = \pm a/2$ both the speed and the projection are non-zero, so (c) is false.
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [Doppler effect](https://en.wikipedia.org/wiki/Doppler_effect)
+
+## Q40 | msq | Thermodynamics · ideal gas processes | b;c | m=2 neg=0 part=B
+One mole of an ideal monatomic gas at temperature $T_0$ expands from volume $V_0$ to $2.5V_0$. Which statements are correct?
+- In an isothermal process, the work done is $RT_0\ln2$
+- In an isothermal process, the change in internal energy is zero
+- In an isobaric process, the work done is $\tfrac32RT_0$
+- In an isobaric process, the change in internal energy is $\tfrac92RT_0$
+
+### Method 1: Shortcut, write each quantity down
+1. Isothermal: $W = RT_0\ln(2.5V_0/V_0) = RT_0\ln2.5$, not $\ln2$; (a) false. $U$ depends only on $T$, so $\Delta U = 0$; (b) true.
+2. Isobaric: $W = P\Delta V = P(1.5V_0) = 1.5\,RT_0$ since $PV_0 = RT_0$; (c) true.
+3. Isobaric: $T$ rises to $2.5T_0$, so $\Delta U = \tfrac32R(1.5T_0) = \tfrac94RT_0$, not $\tfrac92RT_0$; (d) false. **Answer (b), (c).**
+
+### Check it by computer
+```python
+import math
+R, T0 = 8.314, 300.0
+print(R*T0*math.log(2.5), R*T0*math.log(2))   # different: (a) false
+print(1.5*R*T0, 1.5*R*1.5*T0, 4.5*R*T0)        # W, dU (isobaric), the 9/2 RT0 of (d)
+```
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Isobaric process](https://en.wikipedia.org/wiki/Isobaric_process)
