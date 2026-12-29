@@ -45,7 +45,9 @@
  },
  "Compound Interest": {
   "ok": "2026-12-29",
-  "n": 10
+  "n": 10,
+  "bad": "2026-12-29",
+  "why": "HTTP 403"
  },
  "Cryptography Engineering": {
   "ok": "2026-12-29",
@@ -101,7 +103,9 @@
  },
  "History Today": {
   "ok": "2026-12-29",
-  "n": 10
+  "n": 10,
+  "bad": "2026-12-29",
+  "why": "HTTP 403"
  },
  "Hugging Face": {
   "ok": "2026-12-29",
@@ -455,6 +459,6 @@
  },
  "eLife digests": {
   "ok": "2026-12-29",
-  "n": 99
+  "n": 50
  }
 }
