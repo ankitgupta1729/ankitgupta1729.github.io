@@ -490,3 +490,282 @@ print((R - P) / P * 100)  # 56.25
 
 ### Sources
 - [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q27 | mcq | Quantitative aptitude · percentages | d | m=2.5 neg=0.83
+By mistake, a number is divided by 4 when it should have been multiplied by 4. By what percentage does the result change because of the mistake?
+- 25%
+- 50%
+- 72.75%
+- 93.75%
+
+### Method 1: Shortcut, compare $x/4$ with $4x$
+1. The correct result is $4x$; the wrong one is $x/4 = 4x/16$.
+2. The result falls by $4x - 4x/16 = (15/16) \times 4x$, that is $15/16 = 93.75\%$ (a decrease). **Answer (d).**
+
+### Check it by computer
+```python
+x = 64
+print((4 * x - x / 4) / (4 * x) * 100)  # 93.75
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q28 | mcq | Reasoning · sets | b | m=2.5 neg=0.83
+In an examination, 80% of students passed in English, 70% passed in Hindi, and 15% failed in both. What percentage failed in exactly one subject?
+- 15%
+- 20%
+- 25%
+- 35%
+
+### Method 1: Shortcut, failures overlap
+1. Failed English: 20%. Failed Hindi: 30%. Failed both: 15%.
+2. Failed exactly one $= 20 + 30 - 2 \times 15 = 20\%$. **Answer (b).**
+
+### Method 2: Count passes
+1. Passed at least one: $100 - 15 = 85\%$. Passed both: $80 + 70 - 85 = 65\%$.
+2. Passed exactly one (that is, failed exactly one): $85 - 65 = 20\%$.
+
+### Sources
+- [Lesson: Venn diagrams](/lessons/venn-diagrams)
+
+## Q29 | mcq | Quantitative aptitude · ages | a | m=2.5 neg=0.83
+A father tells his son: "$n$ years ago I was as old as you are now, and my present age is four times what your age was $n$ years ago." Their present ages add up to 130. What is the difference of their ages?
+- 30 years
+- 32 years
+- 34 years
+- 36 years
+
+### Method 1: Shortcut, the gap is $n$
+1. Let the father be $F$ and the son $S$. The first statement says $F - n = S$, so $n = F - S$, the age gap.
+2. Then $S - n = 2S - F$, and $F = 4(2S - F)$ gives $5F = 8S$.
+3. With $F + S = 130$: $S = 50$, $F = 80$, gap 30 years. **Answer (a).**
+
+### Check it by computer
+```python
+print([(F, 130 - F, 2 * F - 130) for F in range(66, 130) if F == 4 * ((130 - F) - (F - (130 - F)))])  # [(80, 50, 30)]
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+
+## Q30 | mcq | Quantitative aptitude · units | d | m=2.5 neg=0.83
+Which are correct? 1. 1000 litres make 1 cubic metre. 2. 1 metric tonne is 1000 kg. 3. 1 hectare is 10,000 square metres.
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, recall the SI definitions
+1. A litre is a cubic decimetre, and $1\,\text{m}^3 = 10^3\,\text{dm}^3 = 1000$ litres. Correct.
+2. A tonne is 1000 kg by definition. Correct.
+3. A hectare is a square 100 m on each side: $100 \times 100 = 10{,}000\,\text{m}^2$. Correct. **Answer (d).**
+
+### Sources
+- [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
+- [BIPM: Non-SI units accepted for use with the SI](https://www.bipm.org/en/measurement-units/si-units)
+
+## Q31 | mcq | Comprehension · inference | d | m=2.5 neg=0.83
+**Passage (Q31 and Q32), summarised.** The author recalls a nineteenth-century remark that the history of science is the history of mankind. People tend to treat science as something outside humanity, crediting it with benefits and blaming it for wars, yet the two cannot be separated. The first decades of our age, despite great chances for progress, were marked by conflict between nations. The author asks whether this is an inevitable result of science or whether the fault lies elsewhere, implying that science is what people make of it.
+
+Which of these does the author convey firmly? 1. Without science, mankind could not have survived until today. 2. Science alone will finally decide the destiny of mankind.
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, the author asks, but does not assert
+1. The passage never claims mankind would have died out without science. 1 is not conveyed.
+2. Far from saying science decides our fate, the author suggests the fault may lie with people, not science. 2 is not conveyed. **Answer (d).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+
+## Q32 | mcq | Comprehension · assumptions | b | m=2.5 neg=0.83
+Same passage as Q31 (science and mankind). Which assumptions are correct? 1. The horrors of modern life are an unavoidable result of scientific progress. 2. A truth people tend to overlook is that science is what man has made of it.
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, the author's question hints at the answer
+1. The author doubts that conflict is an inevitable result of science, so 1 is the view being questioned, not assumed.
+2. Saying that science and mankind cannot be separated, and that the fault may lie elsewhere, rests on the idea that science is what people make of it. 2 is assumed. **Answer (b).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+
+## Q33 | mcq | Comprehension · detail | c | m=2.5 neg=0.83
+**Passage (Q33 and Q34), summarised.** A trader learns the true worth of his goods only after long experience of selling where his language is not spoken; in the same way, a traveller learns which of his values are only local and which are universal. Justice, love, honour and courtesy hold everywhere, but each society shapes and practises them differently, so they can be hard to recognise abroad. Learning these shared basic values is one of travel's great rewards, above all for those who want to live at ease with other people.
+
+According to the passage, meeting people while travelling teaches us to tell apart
+- imagination and understanding
+- communities and nationalities
+- local values and universal values
+- friends and foes
+
+### Method 1: Shortcut, find the pair the passage itself names
+1. The passage says travel shows which values are local and which are universal. **Answer (c).**
+2. The other pairs are never contrasted in the passage.
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+
+## Q34 | mcq | Comprehension · assumptions | a | m=2.5 neg=0.83
+Same passage as Q33 (travel and values). Which assumptions are valid? 1. Travel leads to an understanding of people. 2. Travel helps those who want to learn basic shared values. 3. Someone with long experience of travel can settle differences between people.
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, drop the claim the passage never makes
+1. Learning how others practise justice, love and courtesy is learning to understand people: 1 holds.
+2. The passage calls learning the common values a great gain of travel: 2 holds.
+3. Nothing says a traveller can resolve disputes between others; living at ease with people is not the same as settling their quarrels. 3 fails. **Answer (a).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+
+## Q35 | mcq | Quantitative aptitude · digits | d | m=2.5 neg=0.83 note="X = 90 is excluded because swapping its digits gives 09, which is not a two-digit number."
+$X$ is a two-digit number and $Y$ is the two-digit number formed by swapping its digits. If $X + Y$ is the largest two-digit number, how many values can $X$ take?
+- 2
+- 4
+- 6
+- 8
+
+### Method 1: Shortcut, $X + Y = 11 \times$ (digit sum)
+1. If $X = 10a + b$ then $Y = 10b + a$ and $X + Y = 11(a + b) = 99$, so $a + b = 9$.
+2. Both digits must be non-zero for $Y$ to be a two-digit number: $X$ = 18, 27, 36, 45, 54, 63, 72, 81. That is 8 values. **Answer (d).**
+
+### Check it by computer
+```python
+print([x for x in range(10, 100) if x % 10 and x + int(str(x)[::-1]) == 99])  # 8 numbers
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+
+## Q36 | mcq | Quantitative aptitude · averages | b | m=2.5 neg=0.83
+6 boys weigh as much as 7 girls, as much as 3 men and as much as 4 women. The average weight of a woman is 63 kg. What is the average weight of a boy?
+- 40 kg
+- 42 kg
+- 45 kg
+- 63 kg
+
+### Method 1: Shortcut, go through the women directly
+1. 4 women weigh $4 \times 63 = 252$ kg, which equals the weight of 6 boys.
+2. One boy: $252 / 6 = 42$ kg. **Answer (b).** (The girls and men are not needed.)
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q37 | mcq | Reasoning · clocks | a | m=2.5 neg=0.83
+How many times do the hour and minute hands of a clock coincide between 10 a.m. and 2 p.m. on the same day?
+- 3 times
+- 4 times
+- 5 times
+- 6 times
+
+### Method 1: Shortcut, the hands meet every $12/11$ hours
+1. Starting from 12:00, the hands coincide at multiples of $12/11 \approx 1.09$ hours: about 9:49, 10:54, 12:00, 1:05, 2:11, …
+2. Between 10:00 and 2:00 these are 10:54, 12:00 and 1:05: three times. **Answer (a).**
+3. Trap: four hours times "about once an hour" suggests 4, but the 11:00 to 12:00 hour has no meeting before 12:00 itself.
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+meet = [F(12, 11) * k for k in range(0, 22)]          # hours after 12:00 midnight
+print([float(t) for t in meet if 10 <= t <= 14])       # 3 times
+```
+
+### Sources
+- [Lesson: Arrangements and puzzles](/lessons/arrangements-and-puzzles)
+
+## Q38 | mcq | Reasoning · calendars | c | m=2.5 neg=0.83
+The calendar of 2025 will be the same as the calendar of which year?
+- 2029
+- 2030
+- 2031
+- 2033
+
+### Method 1: Shortcut, add up the odd days
+1. A normal year shifts the weekday by 1 and a leap year by 2. 2025 is a normal year, so we need the same type of year with a total shift that is a multiple of 7.
+2. Shifts from 2025: 2025 (+1), 2026 (+1), 2027 (+1), 2028 leap (+2), 2029 (+1), 2030 (+1). The running total reaches 7 at 1 January 2031.
+3. 2031 is also a normal year, so its calendar matches 2025. **Answer (c).**
+
+### Check it by computer
+```python
+import calendar
+print([y for y in range(2026, 2040) if calendar.weekday(y, 1, 1) == calendar.weekday(2025, 1, 1) and calendar.isleap(y) == calendar.isleap(2025)][0])  # 2031
+```
+
+### Sources
+- [Lesson: Arrangements and puzzles](/lessons/arrangements-and-puzzles)
+
+## Q39 | mcq | Quantitative aptitude · parity | d | m=2.5 neg=0.83
+$p, q, r, s$ are different positive integers; $p$ and $q$ are odd, $r$ and $s$ are even. Which are correct? 1. $(p - r)^2 \, qs$ is even. 2. $(q - s)\, q^2 s$ is even. 3. $(q + r)^2 (p + s)$ is odd.
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, any even factor makes the product even
+1. Statement 1 contains the factor $s$ (even), so it is even. Correct.
+2. Statement 2 also contains $s$, so it is even. Correct.
+3. $q + r$ is odd + even = odd and $p + s$ is odd + even = odd, so the product of odd numbers is odd. Correct. **Answer (d).**
+
+### Check it by computer
+```python
+p, q, r, s = 3, 5, 2, 4
+print(((p - r)**2 * q * s) % 2, ((q - s) * q**2 * s) % 2, ((q + r)**2 * (p + s)) % 2)  # 0 0 1
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+
+## Q40 | mcq | Reasoning · clocks | c | m=2.5 neg=0.83
+What is the angle between the hour and minute hands at 4:25?
+- 12.5°
+- 15°
+- 17.5°
+- 20°
+
+### Method 1: Shortcut, $|30H - 5.5M|$
+1. Angle $= |30 \times 4 - 5.5 \times 25| = |120 - 137.5| = 17.5°$. **Answer (c).**
+
+### Method 2: Place each hand
+1. Minute hand at 25 minutes: $25 \times 6 = 150°$ from 12.
+2. Hour hand: $4 \times 30 + 25 \times 0.5 = 132.5°$. Difference $17.5°$.
+
+### Sources
+- [Lesson: Arrangements and puzzles](/lessons/arrangements-and-puzzles)
+
+## Q41 | mcq | Comprehension · inference | c | m=2.5 neg=0.83
+**Passage (Q41 and Q42), summarised.** Ordinary classrooms fix how long teaching lasts, not whether pupils actually become competent. Everyone gets the same lectures, in the same way, for the same time. A few shine, some cope and many fall behind, and the system moves on regardless. The passage links this to only about 10% of graduates being employable after some fifteen years of schooling and college, and warns that copying the same model in skills training will give the same result.
+
+Which inferences follow? 1. In ordinary classrooms the main goal is the length of teaching rather than reaching competence. 2. Ordinary classrooms push a one-size-fits-all approach and leave no room for differences between learners.
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, both restate the passage
+1. Fixed duration rather than competence is statement 1.
+2. Same lectures, same way, same time for everyone is statement 2. **Answer (c).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
+
+## Q42 | mcq | Comprehension · assumptions | d | m=2.5 neg=0.83
+Same passage as Q41 (classrooms and competence). Which assumptions are valid? 1. Since many workers are in the unorganised sector, India need not change its classroom system. 2. Even with today's system, India produces enough skilled workers to reap its demographic dividend in full.
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, both contradict the passage
+1. The passage criticises the classroom model and warns against repeating it; 1 says the opposite.
+2. With about 10% of graduates employable, the passage implies a shortage of skills; 2 says the opposite. **Answer (d).**
+
+### Sources
+- [Lesson: Reading comprehension](/lessons/reading-comprehension)
