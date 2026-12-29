@@ -107,6 +107,32 @@
     ]
    },
    {
+    "h": "claude",
+    "n": "Claude",
+    "d": "Anthropic's own talks and demos on building with Claude.",
+    "s": [
+     "ai"
+    ]
+   },
+   {
+    "h": "MachineLearningStreetTalk",
+    "n": "Machine Learning Street Talk",
+    "d": "Long, technical interviews with AI researchers.",
+    "s": [
+     "ai",
+     "machine-learning"
+    ]
+   },
+   {
+    "h": "ArtemKirsanov",
+    "n": "Artem Kirsanov",
+    "d": "How brains and neural networks learn, beautifully animated.",
+    "s": [
+     "machine-learning",
+     "psychology"
+    ]
+   },
+   {
     "h": "AlexTheAnalyst",
     "n": "Alex The Analyst",
     "d": "SQL, Excel, Python and Power BI for data jobs.",
@@ -295,6 +321,22 @@
     ]
    },
    {
+    "h": "standupmaths",
+    "n": "Stand-up Maths",
+    "d": "Matt Parker on the maths hiding in everyday things.",
+    "s": [
+     "mathematics"
+    ]
+   },
+   {
+    "h": "OxfordMathematics",
+    "n": "Oxford Mathematics",
+    "d": "Real student lectures and public talks from Oxford.",
+    "s": [
+     "mathematics"
+    ]
+   },
+   {
     "h": "ProfessorLeonard",
     "n": "Professor Leonard",
     "d": "Whole calculus courses, at an easy pace.",
@@ -353,6 +395,15 @@
     ]
    },
    {
+    "h": "sixtysymbols",
+    "n": "Sixty Symbols",
+    "d": "Physicists at Nottingham explain physics and astronomy.",
+    "s": [
+     "physics",
+     "astronomy"
+    ]
+   },
+   {
     "h": "NASA",
     "n": "NASA",
     "d": "Launches, missions and views of Earth.",
@@ -396,6 +447,23 @@
     "d": "Biology with cartoons that stick.",
     "s": [
      "biology"
+    ]
+   },
+   {
+    "h": "eons",
+    "n": "PBS Eons",
+    "d": "The history of life on Earth, from the fossils.",
+    "s": [
+     "biology"
+    ]
+   },
+   {
+    "h": "MinuteEarth",
+    "n": "MinuteEarth",
+    "d": "Short, sourced stories about living things and the planet.",
+    "s": [
+     "biology",
+     "environment"
     ]
    },
    {
@@ -491,6 +559,24 @@
     "w": 1
    },
    {
+    "h": "TheRoyalInstitution",
+    "n": "The Royal Institution",
+    "d": "Full-length science talks from a famous London stage.",
+    "s": [
+     "science"
+    ],
+    "w": 1
+   },
+   {
+    "h": "besmart",
+    "n": "Be Smart",
+    "d": "Deep answers to simple science questions, from PBS.",
+    "s": [
+     "science"
+    ],
+    "w": 1
+   },
+   {
     "h": "QuantaScienceChannel",
     "n": "Quanta Magazine",
     "d": "New results in maths, physics and biology.",
@@ -539,27 +625,11 @@
     ]
    },
    {
-    "h": "WirelessPhilosophy",
-    "n": "Wireless Philosophy",
-    "d": "Short lessons by working philosophers.",
-    "s": [
-     "philosophy"
-    ]
-   },
-   {
     "h": "theschooloflifetv",
     "n": "The School of Life",
     "d": "Philosophy and psychology for daily life.",
     "s": [
      "philosophy",
-     "psychology"
-    ]
-   },
-   {
-    "h": "SciShowPsych",
-    "n": "SciShow Psych",
-    "d": "What research says about the mind.",
-    "s": [
      "psychology"
     ]
    },
@@ -571,6 +641,14 @@
      "philosophy"
     ],
     "w": 1
+   },
+   {
+    "h": "CloserToTruthTV",
+    "n": "Closer To Truth",
+    "d": "Philosophers and scientists on mind, cosmos and meaning.",
+    "s": [
+     "philosophy"
+    ]
    },
    {
     "h": "RobWords",
