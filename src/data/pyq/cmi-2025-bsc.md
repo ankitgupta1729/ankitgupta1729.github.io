@@ -9,10 +9,10 @@ source: official
 status: unverified
 key: Every answer was checked against CMI's own draft solutions and Part A answer key for the exam of 24 May 2025 (https://www.cmi.ac.in/admissions/sample-qp/ugmath2025-solutions.pdf, comments were invited until 8 June 2025); CMI has not posted a separate final version, so the answers here are marked unofficial.
 marking: Part A, 40 points in 17 type-in questions numbered 2 to 18, no negative marks; it is used for screening (Part B is sure to be graded at 24 or more in Part A, or for the top 400 in Part A). Part B, 80 points in 6 problems with full written proofs (12, 12, 12, 12, 16 and 16 points). At least 2 hours are advised for Part B.
-notes: Questions are restated in our own words; open CMI's paper for the exact wording. The paper numbers Part A from 2; here they are A2 to A18 and B1 to B6. Answers that are lists or letter codes (for example 2,7,9 or CADHBBIIK) are shown in full in the solution. CMI's draft says two things about Part B4(c): the words "codomain the set of integers" were missing on the exam paper, and the request to find infinitely many r was taken off the exam, so one r earned full credit.
+notes: Questions are restated in our own words; open CMI's paper for the exact wording. The paper numbers Part A from 2; here they are A2 to A18 and B1 to B6. Answers that are lists or letter codes are shown in full in the solution. CMI's draft says two things about Part B4(c): the words "codomain the set of integers" were missing on the exam paper, and the request to find infinitely many r was taken off the exam, so one r earned full credit.
 ---
 
-## A2 | num | Probability · counting outcomes | 2 | m=1 neg=0 part=A note="Answers to A2 to A5 are percentages rounded to the nearest integer (1/3 is typed 33)."
+## A2 | num | Probability · counting outcomes | 2 | m=1 neg=0 part=A hint="Answers to A2 to A5 are percentages, rounded to the nearest whole number."
 Let $S=\{1,2,\dots,100\}$ and pick $x\in S$ uniformly at random. Split $S$ into $S_1=\{s\in S: s\le x\}$ and $S_2=\{s\in S: s>x\}$. What is the probability (as a percentage, rounded to the nearest integer) that the number 50 lies in a part that has exactly 60 elements?
 
 ### Method 1: Shortcut, list the two ways it can happen
@@ -106,7 +106,7 @@ print(P, P @ P)  # [2. 2. 1.] 9.0
 - [Lesson: Coordinate geometry and conics](/lessons/coordinate-geometry-conics)
 - [Wikipedia: Distance from a point to a plane](https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_plane)
 
-## A7 | num | Calculus · limits and L'Hôpital's rule | 1.41 | m=4 neg=0 part=A note="Typed to two decimal places; the paper allowed DNE if the limit does not exist."
+## A7 | num | Calculus · limits and L'Hôpital's rule | 1.41 | m=4 neg=0 part=A hint="Type the answer to two decimal places." note="Typed to two decimal places; the paper allowed DNE if the limit does not exist."
 Find, correct to two decimal places (or say it does not exist),
 $$\lim_{t\to 0^+}\left(\lim_{x\to 0^+}\frac{\ln(1+tx)}{\displaystyle\int_0^x\sqrt{e^u-\cos t\,\cos u}\;du}\right).$$
 
@@ -137,7 +137,7 @@ for t in [0.1, 0.01, 0.001]:
 - [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
 - [Wikipedia: L'Hôpital's rule](https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule)
 
-## A8 | num | Geometry · locus of a fixed angle | 2 | m=1 neg=0 part=A note="Type the number of the choice."
+## A8 | num | Geometry · locus of a fixed angle | 2 | m=1 neg=0 part=A hint="Type the number of the choice."
 Points $A$ and $B$ on a sheet of paper are 10 apart. A fly walks from $A$ to $B$ so that for every other point $P$ on its path, $\angle APB=\alpha$, where $\alpha$ is the angle opposite the side 4 in a 3-4-5 triangle. The path is part of which curve? Choices: 1 a straight line, 2 a circle, 3 an ellipse, 4 a parabola, 5 a hyperbola, 6 none of these.
 
 ### Method 1: Shortcut, angles in the same segment
@@ -187,7 +187,7 @@ In A8, look at the triangle $APB$ for each point $P$ on the fly's path. What is 
 - [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
 - [Wikipedia: Inscribed angle](https://en.wikipedia.org/wiki/Inscribed_angle)
 
-## A10 | long | Calculus · nearest point on a curve | - | m=2 neg=0 part=A note="Typed answer on the paper: 2,7,9"
+## A10 | long | Calculus · nearest point on a curve | - | m=2 neg=0 part=A hint="On the paper this answer is typed as a list of numbers separated by commas." note="Typed answer on the paper: 2,7,9"
 $C$ is the curve $y=x^2$ for $0\le x\le 2$, and $P=(9,-3)$. The $x$-coordinate of the point of $C$ nearest to $P$ satisfies $ax^3+bx=c$ with integers $a,b,c$ and $\gcd(a,b,c)=1$. Give $a,b,c$.
 
 ### Method 1: Shortcut, differentiate the squared distance
@@ -204,7 +204,7 @@ $C$ is the curve $y=x^2$ for $0\le x\le 2$, and $P=(9,-3)$. The $x$-coordinate o
 - [Lesson: Maxima and minima](/lessons/maxima-and-minima)
 - [Wikipedia: Normal (geometry)](https://en.wikipedia.org/wiki/Normal_(geometry))
 
-## A11 | long | Calculus · extreme values on an interval | - | m=3 neg=0 part=A note="Typed answer on the paper: 80,98"
+## A11 | long | Calculus · extreme values on an interval | - | m=3 neg=0 part=A hint="On the paper this answer is typed as a list of numbers separated by commas." note="Typed answer on the paper: 80,98"
 With $C$ and $P$ as in A10, let $d$ be the least and $D$ the greatest distance from $P$ to a point of $C$. Give the integers nearest to $d^2$ and to $D^2$.
 
 ### Method 1: Shortcut, critical point and end points
@@ -247,7 +247,7 @@ print(sum(1 for a in range(1, 10) for n in product(range(-1, 12), repeat=4)
 - [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
 - [Wikipedia: Stars and bars](https://en.wikipedia.org/wiki/Stars_and_bars_(combinatorics))
 
-## A13 | long | Algebra · factor theorem | - | m=3 neg=0 part=A note="Typed answer on the paper: CADHBBIIK (9 letters, one per blank)"
+## A13 | long | Algebra · factor theorem | - | m=3 neg=0 part=A hint="On the paper this answer is typed as 9 letters, one per blank." note="Typed answer on the paper: CADHBBIIK (9 letters, one per blank)"
 Fill in the 9 blanks of this proof by choosing letters from the list. Claim: if $a\ne b$ are both roots of a polynomial $p(x)$, then $p(x)$ is a multiple of $(x-a)(x-b)$. Proof: long division gives $p(x)=(x-a)q(x)+$ __1__, where __1__ is a constant. Putting $x=$ __2__ gives $r=$ __3__, so __4__ is a multiple of $(x-a)$. Putting $x=$ __5__ next shows that __6__ is a root of __7__. Repeating the first two steps for $q(x)$ shows that __8__ is a multiple of __9__, which finishes the proof.
 Options: A $a$, B $b$, C $r$, D $0$, E $q(a)$, F $q(b)$, G $q(r)$, H $p(x)$, I $q(x)$, J $(x-a)$, K $(x-b)$, L $(x-r)$.
 
@@ -263,7 +263,7 @@ Options: A $a$, B $b$, C $r$, D $0$, E $q(a)$, F $q(b)$, G $q(r)$, H $p(x)$, I $
 - [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
 - [Wikipedia: Factor theorem](https://en.wikipedia.org/wiki/Factor_theorem)
 
-## A14 | long | Algebra · symmetric polynomials and roots of unity | - | m=2 neg=0 part=A note="Typed answer on the paper: ABI (3 letters)"
+## A14 | long | Algebra · symmetric polynomials and roots of unity | - | m=2 neg=0 part=A hint="On the paper this answer is typed as 3 letters." note="Typed answer on the paper: ABI (3 letters)"
 Assume the two-variable factor theorem: if $P(f(y),y)=0$ for all $y$, then $P(x,y)=(x-f(y))\,Q(x,y)$ for some polynomial $Q$. Let $A(x,y)$ be symmetric ($A(x,y)=A(y,x)$), let $\omega=e^{2\pi i/3}$, and suppose $A(\omega y,y)=0$. Fill the blanks: $A$ is a multiple of __1__; so it is also a multiple of __2__; so $A$ must be a multiple of the integer-coefficient polynomial __3__.
 Options: A $(x-\omega y)$, B $(y-\omega x)$, C $(x+\omega y)$, D $(y+\omega x)$, E $(x+y)$, F $x^2-2xy+y^2$, G $x^2-xy+y^2$, H $x^2+y^2$, I $x^2+xy+y^2$, J $x^2+2xy+y^2$.
 
@@ -287,7 +287,7 @@ print(sp.simplify(sp.expand((x - w*y)*(y - w*x) / (-w))))  # x**2 + x*y + y**2
 - [Lesson: Complex numbers and quadratics](/lessons/complex-numbers-quadratics)
 - [Wikipedia: Root of unity](https://en.wikipedia.org/wiki/Root_of_unity)
 
-## A15 | long | Number theory · infinite descent | - | m=4 neg=0 part=A note="Typed answer on the paper: BG39E339J3 (10 characters, letters or digits)"
+## A15 | long | Number theory · infinite descent | - | m=4 neg=0 part=A hint="On the paper this answer is typed as 10 characters, letters or digits." note="Typed answer on the paper: BG39E339J3 (10 characters, letters or digits)"
 Claim: the only integer solution of $x^2+y^2=105z^2$ is $x=y=z=0$. Fill the 10 blanks (blanks 3, 4, 6, 7, 8 and 10 take a digit 0 to 9, the rest a letter). Take an integer solution with the __1__ possible value of $|x|+|y|+|z|$. Squares leave remainder 0 or 1 on division by 3, so the remainders of the two terms of $x^2+y^2$ are $0+0$, $0+1$, $1+0$ or $1+1$. Hence __2__ must be divisible by __3__. So $x^2+y^2$ is divisible by __4__. So __5__ is divisible by __6__, because 105 is divisible by __7__ but not by __8__. Now __9__ $x,y,z$ by __10__ gives another solution, which contradicts the first sentence unless $x=y=z=0$.
 Options: A largest, B smallest, C $x$, D $y$, E $z$, F $x$ or $y$, G both $x$ and $y$, H $x$ or $y$ or $z$, I all of $x,y,z$, J dividing, K multiplying.
 
@@ -303,7 +303,7 @@ Options: A largest, B smallest, C $x$, D $y$, E $z$, F $x$ or $y$, G both $x$ an
 - [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
 - [Wikipedia: Proof by infinite descent](https://en.wikipedia.org/wiki/Proof_by_infinite_descent)
 
-## A16 | long | Number theory · quadratic residues | - | m=2 neg=0 part=A note="Typed answer on the paper: CJ"
+## A16 | long | Number theory · quadratic residues | - | m=2 neg=0 part=A hint="On the paper this answer is typed as a 2-letter code." note="Typed answer on the paper: CJ"
 Does A15's argument, with 3 replaced by 5 or by 7, prove the same claim for the same equation $x^2+y^2=105z^2$? Choose one of A (works for 5 and for 7), B (works for 5 but not 7), C (works for 7 but not 5), D (works for neither). Then list, in increasing order, the letters of every equality below that you do not meet while deciding: E $0+1=1$, F $1+1=2$, G $1+2=3$, H $1+4=5$, I $2+2=4$, J $3+3=6$, K $4+4=8$.
 
 ### Method 1: Shortcut, list the square remainders
@@ -327,7 +327,7 @@ for m in (5, 7):
 - [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
 - [Wikipedia: Quadratic residue](https://en.wikipedia.org/wiki/Quadratic_residue)
 
-## A17 | long | Calculus · limits of derivatives | - | m=2 neg=0 part=A note="Typed answer on the paper: BEGEJ (5 letters)"
+## A17 | long | Calculus · limits of derivatives | - | m=2 neg=0 part=A hint="On the paper this answer is typed as 5 letters." note="Typed answer on the paper: BEGEJ (5 letters)"
 A function $f$ on $\mathbb R$ satisfies (A) $f$ is differentiable, (B) $f$ is increasing, (C) $0<f(x)\le1$ for every $x$. Suppose $\lim_{x\to\infty}f'(x)=L$, a real number. Fill the blanks of the proof that $L=0$: by condition __1__, $L$ must be __2__ __3__. If $L\ne0$, pick $N$ so large that for $x$ __4__ $N$, $f'(x)\ge$ __5__.
 Options (shared with A18): A (A), B (B), C (C), D $=$, E $\ge$, F $\le$, G $0$, H $1/2$, I $1$, J $L/2$, K $2L$, L $L$, M $N+\tfrac L2$, N $N+L$, O $N+2L$, P $N+\tfrac2L$, Q $N+\tfrac1L$, R $N+\tfrac1{2L}$, S mean value theorem, T extreme value theorem, U intermediate value theorem, V fundamental theorem of calculus.
 
@@ -341,7 +341,7 @@ Options (shared with A18): A (A), B (B), C (C), D $=$, E $\ge$, F $\le$, G $0$, 
 - [Lesson: Mean value theorem and Taylor](/lessons/mean-value-theorem-and-taylor)
 - [Wikipedia: Monotonic function](https://en.wikipedia.org/wiki/Monotonic_function)
 
-## A18 | long | Calculus · mean value theorem | - | m=2 neg=0 part=A note="Typed answer on the paper: SPC (VPC was also accepted)"
+## A18 | long | Calculus · mean value theorem | - | m=2 neg=0 part=A hint="On the paper this answer is typed as a 3-letter code." note="Typed answer on the paper: SPC (VPC was also accepted)"
 Continue A17's proof with the same options: by the theorem __6__, for every $x\ge$ __7__, condition __8__ fails, a contradiction.
 
 ### Method 1: Shortcut, a slope of at least L/2 for a run of 2/L raises f by 1

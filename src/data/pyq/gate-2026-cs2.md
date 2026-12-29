@@ -27,7 +27,7 @@ The words "expedite", "hasten" and "hurry" share a meaning. Which word fits best
 ### Sources
 - [Lesson: Verbal ability and grammar](/lessons/verbal-ability-grammar)
 
-## Q2 | mcq | General aptitude · spatial reasoning | c | m=1 neg=0.33 part=GA note="Figure redrawn below"
+## Q2 | mcq | General aptitude · spatial reasoning | c | m=1 neg=0.33 part=GA hint="Figure redrawn below"
 A black square PQRS is cut into two pieces. Panel I shows the square with one piece in place: on a 6 × 6 grid, the black cells are the whole top and bottom rows, the whole left column, and in between (rows 2 to 5 from the top) row 2 has black in columns 3 and 4, row 3 in column 6, row 4 in columns 2, 3, 5 and 6, and row 5 in columns 5 and 6. Panel II shows four shapes (i) to (iv), each built from 11 grid squares. Which shape is the other piece?
 - (i)
 - (ii)
@@ -165,7 +165,7 @@ Complete the analogy Water : P :: Food : Q with the best pair (P, Q).
 ### Sources
 - [Lesson: Verbal ability and grammar](/lessons/verbal-ability-grammar)
 
-## Q7 | mcq | General aptitude · pattern completion | a | m=2 neg=0.66 part=GA note="Figure described in words"
+## Q7 | mcq | General aptitude · pattern completion | a | m=2 neg=0.66 part=GA hint="Figure described in words"
 Panel I is a 3 × 3 arrangement of tiles; each tile is a 3 × 3 array of dots, some black and some white. Counting black dots, the tiles read: top row 8, 1, 6; middle row 3, 5, ?; bottom row 4, 9, ?. The black dots always fill a tile in the same order (bottom-right corner first, then up the right column, then the middle column from the bottom, and so on). Panel II offers four pairs of tiles for the two gaps (top tile for the middle row, bottom tile for the bottom row): (i) 7 black and 2 black; (ii) 6 and 2; (iii) 7 and 3; (iv) 6 and 4. Which pair fits?
 - (i)
 - (ii)
@@ -182,7 +182,7 @@ Panel I is a 3 × 3 arrangement of tiles; each tile is a 3 × 3 array of dots, s
 - [Lesson: Spatial reasoning](/lessons/spatial-reasoning)
 - [Magic square (Lo Shu)](https://en.wikipedia.org/wiki/Magic_square)
 
-## Q8 | mcq | General aptitude · round trips in a network | a | m=2 neg=0.66 part=GA note="Figure described and redrawn"
+## Q8 | mcq | General aptitude · round trips in a network | a | m=2 neg=0.66 part=GA hint="Figure described and redrawn"
 Two highway maps: in (i), 16 cities sit on a 4 × 4 square grid with highways joining neighbours along each row and column; in (ii), five cities A, B, C, D, E have highways A–B, A–C, A–D, B–E, C–E and D–E. A salesperson must start at a city, visit every other city exactly once and come back to the start. For which maps is this possible?
 - for (i) but not for (ii)
 - for (ii) but not for (i)
@@ -226,7 +226,7 @@ print(ham("ABCDE", ["AB", "AC", "AD", "BE", "CE", "DE"]))  # False
 - [Lesson: Graph theory](/lessons/graph-theory)
 - [Hamiltonian path](https://en.wikipedia.org/wiki/Hamiltonian_path)
 
-## Q9 | mcq | General aptitude · grid shading puzzle | b | m=2 neg=0.66 part=GA note="Figure described in words"
+## Q9 | mcq | General aptitude · grid shading puzzle | b | m=2 neg=0.66 part=GA hint="Figure described in words"
 A 4 × 4 grid must be shaded so that every column has exactly 2 shaded cells and the rows, from top to bottom, have 3, 1, 2 and 2 shaded cells. The four candidate grids (rows top to bottom, S = shaded, . = blank) are:
 (i) S.SS / .S.S / ..S. / SS.. ;
 (ii) S.SS / .S.. / ..SS / SS.. ;
@@ -959,7 +959,7 @@ An index is dense if it has an entry for every search-key value, and sparse othe
 ### Sources
 - [Lesson: Indexing and B+ trees](/lessons/indexing-b-plus-trees)
 
-## Q47 | msq | Theory of computation · languages of automata | c;d | m=2 neg=0 part=CS note="Figure described in words"
+## Q47 | msq | Theory of computation · languages of automata | c;d | m=2 neg=0 part=CS hint="Figure described in words"
 Two automata over $\{0, 1\}$ each have a start state that is also the only accepting state. Every path leaving the start state comes back to it after exactly three symbols. In $D_1$ the three-symbol loops through the start state read 000, 001, 010 and 101. In $D_2$ (which is nondeterministic) the loops read 011, 100, 110 and 111. Which statements are true?
 - $L(D_1) = L(D_2)$
 - $L(D_1)$ is a proper subset of $L(D_2)$
@@ -1220,7 +1220,7 @@ A new TCP connection has a constant receiver window of 48 KB, MSS 2 KB and slow-
 - [Lesson: Computer networks](/lessons/computer-networks)
 - [RFC 5681: TCP congestion control](https://www.rfc-editor.org/rfc/rfc5681)
 
-## Q59 | num | Digital logic · decoder feeding a multiplexer | 6 | m=2 neg=0 part=CS note="Figure described in words"
+## Q59 | num | Digital logic · decoder feeding a multiplexer | 6 | m=2 neg=0 part=CS hint="Figure described in words"
 A and B drive an active-high 2-to-4 decoder Q with outputs D0 to D3. A 4-to-1 multiplexer M, with select lines S1 S0, produces Y. Its data inputs are: input 0 = D0, input 1 = constant 0, input 2 = constant 1, input 3 = D3. Of the 16 combinations of [A B S1 S0], how many give Y = 1?
 
 ### Method 1: Shortcut, count by select value

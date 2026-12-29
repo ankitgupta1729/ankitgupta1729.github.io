@@ -60,7 +60,7 @@ Constants $P$ and $Q$ satisfy $Pe^{x} = Qe^{-x}$ for every real $x$. Which state
 ### Sources
 - [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
 
-## Q4 | mcq | General aptitude · cube from a net | a | m=1 neg=0.33 part=GA note="Figure described in words"
+## Q4 | mcq | General aptitude · cube from a net | a | m=1 neg=0.33 part=GA hint="Figure described in words"
 A cross-shaped net of six squares folds into a cube. The middle row has four squares: blank, a hollow triangle △, blank, a solid triangle ▲ (left to right). Above the △ square is a square with a solid dot ●; below it a square with a hollow circle ○. Which picture of the cube is possible? Each option shows the △ face at the front:
 - top face ●, right face blank
 - right face ▲, top face blank
@@ -140,7 +140,7 @@ For $i = 0, 1, 2, 3$ the input is $I = 20, -4, 10, 15$, and two outputs are $X =
 ### Sources
 - [Lesson: Sequences and series](/lessons/sequences-and-series)
 
-## Q9 | mcq | General aptitude · area of a rectangle in a square | d | m=2 neg=0.66 part=GA note="Figure described and redrawn"
+## Q9 | mcq | General aptitude · area of a rectangle in a square | d | m=2 neg=0.66 part=GA hint="Figure described and redrawn"
 $PQRS$ is a square of side 2 cm ($P$ top left, $S$ top right, $R$ bottom right, $Q$ bottom left). $PLMN$ is a rectangle with $L$ on side $QR$, and its side $MN$ passes through $S$. Find the area of $PLMN$ in cm².
 - $2\sqrt2$
 - 2
@@ -179,7 +179,7 @@ $PQRS$ is a square of side 2 cm ($P$ top left, $S$ top right, $R$ bottom right, 
 ### Sources
 - [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
 
-## Q10 | mcq | General aptitude · connecting regions | c | m=2 neg=0.66 part=GA note="Figure described in words"
+## Q10 | mcq | General aptitude · connecting regions | c | m=2 neg=0.66 part=GA hint="Figure described in words"
 A river of 7 segments splits land into 5 zones. Reading the map: segment P separates Z2 (above) from Z1 (below); R runs up from the left junction and separates Z2 from Z3; Q runs from that junction to a middle junction and separates Z3 (above) from Z1 (below); S runs down from the middle junction and separates Z1 from Z5; T runs from the middle junction to a right junction and separates Z3 from Z5; V runs up-right and separates Z3 from Z4; U runs down-right and separates Z4 from Z5. Which choice connects all zones with the fewest bridges?
 - Bridges on P, Q and T
 - Bridges on P, Q, S and T
@@ -543,7 +543,7 @@ List I: (i) context-free languages, (ii) recursive languages, (iii) regular lang
 ### Sources
 - [Lesson: Pumping lemma and closure](/lessons/pumping-lemma-and-closure)
 
-## Q31 | msq | Digital logic · reading a gate circuit | a;b;c | m=1 neg=0 part=CS note="Figure described in words"
+## Q31 | msq | Digital logic · reading a gate circuit | a;b;c | m=1 neg=0 part=CS hint="Figure described in words"
 A circuit has inputs $X$ and $Y$. Gate 1 is a NAND of $X$ and $Y$. Gate 2 is a NOT of $X$. Gate 3 is an AND of $X$ and $\bar Y$ (Y through an inverter). The three outputs feed a 3-input OR whose output is $F$. Which expressions equal $F$?
 - $\overline{XY}$
 - $\bar X + \bar Y + X\bar Y$
@@ -753,7 +753,7 @@ $\mathcal F$ is the set of all functions from $\{1, \dots, n\}$ to $\{0, 1\}$. D
 ### Sources
 - [Lesson: Sets, relations and lattices](/lessons/sets-relations-lattices)
 
-## Q43 | msq | Digital logic · reading a K-map | a;d | m=2 neg=0 part=CS note="K-map described in words"
+## Q43 | msq | Digital logic · reading a K-map | a;d | m=2 neg=0 part=CS hint="K-map described in words"
 A 4-variable K-map for $F(w, x, y, z)$ has rows $wx$ and columns $yz$, both in the order 00, 01, 11, 10. Row 00: 1 0 0 1; row 01: 0 1 1 0; row 11: 0 1 1 0; row 10: 1 0 0 1. Which expressions equal $F$?
 - $\bar w\bar x\bar y\bar z + w\bar x\bar y\bar z + \bar w\bar x y\bar z + w\bar x y\bar z + xz$
 - $\bar w\bar x\bar y\bar z + \bar w\bar x y\bar z + w\bar x yz + xz$
@@ -841,7 +841,7 @@ print(sorted(closure("AD", R1)), sorted(closure("D", R1)), sorted(closure("C", R
 ### Sources
 - [Lesson: Normal forms](/lessons/normal-forms)
 
-## Q47 | msq | Operating systems · page replacement | d | m=2 neg=0 part=CS note="Frame table described in words"
+## Q47 | msq | Operating systems · page replacement | d | m=2 neg=0 part=CS hint="Frame table described in words"
 Three frames, reference string 1 2 3 4 5 4 1 6 4 5 1 3 2. The frames evolve as follows (faults marked *): 1*, 2*, 3* fill the frames; 4* replaces 2; 5* replaces 3; 4 and 1 hit; 6* replaces 1; 4 and 5 hit; 1* replaces 4; 3* replaces 5; 2* replaces 6. Which policies could produce this?
 - LRU
 - LFU
@@ -1116,7 +1116,7 @@ A logical address space of $2^{32}$ bytes uses two-level paging with 4096-byte p
 - [Virtual memory notes (Polymath)](/blog/gate-virtual-memory)
 - [OSTEP, Chapter 20: Paging, smaller tables](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf)
 
-## Q59 | num | Algorithms · double-sweep BFS on a tree | 6 | m=2 neg=0 part=CS note="Tree redrawn below with our own vertex names"
+## Q59 | num | Algorithms · double-sweep BFS on a tree | 6 | m=2 neg=0 part=CS hint="Tree redrawn below with our own vertex names"
 someAlgo($G$): pick any vertex $v$ and run BFS from it; let $u$ be a vertex at maximum distance from $v$. Run BFS from $u$; let $z$ be a vertex at maximum distance from $u$. Output the distance from $u$ to $z$. The input is a tree with 14 vertices (named here a to n): a hub e joined to b, d, f and h; b also joined to a and c; f joined to g; h joined to i, j and k; k joined to l and m; m joined to n. What is the output?
 
 ### Method 1: Shortcut, double-sweep BFS returns the diameter of a tree

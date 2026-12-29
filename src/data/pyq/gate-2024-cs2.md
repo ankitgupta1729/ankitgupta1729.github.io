@@ -138,7 +138,7 @@ print(round((2 * s - cost) / cost * 100, 4))
 ### Sources
 - [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
 
-## Q8 | mcq | General aptitude · reading pie charts | d | m=2 neg=0.66 part=GA note="Pie charts given as numbers"
+## Q8 | mcq | General aptitude · reading pie charts | d | m=2 neg=0.66 part=GA hint="Pie charts given as numbers"
 Two pie charts give a country's electricity generation by source. 2007: coal 35%, gas 25%, wind 5%, hydro 30%, solar 5%. 2023: coal 20%, gas 15%, wind 10%, hydro 35%, solar 20%. Renewables are hydro, solar and wind, and total generation is the same in both years. By what percentage has the renewables' share increased?
 - 25%
 - 50%
@@ -174,7 +174,7 @@ A cube must be cut into 8 pieces of the same size and shape. Each cut is a strai
 ### Sources
 - [Lesson: Spatial reasoning](/lessons/spatial-reasoning)
 
-## Q10 | mcq | General aptitude · grid logic | a | m=2 neg=0.66 part=GA note="Grid given in words"
+## Q10 | mcq | General aptitude · grid logic | a | m=2 neg=0.66 part=GA hint="Grid given in words"
 A 4 by 4 grid has a cross (X) or a number in each cell of its first three rows: row 1 is 1, X, 4, 3; row 2 is X, 5, 5, 4; row 3 is 3, X, 6, X. Each number counts the neighbouring cells (left, right, up, down and the four diagonals) that do NOT hold a cross. The fourth row has no crosses. What is the sum of the four numbers that go in the fourth row?
 - 11
 - 10
@@ -438,7 +438,7 @@ Match each compiler phase to what it is linked with. Phases: P lexical analyser,
 - [Lesson: Lexing and parsing](/lessons/lexing-and-parsing)
 - [Lesson: Intermediate code generation](/lessons/intermediate-code-generation)
 
-## Q22 | mcq | Theory of computation · DFA to regular expression | a | m=1 neg=0.33 part=CS note="DFA described in words"
+## Q22 | mcq | Theory of computation · DFA to regular expression | a | m=1 neg=0.33 part=CS hint="DFA described in words"
 A DFA over {0, 1} has two states. The start state $q_0$ is not accepting; it loops on 0 and goes to $q_1$ on 1. The state $q_1$ is accepting; it loops on 0 and goes back to $q_0$ on 1. Which regular expression describes the language it accepts?
 - $0^*1(0 + 10^*1)^*$
 - $0^*(10^*11)^*0^*$
@@ -815,7 +815,7 @@ A set $V$ of distinct integers is inserted, one by one in some unknown order, in
 ### Sources
 - [Lesson: Trees, BSTs and heaps](/lessons/trees-bst-heaps)
 
-## Q40 | mcq | Compilers · LL(1) parsing table | a | m=2 neg=0.66 part=CS note="Table described in words"
+## Q40 | mcq | Compilers · LL(1) parsing table | a | m=2 neg=0.66 part=CS hint="Table described in words"
 Grammar with start symbol $S$ and terminals a, b, c, d: $S \to AaAb \mid BbBa$, $A \to cS \mid \epsilon$, $B \to dS \mid \epsilon$. In a partly filled LL(1) table with columns a, b, c, d, \$: row $S$ has $S \to AaAb$ under a, $S \to BbBa$ under b, blank (1) under c and blank (2) under d. Row $A$ has $A \to \epsilon$ under a, blank (3) under b, $A \to cS$ under c. Row $B$ has blank (4) under a, $B \to \epsilon$ under b, $B \to dS$ under d. Which option fills (1) to (4) correctly ("blank" means the cell stays empty)?
 - (1) $S \to AaAb$, (2) $S \to BbBa$, (3) $A \to \epsilon$, (4) $B \to \epsilon$
 - (1) $S \to BbBa$, (2) $S \to AaAb$, (3) $A \to \epsilon$, (4) $B \to \epsilon$
@@ -832,7 +832,7 @@ Grammar with start symbol $S$ and terminals a, b, c, d: $S \to AaAb \mid BbBa$, 
 ### Sources
 - [Lesson: Lexing and parsing](/lessons/lexing-and-parsing)
 
-## Q41 | mcq | Theory of computation · NFA with epsilon moves | b | m=2 neg=0.66 part=CS note="NFA described in words"
+## Q41 | mcq | Theory of computation · NFA with epsilon moves | b | m=2 neg=0.66 part=CS hint="NFA described in words"
 A 5-state NFA $M$ has start state 1 and accepting states 2 and 5. Its moves: 1 to 2 on $\epsilon$; 1 to 4 on $\epsilon$; 2 to 3 on 0 and 3 to 2 on 0; 3 to 5 on $\epsilon$; 4 to 5 on 1 and 5 to 4 on 1. Which regular expression gives the language of $M$?
 - $(00)^* + 1(11)^*$
 - $0^* + (1 + 0(00)^*)(11)^*$
@@ -1063,7 +1063,7 @@ print(int("224", 5), int("100", 8), int("50", 16), int("121", 7))
 ### Sources
 - [Lesson: Number systems](/lessons/number-systems)
 
-## Q50 | msq | Digital logic · combining minterm lists through gates | c;d | m=2 neg=0 part=CS note="Circuit described in words"
+## Q50 | msq | Digital logic · combining minterm lists through gates | c;d | m=2 neg=0 part=CS hint="Circuit described in words"
 Four functions of four variables: $f_1 = \sum(0,2,3,5,7,8,11,13)$, $f_2 = \sum(1,3,5,7,11,13,15)$, $f_3 = \sum(0,1,4,11)$, $f_4 = \sum(0,2,6,13)$. In the circuit, $f_1$ and $f_2$ feed an AND gate, $f_3$ and $f_4$ feed an OR gate, and the two gate outputs feed an XOR gate whose output is $Y$. Which are correct?
 - $Y = \sum(0,1,2,11,13)$
 - $Y = \prod(3,4,5,6,7,8,9,10,12,14,15)$
@@ -1228,7 +1228,7 @@ print(6 / (1 + 0.2 * 2 + 0.2 * 3))
 ### Sources
 - [Lesson: Pipelining and hazards](/lessons/pipelining-hazards)
 
-## Q59 | num | Algorithms · counting minimum spanning trees | 9 | m=2 neg=0 part=CS note="Graph redrawn below"
+## Q59 | num | Algorithms · counting minimum spanning trees | 9 | m=2 neg=0 part=CS hint="Graph redrawn below"
 A weighted graph has vertices a to g and these edges: a–b 1, a–f 1, c–d 1, d–e 1, a–g 2, b–g 2, f–g 2, c–g 2, d–g 2, e–g 2, b–c 3, e–f 3. How many distinct minimum-weight spanning trees does it have?
 
 ```figure The graph of Q59 redrawn: g sits in the middle and has an edge of weight 2 to every other vertex.
@@ -1280,7 +1280,7 @@ print(min(ws), ws.count(min(ws)))
 ### Sources
 - [Lesson: MST and shortest paths](/lessons/mst-and-shortest-paths)
 
-## Q60 | num | Graph theory · chromatic number | 2 | m=2 neg=0 part=CS note="Graph described in words"
+## Q60 | num | Graph theory · chromatic number | 2 | m=2 neg=0 part=CS hint="Graph described in words"
 A graph has 8 vertices placed like the corners of an octagon: top-left T1, top-right T2, right-upper R1, right-lower R2, bottom-right B2, bottom-left B1, left-lower L2, left-upper L1. Its 16 edges are the octagon's sides (T1–T2, T2–R1, R1–R2, R2–B2, B2–B1, B1–L2, L2–L1, L1–T1), two vertical chords T1–B1 and T2–B2, two horizontal chords L1–R1 and L2–R2, and four long diagonals T1–R2, T2–L2, L1–B2 and R1–B1. What is its chromatic number?
 
 ### Method 1: Shortcut, look for a 2-colouring

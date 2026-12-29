@@ -618,7 +618,7 @@ The objective to be minimised is $f_w(x) = w x$, with $x, w$ real. Stochastic gr
 - [Lesson: Linear regression](/lessons/linear-regression)
 - [Stochastic gradient descent](https://en.wikipedia.org/wiki/Stochastic_gradient_descent)
 
-## Q30 | num | Artificial intelligence · minimax | 2 | m=1 neg=0 part=DA note="Figure described from public solutions; open the official paper for the tree."
+## Q30 | num | Artificial intelligence · minimax | 2 | m=1 neg=0 part=DA hint="Figure described from public solutions; open the official paper for the tree."
 A two-player game: MAX moves first, choosing strategy 1, 2 or 3; then MIN chooses strategy 1, 2 or 3, and the game ends with a utility for MAX. Under MAX's strategy 1 the three outcomes are 8, 6 and $-1$; under strategy 2 they are 1, 5 and 7; under strategy 3 they are $-4$, $-3$ and $-12$. Both play optimally. Which strategy (1, 2 or 3) should MAX pick at the root?
 
 ### Method 1: Shortcut, minimum inside, maximum outside
@@ -899,7 +899,7 @@ print([(t["P"], t["R"], t["S"]) for t in join(L, Rr)])  # []
 ### Sources
 - [Lesson: Relational algebra and SQL](/lessons/relational-algebra-and-sql)
 
-## Q43 | mcq | Data warehousing · cuboids | a | m=2 neg=0.66 part=DA note="Figure described from a public solution; open the official paper for the hierarchies."
+## Q43 | mcq | Data warehousing · cuboids | a | m=2 neg=0.66 part=DA hint="Figure described from a public solution; open the official paper for the hierarchies."
 A data cube has three dimensions, and the figure gives each one a concept hierarchy with three levels (for example day, month, year for time). How many cuboids can be formed in total?
 - $4^3$
 - $2^3$
