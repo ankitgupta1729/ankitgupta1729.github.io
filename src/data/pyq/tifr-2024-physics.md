@@ -494,3 +494,569 @@ print(d.mean(), d.var(ddof=1), np.median(d))   # 155.8, 42.0, 156
 ### Sources
 - [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
 - [Wikipedia: Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution)
+
+## A19 | mcq | Optics · Malus's law | a | part=A
+Unpolarised light of intensity $200\ \text{W/m}^2$ passes through two ideal polarisers in turn. The first has its transmission axis at $+55^\circ$ to the vertical, the second at $+100^\circ$. What intensity comes out?
+- $50\ \text{W/m}^2$
+- $100\ \text{W/m}^2$
+- $1.98\ \text{W/m}^2$
+- $3.01\ \text{W/m}^2$
+
+### Method 1: Shortcut, half, then $\cos^2$ of the angle between axes
+1. The first polariser passes half of unpolarised light: $100\ \text{W/m}^2$.
+2. The axes differ by $100^\circ - 55^\circ = 45^\circ$, and Malus's law gives a factor $\cos^2 45^\circ = \tfrac12$.
+3. $I = 100 \times \tfrac12 = 50\ \text{W/m}^2$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) stops after the first polariser.
+2. (c) and (d) come from mixing up the angles (for example using each axis angle on its own, or feeding degrees into a calculator set to radians). Only the angle between the two axes matters.
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Wikipedia: Polarizer, Malus's law](https://en.wikipedia.org/wiki/Polarizer#Malus's_law_and_other_properties)
+
+## A20 | mcq | Waves · two-source interference of sound | a | part=A
+Two small loudspeakers A and B, 15 cm apart, face a small microphone 1.5 m away along the perpendicular from the middle of AB. As the microphone slides parallel to AB, the recorded intensity rises and falls. The graph is symmetric about a deep dip at the central position, with the two tallest peaks either side of it, and dips repeat every 14.5 cm. Sound travels at 343 m/s. What can be concluded?
+- The speakers vibrate at 23.65 kHz and are out of phase
+- The speakers vibrate at 23.65 kHz and are in phase
+- The speakers vibrate at 47.3 kHz and are in phase
+- The speakers vibrate at 47.3 kHz and are out of phase
+
+### Method 1: Shortcut, fringe spacing, then look at the centre
+1. For two sources a distance $d$ apart seen from distance $L \gg d$, the fringe spacing is $\Delta y = \lambda L/d$.
+2. $\lambda = \dfrac{\Delta y\, d}{L} = \dfrac{14.5 \times 15}{150}\ \text{cm} = 1.45\ \text{cm}$, so $f = \dfrac{343}{0.0145} \approx 23.65\ \text{kHz}$.
+3. On the central line both paths are equal. Sources in phase would give a maximum there; the graph has a minimum at its centre, so the speakers are out of phase. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) and (c) would need a central peak.
+2. 47.3 kHz in (c) and (d) would halve $\lambda$ and the dip spacing to about 7.3 cm.
+
+### Check it by computer
+```python
+dy, d, L, v = 0.145, 0.15, 1.5, 343
+lam = dy*d/L
+print(lam, v/lam)   # 0.0145 m, 23655 Hz
+```
+
+### Sources
+- [Lesson: Waves, heat and fluids](/lessons/waves-heat-and-fluids)
+- [Wikipedia: Double-slit experiment, fringe spacing](https://en.wikipedia.org/wiki/Double-slit_experiment)
+
+## A21 | mcq | Atomic physics · reduced mass and isotope shift | a | part=A
+The ionisation energy of hydrogen is 13.598 eV. Taking the proton mass as $1.673\times10^{-27}$ kg, the electron mass as $9.109\times10^{-31}$ kg and the deuteron mass as $3.344\times10^{-27}$ kg, what is the ionisation energy of deuterium?
+- 13.602 eV
+- 13.594 eV
+- 13.598 eV
+- 27.188 eV
+
+### Method 1: Shortcut, energy scales with the reduced mass
+1. Bohr energies are proportional to the reduced mass $\mu = m_eM/(m_e + M)$.
+2. A heavier nucleus makes $\mu$ slightly closer to $m_e$, so the energy goes up a little.
+3. $E_D = 13.598 \times \dfrac{\mu_D}{\mu_H} = 13.598 \times 1.000272 \approx 13.602$ eV. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) moves the wrong way (it would need a lighter nucleus).
+2. (c) ignores nuclear motion entirely, and (d) doubles the energy as if the nuclear charge were doubled; deuterium still has charge $+e$.
+
+### Check it by computer
+```python
+mp, me, md = 1.673e-27, 9.109e-31, 3.344e-27
+mu = lambda M: me*M/(me + M)
+print(13.598*mu(md)/mu(mp))   # 13.6017
+```
+
+### Sources
+- [Lesson: The hydrogen atom](/lessons/hydrogen-atom)
+- [Wikipedia: Reduced mass](https://en.wikipedia.org/wiki/Reduced_mass)
+
+## A22 | mcq | Special relativity · light inside a moving ship | a | part=A
+A spaceship of length $L$ (measured on board) moves along $+x$ at speed $v_x$ relative to a frame F. A lamp at the rear end A flashes and the light is caught by a detector at the front end B. How long does the trip from A to B take as measured in F?
+- $\dfrac{L}{c}\sqrt{\dfrac{1 + v_x/c}{1 - v_x/c}}$
+- $\dfrac{L}{c}\sqrt{1 - \dfrac{v_x^2}{c^2}}$
+- $\dfrac{L}{c}\sqrt{\dfrac{1 - v_x/c}{1 + v_x/c}}$
+- $\dfrac{L}{c}\dfrac{1}{\sqrt{1 - v_x^2/c^2}}$
+
+### Method 1: Shortcut, a chase in frame F
+1. In F the ship is contracted to $L/\gamma$, $\gamma = 1/\sqrt{1-\beta^2}$, $\beta = v_x/c$.
+2. The light closes the gap to the receding front at relative speed $c - v_x$: $t = \dfrac{L/\gamma}{c - v_x} = \dfrac{L}{c}\dfrac{\sqrt{1-\beta^2}}{1-\beta}$.
+3. $\dfrac{\sqrt{(1-\beta)(1+\beta)}}{1-\beta} = \sqrt{\dfrac{1+\beta}{1-\beta}}$. **Answer (a).**
+
+### Method 2: Lorentz transformation
+1. On board the trip is $\Delta x' = L$, $\Delta t' = L/c$.
+2. $\Delta t = \gamma(\Delta t' + v_x\Delta x'/c^2) = \gamma\dfrac{L}{c}(1 + \beta) = \dfrac{L}{c}\sqrt{\dfrac{1+\beta}{1-\beta}}$.
+3. The trip must take longer than $L/c$ in F because the front runs away, which rules out (b) and (c). (d) is plain time dilation, which does not apply because the two events happen at different places on board.
+
+### Sources
+- [Wikipedia: Lorentz transformation](https://en.wikipedia.org/wiki/Lorentz_transformation)
+- [Wikipedia: Relativistic Doppler effect](https://en.wikipedia.org/wiki/Relativistic_Doppler_effect)
+
+## A23 | mcq | Nuclear physics · neutron absorption length | a | part=A
+A neutron beam falls normally on a thick cadmium sheet. Cadmium has density $8.6\ \text{g/cm}^3$ and atomic weight $112.40$ g/mol, and its neutron absorption cross-section is $2.5\times10^{-20}\ \text{cm}^2$. Take $N_A = 6.02\times10^{23}$. At what depth has the beam intensity fallen by a factor $1/e$?
+- $9\ \mu\text{m}$
+- $9\ \text{fm}$
+- $9\ \text{nm}$
+- $900\ \text{fm}$
+
+### Method 1: Shortcut, $1/e$ depth is $1/(n\sigma)$
+1. Number density: $n = \dfrac{8.6}{112.40}\times 6.02\times10^{23} \approx 4.61\times10^{22}\ \text{cm}^{-3}$.
+2. Intensity falls as $e^{-n\sigma x}$, so the $1/e$ depth is $x = \dfrac{1}{n\sigma} = \dfrac{1}{4.61\times10^{22}\times 2.5\times10^{-20}}\ \text{cm} \approx 8.7\times10^{-4}$ cm.
+3. That is about $9\ \mu$m. **Answer (a).**
+
+### Method 2: Why the others fail
+1. The cross-section ($2.5\times10^{-20}$ cm², i.e. 25,000 barns) is huge for a nucleus, so the beam is stopped within micrometres, not nanometres.
+2. Femtometre answers (b, d) are nuclear sizes, smaller than the spacing between atoms (about 0.3 nm), so they cannot be a penetration depth in a solid.
+
+### Check it by computer
+```python
+n = 8.6/112.40*6.02e23
+print(1/(n*2.5e-20)*1e4, "micrometres")   # 8.68
+```
+
+### Sources
+- [Wikipedia: Neutron cross section](https://en.wikipedia.org/wiki/Neutron_cross_section)
+- [Wikipedia: Mean free path](https://en.wikipedia.org/wiki/Mean_free_path)
+
+## A24 | mcq | Quantum mechanics · two-dimensional box | a | part=A
+An electron in a square two-dimensional box (side unknown) is in its ground state. It jumps to the first excited state by absorbing light of wavelength 4,040 nm. What is the side of the box?
+- 1.91 nm
+- 1.68 nm
+- 2.55 nm
+- 3.82 nm
+
+### Method 1: Shortcut, the gap is $3$ units of $h^2/8mL^2$
+1. Levels are $E = \dfrac{h^2}{8mL^2}(n_x^2 + n_y^2)$. Ground state $(1,1)$ gives 2 units; first excited $(1,2)$ or $(2,1)$ gives 5 units.
+2. So $\Delta E = \dfrac{3h^2}{8mL^2} = \dfrac{hc}{\lambda}$, giving $L = \sqrt{\dfrac{3h\lambda}{8mc}}$.
+3. With $\lambda = 4040$ nm this is $L \approx 1.92$ nm, which matches (a) to rounding. **Answer (a).**
+
+### Method 2: Why the others fail
+1. The gap scales as $1/L^2$, so a box of side 1.68, 2.55 or 3.82 nm would absorb at $4040\times(L/1.917)^2$ nm: about 3100, 7150 or 16,000 nm, not 4040 nm.
+2. A common slip is to take $(2,2)$ as the first excited state; but $(1,2)$ and $(2,1)$, with 5 units, lie lower.
+
+### Check it by computer
+```python
+from scipy.constants import h, m_e, c
+print((3*h*4040e-9/(8*m_e*c))**0.5*1e9, "nm")   # 1.917
+```
+
+### Sources
+- [Lesson: Particle in a box](/lessons/particle-in-a-box)
+- [Wikipedia: Particle in a box, higher dimensions](https://en.wikipedia.org/wiki/Particle_in_a_box)
+
+## A25 | mcq | Solid state · Brillouin zone and valleys | a | part=A
+A new semiconductor with lattice constant $a$ has the face-centred cubic lattice. Its conduction-band minimum lies at every wavevector equivalent by symmetry to $\vec k = (0.5, 0, 0)\,\pi/a$. How many conduction-band minima lie inside the first Brillouin zone?
+- 6
+- 4
+- 3
+- 1
+
+### Method 1: Shortcut, count the cubic images of a point on an axis
+1. A point on a cube axis has images along $\pm k_x$, $\pm k_y$, $\pm k_z$: 6 points.
+2. In the fcc Brillouin zone the zone face along $k_x$ (the X point) is at $2\pi/a$. Our point is at $0.5\pi/a$, a quarter of the way out, so all 6 images are strictly inside and none are shared with a neighbouring zone.
+3. So there are 6 minima. **Answer (a).** (Silicon's six conduction-band valleys are the same story, though they sit about 85% of the way to X.)
+
+### Method 2: Why the others fail
+1. (c) 3 would be right only if the points sat on the zone faces, where opposite points are the same state and each counts half.
+2. (b) 4 is the count of the L-point valleys in germanium (8 half-points on hexagonal faces), and (d) 1 is a minimum at the zone centre.
+
+### Sources
+- [Wikipedia: Brillouin zone](https://en.wikipedia.org/wiki/Brillouin_zone)
+- [Wikipedia: Electronic band structure](https://en.wikipedia.org/wiki/Electronic_band_structure)
+
+## C1 | mcq | Linear algebra · determinant of a matrix exponential | a | part=C
+For the $4\times4$ matrix
+$$M = \begin{pmatrix} 1 & 5 & -7 & 1\\ 1 & 0 & 2 & 2\\ 9 & -1 & 3 & 1\\ 9 & 6 & -7 & -4\end{pmatrix},$$
+what is $\det e^{M}$?
+- $1$
+- $e$
+- $e^{1210}$
+- $e^{-1210}$
+
+### Method 1: Shortcut, $\det e^M = e^{\operatorname{tr} M}$
+1. For any square matrix, $\det e^{M} = e^{\operatorname{tr}M}$ (the eigenvalues of $e^M$ are $e^{\lambda_i}$, and their product is $e^{\sum\lambda_i}$).
+2. The diagonal is $1, 0, 3, -4$, so $\operatorname{tr}M = 0$.
+3. $\det e^M = e^0 = 1$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. Only the trace matters, not the determinant of $M$ (which is $-526$) or any product of entries.
+2. (b) would need trace 1, and (c), (d) would need a trace of $\pm1210$, far beyond what four small diagonal entries can give.
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.linalg import expm
+M = np.array([[1,5,-7,1],[1,0,2,2],[9,-1,3,1],[9,6,-7,-4]], float)
+print(np.trace(M), np.linalg.det(expm(M)))   # 0.0, 1.0
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+- [Wikipedia: Matrix exponential, determinant](https://en.wikipedia.org/wiki/Matrix_exponential)
+
+## C2 | mcq | Mathematical physics · Gaussian integrals | a | part=C
+Let $F(\lambda) = \displaystyle\int_{-\infty}^{\infty} e^{\lambda x - x^2}\,dx$ and expand $F(\lambda) = F_0 + F_1\lambda + F_2\lambda^2 + \cdots$ about $\lambda = 0$. What is $F_2$? (You may use $\int_{-\infty}^{\infty}e^{-\alpha x^2}dx = \sqrt{\pi/\alpha}$ for $\alpha > 0$.)
+- $\sqrt\pi/4$
+- $\sqrt\pi/8$
+- $\sqrt\pi/2$
+- $\sqrt\pi$
+
+### Method 1: Shortcut, complete the square
+1. $\lambda x - x^2 = -(x - \lambda/2)^2 + \lambda^2/4$.
+2. The shifted Gaussian integrates to $\sqrt\pi$, so $F(\lambda) = \sqrt\pi\,e^{\lambda^2/4} = \sqrt\pi\left(1 + \tfrac{\lambda^2}{4} + \cdots\right)$.
+3. $F_2 = \sqrt\pi/4$. **Answer (a).**
+
+### Method 2: Expand under the integral
+1. $F_2 = \dfrac{1}{2!}\displaystyle\int x^2 e^{-x^2}dx$.
+2. $\int x^2e^{-x^2}dx = \sqrt\pi/2$ (differentiate $\sqrt{\pi/\alpha}$ with respect to $\alpha$ and set $\alpha = 1$).
+3. $F_2 = \tfrac12\cdot\tfrac{\sqrt\pi}{2} = \sqrt\pi/4$. (c) forgets the $1/2!$; (b) halves once too often.
+
+### Check it by computer
+```python
+import sympy as sp
+x, l = sp.symbols('x lambda', real=True)
+F = sp.integrate(sp.exp(l*x - x**2), (x, -sp.oo, sp.oo))
+print(sp.series(F, l, 0, 3))   # sqrt(pi) + sqrt(pi)*lambda**2/4 + ...
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Wikipedia: Gaussian integral](https://en.wikipedia.org/wiki/Gaussian_integral)
+
+## C3 | mcq | Rigid bodies · rolling under an applied force | a | part=C
+A uniform disc (mass $m$, radius $r$) stands on a horizontal floor. A constant horizontal force $F$ is applied at height $h$ above the floor ($h < 2r$). Starting from rest at $t = 0$, it rolls without slipping. What is the speed of its centre at time $t$?
+- $\dfrac{2Fht}{3mr}$
+- $\dfrac{Ft}{m}$
+- $\dfrac{2Ft}{3m}$
+- $\dfrac{3Fht}{2mr}$
+
+### Method 1: Shortcut, take torques about the contact point
+1. Friction and the normal force act at the contact point, so they give no torque about it. Only $F$ does, with lever arm $h$.
+2. The moment of inertia about the contact point is $\tfrac12mr^2 + mr^2 = \tfrac32mr^2$, so $Fh = \tfrac32mr^2\,\alpha$.
+3. Rolling means $a = r\alpha = \dfrac{2Fh}{3mr}$, constant, so $v = \dfrac{2Fht}{3mr}$. **Answer (a).**
+
+### Method 2: Forces plus torque about the centre
+1. $ma = F + f$ (friction $f$ forward or back) and $\tfrac12mr^2\alpha = F(h - r) - fr$.
+2. With $\alpha = a/r$, eliminate $f$: $\tfrac12 ma = F(h-r)/r - (ma - F) \Rightarrow \tfrac32ma = Fh/r$, the same.
+3. (b) ignores rotation and friction; (c) is the special case $h = r$ only; (d) inverts the inertia factor.
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [Wikipedia: Rolling](https://en.wikipedia.org/wiki/Rolling)
+
+## C4 | mcq | Classical mechanics · Hamiltonian of a spherical pendulum | a | part=C note="As printed, the kinetic part of every option lacks a factor 1/L² (it should be (p_θ² + p_φ² cosec²θ)/(2mL²)); the key's choice (a) is the correct one apart from this."
+A particle of mass $m$ hangs from a fixed point P on a light string of length $L$ that stays taut, and moves under gravity in three dimensions. Use the angle $\theta$ between the string and the downward vertical and the azimuthal angle $\phi$ of the string's horizontal projection, with conjugate momenta $p_\theta$, $p_\phi$. Which is the Hamiltonian (as printed in the options)?
+- $\dfrac{1}{2m}\left[p_\theta^2 + p_\phi^2\operatorname{cosec}^2\theta\right] + 2mgL\sin^2(\theta/2)$
+- $\dfrac{1}{2m}\left[p_\theta^2 + p_\phi^2\operatorname{cosec}^2\theta\right] - 2mgL\sin^2(\theta/2)$
+- $\dfrac{1}{2m}\left[p_\theta^2 + p_\phi^2\sin^2\theta\right] + 2mgL\sin^2(\theta/2)$
+- $\dfrac{1}{2m}\left[p_\theta^2 + p_\phi^2\sin^2\theta\right] - 2mgL\sin^2(\theta/2)$
+
+### Method 1: Shortcut, two sign checks
+1. The kinetic energy is $\tfrac12mL^2(\dot\theta^2 + \sin^2\theta\,\dot\phi^2)$, so $p_\theta = mL^2\dot\theta$ and $p_\phi = mL^2\sin^2\theta\,\dot\phi$. The $\phi$ term in $H$ is therefore $p_\phi^2/(2mL^2\sin^2\theta)$: it has $\operatorname{cosec}^2\theta$, ruling out (c) and (d).
+2. Height below P is $L\cos\theta$, so $V = -mgL\cos\theta = 2mgL\sin^2(\theta/2) - mgL$. Dropping the constant, $V$ grows with $\theta$ (the mass rises as it swings out), so the sign is $+$.
+3. That is (a). **Answer (a).** As printed, all four options lack the factor $1/L^2$ in front of the bracket; this does not change which one is right.
+
+### Method 2: Legendre transform in full
+1. $L_{\text{ag}} = \tfrac12mL^2(\dot\theta^2 + \sin^2\theta\,\dot\phi^2) + mgL\cos\theta$.
+2. $H = p_\theta\dot\theta + p_\phi\dot\phi - L_{\text{ag}} = \dfrac{p_\theta^2}{2mL^2} + \dfrac{p_\phi^2}{2mL^2\sin^2\theta} - mgL\cos\theta$.
+3. Use $-\cos\theta = 2\sin^2(\theta/2) - 1$: $H = \dfrac{1}{2mL^2}\left[p_\theta^2 + p_\phi^2\operatorname{cosec}^2\theta\right] + 2mgL\sin^2(\theta/2) - mgL$. (b) has the potential upside down, as for a mass balanced above P.
+
+### Check it by computer
+```python
+import sympy as sp
+m, g, L, th, thd, phd, pt, pp = sp.symbols('m g L theta thetadot phidot p_theta p_phi', positive=True)
+Lag = m*L**2*(thd**2 + sp.sin(th)**2*phd**2)/2 + m*g*L*sp.cos(th)
+sol = sp.solve([sp.diff(Lag, thd) - pt, sp.diff(Lag, phd) - pp], [thd, phd], dict=True)[0]
+H = sp.simplify((pt*thd + pp*phd - Lag).subs(sol))
+target = (pt**2 + pp**2/sp.sin(th)**2)/(2*m*L**2) + 2*m*g*L*sp.sin(th/2)**2 - m*g*L
+print(sp.simplify(H - target))   # 0
+```
+
+### Sources
+- [Lesson: Lagrangian and Hamiltonian mechanics](/lessons/lagrangian-hamiltonian-mechanics)
+- [Wikipedia: Spherical pendulum](https://en.wikipedia.org/wiki/Spherical_pendulum)
+
+## C5 | mcq | Quantum mechanics · momentum generates translations | b | part=C note="TIFR's posted paper says an earlier version wrongly marked (a) for this question and that the key was corrected to (b)."
+Let $\hat x$ and $\hat p_x$ be the position and momentum operators, with eigenstates $|x\rangle$ and $|p_x\rangle$. The state $|\psi\rangle = e^{i\hat p_x a/(2\hbar)}|x\rangle$ is an eigenstate of $\hat x$. With what eigenvalue?
+- $x + a/2$
+- $x - a/2$
+- $x + a$
+- $x - a$
+
+### Method 1: Shortcut, $e^{-i\hat p d/\hbar}$ moves a state by $+d$
+1. The translation operator is $T(d) = e^{-i\hat p_x d/\hbar}$, and $T(d)|x\rangle = |x + d\rangle$.
+2. Here the exponent is $+i\hat p_x a/(2\hbar)$, which is $T(-a/2)$.
+3. So $|\psi\rangle = |x - a/2\rangle$, with eigenvalue $x - a/2$. **Answer (b).**
+
+### Method 2: Check with a commutator
+1. From $[\hat x, \hat p_x] = i\hbar$ we get $[\hat x, e^{i\hat p_x s/\hbar}] = -s\,e^{i\hat p_x s/\hbar}$ (differentiate in $s$).
+2. Then $\hat x\,e^{i\hat p_x s/\hbar}|x\rangle = e^{i\hat p_x s/\hbar}(\hat x - s)|x\rangle = (x - s)\,e^{i\hat p_x s/\hbar}|x\rangle$.
+3. With $s = a/2$ the eigenvalue is $x - a/2$. (a) has the shift the wrong way; (c) and (d) lose the factor $\tfrac12$.
+
+### Sources
+- [Wikipedia: Translation operator (quantum mechanics)](https://en.wikipedia.org/wiki/Translation_operator_(quantum_mechanics))
+- [MIT OCW 8.04: Quantum Physics I](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/)
+
+## C6 | mcq | Quantum mechanics · kinetic energy of a moving Gaussian | a | part=C
+A particle of mass $m$ in one dimension has $\psi(x) = \dfrac{1}{\pi^{1/4}\sqrt a}\,e^{ipx/\hbar}\,e^{-x^2/2a^2}$. What is its average kinetic energy?
+- $\dfrac{p^2}{2m} + \dfrac{\hbar^2}{4a^2m}$
+- $\dfrac{1}{2m}\left(p + \dfrac{\sqrt\pi\,\hbar}{a}\right)^2$
+- $\dfrac{1}{2m}\left(-p + \dfrac{\sqrt\pi\,\hbar}{a}\right)^2$
+- $\dfrac{p^2}{2m} + \dfrac{\hbar^2}{4a^2m} + \dfrac{p\hbar}{2ma}$
+
+### Method 1: Shortcut, mean squared plus spread squared
+1. $\langle \hat p^2\rangle = \langle\hat p\rangle^2 + (\Delta p)^2$. The plane-wave factor gives $\langle\hat p\rangle = p$.
+2. A real Gaussian $e^{-x^2/2a^2}$ has $\Delta x = a/\sqrt2$ and is a minimum-uncertainty state, so $\Delta p = \hbar/(2\Delta x) = \hbar/(\sqrt2\,a)$.
+3. $\langle T\rangle = \dfrac{p^2 + \hbar^2/(2a^2)}{2m} = \dfrac{p^2}{2m} + \dfrac{\hbar^2}{4ma^2}$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. There is no cross term between $p$ and the spread, because the Gaussian part is real and even: this rules out (d).
+2. (b) and (c) contain a $\sqrt\pi$ inside the momentum, which comes from mixing the normalisation constant into $\Delta p$; they also give a cross term.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x', real=True)
+a, p, hb, m = sp.symbols('a p hbar m', positive=True)
+psi = sp.exp(sp.I*p*x/hb - x**2/(2*a**2))/(sp.pi**sp.Rational(1, 4)*sp.sqrt(a))
+T = sp.integrate(sp.conjugate(psi)*(-hb**2/(2*m))*sp.diff(psi, x, 2), (x, -sp.oo, sp.oo))
+print(sp.simplify(T - (p**2/(2*m) + hb**2/(4*a**2*m))))   # 0
+```
+
+### Sources
+- [Lesson: The quantum harmonic oscillator](/lessons/harmonic-oscillator-quantum)
+- [Wikipedia: Wave packet](https://en.wikipedia.org/wiki/Wave_packet)
+
+## C7 | mcq | Electromagnetic waves · intensity and field strength | a | part=C
+A smartphone radiates 1 W of electromagnetic power. Roughly what is the r.m.s. magnetic field 25 cm away?
+- $10^{-7}$ T
+- $10^{-5}$ T
+- $10^{-9}$ T
+- $10^{-11}$ T
+
+### Method 1: Shortcut, intensity, then $I = cB_{\text{rms}}^2/\mu_0$
+1. Spread evenly over a sphere: $I = \dfrac{1}{4\pi(0.25)^2} \approx 1.27\ \text{W/m}^2$.
+2. For a plane wave $I = cB_{\text{rms}}^2/\mu_0$, so $B_{\text{rms}} = \sqrt{\mu_0 I/c} = \sqrt{\dfrac{4\pi\times10^{-7}\times1.27}{3\times10^8}} \approx 7\times10^{-8}$ T.
+3. That is of order $10^{-7}$ T. **Answer (a).**
+
+### Method 2: Through the electric field
+1. $E_{\text{rms}} = \sqrt{\mu_0 c I} \approx 22$ V/m.
+2. $B_{\text{rms}} = E_{\text{rms}}/c \approx 7\times10^{-8}$ T, the same.
+3. (b) is close to the Earth's field (about $5\times10^{-5}$ T), far stronger than a phone's radio wave; (c) and (d) are too weak by factors of 100 and more.
+
+### Check it by computer
+```python
+import numpy as np
+I = 1/(4*np.pi*0.25**2)
+print(np.sqrt(4e-7*np.pi*I/2.998e8))   # 7.3e-08 T
+```
+
+### Sources
+- [Lesson: Electrostatics to Maxwell's equations](/lessons/electrostatics-to-maxwell)
+- [Wikipedia: Poynting vector](https://en.wikipedia.org/wiki/Poynting_vector)
+
+## C8 | mcq | Statistical mechanics · constrained spin chain | a | part=C
+Each of the $N$ sites of an open linear chain holds a spin with three possible states (energies $0$ and $\pm\epsilon$). Neighbouring spins may not be in the same state. What is the entropy at infinite temperature (in units of $k_B$)?
+- $N\ln2 + \ln\tfrac32$
+- $N\ln3$
+- $(N-1)\ln2$
+- $N\ln2$
+
+### Method 1: Shortcut, count allowed sequences
+1. At infinite temperature every allowed configuration is equally likely, so $S = \ln\Omega$.
+2. The first site has 3 choices; each later site has 2 (anything but its left neighbour's state). $\Omega = 3\cdot2^{N-1}$.
+3. $S = \ln3 + (N-1)\ln2 = N\ln2 + \ln\tfrac32$. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) ignores the constraint. (c) forgets the 3 choices at the first site (it counts $2^{N-1}$). (d) gives each site 2 choices, including the first.
+2. Small check: $N = 2$ gives 6 allowed pairs, and $2\ln2 + \ln1.5 = \ln6$.
+
+### Check it by computer
+```python
+from itertools import product
+from math import log
+for N in range(2, 7):
+    n = sum(all(s[i] != s[i+1] for i in range(N-1)) for s in product(range(3), repeat=N))
+    print(N, n, round(log(n) - (N*log(2) + log(1.5)), 12))   # difference 0
+```
+
+### Sources
+- [Lesson: Statistical mechanics](/lessons/statistical-mechanics)
+- [Wikipedia: Transfer-matrix method](https://en.wikipedia.org/wiki/Transfer-matrix_method)
+
+## C9 | mcq | Detectors · ionisation chamber pulse shape | a | part=C
+A parallel-plate ionisation chamber (gap 20 mm, argon fill, ionisation energy 16 eV) is held at 1 kV and read out through a 100 Ω resistor; its effective capacitance is 100 pF. A 5.5 MeV alpha particle crosses the chamber parallel to the plates, 4 mm from the bottom plate, leaving a track of electron-ion pairs. What does the voltage pulse across the resistor look like?
+- A sharp voltage pulse followed by a very weak, broad pulse
+- Two sharp voltage pulses of equal size and opposite sign
+- Two sharp voltage pulses of the same size and sign
+- No pulse, because electrons and ions neutralise the collected charge
+
+### Method 1: Shortcut, electrons are fast, ions are slow
+1. Each moving charge induces a current $i = qv/d$ in the plates while it drifts (Shockley-Ramo). Electrons and ions move in opposite directions with opposite charges, so their currents have the same sign.
+2. Electrons drift about a thousand times faster than argon ions, so their current is large and lasts a short time; the ions give a small current spread over a much longer time.
+3. The time constant $RC = 100\ \Omega\times100\ \text{pF} = 10$ ns is short, so the voltage follows the current: a sharp spike, then a long, faint tail. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b): the two currents do not have opposite signs, as explained above.
+2. (c): the ion pulse cannot be sharp; the ions are slow.
+3. (d): the charges are separated by the field and collected on opposite plates, which is exactly what drives current through R.
+
+### Sources
+- [Wikipedia: Ionization chamber](https://en.wikipedia.org/wiki/Ionization_chamber)
+- [Wikipedia: Shockley-Ramo theorem](https://en.wikipedia.org/wiki/Shockley%E2%80%93Ramo_theorem)
+
+## C10 | mcq | Experimental physics · error on a half-life | a | part=C
+A counter has a background of 50 counts/min (taken as exact). With a source present it records 168 counts in one minute; 24 hours later it records 91 counts in one minute. The half-life $\tau$ is worked out from these two readings, and the times are exact. What is the percentage error $100\,\sigma_\tau/\tau$ from counting statistics?
+- 24.3%
+- 21.2%
+- 25.7%
+- 18.2%
+
+### Method 1: Shortcut, propagate errors through the logarithm
+1. Net counts: $A_1 = 168 - 50 = 118$, $A_2 = 91 - 50 = 41$. Then $\tau = \dfrac{t\ln2}{\ln(A_1/A_2)}$ with $t = 24$ h, giving $\tau \approx 15.7$ h.
+2. Poisson errors come from the totals: $\sigma_{A_1} = \sqrt{168}$, $\sigma_{A_2} = \sqrt{91}$. The relative error of $r = A_1/A_2$ is $\sqrt{168/118^2 + 91/41^2} \approx 0.257$.
+3. $\dfrac{\sigma_\tau}{\tau} = \dfrac{\sigma_r/r}{\ln r} = \dfrac{0.257}{\ln 2.878} \approx 0.243$. **Answer (a).**
+
+### Method 2: Where the other numbers come from
+1. (c) 25.7% is the error on the ratio $r$, forgetting to divide by $\ln r$.
+2. Using $\sqrt{A}$ of the net counts instead of the totals (ignoring that the source-plus-background total is what fluctuates) gives only about 17%. The other options do not follow from a correct propagation.
+
+### Check it by computer
+```python
+import numpy as np
+A1, A2 = 168 - 50, 91 - 50
+rel_r = np.sqrt(168/A1**2 + 91/A2**2)
+print(24*np.log(2)/np.log(A1/A2), 100*rel_r/np.log(A1/A2))   # 15.7 h, 24.3 %
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Wikipedia: Propagation of uncertainty](https://en.wikipedia.org/wiki/Propagation_of_uncertainty)
+
+## C11 | mcq | Atomic physics · electron repulsion in helium | a | part=C
+For helium write $H = H_0 + H_I$, where $H_0 = \dfrac{p_1^2 + p_2^2}{2\mu} - \dfrac{2e^2}{4\pi\epsilon_0 r_1} - \dfrac{2e^2}{4\pi\epsilon_0 r_2}$ (two electrons, each bound to a charge $2e$, with no repulsion) and $H_I = \dfrac{e^2}{4\pi\epsilon_0 r_{12}}$. The first ionisation energy of helium is 24.6 eV. By how much does $H_I$ shift the ground-state energy relative to that of $H_0$?
+- $29.8$ eV
+- $-29.8$ eV
+- $84.2$ eV
+- $-2.6$ eV
+
+### Method 1: Shortcut, compare the true energy with the no-repulsion energy
+1. Without repulsion each electron is in a hydrogen-like ground state with $Z = 2$: $-Z^2(13.6) = -54.4$ eV each, so $E_0 = -108.8$ eV.
+2. The true ground energy is minus the energy to strip both electrons: $24.6$ eV for the first, then $54.4$ eV for the second (He$^+$ is hydrogen-like). So $E = -79.0$ eV.
+3. The shift is $E - E_0 = -79.0 + 108.8 = +29.8$ eV. **Answer (a).**
+
+### Method 2: Sense checks
+1. Repulsion between the electrons raises the energy, so the shift must be positive: (b) and (d) are out.
+2. First-order perturbation theory gives $\tfrac54 Z(13.6) = 34$ eV, of the right size; the exact shift (29.8 eV) is a bit smaller because the electrons rearrange to avoid each other. (c) 84.2 eV is far too large.
+
+### Check it by computer
+```python
+Ry = 13.6
+E0 = -2*(2**2)*Ry
+E = -(24.6 + 2**2*Ry)
+print(E0, E, E - E0)   # -108.8, -79.0, 29.8
+```
+
+### Sources
+- [Lesson: Perturbation theory](/lessons/perturbation-theory)
+- [Wikipedia: Helium atom](https://en.wikipedia.org/wiki/Helium_atom)
+
+## C12 | mcq | Nuclear physics · shell-model gaps from binding energies | a | part=C
+Treat oxygen nuclei ($Z = 8$) as independent protons and neutrons filling levels in the order $1s_{1/2}, 1p_{3/2}, 1p_{1/2}, 1d_{5/2}, 2s_{1/2}, 1d_{3/2}, \dots$ The binding energies are 111.96 MeV for $^{15}$O, 127.62 MeV for $^{16}$O and 131.76 MeV for $^{17}$O. What is the energy gap between the $1p_{1/2}$ and $1d_{5/2}$ levels?
+- 11.52 MeV
+- 15.66 MeV
+- 4.14 MeV
+- 19.81 MeV
+
+### Method 1: Shortcut, two neutron separation energies
+1. $^{16}$O has 8 neutrons, filling up to $1p_{1/2}$. Removing one costs $S_n(^{16}\text{O}) = 127.62 - 111.96 = 15.66$ MeV: that is how deep $1p_{1/2}$ lies.
+2. The ninth neutron in $^{17}$O goes into $1d_{5/2}$, bound by $131.76 - 127.62 = 4.14$ MeV.
+3. The gap is $15.66 - 4.14 = 11.52$ MeV. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (b) and (c) are the two separation energies themselves, each only one side of the gap.
+2. (d) adds them instead of subtracting.
+
+### Check it by computer
+```python
+B15, B16, B17 = 111.96, 127.62, 131.76
+print(round((B16 - B15) - (B17 - B16), 2))   # 11.52
+```
+
+### Sources
+- [Wikipedia: Nuclear shell model](https://en.wikipedia.org/wiki/Nuclear_shell_model)
+- [Wikipedia: Separation energy](https://en.wikipedia.org/wiki/Separation_energy)
+
+## C13 | mcq | Cosmology · age from the Hubble rate | a | part=C
+A universe expands with scale factor $a(t) = Ct^{2/3}$. The Hubble parameter is $H = \dot a/a$, and its present value is $H_0 = 975\ \text{km s}^{-1}\text{Mpc}^{-1}$, with $1\ \text{Mpc} = 3.1\times10^{22}$ m. Roughly how old is this universe?
+- $10^9$ years
+- $10^7$ years
+- $10^{11}$ years
+- $10^{13}$ years
+
+### Method 1: Shortcut, $t_0 = \tfrac{2}{3H_0}$
+1. $H = \dfrac{\dot a}{a} = \dfrac{2}{3t}$, so the present age is $t_0 = \dfrac{2}{3H_0}$.
+2. $H_0 = \dfrac{975\times10^3}{3.1\times10^{22}}\ \text{s}^{-1} \approx 3.1\times10^{-17}\ \text{s}^{-1}$, so $t_0 \approx 2.1\times10^{16}$ s.
+3. Dividing by $3.16\times10^7$ s per year gives about $6.7\times10^8$ years, closest to $10^9$. **Answer (a).**
+
+### Method 2: Scale from the real universe
+1. For our universe ($H_0 \approx 70$) the Hubble time $1/H_0$ is about 14 billion years.
+2. This $H_0$ is about 14 times larger, so $1/H_0 \approx 10^9$ years, and $\tfrac23$ of it is about $7\times10^8$ years.
+3. The other options are off by factors of 100 or more.
+
+### Check it by computer
+```python
+H0 = 975e3/3.1e22
+print(2/(3*H0)/3.156e7, "years")   # 6.7e8
+```
+
+### Sources
+- [Wikipedia: Hubble's law](https://en.wikipedia.org/wiki/Hubble%27s_law)
+- [Wikipedia: Friedmann equations, matter-dominated universe](https://en.wikipedia.org/wiki/Friedmann_equations)
+
+## C14 | mcq | Solid state · Bragg diffraction | a | part=C
+X-rays of wavelength 3.1 Å strike the (110) planes of a simple cubic lattice of lattice constant $a$ and give a second-order Bragg reflection at $\theta = 30^\circ$, where $\theta$ is measured from the normal to the planes. What is $a$?
+- 5.06 Å
+- 8.77 Å
+- 3.58 Å
+- 5.46 Å
+
+### Method 1: Shortcut, convert to the glancing angle first
+1. Bragg's law uses the angle to the plane: $90^\circ - 30^\circ = 60^\circ$.
+2. $2d\sin60^\circ = 2\lambda$ gives $d = \lambda/\sin60^\circ = 3.1/0.866 = 3.58$ Å.
+3. For (110) planes of a cubic lattice $d = a/\sqrt2$, so $a = 3.58\sqrt2 = 5.06$ Å. **Answer (a).**
+
+### Method 2: Why the others fail
+1. (c) stops at the plane spacing $d$.
+2. Using $30^\circ$ as the glancing angle gives $d = 6.2$ Å and $a = 8.77$ Å, which is (b).
+3. (d) mixes the steps up; it does not come from $n = 2$ and the correct angle.
+
+### Check it by computer
+```python
+import numpy as np
+lam, n = 3.1, 2
+d = n*lam/(2*np.sin(np.radians(60)))
+print(d, d*np.sqrt(2))   # 3.58, 5.06
+```
+
+### Sources
+- [Wikipedia: Bragg's law](https://en.wikipedia.org/wiki/Bragg%27s_law)
+- [Wikipedia: Miller index, interplanar spacing](https://en.wikipedia.org/wiki/Miller_index)
+
+## C15 | mcq | Particle physics · charge-conjugation selection rule | a | part=C
+A proton and an antiproton form a bound state with $\ell = 0$ and total spin $0$ (spin singlet). Which decay is NOT possible?
+- $\gamma + \gamma + \gamma$
+- $\mu^+ + \mu^- + \gamma$
+- $\gamma + \gamma$
+- $e^+ + e^- + \gamma$
+
+### Method 1: Shortcut, charge-conjugation parity
+1. A particle-antiparticle pair of spin-$\tfrac12$ fermions has $C = (-1)^{\ell + s}$. Here $\ell = 0$, $s = 0$, so $C = +1$.
+2. Each photon has $C = -1$, so $n$ photons have $C = (-1)^n$. Three photons give $C = -1$, which electromagnetism (which conserves $C$) forbids.
+3. So $\gamma\gamma\gamma$ cannot occur. **Answer (a).** It is the same rule that lets para-positronium decay to two photons but not three.
+
+### Method 2: Why the others are allowed
+1. $\gamma\gamma$ has $C = +1$: allowed.
+2. In $\mu^+\mu^-\gamma$ and $e^+e^-\gamma$ the lepton pair can be in a state with $C = -1$ (for example spin 1, $\ell = 0$), which with the photon's $-1$ gives $+1$: allowed.
+
+### Sources
+- [Wikipedia: C parity](https://en.wikipedia.org/wiki/C_parity)
+- [Wikipedia: Positronium](https://en.wikipedia.org/wiki/Positronium)
