@@ -311,7 +311,7 @@ Which region has the world's largest tropical peatland, holding carbon equal to 
 
 ### Sources
 - [Lesson: Environment and ecology](/lessons/environment-and-ecology)
-- [Cuvette Centrale peatlands](https://en.wikipedia.org/wiki/Cuvette_Centrale)
+- [Congo Basin](https://en.wikipedia.org/wiki/Congo_Basin)
 
 ## Q17 | mcq | Environment · pollutants | d | m=2 neg=0.66
 Consider these statements about per- and polyfluoroalkyl substances (PFAS):
@@ -643,7 +643,7 @@ How many of these activities can radars be used for?
 
 ### Sources
 - [Lesson: Science and technology for UPSC](/lessons/science-and-technology-upsc)
-- [Radar ornithology](https://en.wikipedia.org/wiki/Radar_ornithology)
+- [Weather radar](https://en.wikipedia.org/wiki/Weather_radar)
 
 ## Q35 | mcq | Science and technology · defence | d | m=2 neg=0.66
 How many of these aircraft are counted as fifth-generation fighter jets?
@@ -860,7 +860,6 @@ Which of these can be feedstocks for making Sustainable Aviation Fuel (SAF)?
 3. (d) leaves out corn grain, but corn ethanol can be converted to jet fuel by the alcohol-to-jet route.
 
 ### Sources
-- [US Department of Energy: Sustainable aviation fuel](https://www.energy.gov/eere/bioenergy/sustainable-aviation-fuel)
 - [Sustainable aviation fuel](https://en.wikipedia.org/wiki/Sustainable_aviation_fuel)
 
 ## Q47 | mcq | Economy · capital | b | m=2 neg=0.66
@@ -1189,7 +1188,7 @@ Sanghabhuti, a Buddhist monk who went to China at the end of the fourth century 
 - Lalitavistara
 
 ### Method 1: Shortcut, a Vinaya scholar from Kashmir
-1. Sanghabhuti, a monk from Kashmir, reached Chang'an in 381 CE and worked on translating Vinaya and Abhidharma texts of the Sarvastivada school; his commentary was on the Sarvastivada Vinaya. **Answer (c).**
+1. Sanghabhuti, a monk from Kashmir, reached Chang'an in the early 380s CE and worked on translating Vinaya and Abhidharma texts of the Sarvastivada school; his commentary was on the Sarvastivada Vinaya. **Answer (c).**
 2. The Visuddhimagga is Buddhaghosa's Theravada work from Sri Lanka (5th century); the Prajnaparamita and Lalitavistara are sutras, not his commentaries.
 
 ### Sources
@@ -1232,3 +1231,644 @@ Under Article 368, Parliament may amend any provision of the Constitution by way
 ### Sources
 - [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
 - [Constitution of India: Article 368](https://www.constitutionofindia.net/articles/article-368-power-of-parliament-to-amend-the-constitution-and-procedure-therefor/)
+
+## Q67 | mcq | Geography · population | a | m=2 neg=0.66
+Which of these countries have recently been in the news for very low birth rates, an ageing population or a falling population?
+1. Italy
+2. Japan
+3. Nigeria
+4. South Korea
+5. South Africa
+- 1, 2 and 4
+- 1, 3 and 5
+- 2 and 4 only
+- 3 and 5 only
+
+### Method 1: Shortcut, rich East Asia and southern Europe are shrinking
+1. South Korea has the world's lowest fertility rate (0.72 in 2023), Japan's population has fallen every year since about 2010, and Italy's births hit record lows: items 1, 2 and 4 fit.
+2. Nigeria (fertility above 5) and South Africa (about 2.3) have young, growing populations. **Answer (a).**
+3. (c) leaves out Italy, which is just as clear a case.
+
+### Sources
+- [Lesson: Indian geography](/lessons/indian-geography)
+- [List of countries by total fertility rate](https://en.wikipedia.org/wiki/List_of_countries_by_total_fertility_rate)
+
+## Q68 | mcq | Polity · Money Bills | c | m=2 neg=0.66
+Consider these statements about Money Bills:
+1. Article 109 lays down a special procedure for Money Bills.
+2. A Money Bill cannot be introduced in the Council of States.
+3. The Rajya Sabha can either approve the Bill or suggest changes to it, but cannot reject it.
+4. Amendments to a Money Bill suggested by the Rajya Sabha have to be accepted by the Lok Sabha.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1, 2 and 3
+- 1, 3 and 4
+
+### Method 1: Shortcut, the Lok Sabha has the last word
+1. Article 109 sets out the special procedure: a Money Bill starts only in the Lok Sabha (statements 1 and 2 right).
+2. The Rajya Sabha must return it within 14 days with or without recommendations; it cannot reject or hold it (statement 3 right).
+3. The Lok Sabha may accept or reject any of those recommendations (statement 4 wrong). **Answer (c).**
+
+### Sources
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+- [Constitution of India: Article 109](https://www.constitutionofindia.net/articles/article-109-special-procedure-in-respect-of-money-bills/)
+
+## Q69 | mcq | Polity · armed forces | d | m=2 neg=0.66
+In which rows are the ranks of the Army, Air Force and Navy equivalent?
+1. Brigadier, Air Commodore, Commander
+2. Major General, Air Vice Marshal, Vice Admiral
+3. Major, Squadron Leader, Lieutenant Commander
+4. Lieutenant Colonel, Group Captain, Captain
+- 1 and 4
+- 1 and 3
+- 2, 3 and 4
+- 3 only
+
+### Method 1: Shortcut, line the ladders up
+| Army | Air Force | Navy |
+|---|---|---|
+| Major | Squadron Leader | Lieutenant Commander |
+| Lieutenant Colonel | Wing Commander | Commander |
+| Colonel | Group Captain | Captain |
+| Brigadier | Air Commodore | Commodore |
+| Major General | Air Vice Marshal | Rear Admiral |
+
+1. Row 1 should end in Commodore, row 2 in Rear Admiral, and row 4 pairs a Lieutenant Colonel with Colonel-level ranks.
+2. Only row 3 is right. **Answer (d).**
+
+### Sources
+- [Indian Armed Forces](https://en.wikipedia.org/wiki/Indian_Armed_Forces)
+
+## Q70 | mcq | Polity · regional councils | a | m=2 neg=0.66
+After the North Eastern Council (Amendment) Act, 2002, which of these are members of the Council?
+1. The Governor of each constituent State
+2. The Chief Minister of each constituent State
+3. Three members nominated by the President of India
+4. The Union Home Minister
+- 1, 2 and 3 only
+- 1, 3 and 4 only
+- 2 and 4 only
+- 1, 2, 3 and 4
+
+### Method 1: Shortcut, read what the 2002 Act says
+1. The 2002 amendment made the Council's members the Governors and Chief Ministers of the eight north-eastern States (Sikkim added) and three members nominated by the President. **Answer (a).**
+2. The Union Home Minister was made ex officio Chairman only in 2018, by a Cabinet decision, not by the 2002 Act, so item 4 is not part of it.
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+- [North Eastern Council](https://en.wikipedia.org/wiki/North_Eastern_Council)
+
+## Q71 | mcq | Polity · delimitation | d | m=2 neg=0.66
+Up to December 2023, how many Delimitation Commissions had the Government of India set up?
+- One
+- Two
+- Three
+- Four
+
+### Method 1: Shortcut, 1952, 1963, 1973, 2002
+1. Delimitation Commissions were set up under the Delimitation Acts of 1952, 1962, 1972 and 2002; they worked in 1952, 1963, 1973 and 2002. Four in all. **Answer (d).**
+2. The freeze on the number of seats (42nd and 84th Amendments) means the next full readjustment waits for the first census after 2026.
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+- [Delimitation Commission of India](https://en.wikipedia.org/wiki/Delimitation_Commission_of_India)
+
+## Q72 | mcq | Polity · Eighth Schedule | a | m=2 neg=0.66
+Which languages did the Constitution (71st Amendment) Act, 1992 add to the Eighth Schedule?
+1. Konkani
+2. Manipuri
+3. Nepali
+4. Maithili
+- 1, 2 and 3
+- 1, 2 and 4
+- 1, 3 and 4
+- 2, 3 and 4
+
+### Method 1: Shortcut, Maithili came in 2003
+1. The 71st Amendment (1992) added Konkani, Manipuri and Nepali, taking the list to 18 languages. **Answer (a).**
+2. Maithili, with Bodo, Dogri and Santhali, was added by the 92nd Amendment (2003), giving the current 22.
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+- [Eighth Schedule to the Constitution of India](https://en.wikipedia.org/wiki/Eighth_Schedule_to_the_Constitution_of_India)
+
+## Q73 | mcq | History · post-independence politics | b | m=2 neg=0.66
+How many of these party and leader pairs are correctly matched?
+1. Bharatiya Jana Sangh: Dr Syama Prasad Mookerjee
+2. Socialist Party: C. Rajagopalachari
+3. Congress for Democracy: Jagjivan Ram
+4. Swatantra Party: Acharya Narendra Dev
+- Only one
+- Only two
+- Only three
+- All four
+
+### Method 1: Shortcut, Rajaji and Narendra Dev are swapped
+1. Syama Prasad Mookerjee founded the Bharatiya Jana Sangh in 1951 (row 1 right), and Jagjivan Ram formed the Congress for Democracy in 1977 (row 3 right).
+2. C. Rajagopalachari founded the Swatantra Party (1959), and Acharya Narendra Dev was a founder of the Congress Socialist Party and the Socialist Party. Rows 2 and 4 swap them. **Answer (b).**
+
+### Sources
+- [Lesson: Modern Indian history](/lessons/modern-indian-history)
+- [Swatantra Party](https://en.wikipedia.org/wiki/Swatantra_Party)
+
+## Q74 | mcq | Polity · parts of the Constitution | d | m=2 neg=0.66
+Consider these statements about the Constitution of India:
+1. The powers of Municipalities are set out in Part IX A.
+2. Emergency provisions are in Part XVIII.
+3. Provisions on amending the Constitution are in Part XX.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, remember the Part numbers
+1. Part IX A (Articles 243P to 243ZG, added by the 74th Amendment) covers Municipalities.
+2. Part XVIII (Articles 352 to 360) has the Emergency provisions.
+3. Part XX has just Article 368, on amendment. All three are right. **Answer (d).**
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+- [Constitution of India: parts](https://en.wikipedia.org/wiki/Constitution_of_India#Parts)
+
+## Q75 | mcq | Polity · Seventh Schedule | c | m=2 neg=0.66
+Which one of these statements is correct under the Constitution of India?
+- Inter-State trade and commerce is a State subject in the State List.
+- Inter-State migration is a State subject in the State List.
+- Inter-State quarantine is a Union subject in the Union List.
+- Corporation tax is a State subject in the State List.
+
+### Method 1: Shortcut, anything crossing State lines is the Union's
+1. The Union List includes inter-State trade and commerce (entry 42), inter-State migration and inter-State quarantine (entry 81), and corporation tax (entry 85).
+2. So (a), (b) and (d) wrongly call Union subjects State subjects, and (c) is the only correct statement. **Answer (c).**
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+- [Seventh Schedule to the Constitution of India](https://en.wikipedia.org/wiki/Seventh_Schedule_to_the_Constitution_of_India)
+
+## Q76 | mcq | Polity · fundamental rights | d | m=2 neg=0.66
+Under which Article has the Supreme Court placed the Right to Privacy?
+- Article 15
+- Article 16
+- Article 19
+- Article 21
+
+### Method 1: Shortcut, Puttaswamy, 2017
+1. In Justice K. S. Puttaswamy (Retd.) v. Union of India (2017), a nine-judge bench held that privacy is an intrinsic part of the right to life and personal liberty under Article 21 (and of the freedoms in Part III as a whole). **Answer (d).**
+2. Articles 15 and 16 deal with non-discrimination and equal opportunity in jobs; Article 19 with the six freedoms.
+
+### Sources
+- [Lesson: Fundamental rights and DPSP](/lessons/fundamental-rights-and-dpsp)
+- [Puttaswamy v. Union of India](https://en.wikipedia.org/wiki/Puttaswamy_v._Union_of_India)
+
+## Q77 | mcq | Polity · defence organisation | d | m=2 neg=0.66
+Which of these are duties of the Chief of Defence Staff (CDS) as Head of the Department of Military Affairs?
+1. Permanent Chairman of the Chiefs of Staff Committee
+2. Exercising military command over the three Service Chiefs
+3. Principal Military Adviser to the Defence Minister on all tri-service matters
+- 1, 2 and 3
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+
+### Method 1: Shortcut, the CDS coordinates but does not command
+1. When the post was created (December 2019), the government stated that the CDS is Permanent Chairman of the Chiefs of Staff Committee and Principal Military Adviser to the Defence Minister on tri-service matters: items 1 and 3 are right.
+2. It also stated that the CDS will not exercise any military command, including over the three Service Chiefs: item 2 is wrong. **Answer (d).**
+
+### Sources
+- [Chief of Defence Staff (India)](https://en.wikipedia.org/wiki/Chief_of_Defence_Staff_(India))
+
+## Q78 | mcq | Security · civic action | c | m=2 neg=0.66
+What is the Indian Army's operation for the welfare of people in remote areas, including meeting their basic needs, called?
+- Operation Sankalp
+- Operation Maitri
+- Operation Sadbhavana
+- Operation Madad
+
+### Method 1: Shortcut, "goodwill"
+1. Operation Sadbhavana ("goodwill") is the Army's civic action programme, started in the late 1990s in Jammu and Kashmir and later Ladakh and the North-East: schools, health camps, water supply and skills for remote villages. **Answer (c).**
+2. Sankalp is a naval security operation in the Gulf region (2019), Maitri was the 2015 Nepal earthquake relief, and Madad names Navy flood relief operations.
+
+### Sources
+- [Operation Sadbhavana](https://en.wikipedia.org/wiki/Operation_Sadbhavana)
+
+## Q79 | mcq | Geography · borders | a | m=2 neg=0.66
+Which two countries share the longest international border in the world?
+- Canada and the USA
+- Chile and Argentina
+- China and India
+- Kazakhstan and the Russian Federation
+
+### Method 1: Shortcut, include Alaska
+1. The Canada and United States border is about 8,891 km long, counting the 2,475 km Alaska section. **Answer (a).**
+2. Kazakhstan and Russia (about 7,600 km) is second, Chile and Argentina (about 5,300 to 6,700 km, depending on the count) third; the India and China border is about 3,488 km by India's count.
+
+### Check it by computer
+```python
+borders = {"Canada-USA": 8891, "Kazakhstan-Russia": 7644, "Chile-Argentina": 6691, "India-China": 3488}
+print(max(borders, key=borders.get))
+```
+
+### Sources
+- [Lesson: Indian geography](/lessons/indian-geography)
+- [Canada and United States border](https://en.wikipedia.org/wiki/Canada%E2%80%93United_States_border)
+
+## Q80 | mcq | Polity · parliamentary committees | c | m=2 neg=0.66
+Consider these statements about the Ethics Committee of the Lok Sabha:
+1. It was an ad hoc committee to begin with.
+2. Only a Member of the Lok Sabha can complain about unethical conduct of a Lok Sabha member.
+3. It cannot take up a matter that is sub judice.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, outsiders can complain through an MP
+1. The Speaker set up the Lok Sabha Ethics Committee as an ad hoc committee in 2000; it became a permanent part of the Rules in 2015: statement 1 is right.
+2. Any person can complain, through a Lok Sabha member, along with evidence and an affidavit; members can complain directly. So "only a member" is wrong.
+3. The Rules bar it from taking up matters that are sub judice: statement 3 is right. **Answer (c).**
+
+### Sources
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+- [Lok Sabha](https://en.wikipedia.org/wiki/Lok_Sabha)
+
+## Q81 | mcq | Polity · women's reservation | c | m=2 neg=0.66
+Consider these statements about the Nari Shakti Vandan Adhiniyam:
+1. Its provisions will come into force from the 18th Lok Sabha.
+2. It will remain in force for 15 years after it becomes an Act.
+3. It provides for seats reserved for Scheduled Caste women within the quota reserved for Scheduled Castes.
+
+Which are correct?
+- 1, 2 and 3
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+
+### Method 1: Shortcut, it waits for census and delimitation
+1. The Constitution (106th Amendment) Act, 2023 reserves one-third of seats in the Lok Sabha, State Assemblies and the Delhi Assembly for women, but only after a delimitation based on the first census published after the Act. It was not tied to the 18th Lok Sabha (elected in 2024): statement 1 is wrong.
+2. The reservation lasts 15 years from its commencement, extendable by Parliament: statement 2 is right.
+3. One-third of the seats reserved for SCs and STs go to SC and ST women: statement 3 is right. **Answer (c).**
+
+### Sources
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+- [One Hundred and Sixth Amendment of the Constitution of India](https://en.wikipedia.org/wiki/One_Hundred_and_Sixth_Amendment_of_the_Constitution_of_India)
+
+## Q82 | mcq | Security · military exercises | d | m=2 neg=0.66
+Consider these statements about Exercise Mitra Shakti 2023:
+1. It was a joint exercise of India and Bangladesh.
+2. It began at Aundh, Pune.
+3. Joint response in counter-terrorism operations was one of its aims.
+4. The Indian Air Force took part.
+
+Which are correct?
+- 1, 2 and 3
+- 1, 2 and 4
+- 1, 3 and 4
+- 2, 3 and 4
+
+### Method 1: Shortcut, Mitra Shakti is with Sri Lanka
+1. Mitra Shakti is the India and Sri Lanka army exercise; with Bangladesh the exercise is Sampriti. Statement 1 is wrong, which removes (a), (b) and (c) at once.
+2. The ninth edition, in August 2023, was held at Aundh, Pune, focused on counter-terrorism operations under a UN mandate, and included Indian Air Force and Sri Lanka Air Force personnel. **Answer (d).**
+
+### Sources
+- [India and Sri Lanka relations](https://en.wikipedia.org/wiki/India%E2%80%93Sri_Lanka_relations)
+
+## Q83 | mcq | Polity · writs | c | m=2 neg=0.66
+A writ of prohibition is an order from the Supreme Court or a High Court to:
+- a government officer, forbidding a particular action
+- Parliament or a Legislative Assembly, forbidding it to pass a law on prohibition
+- a lower court, forbidding it to continue proceedings in a case
+- the government, forbidding it to follow an unconstitutional policy
+
+### Method 1: Shortcut, prohibition stops a court mid-way
+1. Prohibition is issued by a higher court to a lower court or tribunal to stop it from going on with a case beyond its jurisdiction. It lies only against judicial and quasi-judicial bodies, not against legislatures or administrative officers. **Answer (c).**
+2. An order to an officer to do or not do a public duty is mandamus; certiorari quashes an order already made.
+
+### Sources
+- [Lesson: Fundamental rights and DPSP](/lessons/fundamental-rights-and-dpsp)
+- [Writ of prohibition](https://en.wikipedia.org/wiki/Writ_of_prohibition)
+
+## Q84 | mcq | Polity · Scheduled Tribes | b | m=2 neg=0.66
+Consider these statements:
+1. The Governor of a State recognises and declares a community to be a Scheduled Tribe.
+2. A community declared a Scheduled Tribe in one State need not be one in another State.
+
+Which are correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, Article 342 gives it to the President
+1. Under Article 342 the President, after consulting the Governor, notifies the tribes for each State; only Parliament can change the list. Statement 1 is wrong.
+2. The lists are State-specific: a community may be an ST in one State and not in a neighbouring one. Statement 2 is right. **Answer (b).**
+
+### Sources
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+- [Scheduled Castes and Scheduled Tribes](https://en.wikipedia.org/wiki/Scheduled_Castes_and_Scheduled_Tribes)
+
+## Q85 | mcq | Polity · Union Budget | c | m=2 neg=0.66 note="Disputed: public copies of the paper say Prime Minister in statement 1, which reads as false; UPSC's final key still gives (c)."
+Consider these statements about the Union Budget:
+1. The Union Finance Minister, on behalf of the Prime Minister, lays the Annual Financial Statement before both Houses of Parliament.
+2. At the Union level, no demand for a grant can be made except on the recommendation of the President.
+
+Which are correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, Articles 112 and 113
+1. Article 113(3) says no demand for a grant shall be made except on the President's recommendation: statement 2 is right.
+2. Article 112 makes the President "cause to be laid" the Annual Financial Statement, and the Finance Minister lays it in practice. UPSC's final key accepts statement 1 too, treating it as the Finance Minister laying the Budget for the government. **Answer (c).**
+
+### Method 2: The strict reading
+1. Constitutionally the Finance Minister acts on behalf of the President, not the Prime Minister. Read strictly, statement 1 is wrong and the answer would be (b).
+2. The public copies we used print "Prime Minister"; UPSC nonetheless gave (c) in its final key after the exam cycle. We follow the official key, but this is a disputed question.
+
+### Sources
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+- [Constitution of India: Article 112](https://www.constitutionofindia.net/articles/article-112-annual-financial-statement/)
+
+## Q86 | mcq | Current affairs · books | d | m=2 neg=0.66
+Who wrote "The India Way" and "Why Bharat Matters"?
+- Bhupender Yadav
+- Nalin Mehta
+- Shashi Tharoor
+- Subrahmanyam Jaishankar
+
+### Method 1: Shortcut, the External Affairs Minister's books
+1. S. Jaishankar, India's External Affairs Minister, wrote "The India Way: Strategies for an Uncertain World" (2020) and "Why Bharat Matters" (2024), both on India's foreign policy. **Answer (d).**
+
+### Sources
+- [S. Jaishankar](https://en.wikipedia.org/wiki/S._Jaishankar)
+
+## Q87 | mcq | Current affairs · world | b | m=2 neg=0.66
+How many of these countries are correctly matched with the reason they were in the news (as of mid-2024)?
+1. Argentina: worst economic crisis
+2. Sudan: war between the regular army and paramilitary forces
+3. Turkey: rescinded its NATO membership
+- Only one pair
+- Only two pairs
+- All three pairs
+- None of the pairs
+
+### Method 1: Shortcut, Turkey is still in NATO
+1. Argentina faced its worst economic crisis in decades, with yearly inflation above 200% in late 2023: row 1 right.
+2. Sudan's war between the Sudanese Armed Forces and the paramilitary Rapid Support Forces began in April 2023: row 2 right.
+3. Turkey has been a NATO member since 1952 and has not left; it was in the news for delaying Sweden's entry: row 3 wrong. **Answer (b).**
+
+### Sources
+- [Sudanese civil war (2023 to present)](https://en.wikipedia.org/wiki/Sudanese_civil_war_(2023%E2%80%93present))
+- [Member states of NATO](https://en.wikipedia.org/wiki/Member_states_of_NATO)
+
+## Q88 | mcq | Geography · energy routes | a | m=2 neg=0.66
+Statement I: The Sumed pipeline is a strategic route for Persian Gulf oil and natural gas shipments to Europe.
+Statement II: The Sumed pipeline connects the Red Sea with the Mediterranean Sea.
+
+Which is correct?
+- Both statements are correct and Statement II explains Statement I
+- Both statements are correct but Statement II does not explain Statement I
+- Statement I is correct but Statement II is incorrect
+- Statement I is incorrect but Statement II is correct
+
+### Method 1: Shortcut, a bypass for the Suez Canal
+1. The Sumed (Suez-Mediterranean) pipeline runs across Egypt from Ain Sukhna on the Gulf of Suez (Red Sea) to Sidi Kerir near Alexandria on the Mediterranean: Statement II is right.
+2. Tankers too large for the Suez Canal unload Gulf crude at Ain Sukhna; it is pumped across and reloaded for Europe. That link is exactly what makes it strategic. **Answer (a).**
+
+### Sources
+- [Lesson: Indian geography](/lessons/indian-geography)
+- [Sumed pipeline](https://en.wikipedia.org/wiki/Sumed_pipeline)
+
+## Q89 | mcq | Geography · seas | c | m=2 neg=0.66
+Consider these statements about the Red Sea:
+1. It receives very little precipitation in any form.
+2. No water enters it from rivers.
+
+Which are correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, a desert sea
+1. It lies between the Sahara and Arabian deserts and gets only a few centimetres of rain a year: statement 1 is right.
+2. No permanent river flows into it; water enters only through the Bab-el-Mandeb strait from the Gulf of Aden. High evaporation with no river inflow is why it is one of the saltiest seas. **Answer (c).**
+
+### Sources
+- [Lesson: Indian geography](/lessons/indian-geography)
+- [Red Sea](https://en.wikipedia.org/wiki/Red_Sea)
+
+## Q90 | mcq | Environment · air pollution | d | m=2 neg=0.66
+According to the US Environmental Protection Agency, what is the largest source of sulphur dioxide emissions?
+- Locomotives using fossil fuels
+- Ships using fossil fuels
+- Extraction of metals from ores
+- Power plants using fossil fuels
+
+### Method 1: Shortcut, burning coal for electricity
+1. The EPA states that the largest source of SO2 in the atmosphere is the burning of fossil fuels by power plants and other industrial facilities. **Answer (d).**
+2. Ships, locomotives and smelters (metal extraction from sulphide ores) are smaller sources.
+
+### Sources
+- [US EPA: Sulfur dioxide basics](https://www.epa.gov/so2-pollution/sulfur-dioxide-basics)
+- [Lesson: Environment and ecology](/lessons/environment-and-ecology)
+
+## Q91 | mcq | Current affairs · Africa | a | m=2 neg=0.66
+Statement I: The Sahel region has seen growing instability and a worsening security situation.
+Statement II: Several Sahel countries have recently had military takeovers or coups.
+
+Which is correct?
+- Both statements are correct and Statement II explains Statement I
+- Both statements are correct but Statement II does not explain Statement I
+- Statement I is correct but Statement II is incorrect
+- Statement I is incorrect but Statement II is correct
+
+### Method 1: Shortcut, the coup belt
+1. Mali (2020 and 2021), Burkina Faso (two in 2022), Niger (2023) and Chad have all had military takeovers: Statement II is right.
+2. Alongside armed groups and climate stress, these coups weakened governments, pushed out foreign forces and worsened security across the region: Statement I is right and II explains it. **Answer (a).**
+
+### Sources
+- [Sahel](https://en.wikipedia.org/wiki/Sahel)
+
+## Q92 | mcq | Economy · trade | d | m=2 neg=0.66
+Statement I: India does not import apples from the USA.
+Statement II: In India, the law forbids importing any genetically modified food without the approval of the competent authority.
+
+Which is correct?
+- Both statements are correct and Statement II explains Statement I
+- Both statements are correct but Statement II does not explain Statement I
+- Statement I is correct but Statement II is incorrect
+- Statement I is incorrect but Statement II is correct
+
+### Method 1: Shortcut, Washington apples are sold in India
+1. India imports US apples; in 2023 it removed the extra retaliatory duty on them, which was widely reported. Statement I is wrong.
+2. Under the Food Safety and Standards Act, 2006 (and the Environment Protection Act rules), GM food cannot be imported without approval from the regulator: Statement II is right. **Answer (d).**
+
+### Sources
+- [Lesson: Indian economy](/lessons/indian-economy)
+- [Genetically modified food](https://en.wikipedia.org/wiki/Genetically_modified_food)
+
+## Q93 | mcq | Polity · Speaker | a | m=2 neg=0.66
+While a resolution to remove the Speaker of the Lok Sabha is under consideration:
+1. The Speaker shall not preside.
+2. The Speaker shall not have the right to speak.
+3. The Speaker shall not vote on the resolution in the first instance.
+
+Which are correct?
+- 1 only
+- 1 and 2 only
+- 2 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, Article 96
+1. Article 96(1): the Speaker shall not preside while such a resolution is being considered (statement 1 right).
+2. Article 96(2): the Speaker has the right to speak and take part in the proceedings, and may vote in the first instance, but not when votes are equal. So statements 2 and 3 are wrong. **Answer (a).**
+
+### Sources
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+- [Constitution of India: Article 96](https://www.constitutionofindia.net/articles/article-96-the-speaker-or-the-deputy-speaker-not-to-preside-while-a-resolution-for-his-removal-from-office-is-under-consideration/)
+
+## Q94 | mcq | Polity · legislative process | b | m=2 neg=0.66
+Consider these statements about bills in Parliament:
+1. A bill pending in the Lok Sabha lapses when it is dissolved.
+2. A bill passed by the Lok Sabha and pending in the Rajya Sabha lapses when the Lok Sabha is dissolved.
+3. A bill for which the President has notified the intention to hold a joint sitting lapses when the Lok Sabha is dissolved.
+
+Which are correct?
+- 1 only
+- 1 and 2
+- 2 and 3
+- 3 only
+
+### Method 1: Shortcut, a notified joint sitting survives
+1. When the Lok Sabha is dissolved, bills pending in it lapse, and bills passed by it but pending in the Rajya Sabha lapse too: statements 1 and 2 are right.
+2. Article 108(5) says a joint sitting may be held even if the Lok Sabha is dissolved after the President notified it, so such a bill does not lapse: statement 3 is wrong. **Answer (b).**
+
+### Sources
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+- [Constitution of India: Article 108](https://www.constitutionofindia.net/articles/article-108-joint-sitting-of-both-houses-in-certain-cases/)
+
+## Q95 | mcq | Polity · sessions of Parliament | c | m=2 neg=0.66
+Consider these statements:
+1. The President's prorogation of a House does not require the advice of the Council of Ministers.
+2. Prorogation usually follows the adjournment of the House sine die, but the President may also prorogue a House while it is in session.
+3. The President dissolves the Lok Sabha, except in exceptional situations, on the advice of the Council of Ministers.
+
+Which are correct?
+- 1 only
+- 1 and 2
+- 2 and 3
+- 3 only
+
+### Method 1: Shortcut, the President acts on advice
+1. Under Article 74 the President acts on the advice of the Council of Ministers, and prorogation (Article 85) is no exception: statement 1 is wrong.
+2. Prorogation normally comes after the presiding officer adjourns the House sine die, but nothing stops the President proroguing a House that is sitting: statement 2 is right.
+3. Dissolution is also on ministerial advice, with exceptional cases such as a government that has lost its majority: statement 3 is right. **Answer (c).**
+
+### Sources
+- [Lesson: How a bill becomes law](/lessons/how-a-bill-becomes-law)
+- [Constitution of India: Article 85](https://www.constitutionofindia.net/articles/article-85-sessions-of-parliament-prorogation-and-dissolution/)
+
+## Q96 | mcq | Current affairs · climate policy | c | m=2 neg=0.66
+Statement I: The European Parliament recently approved the Net-Zero Industry Act.
+Statement II: The European Union aims to be carbon neutral by 2040 and to develop all of its own clean technology by then.
+
+Which is correct?
+- Both statements are correct and Statement II explains Statement I
+- Both statements are correct but Statement II does not explain Statement I
+- Statement I is correct but Statement II is incorrect
+- Statement I is incorrect but Statement II is correct
+
+### Method 1: Shortcut, the EU target year is 2050
+1. The European Parliament approved the Net-Zero Industry Act in April 2024: Statement I is right.
+2. The European Climate Law sets climate neutrality by 2050, not 2040, and the Act aims for EU factories to meet 40% of its clean-technology needs by 2030, not all of them: Statement II is wrong. **Answer (c).**
+
+### Sources
+- [European Commission: Net-Zero Industry Act](https://single-market-economy.ec.europa.eu/industry/sustainability/net-zero-industry-act_en)
+- [European Green Deal](https://en.wikipedia.org/wiki/European_Green_Deal)
+
+## Q97 | mcq | Current affairs · Latin America | d | m=2 neg=0.66
+Statement I: Venezuela has recently recovered quickly from its economic crisis and stopped its people from emigrating.
+Statement II: Venezuela has the world's largest oil reserves.
+
+Which is correct?
+- Both statements are correct and Statement II explains Statement I
+- Both statements are correct but Statement II does not explain Statement I
+- Statement I is correct but Statement II is incorrect
+- Statement I is incorrect but Statement II is correct
+
+### Method 1: Shortcut, oil wealth, yet over seven million have left
+1. Venezuela has the largest proven oil reserves, about 300 billion barrels, ahead of Saudi Arabia: Statement II is right.
+2. Its economy collapsed after 2014, and by 2024 more than 7.7 million people had left, the largest displacement in Latin America's recent history. There was no rapid recovery: Statement I is wrong. **Answer (d).**
+
+### Sources
+- [List of countries by proven oil reserves](https://en.wikipedia.org/wiki/List_of_countries_by_proven_oil_reserves)
+- [Venezuelan refugee crisis](https://en.wikipedia.org/wiki/Venezuelan_refugee_crisis)
+
+## Q98 | mcq | Governance · land records | d | m=2 neg=0.66
+Consider these statements about the Digital India Land Records Modernisation Programme (DILRMP):
+1. It is fully (100%) funded by the Central Government.
+2. Cadastral maps are digitised under it.
+3. Records of Rights are being transliterated from local languages into any of the languages recognised by the Constitution of India.
+
+Which are correct?
+- 1 and 2 only
+- 2 and 3 only
+- 1 and 3 only
+- 1, 2 and 3
+
+### Method 1: Shortcut, all three are features of the scheme
+1. Since 1 April 2016 the DILRMP has been a Central Sector scheme with 100% central funding: statement 1 is right.
+2. Its components include computerising land records and digitising cadastral maps: statement 2 is right.
+3. The Department of Land Resources has an initiative to transliterate Records of Rights into any of the 22 Eighth Schedule languages to remove language barriers: statement 3 is right. **Answer (d).**
+
+### Sources
+- [Department of Land Resources](https://dolr.gov.in/)
+- [Lesson: Federalism and Panchayati Raj](/lessons/federalism-and-panchayati-raj)
+
+## Q99 | mcq | Governance · health schemes | b | m=2 neg=0.66
+Consider these statements about the Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA):
+1. It guarantees a minimum package of antenatal care to women in the second and third trimesters, and six months of post-delivery care, at any government health facility.
+2. Private sector health providers of certain specialities can volunteer to provide services at nearby government health facilities.
+
+Which are correct?
+- 1 only
+- 2 only
+- Both 1 and 2
+- Neither 1 nor 2
+
+### Method 1: Shortcut, the 9th of every month
+1. PMSMA (2016) gives free, assured antenatal check-ups to pregnant women in their second and third trimesters on the 9th of every month at government facilities. It does not promise six months of post-delivery care: statement 1 is wrong.
+2. Obstetricians, gynaecologists and other private doctors are invited to volunteer at nearby government facilities on that day: statement 2 is right. **Answer (b).**
+
+### Sources
+- [PMSMA portal](https://pmsma.mohfw.gov.in/)
+- [Lesson: Human reproduction and health](/lessons/human-reproduction-and-health)
+
+## Q100 | mcq | Governance · pension schemes | b | m=2 neg=0.66
+Consider these statements about the Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM) Yojana:
+1. The entry age is 21 to 40 years.
+2. The beneficiary pays age-specific contributions.
+3. Each subscriber gets a minimum pension of Rs 3,000 a month after turning 60.
+4. Family pension is payable to the spouse and unmarried daughters.
+
+Which are correct?
+- 1, 3 and 4
+- 2 and 3 only
+- 2 only
+- 1, 2 and 4
+
+### Method 1: Shortcut, 18 to 40, spouse only
+1. PM-SYM (2019) is for unorganised workers aged 18 to 40 (statement 1 wrong) who pay a monthly contribution fixed by their entry age, from Rs 55 to Rs 200, matched equally by the Centre (statement 2 right).
+2. From age 60 the subscriber gets an assured minimum pension of Rs 3,000 a month (statement 3 right).
+3. If the subscriber dies after pension starts, the spouse alone gets a family pension of 50% (statement 4 wrong). **Answer (b).**
+
+### Sources
+- [PM-SYM portal](https://maandhan.in/)
+- [Lesson: Indian economy](/lessons/indian-economy)
