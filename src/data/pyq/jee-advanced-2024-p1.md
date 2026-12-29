@@ -725,3 +725,283 @@ print(20/5, 1/math.sqrt(L*C)/1000, 4*math.sqrt(L/C))  # 4.0 2.0 200.0
 ### Sources
 - [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
 - [LC circuit (Wikipedia)](https://en.wikipedia.org/wiki/LC_circuit)
+
+## C1 | mcq | Gaseous state · partial pressures and rms speed | d | m=3 neg=1 part=Chemistry
+A closed vessel holds 10 g of ideal gas X at 300 K and 2 atm. At the same temperature 80 g of ideal gas Y is added and the pressure becomes 6 atm. Find the ratio of the rms speeds of X and Y at 300 K.
+- $2\sqrt2 : \sqrt3$
+- $2\sqrt2 : 1$
+- $1 : 2$
+- $2 : 1$
+
+### Method 1: Shortcut, pressures give the mole ratio
+1. Y adds 4 atm to X's 2 atm, so $n_Y = 2n_X$ (same $V$ and $T$).
+2. $\dfrac{80}{M_Y} = 2 \cdot \dfrac{10}{M_X}$ gives $M_Y = 4M_X$.
+3. $v_{rms} \propto 1/\sqrt M$, so $v_X : v_Y = \sqrt{M_Y/M_X} = 2 : 1$. **Answer (d).** (c) inverts the ratio; (a) and (b) use the mass ratio 8 directly.
+
+### Sources
+- [Lesson: Mole concept and stoichiometry](/lessons/mole-concept-and-stoichiometry)
+- [Root-mean-square speed (Wikipedia)](https://en.wikipedia.org/wiki/Root-mean-square_speed)
+
+## C2 | mcq | p-block chemistry · disproportionation of nitrous acid | a | m=3 neg=1 part=Chemistry
+At room temperature, an aqueous solution of nitrous acid made in situ disproportionates. Which species form?
+- $\mathrm{H_3O^+}$, $\mathrm{NO_3^-}$ and NO
+- $\mathrm{H_3O^+}$, $\mathrm{NO_3^-}$ and $\mathrm{NO_2}$
+- $\mathrm{H_3O^+}$, $\mathrm{NO^-}$ and $\mathrm{NO_2}$
+- $\mathrm{H_3O^+}$, $\mathrm{NO_3^-}$ and $\mathrm{N_2O}$
+
+### Method 1: Shortcut, N(+3) goes up to +5 and down to +2
+1. $3\mathrm{HNO_2} \to \mathrm{HNO_3} + 2\mathrm{NO} + \mathrm{H_2O}$, and in water $\mathrm{HNO_3}$ gives $\mathrm{H_3O^+} + \mathrm{NO_3^-}$.
+2. Electron check: one N rises by 2 (to +5), two N fall by 1 each (to +2). Balanced. **Answer (a).**
+3. (b) and (c) need $\mathrm{NO_2}$ (+4), which is not the reduced partner here; (d) $\mathrm{N_2O}$ (+1) is not formed at room temperature.
+
+### Sources
+- [Lesson: Periodic table and coordination compounds](/lessons/periodic-table-and-coordination-compounds)
+- [Nitrous acid (Wikipedia)](https://en.wikipedia.org/wiki/Nitrous_acid)
+
+## C3 | mcq | Biomolecules · structure of aspartame | b | m=3 neg=1 part=Chemistry
+Aspartame is the dipeptide aspartyl-phenylalanine methyl ester. Which structure is it? (The paper draws four structures; we describe them.)
+- an amide made from the side-chain carboxyl of aspartic acid and the amine of phenylalanine methyl ester, with aspartic acid's α-carboxyl left free
+- an amide made from the α-carboxyl of aspartic acid and the amine of phenylalanine, with phenylalanine's carboxyl as the methyl ester and aspartic acid's side-chain COOH free
+- phenylalanine as the N-terminal residue joined to aspartic acid, the methyl ester on aspartic acid's α-carboxyl
+- an amide made from the α-carboxyl of aspartic acid and the amine of phenylalanine, but with the methyl ester on aspartic acid's side chain and phenylalanine's COOH free
+
+### Method 1: Shortcut, read the name left to right
+1. "Aspartyl-phenylalanine" means aspartic acid is the N-terminal residue: its α-COOH forms the peptide bond with the NH₂ of phenylalanine.
+2. "Methyl ester" belongs to the last-named residue, so phenylalanine's COOH is $\mathrm{COOCH_3}$, and aspartic acid keeps its free amine and its side-chain COOH. That is (b). **Answer (b).**
+3. (a) links through the side-chain (β) carboxyl, (c) reverses the order of the residues, and (d) puts the ester on the wrong acid.
+
+### Sources
+- [Lesson: Cell structure and biomolecules](/lessons/cell-structure-and-biomolecules)
+- [Aspartame (Wikipedia)](https://en.wikipedia.org/wiki/Aspartame)
+
+## C4 | mcq | Coordination chemistry · geometrical and ionisation isomers | c | m=3 neg=1 part=Chemistry
+Choose the option in which each complex in Set-I shows geometrical isomerism and the two complexes in Set-II are ionisation isomers of each other (en = ethylenediamine).
+- Set-I: $[\mathrm{Ni(CO)_4}]$, $[\mathrm{PdCl_2(PPh_3)_2}]$; Set-II: $[\mathrm{Co(NH_3)_5Cl}]\mathrm{SO_4}$, $[\mathrm{Co(NH_3)_5(SO_4)}]\mathrm{Cl}$
+- Set-I: $[\mathrm{Co(en)(NH_3)_2Cl_2}]$, $[\mathrm{PdCl_2(PPh_3)_2}]$; Set-II: $[\mathrm{Co(NH_3)_6}][\mathrm{Cr(CN)_6}]$, $[\mathrm{Cr(NH_3)_6}][\mathrm{Co(CN)_6}]$
+- Set-I: $[\mathrm{Co(NH_3)_3(NO_2)_3}]$, $[\mathrm{Co(en)_2Cl_2}]$; Set-II: $[\mathrm{Co(NH_3)_5Cl}]\mathrm{SO_4}$, $[\mathrm{Co(NH_3)_5(SO_4)}]\mathrm{Cl}$
+- Set-I: $[\mathrm{Cr(NH_3)_5Cl}]\mathrm{Cl_2}$, $[\mathrm{Co(en)(NH_3)_2Cl_2}]$; Set-II: $[\mathrm{Cr(H_2O)_6}]\mathrm{Cl_3}$, $[\mathrm{Cr(H_2O)_5Cl}]\mathrm{Cl_2\cdot H_2O}$
+
+### Method 1: Shortcut, strike out the misfits
+1. (a) Tetrahedral $[\mathrm{Ni(CO)_4}]$ has no geometrical isomers: out.
+2. (b) Swapping metals between cation and anion is coordination isomerism, not ionisation: out.
+3. (d) $[\mathrm{Cr(NH_3)_5Cl}]^{2+}$ (MA₅B) has no geometrical isomers, and Set-II there shows hydrate isomerism: out.
+4. (c) $\mathrm{MA_3B_3}$ has fac and mer forms, $[\mathrm{Co(en)_2Cl_2}]^+$ has cis and trans, and the sulfate/chloride pair swap an ion inside and outside the sphere: ionisation isomers. **Answer (c).**
+
+### Sources
+- [Lesson: Periodic table and coordination compounds](/lessons/periodic-table-and-coordination-compounds)
+- [Isomer, coordination compounds (Wikipedia)](https://en.wikipedia.org/wiki/Coordination_complex#Isomerism)
+
+## C5 | msq | Atomic structure · Bohr model and uncertainty | a;b;c | m=4 neg=2 part=Chemistry
+Which statements about electrons in an atom are correct?
+- the uncertainty principle rules out definite paths for electrons
+- an electron in a 2s orbital has lower energy than an electron infinitely far from the nucleus
+- in Bohr's model the most negative energy is for $n = 1$, the most stable orbit
+- in Bohr's model the speed of the electron increases with $n$
+
+### Method 1: Shortcut, recall the Bohr formulas
+1. (a) A definite path needs exact position and momentum together, which the uncertainty principle forbids. True.
+2. (b) A bound electron has negative energy; at infinity the energy is zero. True.
+3. (c) $E_n \propto -1/n^2$ is most negative at $n = 1$. True.
+4. (d) $v_n \propto Z/n$ falls as $n$ grows. False. **Answer (a), (b), (c).**
+
+### Sources
+- [Lesson: Hydrogen atom](/lessons/hydrogen-atom)
+- [Bohr model (Wikipedia)](https://en.wikipedia.org/wiki/Bohr_model)
+
+## C6 | msq | Organic chemistry · cumene process and haloform reaction | a;b;d | m=4 neg=2 part=Chemistry
+Isopropylbenzene with $\mathrm{O_2}$ and then $\mathrm{H_3O^+}$ gives phenol and a by-product P. P with 3 equivalents of $\mathrm{Cl_2}$ gives Q. Q with $\mathrm{Ca(OH)_2}$ gives R and a calcium salt S. Which are correct?
+- P with R in the presence of KOH, then acid, gives $\mathrm{(CH_3)_2C(OH)CCl_3}$
+- R with $\mathrm{O_2}$ in light gives phosgene
+- Q with aqueous NaOH gives $\mathrm{Cl_3CCH_2OH}$ and $\mathrm{Cl_3CCOONa}$
+- heating S gives P
+
+### Method 1: Shortcut, name each letter first
+1. Cumene process: P is acetone. Q is $\mathrm{CH_3COCCl_3}$. The haloform cleavage gives R $= \mathrm{CHCl_3}$ and S $=$ calcium acetate.
+2. (a) Chloroform's $\mathrm{CCl_3^-}$ adds to acetone's C=O: chloretone, $\mathrm{(CH_3)_2C(OH)CCl_3}$. True.
+3. (b) $\mathrm{2CHCl_3 + O_2} \xrightarrow{h\nu} \mathrm{2COCl_2 + 2HCl}$. True.
+4. (c) Q with NaOH also does the haloform cleavage, giving $\mathrm{CHCl_3}$ and sodium acetate. The listed pair is what chloral gives in a Cannizzaro reaction. False.
+5. (d) Dry distillation of calcium acetate gives acetone and $\mathrm{CaCO_3}$. True. **Answer (a), (b), (d).**
+
+### Sources
+- [Lesson: Organic reactions](/lessons/organic-reactions)
+- [Haloform reaction (Wikipedia)](https://en.wikipedia.org/wiki/Haloform_reaction)
+
+## C7 | msq | Chemical bonding · octet rule | a;d | m=4 neg=2 part=Chemistry
+In which options do at least three of the molecules obey the octet rule?
+- $\mathrm{CO_2}$, $\mathrm{C_2H_4}$, NO and HCl
+- $\mathrm{NO_2}$, $\mathrm{O_3}$, HCl and $\mathrm{H_2SO_4}$
+- $\mathrm{BCl_3}$, NO, $\mathrm{NO_2}$ and $\mathrm{H_2SO_4}$
+- $\mathrm{CO_2}$, $\mathrm{BCl_3}$, $\mathrm{O_3}$ and $\mathrm{C_2H_4}$
+
+### Method 1: Shortcut, mark the three kinds of exception
+1. Odd-electron molecules (NO, $\mathrm{NO_2}$) break the rule; so does electron-poor $\mathrm{BCl_3}$ (6 around B) and $\mathrm{H_2SO_4}$ in its usual drawing with 12 electrons round S.
+2. (a): $\mathrm{CO_2}$, $\mathrm{C_2H_4}$, HCl obey: three. (d): $\mathrm{CO_2}$, $\mathrm{O_3}$, $\mathrm{C_2H_4}$ obey: three.
+3. (b) has only $\mathrm{O_3}$ and HCl; (c) has none. **Answer (a), (d).**
+
+### Sources
+- [Lesson: Chemical bonding](/lessons/chemical-bonding)
+- [Octet rule (Wikipedia)](https://en.wikipedia.org/wiki/Octet_rule)
+
+## C8 | num | Thermodynamics · enthalpy change of an ideal gas | 8120 | m=4 part=Chemistry hint="Type a non-negative integer, in joules." note="The final key accepts 8000, 8120 or 8300."
+Five moles of an ideal monatomic gas go from X (10 L, 335 K) to Y (20 L, 335 K) at constant temperature, then from Y to Z (20 L, 415 K) at constant volume. Only P-V work occurs. With $C_{V,m} = 12$ J K⁻¹ mol⁻¹ and $R = 8.3$ J K⁻¹ mol⁻¹, find the total change in enthalpy (in J) for X→Y→Z.
+
+### Method 1: Shortcut, enthalpy of an ideal gas depends only on $T$
+1. X→Y is isothermal, so $\Delta H = 0$ there.
+2. Y→Z: $\Delta H = nC_{P,m}\Delta T = 5 \times (12 + 8.3) \times 80$.
+3. $= 5 \times 20.3 \times 80 = $ **8120** J.
+4. The key also accepts 8000 and 8300, the values from taking $C_P$ as 20 or as $\tfrac52R = 20.75$, because the given $C_V = 12$ is not exactly $\tfrac32 R$.
+
+### Check it by computer
+```python
+print(5*(12 + 8.3)*80, 5*20*80, 5*2.5*8.3*80)  # 8120, 8000, 8300
+```
+
+### Sources
+- [Lesson: Chemical thermodynamics and equilibrium](/lessons/chemical-thermodynamics-and-equilibrium)
+- [Enthalpy (Wikipedia)](https://en.wikipedia.org/wiki/Enthalpy)
+
+## C9 | num | Chemical kinetics · order from a mechanism | 3 | m=4 part=Chemistry hint="Type a non-negative integer."
+$\mathrm{2H_2 + 2NO \to N_2 + 2H_2O}$ goes by: $\mathrm{2NO \rightleftharpoons N_2O_2}$ (fast equilibrium), $\mathrm{N_2O_2 + H_2 \to N_2O + H_2O}$ (slow), $\mathrm{N_2O + H_2 \to N_2 + H_2O}$ (fast). Find the order of the reaction.
+
+### Method 1: Shortcut, slow step plus the pre-equilibrium
+1. Rate $= k_2[\mathrm{N_2O_2}][\mathrm{H_2}]$.
+2. The fast equilibrium gives $[\mathrm{N_2O_2}] = K[\mathrm{NO}]^2$.
+3. Rate $= k_2K[\mathrm{NO}]^2[\mathrm{H_2}]$: order $2 + 1 = $ **3**.
+
+### Sources
+- [Lesson: Chemical kinetics and electrochemistry](/lessons/chemical-kinetics-and-electrochemistry)
+- [Rate-determining step (Wikipedia)](https://en.wikipedia.org/wiki/Rate-determining_step)
+
+## C10 | num | Organic chemistry · crossed aldol, Cannizzaro and ketals | 18 | m=4 part=Chemistry hint="Type a non-negative integer."
+Acetaldehyde heated with excess formaldehyde and concentrated NaOH gives P and Q. P does not give Tollens' test; Q, after acidification, does. P with excess cyclohexanone and a little p-toluenesulfonic acid gives R. Find the number of $\mathrm{CH_2}$ groups plus the number of oxygen atoms in R.
+
+### Method 1: Shortcut, pentaerythritol and its bis-ketal
+1. Three crossed aldols put three $\mathrm{CH_2OH}$ groups on acetaldehyde's α-carbon; a crossed Cannizzaro with HCHO then reduces the CHO. P is pentaerythritol, $\mathrm{C(CH_2OH)_4}$; Q is sodium formate (formic acid reduces Tollens').
+2. Each pair of $\mathrm{CH_2OH}$ groups forms a cyclic ketal with one cyclohexanone, so R is a dispiro bis-ketal with two cyclohexane rings.
+3. $\mathrm{CH_2}$ groups: 4 from pentaerythritol plus 5 in each cyclohexane ring (the sixth carbon is the ketal carbon) $= 14$. Oxygens: 4.
+4. Sum $= $ **18**.
+
+### Sources
+- [Lesson: Organic reactions](/lessons/organic-reactions)
+- [Pentaerythritol (Wikipedia)](https://en.wikipedia.org/wiki/Pentaerythritol)
+
+## C11 | num | Coordination chemistry · 18-electron counting | 3 | m=4 part=Chemistry hint="Type a non-negative integer." note="The key counts metal valence electrons (the 18-electron sense of isoelectronic); counting every electron, only [Cr(CO)4]4− matches."
+Among $\mathrm{V(CO)_6}$, $\mathrm{Cr(CO)_5}$, $\mathrm{Cu(CO)_3}$, $\mathrm{Mn(CO)_5}$, $\mathrm{Fe(CO)_5}$, $[\mathrm{Co(CO)_3}]^{3-}$, $[\mathrm{Cr(CO)_4}]^{4-}$ and $\mathrm{Ir(CO)_3}$, how many are isoelectronic with $\mathrm{Ni(CO)_4}$? (Atomic numbers: V 23, Cr 24, Mn 25, Fe 26, Co 27, Ni 28, Cu 29, Ir 77.)
+
+### Method 1: Shortcut, count valence electrons, 2 per CO
+1. $\mathrm{Ni(CO)_4}$: $10 + 8 = 18$.
+2. $\mathrm{V(CO)_6}$ 17; $\mathrm{Cr(CO)_5}$ 16; $\mathrm{Cu(CO)_3}$ 17; $\mathrm{Mn(CO)_5}$ 17; $\mathrm{Fe(CO)_5}$ 18; $[\mathrm{Co(CO)_3}]^{3-}$ $9 + 6 + 3 = 18$; $[\mathrm{Cr(CO)_4}]^{4-}$ $6 + 8 + 4 = 18$; $\mathrm{Ir(CO)_3}$ 15.
+3. Three reach 18. **3**.
+4. Strictly, "isoelectronic" means the same total number of electrons; then only $[\mathrm{Cr(CO)_4}]^{4-}$ (84) matches $\mathrm{Ni(CO)_4}$ (84). The question intends the valence count.
+
+### Check it by computer
+```python
+val = {'V':5,'Cr':6,'Cu':11,'Mn':7,'Fe':8,'Co':9,'Ir':9,'Ni':10}
+sp = [('V',6,0),('Cr',5,0),('Cu',3,0),('Mn',5,0),('Fe',5,0),('Co',3,3),('Cr',4,4),('Ir',3,0)]
+print(sum(1 for m, n, q in sp if val[m] + 2*n + q == 18))  # 3
+```
+
+### Sources
+- [Lesson: Periodic table and coordination compounds](/lessons/periodic-table-and-coordination-compounds)
+- [18-electron rule (Wikipedia)](https://en.wikipedia.org/wiki/18-electron_rule)
+
+## C12 | num | Biomolecules · fats and calcium soap | 909 | m=4 part=Chemistry hint="Type a non-negative integer, in grams."
+$\mathrm{HC{\equiv}C(CH_2)_{15}CO_2Et}$ is treated with (i) $\mathrm{Hg^{2+}}$, $\mathrm{H_3O^+}$; (ii) Zn-Hg/HCl; (iii) $\mathrm{H_3O^+}$, heat, giving P. Glycerol reacts completely with excess P (acid catalyst) to give Q. Q with excess NaOH and then $\mathrm{CaCl_2}$ gives a calcium soap R quantitatively. Starting from 1 mol of Q, how many grams of R form? (H 1, C 12, O 16, Ca 40.)
+
+### Method 1: Shortcut, P is stearic acid
+1. Hydration gives the methyl ketone $\mathrm{CH_3CO(CH_2)_{15}CO_2Et}$; Clemmensen turns C=O into $\mathrm{CH_2}$; hydrolysis frees the acid: $\mathrm{CH_3(CH_2)_{16}COOH}$, stearic acid (18 carbons).
+2. Q is glyceryl tristearate; 1 mol gives 3 mol stearate, which makes 1.5 mol of $\mathrm{(C_{17}H_{35}COO)_2Ca}$.
+3. Molar mass of R: $\mathrm{C_{36}H_{70}O_4Ca} = 432 + 70 + 64 + 40 = 606$ g/mol.
+4. $1.5 \times 606 = $ **909** g.
+
+### Check it by computer
+```python
+M = 36*12 + 70*1 + 4*16 + 40
+print(M, 1.5*M)  # 606 909.0
+```
+
+### Sources
+- [Lesson: Organic reactions](/lessons/organic-reactions)
+- [Calcium stearate (Wikipedia)](https://en.wikipedia.org/wiki/Calcium_stearate)
+
+## C13 | num | Coordination chemistry · magnetism from crystal field | 1 | m=4 part=Chemistry hint="Type a non-negative integer."
+How many of these are diamagnetic: $[\mathrm{Mn(NH_3)_6}]^{3+}$, $[\mathrm{MnCl_6}]^{3-}$, $[\mathrm{FeF_6}]^{3-}$, $[\mathrm{CoF_6}]^{3-}$, $[\mathrm{Fe(NH_3)_6}]^{3+}$, $[\mathrm{Co(en)_3}]^{3+}$?
+
+### Method 1: Shortcut, only a low-spin $d^6$ can pair everything
+1. $\mathrm{Mn^{3+}}$ is $d^4$ and $\mathrm{Fe^{3+}}$ is $d^5$. In an octahedral field $d^4$ keeps at least 2 unpaired electrons (low spin $t_{2g}^4$) and $d^5$ keeps 1 or 5, so the four Mn and Fe complexes are all paramagnetic whatever the ligand.
+2. $[\mathrm{CoF_6}]^{3-}$: $d^6$ with weak-field F⁻, high spin, 4 unpaired.
+3. $[\mathrm{Co(en)_3}]^{3+}$: $d^6$ with strong-field en, $t_{2g}^6$, diamagnetic.
+4. Total **1**.
+
+### Sources
+- [Lesson: Periodic table and coordination compounds](/lessons/periodic-table-and-coordination-compounds)
+- [Crystal field theory (Wikipedia)](https://en.wikipedia.org/wiki/Crystal_field_theory)
+
+## C14 | mcq | Electrochemistry · conductometric titration curves | c | m=3 neg=1 part=Chemistry
+A small volume of concentrated titrant is added in steps to a large volume of dilute titrate, and conductance is measured. Limiting ionic conductivities (mS m² mol⁻¹): Ag⁺ 6.2, K⁺ 7.4, Na⁺ 5.0, H⁺ 35.0, NO₃⁻ 7.2, Cl⁻ 7.6, SO₄²⁻ 16.0, OH⁻ 19.9, CH₃COO⁻ 4.1. Match the titrate/titrant pairs (P) KCl/AgNO₃, (Q) AgNO₃/KCl, (R) NaOH/HCl, (S) NaOH/CH₃COOH with the curve shapes of conductance against titrant volume: (1) dips slightly, rises slowly, then rises steeply; (2) falls steeply to a sharp minimum, then rises steeply; (3) falls gently, then rises; (4) rises gently, then rises steeply; (5) falls, then stays flat.
+- P-4, Q-3, R-2, S-5
+- P-2, Q-4, R-3, S-1
+- P-3, Q-4, R-2, S-5
+- P-4, Q-3, R-2, S-1
+
+### Method 1: Shortcut, which ion replaces which before the end point
+1. (P) AgCl precipitates: Cl⁻ (7.6) is replaced by NO₃⁻ (7.2), a gentle fall; after the end point excess AgNO₃ adds ions, a rise: (3).
+2. (Q) Ag⁺ (6.2) is replaced by K⁺ (7.4), a gentle rise; then excess KCl, a steeper rise: (4).
+3. (R) OH⁻ (19.9) is replaced by Cl⁻ (7.6), a steep fall; then excess H⁺ (35.0), a steep rise: (2).
+4. (S) OH⁻ is replaced by acetate (4.1), a fall; excess acetic acid barely ionises, so the line stays flat: (5). **Answer (c).**
+
+### Sources
+- [Lesson: Chemical kinetics and electrochemistry](/lessons/chemical-kinetics-and-electrochemistry)
+- [Conductometry (Wikipedia)](https://en.wikipedia.org/wiki/Conductometry)
+
+## C15 | mcq | Chemical bonding · VSEPR shapes of xenon compounds | b | m=3 neg=1 part=Chemistry note="Strict VSEPR gives XeO2F2 one lone pair (see-saw), which matches no List-II entry exactly; the final key keeps (b), the only option that gets the other three right."
+Using VSEPR, match (P) $\mathrm{XeF_2}$, (Q) $\mathrm{XeF_4}$, (R) $\mathrm{XeO_3}$, (S) $\mathrm{XeO_2F_2}$ with the electron-pair geometry and the number of lone pairs on Xe: (1) trigonal bipyramidal, two lone pairs; (2) tetrahedral, one lone pair; (3) octahedral, two lone pairs; (4) trigonal bipyramidal, no lone pair; (5) trigonal bipyramidal, three lone pairs.
+- P-5, Q-2, R-3, S-1
+- P-5, Q-3, R-2, S-4
+- P-4, Q-3, R-2, S-1
+- P-4, Q-2, R-5, S-3
+
+### Method 1: Shortcut, count electron domains on Xe
+1. $\mathrm{XeF_2}$: 2 bonds + 3 lone pairs = 5 domains, trigonal bipyramidal: (5).
+2. $\mathrm{XeF_4}$: 4 bonds + 2 lone pairs = 6, octahedral: (3).
+3. $\mathrm{XeO_3}$: 3 bonds + 1 lone pair = 4, tetrahedral: (2).
+4. Only option (b) has P-5, Q-3 and R-2. **Answer (b).**
+5. Honest check on (S): $\mathrm{XeO_2F_2}$ has 4 bonds and one lone pair (5 domains, see-saw shape), so entry (4)'s "no lone pair" is not exactly right; but no option pairs S with a correct entry, and the final key kept (b).
+
+### Sources
+- [Lesson: Chemical bonding](/lessons/chemical-bonding)
+- [VSEPR theory (Wikipedia)](https://en.wikipedia.org/wiki/VSEPR_theory)
+
+## C16 | mcq | Organic chemistry · multistep synthesis with protecting groups | a | m=3 neg=1 part=Chemistry
+Match each sequence with its product. (P) cyclohexene: O₃/Zn; aq. NaOH, heat; ethylene glycol, PTSA; BH₃ then H₂O₂/NaOH; H₃O⁺; NaBH₄. (Q) 1-methylcyclohexene: the same six steps. (R) 2-methylcyclopent-2-en-1-one: ethylene glycol, PTSA; Hg(OAc)₂/H₂O then NaBH₄; H₃O⁺; NaBH₄. (S) 2-methylcyclopent-2-en-1-one: ethylene glycol, PTSA; BH₃ then H₂O₂/NaOH; H₃O⁺; NaBH₄. Products: (1) 2-methylcyclopentane-1,3-diol; (2) 3-(hydroxymethyl)-2-methylcyclopentan-1-ol; (3) 2-(hydroxymethyl)cyclopentan-1-ol; (4) 1-methylcyclopentane-1,2-diol; (5) 2-(1-hydroxyethyl)cyclopentan-1-ol.
+- P-3, Q-5, R-4, S-1
+- P-3, Q-2, R-4, S-1
+- P-3, Q-5, R-1, S-4
+- P-5, Q-2, R-4, S-1
+
+### Method 1: Shortcut, protect the carbonyl, then hydrate the ring alkene
+1. (P) Ozonolysis gives hexanedial; intramolecular aldol and dehydration give cyclopent-1-enecarbaldehyde. With the CHO protected, hydroboration puts OH on the ring carbon next door (anti-Markovnikov); deprotection and NaBH₄ give 2-(hydroxymethyl)cyclopentanol: (3).
+2. (Q) Ozonolysis gives 6-oxoheptanal; aldol gives 1-acetylcyclopentene. The same steps give 2-acetylcyclopentanol and then 2-(1-hydroxyethyl)cyclopentanol: (5).
+3. (R) Ketone protected; oxymercuration is Markovnikov, so OH goes on the methyl-bearing C2; deprotection and NaBH₄ give 1-methylcyclopentane-1,2-diol: (4).
+4. (S) Hydroboration is anti-Markovnikov, so OH goes on C3; reduction gives 2-methylcyclopentane-1,3-diol: (1). **Answer (a).**
+
+### Sources
+- [Lesson: Organic reactions](/lessons/organic-reactions)
+- [Hydroboration–oxidation reaction (Wikipedia)](https://en.wikipedia.org/wiki/Hydroboration%E2%80%93oxidation_reaction)
+
+## C17 | mcq | Organic chemistry · making nitrophenols | c | m=3 neg=1 part=Chemistry
+Match each sequence with its phenolic product. (P) benzenesulfonic acid: molten NaOH then H₃O⁺; conc. HNO₃. (Q) nitrobenzene: conc. HNO₃/H₂SO₄; Sn/HCl; NaNO₂/HCl at 0 to 5 °C; H₂O; conc. HNO₃/H₂SO₄. (R) resorcinol (benzene-1,3-diol): conc. H₂SO₄; conc. HNO₃; H₃O⁺, heat. (S) toluene: KMnO₄/KOH, heat, then H₃O⁺; conc. HNO₃/H₂SO₄, heat; SOCl₂ then NH₃; Br₂/NaOH; NaNO₂/HCl at 0 to 5 °C; H₂O. Products: (1) 3,5-dinitrophenol; (2) 2,4-dinitrophenol; (3) 2,4,6-trinitrophenol; (4) 2-nitrobenzene-1,3-diol; (5) 2,4,6-trinitrobenzene-1,3-diol.
+- P-2, Q-3, R-4, S-5
+- P-2, Q-3, R-5, S-1
+- P-3, Q-5, R-4, S-1
+- P-3, Q-2, R-5, S-4
+
+### Method 1: Shortcut, follow the directing groups
+1. (P) Alkali fusion makes phenol; concentrated nitric acid nitrates all three activated positions: picric acid (3).
+2. (Q) m-dinitrobenzene, then m-phenylenediamine, then both groups diazotised and hydrolysed: resorcinol, which nitrates to styphnic acid (5).
+3. (R) Sulfonation blocks positions 4 and 6, nitration goes to C2 between the OH groups, and heating with acid removes the SO₃H groups: 2-nitroresorcinol (4).
+4. (S) Benzoic acid nitrates twice at the meta positions; amide, then Hofmann degradation gives 3,5-dinitroaniline, which becomes 3,5-dinitrophenol (1). **Answer (c).**
+
+### Sources
+- [Lesson: Organic reactions](/lessons/organic-reactions)
+- [Picric acid (Wikipedia)](https://en.wikipedia.org/wiki/Picric_acid)
