@@ -44,7 +44,7 @@ Fill the blank: "We ___ tennis in the lawn when it suddenly started to rain."
 - [Lesson: Verbal ability and grammar](/lessons/verbal-ability-grammar)
 - [British Council: past perfect continuous](https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/past-perfect)
 
-## Q3 | mcq | General aptitude · counting in a grid | c | m=1 neg=0.33 part=GA note="Grid values taken from a public solution that agrees with the official key."
+## Q3 | mcq | General aptitude · counting in a grid | c | m=1 neg=0.33 part=GA hint="Grid values taken from a public solution that agrees with the official key."
 A $4 \times 4$ digital image has these pixel intensities $U$, row by row: (0, 1, 0, 2), (4, 7, 3, 3), (5, 5, 4, 4), (6, 7, 3, 2). How many pixels have $U \le 4$?
 - 3
 - 8
@@ -66,7 +66,7 @@ print(sum(v <= 4 for row in U for v in row))  # 11
 - [Lesson: Data interpretation](/lessons/data-interpretation)
 - [GATE 2025 DA official paper (see the figure)](https://gate2025.iitr.ac.in/doc/2025/2025_QP/DA.pdf)
 
-## Q4 | mcq | General aptitude · overlapping shapes | a | m=1 neg=0.33 part=GA note="Figure described from a public solution; open the official paper for the picture."
+## Q4 | mcq | General aptitude · overlapping shapes | a | m=1 neg=0.33 part=GA hint="Figure described from a public solution; open the official paper for the picture."
 A rectangle, a triangle and an ellipse overlap and carry the numbers 1, 2 and 3. Each region of the picture is worth the sum of the numbers of the shapes covering it. Region P lies inside all three shapes, region Q inside the triangle and the ellipse only, and region R inside the rectangle and the triangle only. What are P, Q and R?
 - P = 6, Q = 5, R = 3
 - P = 5, Q = 6, R = 3
@@ -139,7 +139,7 @@ A person's weight is a function of age that rises strictly up to age 50 and then
 - [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
 - [Monotonic function](https://en.wikipedia.org/wiki/Monotonic_function)
 
-## Q8 | mcq | General aptitude · polygon area | a | m=2 neg=0.66 part=GA note="Figure described from a public solution; open the official paper for the picture."
+## Q8 | mcq | General aptitude · polygon area | a | m=2 neg=0.66 part=GA hint="Figure described from a public solution; open the official paper for the picture."
 A regular dodecagon (12 equal sides, side $d$) sits inside a circle of radius $r$. Joining the centre to the 12 vertices cuts it into 12 numbered triangles. Using each triangle exactly once, squares of side $r$ are made. How many squares, and how many triangles in each?
 - 3; 4
 - 4; 3
@@ -801,7 +801,7 @@ $X$ is exponential with mean $\frac{1}{\ln 10}$ and $Y = \lfloor X \rfloor$. For
 - [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
 - [Geometric distribution](https://en.wikipedia.org/wiki/Geometric_distribution)
 
-## Q42 | mcq | Machine learning · backpropagation | a | m=2 neg=0.66 part=DA note="Figure described from a public solution; open the official paper for the diagram."
+## Q42 | mcq | Machine learning · backpropagation | a | m=2 neg=0.66 part=DA hint="Figure described from a public solution; open the official paper for the diagram."
 A small network has inputs $u, v$, two hidden ReLU units and one output ReLU unit. Hidden unit 1 computes $\text{ReLU}(au + bv)$, hidden unit 2 computes $\text{ReLU}(cu + dv)$, and the output is $y = \text{ReLU}(e h_1 + f h_2)$, where $h_1, h_2$ are the hidden outputs. With $u = 2$, $v = 3$, $a = 1$, $b = 1$, $c = 1$, $d = -1$, $e = 4$, $f = -1$, which is correct?
 - $\partial y / \partial a = 8$, $\partial y / \partial f = 0$
 - $\partial y / \partial a = 1$, $\partial y / \partial f = 0$
@@ -827,7 +827,7 @@ print(round((y(a=1+eps) - y()) / eps, 3), round((y(f=-1+eps) - y()) / eps, 3))  
 - [Backpropagation](https://en.wikipedia.org/wiki/Backpropagation)
 - [Lesson: Linear regression](/lessons/linear-regression)
 
-## Q43 | mcq | Artificial intelligence · alpha-beta pruning | c | m=2 neg=0.66 part=DA note="Tree layout reconstructed from public solutions; open the official paper for the figure."
+## Q43 | mcq | Artificial intelligence · alpha-beta pruning | c | m=2 neg=0.66 part=DA hint="Tree layout reconstructed from public solutions; open the official paper for the figure."
 Two game trees are searched left to right with alpha-beta pruning. In Tree-1 the MAX root A has already received the value 2 from its first MIN child, and its second child B is a MIN node whose leaves are $x$ (left) and 1 (right). In Tree-2, E is a MAX node with leaves $y$ (left) and 5 (right), sitting under a MIN node that has already received the value 2 from its first child. For which $x$ and $y$ are the right child of B and the right child of E pruned?
 - $x \in [1, \infty)$ and $y \in (-\infty, 2]$
 - $x \in (-\infty, 2]$ and $y \in (-\infty, 5]$
@@ -843,7 +843,7 @@ Two game trees are searched left to right with alpha-beta pruning. In Tree-1 the
 - [Alpha-beta pruning](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning)
 - [UC Berkeley CS188: Introduction to Artificial Intelligence](https://inst.eecs.berkeley.edu/~cs188/)
 
-## Q44 | mcq | Artificial intelligence · A* search | c | m=2 neg=0.66 part=DA note="Graph reconstructed from a public solution; open the official paper for the figure."
+## Q44 | mcq | Artificial intelligence · A* search | c | m=2 neg=0.66 part=DA hint="Graph reconstructed from a public solution; open the official paper for the figure."
 A* search runs from S to goal G on a graph with edge costs S-A 4, S-E 1, A-B 2, E-C 2, B-C 2, C-D 3, D-G 3, and heuristic values $h(A) = 2$, $h(B) = 2$, $h(C) = 6$, $h(D) = 2$, $h(E) = 6$, $h(G) = 0$. The frontier is a priority queue on $f = g + h$. In what order are nodes expanded?
 - S, A, E, C, B, D, G
 - S, E, A, C, B, D, G

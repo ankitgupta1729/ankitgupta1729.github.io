@@ -9,10 +9,10 @@ source: official
 status: unverified
 key: Every answer was checked against CMI's own draft solutions and Part A answer key for the exam of 2 May 2026 (comments were invited until 24 May 2026); CMI has not posted a final version, so the answers here are marked unofficial.
 marking: Part A, 40 points in 15 type-in questions numbered 2 to 16, no negative marks; it is used for screening (Part B is sure to be graded at 21 or more in Part A). Part B, 80 points in 5 problems with full written proofs (14, 14, 14, 14 and 24 points). 3.5 hours in all, at least 2 hours advised for Part B.
-notes: Questions are restated in our own words; open CMI's document for the exact wording. The paper numbers Part A from 2; here they are A2 to A16 and B1 to B5. On the paper some answers are typed as fractions (5,33 for 5/33), lists (17,13,20) or letter codes; here fractions are typed as decimals, and list and letter-code answers are shown in full in the solution. CMI's draft says B1 should have said the numbers are positive and that it was graded with this in mind.
+notes: Questions are restated in our own words; open CMI's document for the exact wording. The paper numbers Part A from 2; here they are A2 to A16 and B1 to B5. On the paper some answers are typed as fractions (1,3 for 1/3), lists of numbers or letter codes; here fractions are typed as decimals, and list and letter-code answers are shown in full in the solution. CMI's draft says B1 should have said the numbers are positive and that it was graded with this in mind.
 ---
 
-## A2 | num | Probability · counting subsets | 0.151..0.152 | m=1 neg=0 part=A note="On the paper the answer is typed as 5,33 (the fraction 5/33). Here type it as a decimal."
+## A2 | num | Probability · counting subsets | 0.151..0.152 | m=1 neg=0 part=A hint="On the paper the answer is typed as a fraction, numerator and denominator separated by a comma. Here type it as a decimal." note="On the paper the answer is typed as 5,33 (the fraction 5/33). Here type it as a decimal."
 A box holds 12 chocolates: 5 dark, 4 milk and 3 white. A picks 2 of them at random (every pair is equally likely). What is the probability that both are dark?
 
 ### Method 1: Shortcut, favourable pairs over all pairs
@@ -29,7 +29,7 @@ A box holds 12 chocolates: 5 dark, 4 milk and 3 white. A picks 2 of them at rand
 - [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
 - [Wikipedia: Hypergeometric distribution](https://en.wikipedia.org/wiki/Hypergeometric_distribution)
 
-## A3 | num | Probability · counting subsets | 0.272..0.273 | m=1 neg=0 part=A note="On the paper the answer is typed as 3,11 (the fraction 3/11). Here type it as a decimal."
+## A3 | num | Probability · counting subsets | 0.272..0.273 | m=1 neg=0 part=A hint="On the paper the answer is typed as a fraction, numerator and denominator separated by a comma. Here type it as a decimal." note="On the paper the answer is typed as 3,11 (the fraction 3/11). Here type it as a decimal."
 From a second, identical box (5 dark, 4 milk, 3 white), B picks 3 chocolates at random. What is the probability of getting exactly one of each kind?
 
 ### Method 1: Shortcut, choose one from each colour
@@ -45,7 +45,7 @@ From a second, identical box (5 dark, 4 milk, 3 white), B picks 3 chocolates at 
 - [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
 - [Wikipedia: Combination](https://en.wikipedia.org/wiki/Combination)
 
-## A4 | num | Probability · conditional probability | 0.22..0.221 | m=3 neg=0 part=A note="On the paper the answer is typed as 15,68 (the fraction 15/68). Here type it as a decimal."
+## A4 | num | Probability · conditional probability | 0.22..0.221 | m=3 neg=0 part=A hint="On the paper the answer is typed as a fraction, numerator and denominator separated by a comma. Here type it as a decimal." note="On the paper the answer is typed as 15,68 (the fraction 15/68). Here type it as a decimal."
 From a third identical box, B picks 3 chocolates at random for a friend C. C asks whether at least one of the three is white, and B truthfully says yes. Given this, what is the probability that the other two chocolates are dark (that is, the pick is one white and two dark)?
 
 ### Method 1: Shortcut, shrink the sample space
@@ -147,7 +147,7 @@ $P=(2,3,4)$, $Q=(10,10,10)$ and $R=(25,20,26)$ are not on one line. How many par
 - [Lesson: Coordinate geometry and conics](/lessons/coordinate-geometry-conics)
 - [Wikipedia: Parallelogram](https://en.wikipedia.org/wiki/Parallelogram)
 
-## A8 | long | Coordinate geometry · parallelograms in space | - | m=2 neg=0 part=A note="Typed answer on the paper: 17,13,20"
+## A8 | long | Coordinate geometry · parallelograms in space | - | m=2 neg=0 part=A hint="On the paper this answer is typed as a list of numbers separated by commas." note="Typed answer on the paper: 17,13,20"
 With $P=(2,3,4)$, $Q=(10,10,10)$, $R=(25,20,26)$, suppose $PQRS$ (vertices in this order) is a parallelogram with $S=(p,q,r)$. Find $S$ and type the integers nearest to $p,q,r$, separated by commas.
 
 ### Method 1: Shortcut, opposite vertices add to the same vector
@@ -164,7 +164,7 @@ With $P=(2,3,4)$, $Q=(10,10,10)$, $R=(25,20,26)$, suppose $PQRS$ (vertices in th
 - [Lesson: Coordinate geometry and conics](/lessons/coordinate-geometry-conics)
 - [Wikipedia: Parallelogram](https://en.wikipedia.org/wiki/Parallelogram)
 
-## A9 | long | Coordinate geometry · regions and quadrilaterals | - | m=2 neg=0 part=A note="Typed answer on the paper: 1,2,4"
+## A9 | long | Coordinate geometry · regions and quadrilaterals | - | m=2 neg=0 part=A hint="On the paper this answer is typed as a list of numbers separated by commas." note="Typed answer on the paper: 1,2,4"
 The three lines $PQ$, $QR$, $RP$ (same $P,Q,R$ as above) cut the rest of their plane into seven regions. Put a point $S$ in one region and join $P\to Q\to R\to S\to P$. Let $A$ be the number of regions where $PQRS$ is a convex quadrilateral, $B$ the number where it crosses itself, and $C$ the number where it is not convex and does not cross itself. Give $A,B,C$.
 
 ### Method 1: Shortcut, ask which side of each line $S$ is on
@@ -244,7 +244,7 @@ print(sum(k/(k*k + n*n) for k in range(1, n+1)), math.log(2)/2)  # both 0.34657.
 - [Lesson: Riemann integration](/lessons/riemann-integration)
 - [Wikipedia: Riemann sum](https://en.wikipedia.org/wiki/Riemann_sum)
 
-## A11 | long | Algebra · rational root theorem | - | m=4 neg=0 part=A note="Typed answer on the paper: CIGNGQJD (8 letters, one per blank)"
+## A11 | long | Algebra · rational root theorem | - | m=4 neg=0 part=A hint="On the paper this answer is typed as 8 letters, one per blank." note="Typed answer on the paper: CIGNGQJD (8 letters, one per blank)"
 Fill in the 8 blanks of this proof by choosing letters from the list. Equation $E_1$ is $a_4x^4+a_3x^3+a_2x^2+a_1x+a_0=0$, where all $a_i$ are integers and $a_4\neq0$. Suppose $x=\tfrac bc$ solves $E_1$, with $\gcd(b,c)=1$. Put __1__ into $E_1$ and multiply both sides by __2__ to get an equality $E_2$ between integers. Subtract the first term on the left of $E_2$ from both sides, giving $E_3$. The left side of $E_3$ is divisible by __3__, so the right side is too, which forces the coefficient __4__ to be divisible by __5__. In the same way, subtracting the __6__ term on the left of $E_2$ shows that __7__ is divisible by __8__.
 Options: A $0$, B $c/b$, C $b/c$, D $b$, E $b^2$, F $b^4$, G $c$, H $c^2$, I $c^4$, J $a_0$, K $a_1$, L $a_2$, M $a_3$, N $a_4$, O second, P middle, Q last.
 
@@ -260,7 +260,7 @@ Options: A $0$, B $c/b$, C $b/c$, D $b$, E $b^2$, F $b^4$, G $c$, H $c^2$, I $c^
 - [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
 - [Wikipedia: Rational root theorem](https://en.wikipedia.org/wiki/Rational_root_theorem)
 
-## A12 | long | Inequalities · AM-GM via the exponential | - | m=4 neg=0 part=A note="Typed answer on the paper: GBEBDKGG (8 letters, one per blank)"
+## A12 | long | Inequalities · AM-GM via the exponential | - | m=4 neg=0 part=A hint="On the paper this answer is typed as 8 letters, one per blank." note="Typed answer on the paper: GBEBDKGG (8 letters, one per blank)"
 For positive $x_1,\dots,x_n$ let $A=\tfrac{x_1+\dots+x_n}{n}$ and $G=\sqrt[n]{x_1\cdots x_n}$. Fill in the 8 blanks of this proof that $A\ge G$. For every real $r$, $(*)$: $e^{r-1}\ge r$. Reason: equality holds at $r=$ __1__. Let $f(r)=e^{r-1}-r$. For $r$ below that value, __2__ is __3__; for $r$ above it, __4__ is __5__. Now put $r=x_i/A$ in $(*)$ for $i=1,\dots,n$ and __6__ the $n$ inequalities. The left side of the result equals __7__, which gives $A\ge G$. The argument also shows $A=G$ exactly when every $x_i/A$ equals __8__.
 Options: A $f(r)$, B $f'(r)$, C $f''(r)$, D positive, E negative, F $e^{A-1}$, G $1$, H $A$, I $G$, J add, K multiply, L divide.
 
@@ -289,7 +289,7 @@ for _ in range(5):
 - [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
 - [Wikipedia: Inequality of arithmetic and geometric means](https://en.wikipedia.org/wiki/Inequality_of_arithmetic_and_geometric_means)
 
-## A13 | long | Inequalities · weighted AM-GM | - | m=3 neg=0 part=A note="Typed answer on the paper: FYKAI (5 characters, one per blank)"
+## A13 | long | Inequalities · weighted AM-GM | - | m=3 neg=0 part=A hint="On the paper this answer is typed as 5 characters, one per blank." note="Typed answer on the paper: FYKAI (5 characters, one per blank)"
 Now let $w_1,\dots,w_n$ be positive weights with $w_1+\dots+w_n=1$, and put $A'=w_1x_1+\dots+w_nx_n$ and $G'=x_1^{w_1}\cdots x_n^{w_n}$. Claim: $A'\ge G'$. Proof: put $r=x_i/A'$ in $e^{r-1}\ge r$; then do this to both sides of the $i$-th inequality: __1__; the same algebra as in A12 finishes the proof. Blank 2: does the equality rule from A12 (each $x_i/A'=1$) still hold? Type Y or N. Further: if we put $r=x_i$ instead, the same algebra gives __3__ $\ge G'$. We would like the left side to be $A'$, which is allowed when $A'$ is __4__. We can always reduce to that case, because scaling every $x_i$ by $c>0$ makes each side of the claim __5__.
 Options: A $1$, B add $w_i$, C multiply by $w_i$, D $0$, E divide by $w_i$, F raise to the power $w_i$, G $G'$, H stays the same, I also gets multiplied by $c$, J $A'$, K $e^{A'-1}$, L $e^{A'}$.
 
@@ -306,7 +306,7 @@ Options: A $1$, B add $w_i$, C multiply by $w_i$, D $0$, E divide by $w_i$, F ra
 - [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
 - [Wikipedia: Weighted AM-GM inequality](https://en.wikipedia.org/wiki/Inequality_of_arithmetic_and_geometric_means#Weighted_AM%E2%80%93GM_inequality)
 
-## A14 | long | Combinatorics · subset sums modulo k | - | m=4 neg=0 part=A note="Typed answer on the paper: 128,8,124,64"
+## A14 | long | Combinatorics · subset sums modulo k | - | m=4 neg=0 part=A hint="On the paper this answer is typed as a list of numbers separated by commas." note="Typed answer on the paper: 128,8,124,64"
 Let $A=\{1,2,\dots,9\}$ and let $\Sigma(S)$ be the sum of a subset $S$ (with $\Sigma(\varnothing)=0$). Find: $N$, the number of subsets whose sum is divisible by 4, using the hint below; $k$, the next integer above 4 for which the same idea works; the elements to remove from $A$ to make it work for $k$ (in increasing order, the list with least sum if several work); and $M$, the number of subsets whose sum is divisible by $k$. Hint for $N$: remove 1 and 2, leaving $B=\{3,\dots,9\}$, and for each $T\subseteq B$ look at $\Sigma(T)$, $\Sigma(T\cup\{1\})$, $\Sigma(T\cup\{2\})$, $\Sigma(T\cup\{1,2\})$ modulo 4. Answer as four numbers separated by commas.
 
 ### Method 1: Shortcut, a removed set whose subset sums hit every residue once
@@ -333,7 +333,7 @@ print(N, M, min(good, key=sum))  # 128 64 (1, 2, 4)
 - [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
 - [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
 
-## A15 | long | Sets and functions · injective functions | - | m=3 neg=0 part=A note="Typed answer on the paper: DRQMOJ (6 letters for blanks 1 to 6)"
+## A15 | long | Sets and functions · injective functions | - | m=3 neg=0 part=A hint="On the paper this answer is typed as 6 letters for blanks 1 to 6." note="Typed answer on the paper: DRQMOJ (6 letters for blanks 1 to 6)"
 Let $g:Y\to Z$ with $Y$ nonempty. Three properties: (A) there is $f:Z\to Y$ with $f\circ g=\mathrm{id}_Y$; (B) for every set $X$ and all $h_1,h_2:X\to Y$, if $g\circ h_1=g\circ h_2$ then $h_1=h_2$; (C) $g$ is one-to-one. Proof that they are equivalent, with blanks. Paragraph 1: assume A; if $g\circ h_1=g\circ h_2$, apply the function __1__ on the __2__ of both sides; this gives $h_1=h_2$ by __3__ of composition, proving B. Paragraph 2: assume B; to prove C suppose (i) __4__, with $y_1,y_2\in Y$. Take $X=\{a\}$ and define (ii) $h_1(a)=y_1$, $h_2(a)=$ __5__. From (i) and (ii), $g\circ h_1=g\circ h_2$, so B gives __6__, proving C. Paragraph 3: assume C; for $z\in Z$, if $z=g(y)$ for some $y$, that $y$ is __7__ element of $Y$ and we set $f(z)=$ __8__; if $z$ is not of this form, let $f(z)$ be __9__ element of $Y$. Then $f\circ g=\mathrm{id}_Y$, proving A. This question asks for blanks 1 to 6.
 Options: A $h_1$, B $h_2$, C $g$, D $f$, E $a$, F $y$, G a unique, H an arbitrary, I $z$, J $y_1=y_2$, K $y_1\ne y_2$, L $y_1$, M $g(y_1)=g(y_2)$, N $g(y_1)\ne g(y_2)$, O $y_2$, P commutativity, Q associativity, R left, S right.
 
@@ -349,7 +349,7 @@ Options: A $h_1$, B $h_2$, C $g$, D $f$, E $a$, F $y$, G a unique, H an arbitrar
 - [Lesson: Sets, relations and lattices](/lessons/sets-relations-lattices)
 - [Wikipedia: Injective function (left inverse, left cancellable)](https://en.wikipedia.org/wiki/Injective_function)
 
-## A16 | long | Sets and functions · empty set and vacuous truth | - | m=3 neg=0 part=A note="Typed answer on the paper: GFH3 (partial credit for GFH)"
+## A16 | long | Sets and functions · empty set and vacuous truth | - | m=3 neg=0 part=A hint="On the paper this answer is typed as a 4-character code of letters and digits." note="Typed answer on the paper: GFH3 (partial credit for GFH)"
 Same proof as A15. Give blanks 7, 8, 9 as letters, then one digit: if $Y$ were allowed to be empty, which paragraph (1, 2 or 3) is the first to become invalid? Type 4 if all three stay valid.
 
 ### Method 1: Shortcut, an "arbitrary element" needs an element to exist

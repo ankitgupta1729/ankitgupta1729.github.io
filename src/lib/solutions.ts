@@ -38,7 +38,7 @@ export interface PYQ {
   id: string; n: string; part: string; kind: "mcq" | "msq" | "tf" | "num" | "long"; topic: string; q: string; options: string[];
   answer: string; methods: Method[]; code: string; refs: [string, string][]; plot: any | null;
   /** What the browser checks against: a letter, letters joined by ";", T/F, or a number or range "lo..hi". Empty for long answers. */
-  key: string; marks: number | null; neg: number | null; verified: boolean; note: string;
+  key: string; marks: number | null; neg: number | null; verified: boolean; note: string; hint: string;
 }
 export interface Paper {
   id: string; exam: string; year: number; subject: string; title: string; paper: string; key: string; marking: string; notes: string; questions: PYQ[];
@@ -56,7 +56,9 @@ export function parsePaper(raw: string): Paper {
   const questions = body.split(/\n## /).slice(1).map((chunk) => {
     const [head, ...rest] = chunk.split("\n"), text = rest.join("\n");
     const [n, kind, topic, ans = "", flags = ""] = head.split("|").map((x) => x.trim());
-    // flags: m=<marks> neg=<marks lost> part=<part> unverified note="..."
+    // flags: m=<marks> neg=<marks lost> part=<part> unverified note="..." hint="..."
+    // hint is shown before the answer, so it must never give the answer away; note is shown only after
+    // the question is answered or its solution is opened.
     const flag = (k: string) => flags.match(new RegExp(`(?:^|\\s)${k}=(\\S+)`))?.[1];
     const unverified = /(?:^|\s)unverified\b/.test(flags) || meta.status === "unverified";
     const parts = text.split(/\n### /), stem = parts[0];
@@ -76,7 +78,7 @@ export function parsePaper(raw: string): Paper {
     const answer = k === "tf" ? (ans === "T" ? "True" : "False") : k === "mcq" ? `(${ans}) ${options[LETTER.indexOf(ans)] ?? ""}` : k === "msq" ? ans.split(";").map((x) => `(${x.trim()}) ${options[LETTER.indexOf(x.trim())] ?? ""}`).join("; ") : k === "num" ? range(ans) : "";
     const num = (v?: string) => (v == null || v === "" || isNaN(+v) ? null : +v);
     return { id: n.toLowerCase(), n, part: flag("part") ?? (/^Q\d/.test(n) ? "" : n.replace(/\d.*$/, "")), kind: k, topic, q, options, answer, methods, code, refs, plot,
-      key: k === "long" ? "" : k === "msq" ? ans.split(";").map((x) => x.trim()).sort().join(";") : ans, marks: num(flag("m")), neg: num(flag("neg")), verified: !unverified, note: (flags.match(/note="([^"]*)"/) || [])[1] || "" };
+      key: k === "long" ? "" : k === "msq" ? ans.split(";").map((x) => x.trim()).sort().join(";") : ans, marks: num(flag("m")), neg: num(flag("neg")), verified: !unverified, note: (flags.match(/note="([^"]*)"/) || [])[1] || "", hint: (flags.match(/hint="([^"]*)"/) || [])[1] || "" };
   });
   return { id: meta.id, exam: meta.exam, year: +meta.year, subject: meta.subject, title: meta.title, paper: meta.paper, key: meta.key, marking: meta.marking, notes: meta.notes || "", questions,
     source: meta.source === "unofficial" ? "unofficial" : "official", status: meta.status === "unverified" ? "unverified" : "verified" };

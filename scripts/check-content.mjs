@@ -103,7 +103,7 @@ function paper(file, raw, err, warn) {
   if (meta.status && !["verified", "unverified"].includes(meta.status)) err("status must be verified or unverified");
   if (meta.paper && !/^https:\/\//.test(meta.paper)) err("paper must be an https link");
   if (/—/.test(body)) err("em dash (—) found: use a comma, colon or full stop");
-  const chunks = body.split(/\n## /).slice(1), seen = new Set(); let unver = 0;
+  const chunks = body.split(/\n## /).slice(1), seen = new Set(), leaks = [], stems = []; let unver = 0;
   if (!chunks.length) err("no questions (each starts with ## <number> | <kind> | <topic> | <answer>)");
   for (const c of chunks) {
     const [head, ...rest] = c.split("\n"), text = rest.join("\n");
@@ -114,7 +114,7 @@ function paper(file, raw, err, warn) {
     if (!KINDS.has(kind)) { q(`kind "${kind}" must be one of ${[...KINDS].join(", ")}`); continue; }
     if (!topic || !topic.includes("·")) q('topic should be "Subject · subtopic"');
     if (/(?:^|\s)unverified\b/.test(flags) || meta.status === "unverified") unver++;
-    for (const fl of flags.replace(/note="[^"]*"/, "").split(/\s+/).filter(Boolean)) if (!/^(m=\d+(\.\d+)?|neg=\d+(\.\d+)?|part=[\w-]+|unverified)$/.test(fl)) q(`unknown flag "${fl}"`);
+    for (const fl of flags.replace(/note="[^"]*"/, "").replace(/hint="[^"]*"/, "").split(/\s+/).filter(Boolean)) if (!/^(m=\d+(\.\d+)?|neg=\d+(\.\d+)?|part=[\w-]+|unverified)$/.test(fl)) q(`unknown flag "${fl}"`);
     const parts = text.split(/\n### /), stem = parts[0];
     const opts = [...stem.matchAll(/^- (.+)$/gm)];
     if (kind === "mcq" || kind === "msq") {
@@ -128,6 +128,14 @@ function paper(file, raw, err, warn) {
     if (kind === "num" && !/^-?\d+(\.\d+)?(\.\.-?\d+(\.\d+)?)?$/.test(ans)) q(`answer "${ans}" must be a number or a range lo..hi`);
     if (kind === "long" && ans && ans !== "-") q('a long answer has "-" as its answer');
     if (stem.trim().length < 15) q("the question is missing");
+    // Nothing shown before the answer may give it away: the question, its options and its hint. A note is shown only after.
+    const hint = (flags.match(/hint="([^"]*)"/) || [])[1] || "", note = (flags.match(/note="([^"]*)"/) || [])[1] || "", before = stem + "\n" + hint;
+    if (/\*\*Answer|\bAnswer:|answer is \(|\(correct\)|[✓✔]/.test(before)) q("the question, its options or its hint shows the answer; put it in the solution or the note");
+    if (/expected answer|typed answer|answer on the paper:|official answer|key (gives|accepts|marks)|accepts? (\(|option|answers?\b)|marks to all|\bMTA\b/i.test(hint)) q("the hint talks about the answer or the key; that belongs in the note, which shows only after answering");
+    if ((kind === "mcq" || kind === "msq") && ans.split(";").some((k) => new RegExp(`\\(${k.trim()}\\)|option ${k.trim()}\\b`, "i").test(hint))) q("the hint names the right option");
+    if (kind === "num" && ans) { const [lo, hi] = ans.includes("..") ? ans.split("..").map(Number) : [+ans, +ans]; for (const m of hint.matchAll(/(?<![\w.])-?\d+(?:\.\d+)?/g)) if (+m[0] >= Math.min(lo, hi) && +m[0] <= Math.max(lo, hi)) q(`the hint shows the answer (${m[0]})`); }
+    for (const m of note.matchAll(/(?:typed as|Typed answer on the paper:|written as)\s*([^\s(.;]{3,})/g)) leaks.push([n, m[1].replace(/[,.]$/, "")]);
+    stems.push(before);
     const methods = parts.slice(1).filter((p) => /^Method \d/.test(p)), src = parts.slice(1).find((p) => /^Sources/.test(p));
     if (!methods.length) q('no "### Method 1: ..." section');
     if (methods[0] && !/^Method 1: Shortcut/.test(methods[0])) q('Method 1 should be "Method 1: Shortcut, ..." (the quickest way)');
@@ -136,6 +144,10 @@ function paper(file, raw, err, warn) {
     for (const p of parts.slice(1)) if (/^Plot/.test(p)) try { JSON.parse(p.split("\n").slice(1).join("\n")); } catch { q("Plot is not valid JSON"); }
     for (const p of parts.slice(1)) { const t = p.split("\n")[0]; if (!/^(Method \d+: .+|Sources|Check it.*|Plot.*)$/.test(t)) q(`unknown section "### ${t}"`); }
   }
+  // The paper's own notes, key and marking lines show before any answer, and so do every question and hint.
+  const top = ["notes", "key", "marking"].map((k) => meta[k] || "").join("\n");
+  if (/(corrected (as|to)|answer (is|was)) (\([A-Ha-h]\)|[A-H]\b|option [A-Ha-h]\b)/.test(top)) err("the paper's notes, key or marking line gives a question's answer");
+  for (const [n, v] of leaks) { if (top.includes(v)) err(`the paper's notes, key or marking line shows ${n}'s answer (${v})`); if (stems.some((t) => t.includes(v))) err(`a question or hint shows ${n}'s answer (${v})`); }
   maths(body, err); links(body, err, warn); python(body, err);
   return `${chunks.length} questions, ${unver} not verified`;
 }

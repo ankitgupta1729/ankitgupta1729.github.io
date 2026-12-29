@@ -7,7 +7,7 @@ title: IIT JAM 2025, Physics (PH)
 paper: https://jam2025.iitd.ac.in/jam2025/PH_QP.pdf
 source: official
 status: verified
-key: Every answer was checked against the Final Answer Key for PH published by IIT Delhi, the organising institute of JAM 2025 (https://jam2025.iitd.ac.in/jam2025/PH_FinalKey.pdf). The key has no marks-to-all decisions, and all 60 answers match it. Three need a remark, kept with the official answer: Q6 (every option has the wrong sign), Q21 (the key's answer idealises the glass slab as a perfect Brewster polariser) and Q39 (the key reads total heat absorbed as the net heat).
+key: Every answer was checked against the Final Answer Key for PH published by IIT Delhi, the organising institute of JAM 2025 (https://jam2025.iitd.ac.in/jam2025/PH_FinalKey.pdf). The key has no marks-to-all decisions, and all 60 answers match it. Three need a remark, kept with the official answer: Q6, Q21 and Q39 each carry a note that shows once you answer or open the solution.
 marking: 60 questions, 100 marks, 3 hours. Section A has 30 single-answer MCQs (Q1 to Q10 carry 1 mark, minus 1/3 for a wrong answer; Q11 to Q30 carry 2 marks, minus 2/3). Section B has 10 multiple-select questions (Q31 to Q40, 2 marks, all correct options needed, no negative or partial marks). Section C has 20 numerical answers (Q41 to Q50 carry 1 mark, Q51 to Q60 carry 2 marks, no negative marks).
 notes: Questions are restated in our own words with the exact data; circuits, graphs and other figures are described in words. Open the official paper for the exact wording and figures. Where a question gives no constant, standard values are used.
 ---

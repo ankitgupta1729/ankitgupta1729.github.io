@@ -155,7 +155,7 @@ The heading has up to five parts separated by `|`:
 2. **Kind**: `mcq` (one right option), `msq` (one or more right options), `tf` (true or false), `num` (a number typed in), `long` (a written proof or answer).
 3. **Topic**: `Subject · subtopic`, used by the filter.
 4. **Answer**: mcq: one letter `c`; msq: letters joined by `;`, `a;c`; tf: `T` or `F`; num: a number `42` or the key's range `1.41..1.42`; long: `-`.
-5. **Flags** (optional, space separated): `m=2` marks for a right answer, `neg=0.66` marks lost when wrong, `part=GA` the section, `unverified`, `note="one short line shown under the question"` (for example "Marks to all (MTA): the exam body gave everyone the marks").
+5. **Flags** (optional, space separated): `m=2` marks for a right answer, `neg=0.66` marks lost when wrong, `part=GA` the section, `unverified`, `note="one short line"`, shown only after the question is answered or its solution is opened (for example "Marks to all (MTA): the exam body gave everyone the marks", or how the answer was typed on the paper), and `hint="one short line"`, shown before answering, for how to type the answer or how a figure is given. A hint must never give the answer away: no answer value, no right option and no talk of the key. The paper's `notes`, `key` and `marking` lines show before any answer too, so they never quote an answer either. The checker catches most of these leaks.
 
 Then:
 
