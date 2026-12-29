@@ -856,3 +856,483 @@ Same set as Q42. For how many of the nine cities and NURs can both the PM and th
 
 ### Sources
 - [Lesson: Arrangements and puzzles](/lessons/arrangements-and-puzzles)
+
+## Q47 | mcq | QA · exponential equations | b | m=3 neg=1 part=QA
+Find the product of all possible values of $x$ for which $9^{x^2+2x-3} - 4\cdot 3^{x^2+2x-2} + 27 = 0$.
+- 30
+- 20
+- 5
+- 15
+
+### Method 1: Shortcut, substitute $t = 3^{x^2+2x-3}$
+1. Then $9^{x^2+2x-3} = t^2$ and $3^{x^2+2x-2} = 3t$, so the equation is $t^2 - 12t + 27 = 0$, giving $t = 3$ or $t = 9$.
+2. $t = 3$: $x^2 + 2x - 3 = 1$, so $x^2 + 2x - 4 = 0$. $t = 9$: $x^2 + 2x - 3 = 2$, so $x^2 + 2x - 5 = 0$.
+3. Both have positive discriminants (20 and 24), so all four roots are real. The products of roots are $-4$ and $-5$, so the product of all four is $(-4)(-5) = 20$. **Answer (b).**
+4. The trap is multiplying only one pair of roots (giving 5 or 4) or adding the products.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x')
+r = sp.solve(9**(x**2 + 2*x - 3) - 4*3**(x**2 + 2*x - 2) + 27, x)
+print(r, sp.simplify(sp.prod(r)))
+```
+
+### Sources
+- [Lesson: Complex numbers and quadratic equations](/lessons/complex-numbers-quadratics)
+- [Wikipedia: Vieta's formulas](https://en.wikipedia.org/wiki/Vieta%27s_formulas)
+
+## Q48 | num | QA · averages | 49 | m=3 part=QA hint="Type a whole number."
+A shop's average daily sales of a new book were 60 copies over the first 7 days and 63 over the first 8 days. On day 9 it sold 11 copies fewer than on day 8. The average over days 2 to 9 was 66. How many copies were sold on day 1?
+
+### Method 1: Shortcut, totals instead of averages
+1. Days 1 to 7: $7 \times 60 = 420$. Days 1 to 8: $8 \times 63 = 504$, so day 8 sold 84 and day 9 sold $84 - 11 = 73$.
+2. Days 1 to 9: $504 + 73 = 577$. Days 2 to 9: $8 \times 66 = 528$.
+3. Day 1 $= 577 - 528$. **Answer 49.**
+
+### Check it by computer
+```python
+d8 = 8*63 - 7*60; d9 = d8 - 11
+print(8*63 + d9 - 8*66)
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q49 | mcq | QA · modulus inequalities | a | m=3 neg=1 part=QA
+Find all real $x$ with $x^2 - |x + 9| + x > 0$.
+- $(-\infty, -3) \cup (3, \infty)$
+- $(-\infty, -9) \cup (3, \infty)$
+- $(-9, -3) \cup (3, \infty)$
+- $(-\infty, -9) \cup (9, \infty)$
+
+### Method 1: Shortcut, split at $x = -9$
+1. For $x \ge -9$: $|x+9| = x + 9$, so the inequality is $x^2 - 9 > 0$, true for $x > 3$ or $-9 \le x < -3$.
+2. For $x < -9$: $|x+9| = -x - 9$, so it is $x^2 + 2x + 9 > 0$, whose discriminant $4 - 36$ is negative, so it is true for every such $x$.
+3. Together: $x < -3$ or $x > 3$. **Answer (a).**
+4. (c) forgets the region $x < -9$; (b) wrongly drops $-9 \le x < -3$.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x', real=True)
+print(sp.solve_univariate_inequality(x**2 - sp.Abs(x + 9) + x > 0, x, relational=False))
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+
+## Q50 | mcq | QA · profit and discount | c | m=3 neg=1 part=QA
+An item costs Rs 1650 and is sold at some discount on a fixed marked price, making a 20% profit. If the discount were doubled, the profit would be Rs 110. At what discount rate (in %) would the profit percentage equal the discount rate? Choose the nearest value.
+- 16
+- 18
+- 14
+- 12
+
+### Method 1: Shortcut, two selling prices give the marked price
+1. Selling price now: $1.2 \times 1650 = 1980$. With double discount: $1650 + 110 = 1760$.
+2. Doubling the discount lowered the price by 220, so one discount is Rs 220 and the marked price is $1980 + 220 = 2200$ (a 10% discount).
+3. Want $2200(1 - r) = 1650(1 + r)$: $550 = 3850 r$, so $r = 1/7 \approx 14.3\%$. **Answer (c).**
+
+### Check it by computer
+```python
+M = 1.2*1650 + (1.2*1650 - (1650 + 110))
+r = (M - 1650) / (M + 1650)
+print(M, round(100*r, 2))
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q51 | num | QA · integer equations | 17 | m=3 part=QA hint="Type a whole number; it may be negative."
+Integers $m$ and $n$ satisfy $(m + 2n)(2m + n) = 27$. What is the largest possible value of $2m - 3n$?
+
+### Method 1: Shortcut, the two factors add to a multiple of 3
+1. $(m + 2n) + (2m + n) = 3(m + n)$, so the two factors of 27 must add to a multiple of 3. Pairs $(1, 27)$ and $(27, 1)$ add to 28 and fail; $(3, 9)$, $(9, 3)$ and their negatives work.
+2. $m + 2n = 3,\ 2m + n = 9$ gives $m = 5, n = -1$: $2m - 3n = 13$. $(9, 3)$ gives $m = -1, n = 5$: $-17$.
+3. $(-3, -9)$ gives $m = -5, n = 1$: $-13$. $(-9, -3)$ gives $m = 1, n = -5$: $2 + 15 = 17$.
+4. The largest is 17. **Answer 17.**
+
+### Check it by computer
+```python
+print(max(2*m - 3*n for m in range(-60, 61) for n in range(-60, 61) if (m + 2*n)*(2*m + n) == 27))
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+
+## Q52 | num | QA · digit sums | 25 | m=3 part=QA hint="Type a whole number."
+Find the sum of the digits of $625^{65} \times 128^{36}$.
+
+### Method 1: Shortcut, pair 2s with 5s
+1. $625^{65} = 5^{260}$ and $128^{36} = 2^{252}$.
+2. $5^{260} \cdot 2^{252} = 5^{8} \cdot 10^{252} = 390625 \times 10^{252}$.
+3. The trailing zeros add nothing, so the digit sum is $3 + 9 + 0 + 6 + 2 + 5$. **Answer 25.**
+
+### Check it by computer
+```python
+print(sum(map(int, str(625**65 * 128**36))))
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+
+## Q53 | mcq | QA · quadratic equations | a | m=3 neg=1 part=QA
+The equations $3x^2 - 5x + p = 0$ and $2x^2 - 2x + q = 0$ have exactly one common root. Find the sum of their other roots.
+- $\frac{8}{3} - p + \frac{3}{2}q$
+- $\frac{2}{3} - p + \frac{3}{2}q$
+- $\frac{8}{3} + p + \frac{1}{3}q$
+- $\frac{2}{3} - 2p + \frac{2}{3}q$
+
+### Method 1: Shortcut, eliminate $\alpha^2$
+1. Let $\alpha$ be the common root. Multiply the second equation by $\tfrac32$: $3\alpha^2 - 3\alpha + \tfrac32 q = 0$. Subtract from $3\alpha^2 - 5\alpha + p = 0$: $-2\alpha + p - \tfrac32 q = 0$, so $2\alpha = p - \tfrac32 q$.
+2. By Vieta, the other roots are $\beta = \tfrac53 - \alpha$ and $\gamma = 1 - \alpha$.
+3. $\beta + \gamma = \tfrac83 - 2\alpha = \tfrac83 - p + \tfrac32 q$. **Answer (a).**
+
+### Check it by computer
+```python
+import sympy as sp
+a, p, q = sp.symbols('alpha p q')
+al = sp.solve(sp.Rational(3, 2)*(2*a**2 - 2*a + q) - (3*a**2 - 5*a + p), a)[0]
+print(sp.simplify(sp.Rational(5, 3) - al + 1 - al))
+```
+
+### Sources
+- [Lesson: Complex numbers and quadratic equations](/lessons/complex-numbers-quadratics)
+
+## Q54 | mcq | QA · logarithms and AM-GM | a | m=3 neg=1 part=QA
+Positive reals $x, y, z$ satisfy $\log_{64}(x^2) + \log_8\sqrt{y} + 3\log_{512}(\sqrt{y}\,z) = 4$. Find the minimum possible value of $x + y + z$.
+- 48
+- 36
+- 24
+- 96
+
+### Method 1: Shortcut, everything in base 2
+1. $\log_{64}(x^2) = \tfrac{2}{6}\log_2 x = \tfrac13\log_2 x$. $\log_8\sqrt y = \tfrac{1}{6}\log_2 y$. $3\log_{512}(\sqrt y z) = \tfrac{3}{9}\left(\tfrac12\log_2 y + \log_2 z\right) = \tfrac16\log_2 y + \tfrac13\log_2 z$.
+2. The sum is $\tfrac13(\log_2 x + \log_2 y + \log_2 z) = 4$, so $xyz = 2^{12} = 4096$.
+3. By AM-GM, $x + y + z \ge 3\sqrt[3]{4096} = 3 \times 16 = 48$, reached at $x = y = z = 16$. **Answer (a).**
+
+### Check it by computer
+```python
+import math
+x = y = z = 16.0
+print(math.log(x*x, 64) + math.log(math.sqrt(y), 8) + 3*math.log(math.sqrt(y)*z, 512), x + y + z)
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+- [Wikipedia: AM-GM inequality](https://en.wikipedia.org/wiki/AM%E2%80%93GM_inequality)
+
+## Q55 | num | QA · boats and streams | 8 | m=3 part=QA hint="Type a whole number of kilometres."
+Rita and Sneha row at 5 km/h and 6 km/h in still water. In a river with a steady current, Sneha takes 48 minutes longer to row 14 km upstream than 14 km downstream. Rita rows upstream from a point and then back downstream to it, taking 100 minutes in all. What total distance, in km, does Rita cover?
+
+### Method 1: Shortcut, find the current from Sneha
+1. With current $r$: $\frac{14}{6 - r} - \frac{14}{6 + r} = \frac{48}{60}$, so $\frac{28r}{36 - r^2} = 0.8$, which gives $r^2 + 35r - 36 = 0$, so $r = 1$ km/h.
+2. Rita goes upstream at 4 km/h and downstream at 6 km/h. For a one-way distance $d$: $\frac d4 + \frac d6 = \frac{100}{60}$, so $\frac{5d}{12} = \frac53$ and $d = 4$.
+3. Total distance $2d$. **Answer 8.**
+
+### Check it by computer
+```python
+import sympy as sp
+r, d = sp.symbols('r d', positive=True)
+rv = sp.solve(14/(6 - r) - 14/(6 + r) - sp.Rational(4, 5), r)[0]
+print(rv, 2*sp.solve(d/(5 - rv) + d/(5 + rv) - sp.Rational(5, 3), d)[0])
+```
+
+### Sources
+- [Lesson: Time, speed and distance](/lessons/time-speed-distance)
+
+## Q56 | num | QA · number theory | 12 | m=3 part=QA hint="Type a whole number."
+$a$, $b$, $c$ are distinct natural numbers with $3ac = 8(a + b)$. Find the smallest possible value of $3a + 2b + c$.
+
+### Method 1: Shortcut, try small $a$
+1. $a = 1$: $3c = 8 + 8b$, so $b \equiv 2 \pmod 3$; $b = 2, c = 8$ gives $3 + 4 + 8 = 15$.
+2. $a = 2$: $6c = 16 + 8b$, so $3c = 8 + 4b$ and $b \equiv 1 \pmod 3$; $b = 1, c = 4$ gives $6 + 2 + 4 = 12$ (all distinct).
+3. $a = 3$: $9c = 24 + 8b$ needs $b \equiv 6 \pmod 9$; $b = 6, c = 8$ gives 29. For $a \ge 4$, $3a \ge 12$ already, and $2b + c > 0$, so nothing beats 12. **Answer 12.**
+
+### Check it by computer
+```python
+print(min((3*a + 2*b + c, a, b, c) for a in range(1, 40) for b in range(1, 150) for c in range(1, 150)
+          if len({a, b, c}) == 3 and 3*a*c == 8*(a + b)))
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+
+## Q57 | mcq | QA · functions and domains | a | m=3 neg=1 part=QA
+$f(x) = \dfrac{x}{2x - 1}$ and $g(x) = \dfrac{x}{x - 1}$. The domain of $h(x) = f(g(x)) + g(f(x))$ is all real numbers except:
+- $-1$, $\tfrac12$ and $1$
+- $\tfrac12$, $1$ and $\tfrac32$
+- $-\tfrac12$, $\tfrac12$ and $1$
+- $\tfrac12$ and $1$
+
+### Method 1: Shortcut, inner function defined, outer denominator non-zero
+1. $f(g(x))$: need $x \ne 1$ (for $g$) and $g(x) \ne \tfrac12$. $\frac{x}{x-1} = \frac12$ gives $2x = x - 1$, so $x \ne -1$.
+2. $g(f(x))$: need $x \ne \tfrac12$ (for $f$) and $f(x) \ne 1$. $\frac{x}{2x-1} = 1$ gives $x = 1$, already excluded.
+3. Excluded: $-1, \tfrac12, 1$. **Answer (a).**
+4. (d) is the trap of checking only where $f$ and $g$ themselves break, and missing $x = -1$ where $g(x) = \tfrac12$.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x')
+f = x/(2*x - 1); g = x/(x - 1)
+conds = [sp.denom(f), sp.denom(g), sp.numer(sp.together(2*g - 1)), sp.numer(sp.together(f - 1))]
+bad = sorted({r for c in conds for r in sp.solve(c, x)})
+print(bad)
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+
+## Q58 | mcq | QA · compound interest | d | m=3 neg=1 part=QA
+A loan of Rs 1000 is fully repaid by two instalments, Rs 530 at the end of year 1 and Rs 594 at the end of year 2, with interest compounded annually. What is the rate of interest, in percent per year?
+- 10
+- 11
+- 9
+- 8
+
+### Method 1: Shortcut, test the options
+1. At rate $r$, the debt after year 1's payment is $1000(1 + r) - 530$, and after year 2 it must grow to exactly 594.
+2. Try 8%: $1080 - 530 = 550$, and $550 \times 1.08 = 594$. It fits exactly.
+3. At 10% the second year would need $570 \times 1.1 = 627$, and at 9% $560 \times 1.09 = 610.4$, so those are too high. **Answer (d).**
+
+### Method 2: Solve the quadratic
+1. $(1000(1+r) - 530)(1 + r) = 594$. With $u = 1 + r$: $1000u^2 - 530u - 594 = 0$.
+2. $u = \frac{530 + \sqrt{530^2 + 4 \cdot 1000 \cdot 594}}{2000} = \frac{530 + 1630}{2000} = 1.08$. So $r = 8\%$.
+
+### Check it by computer
+```python
+import sympy as sp
+u = sp.symbols('u', positive=True)
+print(sp.solve((1000*u - 530)*u - 594, u))
+```
+
+### Sources
+- [Lesson: Simple and compound interest](/lessons/simple-and-compound-interest)
+
+## Q59 | num | QA · circles and tangents | 80 | m=3 part=QA hint="Type the angle in degrees as a whole number."
+From an outside point $P$, two tangents touch a circle with centre $O$ at $Q$ and $R$. Points $A$ on $PQ$ and $B$ on $PR$ are such that $AB$ also touches the circle (between $P$ and the circle). If $\angle AOB = 50^\circ$, find $\angle APB$ in degrees.
+
+### Method 1: Shortcut, the angle at the centre is $90^\circ - \tfrac12\angle P$
+1. $O$ is equidistant from lines $PQ$, $AB$ and $PR$, so $OA$ bisects the angle between $AQ$ and $AB$, and $OB$ bisects the angle between $BR$ and $BA$. These are the outer angles of triangle $PAB$ at $A$ and $B$.
+2. Write $\hat A, \hat B, \hat P$ for the angles of triangle $PAB$. Then $\angle OAB = \tfrac12(180^\circ - \hat A)$ and $\angle OBA = \tfrac12(180^\circ - \hat B)$, so $\angle AOB = 180^\circ - \tfrac12(360^\circ - \hat A - \hat B) = \tfrac12(\hat A + \hat B) = 90^\circ - \tfrac12 \hat P$.
+3. $50 = 90 - \tfrac12\hat P$ gives $\hat P = 80^\circ$. **Answer 80.**
+
+### Check it by computer
+```python
+import math
+P = math.radians(80); O = (1/math.sin(P/2), 0)            # unit circle centre, P at the origin
+t = 0.3                                                  # angle that picks a tangency point on the near arc
+T = (O[0] - math.cos(t), math.sin(t))                     # where AB touches the circle, between P and O
+n = (T[0] - O[0], T[1] - O[1])                            # normal at T
+def hit(phi):                                             # tangent line at T meets ray from P at angle phi
+    d = (math.cos(phi), math.sin(phi)); k = (n[0]*T[0] + n[1]*T[1]) / (n[0]*d[0] + n[1]*d[1])
+    return (k*d[0], k*d[1])
+A, B = hit(P/2), hit(-P/2)
+v1, v2 = (A[0] - O[0], A[1] - O[1]), (B[0] - O[0], B[1] - O[1])
+print(round(math.degrees(math.acos((v1[0]*v2[0] + v1[1]*v2[1]) / math.hypot(*v1) / math.hypot(*v2))), 6))
+```
+Output: 50.0 for an angle of 80° at $P$, whichever tangent point is chosen.
+
+### Sources
+- [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
+- [Wikipedia: Excircle](https://en.wikipedia.org/wiki/Incircle_and_excircles)
+
+## Q60 | mcq | QA · divisors and remainders | d | m=3 neg=1 part=QA
+How many divisors of $2^6 \times 3^5 \times 5^3 \times 7^2$ are of the form $3r + 1$ (with $r$ a non-negative integer)?
+- 36
+- 56
+- 24
+- 42
+
+### Method 1: Shortcut, work modulo 3
+1. A divisor $2^a 3^b 5^c 7^d$ leaving remainder 1 cannot contain 3, so $b = 0$.
+2. Modulo 3, $2 \equiv -1$, $5 \equiv -1$ and $7 \equiv 1$, so the divisor is $\equiv (-1)^{a + c}$. It is $\equiv 1$ exactly when $a + c$ is even.
+3. $a \in \{0..6\}$, $c \in \{0..3\}$: both even $4 \times 2 = 8$, both odd $3 \times 2 = 6$, total 14 pairs. Times 3 choices of $d$: $14 \times 3 = 42$. **Answer (d).**
+
+### Check it by computer
+```python
+from itertools import product
+divs = [2**a * 3**b * 5**c * 7**d for a, b, c, d in product(range(7), range(6), range(4), range(3))]
+print(len(divs), sum(k % 3 == 1 for k in divs))
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+- [Lesson: Number theory and congruences](/lessons/number-theory-congruences)
+
+## Q61 | mcq | QA · areas of polygons | b | m=3 neg=1 part=QA
+$ABCDEF$ is a regular hexagon, and $P$ and $Q$ are the midpoints of $AB$ and $CD$. Find the ratio of the area of trapezium $PBCQ$ to the area of the hexagon.
+- 6 : 19
+- 5 : 24
+- 6 : 25
+- 7 : 24
+
+### Method 1: Shortcut, a midline of half the hexagon
+1. Take side $s$. $ABCD$ is half the hexagon: a trapezium with parallel sides $BC = s$ and $AD = 2s$ and height $h = \tfrac{\sqrt3}{2}s$. Its area is $\tfrac{3s}{2}h$, so the hexagon is $3sh$.
+2. $P$ and $Q$ are midpoints of the legs $AB$ and $CD$, so $PQ$ is the midline: parallel to $BC$, length $\tfrac{s + 2s}{2} = 1.5s$, at half the height.
+3. Area $PBCQ = \tfrac{s + 1.5s}{2} \cdot \tfrac h2 = \tfrac{5}{8}sh$. Ratio $\tfrac{5/8}{3} = \tfrac{5}{24}$. **Answer (b).**
+
+### Check it by computer
+```python
+import math
+from fractions import Fraction
+V = {k: (math.cos(math.radians(60*i)), math.sin(math.radians(60*i))) for i, k in enumerate("ABCDEF")}
+mid = lambda p, q: ((p[0] + q[0])/2, (p[1] + q[1])/2)
+area = lambda pts: abs(sum(pts[i][0]*pts[i-1][1] - pts[i-1][0]*pts[i][1] for i in range(len(pts))))/2
+r = area([mid(V["A"], V["B"]), V["B"], V["C"], mid(V["C"], V["D"])]) / area([V[k] for k in "ABCDEF"])
+print(Fraction(r).limit_denominator(100))
+```
+
+### Sources
+- [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
+
+## Q62 | num | QA · integer optimisation | 2 | m=3 part=QA hint="Type a whole number."
+Integers $a, b, c, d$ add up to 46. Find the smallest possible value of $(a - b)^2 + (a - c)^2 + (a - d)^2$.
+
+### Method 1: Shortcut, rule out 0 and 1
+1. The value 0 needs $a = b = c = d$, so $4a = 46$: impossible.
+2. The value 1 needs two of $b, c, d$ equal to $a$ and the third $a \pm 1$, so $4a \pm 1 = 46$: impossible.
+3. The value 2 needs two differences of $\pm1$ and one of 0. $a = b = 11$, $c = d = 12$ gives sum 46 and value $0 + 1 + 1 = 2$. **Answer 2.**
+
+### Check it by computer
+```python
+print(min((a-b)**2 + (a-c)**2 + (a-d)**2 for a in range(0, 30) for b in range(0, 30) for c in range(0, 30)
+          for d in [46 - a - b - c]))
+```
+
+### Sources
+- [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
+
+## Q63 | mcq | QA · ratios | a | m=3 neg=1 part=QA
+Lakshmi's and Meenakshi's expenditures are in the ratio 2 : 3. Lakshmi's income to Meenakshi's expenditure is 6 : 7. Each saves income minus expenditure, and their savings are in the ratio 4 : 9. Find the ratio of their incomes.
+- 3 : 5
+- 5 : 6
+- 2 : 1
+- 7 : 8
+
+### Method 1: Shortcut, one unit for Meenakshi's spending
+1. Let Meenakshi spend $21k$ (a multiple of 3 and 7). Lakshmi spends $14k$ and earns $18k$, so she saves $4k$.
+2. Meenakshi saves $\tfrac94 \times 4k = 9k$, so she earns $21k + 9k = 30k$.
+3. Incomes $18k : 30k = 3 : 5$. **Answer (a).**
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+me = F(21); le = me*2/3; li = me*6/7; ms = (li - le)*F(9, 4)
+print(li / (me + ms))
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q64 | mcq | QA · geometric progressions | b | m=3 neg=1 part=QA
+$a_n$ is the $n$th term of a decreasing infinite geometric progression. If $a_1 + a_2 + a_3 = 52$ and $a_1a_2 + a_2a_3 + a_3a_1 = 624$, find the sum of the progression.
+- 57
+- 54
+- 60
+- 63
+
+### Method 1: Shortcut, divide the two equations
+1. With first term $a$ and ratio $r$: $a(1 + r + r^2) = 52$ and $a^2r(1 + r + r^2) = 624$ (the three products are $a^2r$, $a^2r^3$ and $a^2r^2$).
+2. Dividing, $ar = 12$, so the middle term is 12 and $\tfrac{12}{r} + 12 + 12r = 52$, i.e. $3r^2 - 10r + 3 = 0$, $r = \tfrac13$ or $3$.
+3. Decreasing means $r = \tfrac13$, so $a = 36$ and the sum is $\tfrac{36}{1 - 1/3} = 54$. **Answer (b).**
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+a, r = F(36), F(1, 3)
+print(a + a*r + a*r*r, a*a*r + a*a*r**3 + a*a*r*r, a/(1 - r))
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+
+## Q65 | mcq | QA · mixtures | a | m=3 neg=1 part=QA
+Two mixtures of coffee and cocoa: mixture 1 is 16% coffee and costs Rs 240 per kg; mixture 2 is 36% coffee and costs Rs 320 per kg. A new mixture of coffee and cocoa costs Rs 376 per kg. How many kg of coffee are in 10 kg of the new mixture?
+- 5
+- 4
+- 2.5
+- 6
+
+### Method 1: Shortcut, find the pure prices first
+1. Let coffee cost $c$ and cocoa $k$ per kg: $0.16c + 0.84k = 240$ and $0.36c + 0.64k = 320$. Subtracting, $0.2(c - k) = 80$, so $c = k + 400$.
+2. Then $0.16(k + 400) + 0.84k = 240$ gives $k = 176$, $c = 576$.
+3. The new mixture at 376 is $\frac{376 - 176}{576 - 176} = \frac12$ coffee, so 10 kg holds 5 kg of coffee. **Answer (a).**
+4. A price of 376 is above both given mixtures, so it cannot be made from them alone; it is a fresh blend of coffee and cocoa, which is why the pure prices are needed.
+
+### Check it by computer
+```python
+import numpy as np
+c, k = np.linalg.solve([[0.16, 0.84], [0.36, 0.64]], [240, 320])
+print(c, k, 10*(376 - k)/(c - k))
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q66 | mcq | QA · similar triangles | b | m=3 neg=1 part=QA
+In triangle $ABC$, $D$ lies on $BC$ and $E$ on $AC$. $BE$ and $AD$ meet at $T$, with $AD : AT = 4 : 3$ and $BE : BT = 5 : 4$. $F$ is the point on $AC$ with $DF \parallel BE$. Find $BD : DC$.
+- 15 : 4
+- 11 : 4
+- 7 : 4
+- 9 : 4
+
+### Method 1: Shortcut, two pairs of similar triangles
+1. $AT : TD = 3 : 1$ and $BT : TE = 4 : 1$. Let $TE = 1$, so $BT = 4$ and $BE = 5$.
+2. In triangle $ADF$, $TE \parallel DF$, so $TE : DF = AT : AD = 3 : 4$, giving $DF = \tfrac43$.
+3. In triangle $CBE$, $DF \parallel BE$, so $CD : CB = DF : BE = \tfrac43 : 5 = 4 : 15$.
+4. Hence $BD : DC = (15 - 4) : 4 = 11 : 4$. **Answer (b).**
+
+### Check it by computer
+```python
+import sympy as sp
+d, e, p, q = sp.symbols('d e p q')
+A, B, C = sp.Matrix([p, q]), sp.Matrix([0, 0]), sp.Matrix([1, 0])
+D, E = sp.Matrix([d, 0]), A + e*(C - A)
+s = sp.solve(list(A + sp.Rational(3, 4)*(D - A) - sp.Rational(4, 5)*E), [d, e], dict=True)[0]
+print(s[d] / (1 - s[d]))
+```
+
+### Sources
+- [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
+
+## Q67 | num | QA · time and work | 340 | m=3 part=QA hint="Type a whole number of days."
+Ankita works twice as fast as Bipin, and Bipin twice as fast as Chandan. All three start a job together; Bipin leaves after 20 days, and the job is finished in 60 days in all. How many days would Chandan alone take to do the whole job?
+
+### Method 1: Shortcut, count Chandan-days
+1. Take Chandan's daily work as 1 unit; then Bipin does 2 and Ankita 4.
+2. First 20 days: $(4 + 2 + 1) \times 20 = 140$. Last 40 days: $(4 + 1) \times 40 = 200$. The job is 340 units.
+3. Chandan alone needs $340 \div 1$ days. **Answer 340.**
+
+### Check it by computer
+```python
+print(7*20 + 5*(60 - 20))
+```
+
+### Sources
+- [Lesson: Time and work](/lessons/time-and-work)
+
+## Q68 | mcq | QA · percentages | c | m=3 neg=1 part=QA
+A sum is shared among Pinu, Meena, Seema and Rinu. Pinu gets 20% of it, Meena gets 40% of what is left, Seema gets 20% less than Pinu, and Rinu gets the rest. Find the ratio of Pinu's share to Rinu's.
+- 2 : 1
+- 1 : 2
+- 5 : 8
+- 8 : 5
+
+### Method 1: Shortcut, take the sum as 100
+1. Pinu 20. What is left is 80, so Meena gets 32. Seema gets 20% less than 20, i.e. 16.
+2. Rinu gets $100 - 20 - 32 - 16 = 32$.
+3. Pinu : Rinu $= 20 : 32 = 5 : 8$. **Answer (c).**
+4. (d) is the same numbers the wrong way round.
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+p = F(20); m = F(40, 100)*(100 - p); s = p*F(80, 100); r = 100 - p - m - s
+print(p / r)
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)

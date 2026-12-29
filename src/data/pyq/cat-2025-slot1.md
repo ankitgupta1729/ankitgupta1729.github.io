@@ -702,7 +702,7 @@ tar = {"US": {"FR": 6, "IN": 4.5, "JP": 7, "UK": 3}, "FR": {"US": 5.5, "IN": 6.5
        "UK": {"US": 2.5, "FR": 4, "IN": 3, "JP": 6}}
 imp = lambda x, y: tar[x][y] / (pct[x][y] / 100)   # x's imports from y
 print("Japan's exports to India:", imp("IN", "JP"))
-print("Q39:", imp("UK", "JP"), imp("JP", "FR"), imp("FR", "IN"), imp("US", "FR"))
+print("four flows of Q39:", imp("UK", "JP"), imp("JP", "FR"), imp("FR", "IN"), imp("US", "FR"))
 print("India's surplus with UK:", imp("UK", "IN") - imp("IN", "UK"))
 print("France, UK surplus with US:", round(imp("US", "FR") - imp("FR", "US"), 2), round(imp("US", "UK") - imp("UK", "US"), 2))
 ```
@@ -792,7 +792,7 @@ for s in best:
     print(s, "| from C:", s["CD"] + s["CE"], "| to C minus to D:", (s["AC"] + 40) - (s["AD"] + s["CD"]),
           "| one-segment tickets:", 40 + s["CD"], "| D-E %:", s["DE_load"] / 2)
 ```
-The search steps every ticket count by 10, which is enough here: each segment load is a multiple of 10, and the steps above force every unknown to be one.
+The search steps each ticket count by 10 only to stay fast; the reasoning in Q42 to Q44 does not rely on it.
 
 ### Sources
 - [Lesson: Data interpretation](/lessons/data-interpretation)
@@ -838,3 +838,471 @@ Same set as Q42. How many tickets were booked for travel over exactly one segmen
 
 ### Sources
 - [Lesson: Data interpretation](/lessons/data-interpretation)
+
+## Q47 | num | QA · percentages and integers | 55 | m=3 part=QA
+A class has more than 10 boys and some girls. After 40% of the girls and 60% of the boys leave, the girls left outnumber the boys left by 8. What is the smallest possible number of students in the class at the start?
+
+### Method 1: Shortcut, clear the percentages and keep everything whole
+1. With b boys and g girls, 60% of the girls and 40% of the boys remain: $0.6g - 0.4b = 8$, that is $3g - 2b = 40$.
+2. The numbers who leave must be whole, so $0.4b$ and $0.6g$ are integers: b and g are multiples of 5.
+3. The total $b + g = b + \frac{40 + 2b}{3}$ grows with b, so take the smallest b above 10 that works: b = 15 gives 3g = 70 (no), b = 20 gives 3g = 80 (no), b = 25 gives g = 30.
+4. Total 25 + 30. **Answer 55.**
+
+### Check it by computer
+```python
+print(min(b + g for b in range(11, 200) for g in range(400) if 6 * g - 4 * b == 80 and (4 * b) % 10 == 0 and (6 * g) % 10 == 0))
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q48 | mcq | QA · logarithms and inequalities | a | m=3 neg=1 part=QA note="Career Launcher's answer table prints the fourth option (the value 2) here, but its own worked solution reaches 0, and the maths gives 0: at n = 2 and n = 5 the logarithm is exactly 0, not greater than 0."
+For how many integers n is $\log_{1/4}(n^2 - 7n + 11) > 0$?
+- 0
+- Infinitely many
+- 1
+- 2
+
+### Method 1: Shortcut, a base below 1 flips the inequality
+1. With base $\tfrac14 < 1$, $\log_{1/4} t > 0$ exactly when $0 < t < 1$.
+2. For integer n, $t = n^2 - 7n + 11$ is an integer, and no integer lies strictly between 0 and 1.
+3. So no integer n works. The tempting count of 2 comes from n = 2 and n = 5, where t = 1 and the logarithm equals 0, which is not greater than 0. **Answer (a).**
+
+### Method 2: Solve the two inequalities
+1. $t > 0$: the roots of $n^2 - 7n + 11$ are $\frac{7 \pm \sqrt5}{2} \approx 2.38, 4.62$, so n < 2.38 or n > 4.62.
+2. $t < 1$: $n^2 - 7n + 10 = (n-2)(n-5) < 0$, so 2 < n < 5.
+3. Together: 2 < n < 2.38 or 4.62 < n < 5, which holds no integer. **Answer (a).**
+
+### Check it by computer
+```python
+import math
+print([n for n in range(-1000, 1000) if n * n - 7 * n + 11 > 0 and math.log(n * n - 7 * n + 11, 0.25) > 0])
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+
+## Q49 | mcq | QA · speed and progressions | d | m=3 neg=1 part=QA
+Shruti covers 224 km in four parts in 3 hours in all. The speeds over the four parts form an arithmetic progression, and so do the times taken. The first part is covered at 960 metres per minute for 30 minutes. How many metres does Shruti cover in the fourth part?
+- 112000
+- 76800
+- 96000
+- 86400
+
+### Method 1: Shortcut, fix the times first
+1. First part: 960 m/min = 57.6 km/h for 0.5 h, so 28.8 km.
+2. Times form an AP starting at 0.5 h and adding to 3 h: $4(0.5) + 6d = 3$, so $d = \tfrac16$ h. Times: $\tfrac12, \tfrac23, \tfrac56, 1$ hours.
+3. Speeds $57.6 + ke$ (k = 0, 1, 2, 3) with common difference e: total distance $28.8 + \tfrac23(57.6 + e) + \tfrac56(57.6 + 2e) + (57.6 + 3e) = 172.8 + \tfrac{16}{3}e = 224$, so $e = 9.6$ km/h.
+4. Fourth part: speed $57.6 + 28.8 = 86.4$ km/h for 1 hour, which is 86.4 km = 86400 m. **Answer (d).**
+
+### Check it by computer
+```python
+from sympy import symbols, solve, Rational
+e = symbols("e"); t = [Rational(1, 2) + Rational(k, 6) for k in range(4)]
+ev = solve(sum((Rational(576, 10) + k * e) * t[k] for k in range(4)) - 224, e)[0]
+print(ev, [float((Rational(576, 10) + k * ev) * t[k]) for k in range(4)])
+```
+
+### Sources
+- [Lesson: Time, speed and distance](/lessons/time-speed-distance)
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+
+## Q50 | mcq | QA · coordinate geometry | a | m=3 neg=1 part=QA
+Parallelogram PQRS has P(−3, −2), Q(1, −5) and R(9, 1). The diagonal SQ meets the x-axis at (a, 0). Find a.
+- 29/9
+- 13/4
+- 27/7
+- 10/3
+
+### Method 1: Shortcut, diagonals share a midpoint
+1. In a parallelogram, P + R = Q + S, so S = P + R − Q = (−3 + 9 − 1, −2 + 1 + 5) = (5, 4).
+2. Line from Q(1, −5) to S(5, 4) has slope 9/4. It reaches y = 0 after rising 5, so x moves by $5 \times \tfrac49 = \tfrac{20}{9}$.
+3. $a = 1 + \tfrac{20}{9} = \tfrac{29}{9}$. **Answer (a).**
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+P, Q, R = (-3, -2), (1, -5), (9, 1); S = (P[0] + R[0] - Q[0], P[1] + R[1] - Q[1])
+print(S, Q[0] + F(-Q[1]) * (S[0] - Q[0]) / (S[1] - Q[1]))
+```
+
+### Sources
+- [Lesson: Coordinate geometry and conics](/lessons/coordinate-geometry-conics)
+
+## Q51 | mcq | QA · circle geometry | b | m=3 neg=1 part=QA
+A circle with centre C has radius $6\sqrt2$ cm. Chords PQ and SR are parallel and lie on opposite sides of a diameter. $\angle PQC = 45^\circ$, and the distances of PQ and SR from C are in the ratio 3 : 2. Find the area of quadrilateral PQRS in square cm.
+- $4(3\sqrt2 + \sqrt7)$
+- $20(3 + \sqrt{14})$
+- $4(3 + \sqrt{14})$
+- $20(3\sqrt2 + \sqrt7)$
+
+### Method 1: Shortcut, the 45° angle makes PQ a right-angled chord
+1. CP = CQ, so triangle PQC is isosceles with base angles 45°: the angle at C is 90°. Then PQ = $6\sqrt2 \cdot \sqrt2 = 12$ and its distance from C is half of that, 6.
+2. Distances 3 : 2, so SR is 4 from C, and its half-length is $\sqrt{72 - 16} = \sqrt{56} = 2\sqrt{14}$: SR = $4\sqrt{14}$.
+3. The chords are on opposite sides of C, so the trapezium's height is 6 + 4 = 10.
+4. Area = $\tfrac12(12 + 4\sqrt{14})(10) = 60 + 20\sqrt{14} = 20(3 + \sqrt{14})$. **Answer (b).**
+
+```figure Chord PQ is 6 cm from the centre and chord SR is 4 cm away on the other side, so the trapezium PQRS is 10 cm tall.
+<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circle with two parallel chords on opposite sides of the centre forming a trapezium">
+<rect width="560" height="300" fill="#f7f8fe"/>
+<circle cx="280" cy="150" r="127" fill="none" stroke="#64748b" stroke-width="2"/>
+<polygon points="190,60 370,60 392,210 168,210" fill="#2a3bd1" fill-opacity="0.12" stroke="#2a3bd1" stroke-width="2"/>
+<line x1="280" y1="60" x2="280" y2="210" stroke="#e8553a" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="280" y1="150" x2="370" y2="60" stroke="#15803d" stroke-width="2"/>
+<line x1="280" y1="150" x2="190" y2="60" stroke="#15803d" stroke-width="2"/>
+<circle cx="280" cy="150" r="4" fill="#1b2160"/>
+<text x="290" y="160" font-size="14" fill="#1b2160">C</text>
+<text x="172" y="52" font-size="14" fill="#1b2160">P</text>
+<text x="376" y="52" font-size="14" fill="#1b2160">Q</text>
+<text x="398" y="228" font-size="14" fill="#1b2160">R</text>
+<text x="150" y="228" font-size="14" fill="#1b2160">S</text>
+<text x="288" y="108" font-size="13" fill="#e8553a">6</text>
+<text x="288" y="188" font-size="13" fill="#e8553a">4</text>
+<text x="250" y="52" font-size="13" fill="#2a3bd1">PQ = 12</text>
+<text x="226" y="230" font-size="13" fill="#2a3bd1">SR = 4√14</text>
+<text x="326" y="124" font-size="13" fill="#15803d">6√2</text>
+</svg>
+```
+
+### Check it by computer
+```python
+import sympy as sp
+print(sp.factor(sp.Rational(1, 2) * (12 + 2 * sp.sqrt(72 - 16)) * 10), float(60 + 20 * sp.sqrt(14)))
+```
+
+### Sources
+- [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
+
+## Q52 | num | QA · linear equations | 15 | m=3 part=QA
+Shares of stocks A, B and C cost Rs 120, Rs 90 and Rs 150 each. A portfolio has 10 shares of A and 20 shares of B and C together, and is worth Rs 3300 in all. How many shares of B does it hold?
+
+### Method 1: Shortcut, alligation on the 20 shares
+1. The 10 shares of A are worth Rs 1200, so the 20 shares of B and C are worth Rs 2100, an average of Rs 105 each.
+2. B costs 90 and C 150; 105 is 15 above 90 and 45 below 150, so B : C = 45 : 15 = 3 : 1.
+3. B = $\tfrac34 \times 20$. **Answer 15.**
+
+### Check it by computer
+```python
+print([b for b in range(21) if 1200 + 90 * b + 150 * (20 - b) == 3300])
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q53 | mcq | QA · exponents and series | c | m=3 neg=1 part=QA
+For natural k, let $a_k = 3^k$. Find the smallest natural number m with $(a_1)^1 (a_2)^2 \cdots (a_{20})^{20} < a_{21} a_{22} \cdots a_{20+m}$.
+- 56
+- 57
+- 58
+- 59
+
+### Method 1: Shortcut, compare exponents of 3
+1. Left side: $3^{1 \cdot 1 + 2 \cdot 2 + \cdots + 20 \cdot 20} = 3^{\sum k^2} = 3^{20 \cdot 21 \cdot 41/6} = 3^{2870}$.
+2. Right side: $3^{21 + 22 + \cdots + (20+m)}$, and that exponent is $\frac{n(n+1)}{2} - 210$ with $n = 20 + m$.
+3. Need $\frac{n(n+1)}{2} > 3080$, that is $n(n+1) > 6160$. $77 \times 78 = 6006$ is too small; $78 \times 79 = 6162$ works. So n = 78 and m = 58. **Answer (c).**
+
+### Check it by computer
+```python
+L = sum(k * k for k in range(1, 21))
+print(L, next(m for m in range(1, 100) if sum(range(21, 21 + m)) > L))
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+
+## Q54 | mcq | QA · arithmetic progressions | d | m=3 neg=1 part=QA
+In the set of odd numbers {1, 3, 5, ..., 57}, there is a number k such that the sum of the members less than k equals the sum of the members greater than k. Find k.
+- 43
+- 39
+- 37
+- 41
+
+### Method 1: Shortcut, sums of odd numbers are squares
+1. The set has 29 odd numbers, adding to $29^2 = 841$.
+2. If k = 2j + 1, the odd numbers below k are the first j of them, adding to $j^2$. The sum above is $841 - k - j^2$.
+3. Set them equal: $2j^2 = 841 - (2j + 1)$, so $j^2 + j - 420 = 0$, giving j = 20 and k = 41.
+4. Check: below 41 the sum is 400; above, 841 − 41 − 400 = 400. **Answer (d).**
+
+### Check it by computer
+```python
+s = list(range(1, 58, 2))
+print([k for k in s if sum(x for x in s if x < k) == sum(x for x in s if x > k)])
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+
+## Q55 | num | QA · percentages and returns | 900 | m=3 part=QA
+Kamala invests Rs 1,00,000 in stocks, bonds and gold. The amount in bonds is 25% of the amount in gold. The returns are 10% on stocks, 6% on bonds and 8% on gold, and the total gain is Rs 8,200. What was Kamala's gain from bonds, in rupees?
+
+### Method 1: Shortcut, treat bonds and gold as one block
+1. Let gold be G; bonds are G/4, so bonds and gold together are 1.25G and earn $0.06(0.25G) + 0.08G = 0.095G$, a rate of 0.095/1.25 = 7.6%.
+2. Mix of 10% (stocks) and 7.6% (bonds + gold) averaging 8.2%: by alligation, stocks : block = (8.2 − 7.6) : (10 − 8.2) = 0.6 : 1.8 = 1 : 3. So the block is Rs 75,000 and G = 60,000, bonds = 15,000.
+3. Gain from bonds = 6% of 15,000. **Answer 900.**
+
+### Check it by computer
+```python
+import sympy as sp
+S, B, G = sp.symbols("S B G")
+s = sp.solve([S + B + G - 100000, B - G / 4, sp.Rational(10, 100) * S + sp.Rational(6, 100) * B + sp.Rational(8, 100) * G - 8200], [S, B, G])
+print(s, sp.Rational(6, 100) * s[B])
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+- [Blog: Percentage tricks for CAT](/blog/cat-percentages-tricks)
+
+## Q56 | mcq | QA · linear equations | b | m=3 neg=1 part=QA
+Real numbers a, b, c satisfy $a - 6b + 6c = 4$ and $6a + 3b - 3c = 50$. Find $2a + 3b - 3c$.
+- 14
+- 18
+- 15
+- 20
+
+### Method 1: Shortcut, b and c only appear as b − c
+1. Put u = b − c: $a - 6u = 4$ and $6a + 3u = 50$.
+2. Double the second and add the first: $13a = 104$, so a = 8, and then $u = \tfrac{8 - 4}{6} = \tfrac23$.
+3. $2a + 3u = 16 + 2$. **Answer (b).**
+
+### Check it by computer
+```python
+import sympy as sp
+a, u = sp.symbols("a u"); s = sp.solve([a - 6 * u - 4, 6 * a + 3 * u - 50], [a, u]); print(s, 2 * s[a] + 3 * s[u])
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+
+## Q57 | mcq | QA · counting | a | m=3 neg=1 part=QA
+A cafeteria offers 5 kinds of sandwich. For each, a customer picks one of 4 breads and a small or large size, and may also add up to 2 of 6 sauces (none, one or two different ones). How many different orders of one sandwich are possible?
+- 880
+- 840
+- 800
+- 600
+
+### Method 1: Shortcut, multiply the independent choices
+1. Sandwich, bread and size: $5 \times 4 \times 2 = 40$.
+2. Sauces: none (1), one ($\binom61 = 6$) or two ($\binom62 = 15$): 22 ways.
+3. Total $40 \times 22 = 880$. 840 forgets the no-sauce choice and 600 counts only two-sauce orders. **Answer (a).**
+
+### Check it by computer
+```python
+from math import comb
+print(5 * 4 * 2 * (comb(6, 0) + comb(6, 1) + comb(6, 2)))
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+
+## Q58 | mcq | QA · quadratic functions | d | m=3 neg=1 part=QA
+For which value of c is the minimum of $f(x) = x^2 - 4cx + 8c$ greater than the maximum of $g(x) = -x^2 + 3cx - 2c$?
+- −2
+- −1/2
+- 2
+- 1/2
+
+### Method 1: Shortcut, compare the vertex values
+1. $f$ has its minimum at $x = 2c$: $f_{\min} = 8c - 4c^2$. $g$ has its maximum at $x = \tfrac{3c}{2}$: $g_{\max} = \tfrac{9c^2}{4} - 2c$.
+2. Need $8c - 4c^2 > \tfrac{9c^2}{4} - 2c$, that is $10c > \tfrac{25c^2}{4}$, so $0 < c < \tfrac85$.
+3. Only $\tfrac12$ lies in that range. (At c = 2, $f_{\min} = 0$ and $g_{\max} = 5$.) **Answer (d).**
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+for c in [F(-2), F(-1, 2), F(2), F(1, 2)]:
+    print(c, 8 * c - 4 * c * c > F(9, 4) * c * c - 2 * c)
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+
+## Q59 | mcq | QA · greatest integer function | a | m=3 neg=1 part=QA note="Career Launcher's text copy loses the bracket types in the options; they were taken from Cracku's slot 1 copy, and they are what make three of the options fail."
+Let $3 \le x \le 6$ with $[x^2] = [x]^2$, where $[x]$ is the greatest integer not exceeding x. If S is the set of all such x, which of these is a possible subset of S?
+- $(3, \sqrt{10}) \cup [5, \sqrt{26}) \cup \{6\}$
+- $(4, \sqrt{18}) \cup [5, \sqrt{27}) \cup \{6\}$
+- $[3, \sqrt{10}] \cup [5, \sqrt{26}]$
+- $[3, \sqrt{10}] \cup [4, \sqrt{17}] \cup \{6\}$
+
+### Method 1: Shortcut, find S piece by piece, then watch the end points
+1. For $[x] = n$ we need $n^2 \le x^2 < n^2 + 1$, that is $n \le x < \sqrt{n^2 + 1}$. So $S = [3, \sqrt{10}) \cup [4, \sqrt{17}) \cup [5, \sqrt{26}) \cup \{6\}$.
+2. (a) uses only parts of S (an open start at 3 is fine). It is a subset.
+3. (b) contains 4.2, where $[x^2] = 17 \ne 16$. (c) and (d) close the bracket at $\sqrt{10}$, but at $x = \sqrt{10}$, $[x^2] = 10 \ne 9$, so that point is not in S. **Answer (a).**
+
+### Check it by computer
+```python
+import math
+f = lambda x: math.floor(x * x + 1e-12) == math.floor(x) ** 2
+print("sqrt10 in S:", f(math.sqrt(10)), "| 4.2 in S:", f(4.2), "| 3.1, 5.05, 6 in S:", f(3.1), f(5.05), f(6))
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+
+## Q60 | num | QA · counting integer pairs | 16 | m=3 part=QA
+How many pairs of integers (x, y) satisfy $x > y \ge 3$ and $x + y < 14$?
+
+### Method 1: Shortcut, fix y and count x
+1. y = 3: x runs from 4 to 10, 7 values. y = 4: x from 5 to 9, 5 values. y = 5: x from 6 to 8, 3 values. y = 6: x = 7, 1 value. y = 7: x > 7 and x < 7, none.
+2. Total 7 + 5 + 3 + 1. **Answer 16.**
+
+### Check it by computer
+```python
+print(sum(1 for y in range(3, 20) for x in range(y + 1, 20) if x + y < 14))
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+
+## Q61 | mcq | QA · simple and compound interest | b | m=3 neg=1 part=QA
+A sum becomes Rs 13,920 in 3 years and Rs 18,960 in 6 years 6 months at the same rate of simple interest. If the same sum is invested for 2 years at the same rate, compounded every six months, the total interest is nearest to:
+- 3096
+- 3221
+- 3150
+- 3180
+
+### Method 1: Shortcut, the extra 3.5 years give the yearly interest
+1. 3.5 years of simple interest = 18960 − 13920 = 5040, so one year's interest is 1440. Three years' is 4320, so the sum is 13920 − 4320 = 9600, and the rate is 1440/9600 = 15% a year.
+2. Half-yearly: 7.5% for 4 periods. Interest = $9600(1.075^4 - 1) \approx 9600 \times 0.33547 \approx 3220.5$.
+3. Nearest option 3221. (3096 is from 15% compounded yearly for 2 years.) **Answer (b).**
+
+### Check it by computer
+```python
+P = 13920 - 3 * (18960 - 13920) / 3.5; r = (18960 - 13920) / 3.5 / P
+print(P, r, P * (1 + r / 2) ** 4 - P, P * (1 + r) ** 2 - P)
+```
+
+### Sources
+- [Lesson: Simple and compound interest](/lessons/simple-and-compound-interest)
+
+## Q62 | mcq | QA · mixtures and replacement | a | m=3 neg=1 part=QA
+A 200-litre container holds a solution that is 30% acid by volume, the rest water. Atul replaces 20% of the solution with water, then 10% of the resulting solution with acid, then 15% of the new solution with water. The final acid percentage is nearest to:
+- 27
+- 25
+- 23
+- 29
+
+### Method 1: Shortcut, follow the litres of acid
+1. Start: 60 L acid.
+2. Take out 20% (40 L) and add water: acid is 80% of 60 = 48 L.
+3. Take out 10% (20 L) and add 20 L acid: 48 × 0.9 + 20 = 63.2 L.
+4. Take out 15% and add water: 63.2 × 0.85 = 53.72 L, which is 26.86% of 200 L. **Answer (a).**
+
+### Check it by computer
+```python
+a = 60 * 0.8; a = a * 0.9 + 20; a *= 0.85; print(a, a / 200 * 100)
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q63 | num | QA · quadratic roots | 3 | m=3 part=QA
+For how many non-negative integers k does $x^2 - 5x + k = 0$ have only integer roots?
+
+### Method 1: Shortcut, list root pairs adding to 5
+1. Integer roots r and s satisfy r + s = 5 and rs = k ≥ 0. With the sum positive and the product not negative, both roots are 0 or more.
+2. Pairs: (0, 5), (1, 4), (2, 3), giving k = 0, 4, 6.
+3. Three values. **Answer 3.**
+
+### Check it by computer
+```python
+print(sorted({r * (5 - r) for r in range(-50, 56) if r * (5 - r) >= 0}))
+```
+
+### Sources
+- [Lesson: Equations, inequalities and functions](/lessons/equations-inequalities-functions)
+
+## Q64 | num | QA · profit, loss and discount | 175 | m=3 part=QA
+A shopkeeper gives a 22% discount on the marked price of each chair, and also gives 13 chairs for the price of 12 discounted chairs. This earns a 26% profit. If each chair costs Rs 100, what is the marked price of each chair, in rupees?
+
+### Method 1: Shortcut, compare the money for one deal of 13 chairs
+1. Cost of 13 chairs: Rs 1300; with 26% profit the shopkeeper receives 1.26 × 1300 = Rs 1638.
+2. That is the price of 12 chairs at 78% of the marked price M: $12 \times 0.78M = 9.36M = 1638$.
+3. M = 1638 / 9.36. **Answer 175.**
+
+### Check it by computer
+```python
+print(1.26 * 1300 / (12 * 0.78))
+```
+
+### Sources
+- [Blog: Percentage tricks for CAT](/blog/cat-percentages-tricks)
+
+## Q65 | num | QA · digits and divisors | 6 | m=3 part=QA
+A three-digit number N has distinct non-zero digits; none of its digits is a perfect square, and exactly one of them is prime. How many factors does the smallest such N have?
+
+### Method 1: Shortcut, the digit choices are tiny
+1. Non-zero digits that are not perfect squares: 2, 3, 5, 6, 7, 8 (1, 4 and 9 are squares). Of these, 2, 3, 5, 7 are prime and 6, 8 are not.
+2. Exactly one prime means the digits are 6, 8 and one prime. The smallest N uses the smallest digit first: 2, then 6, then 8, so N = 268.
+3. $268 = 2^2 \times 67$, which has $(2+1)(1+1)$ factors. **Answer 6.**
+
+### Check it by computer
+```python
+from itertools import permutations
+from sympy import divisor_count
+N = min(100 * a + 10 * b + c for a, b, c in permutations([2, 3, 5, 6, 7, 8], 3) if sum(d in (2, 3, 5, 7) for d in (a, b, c)) == 1)
+print(N, divisor_count(N))
+```
+
+### Sources
+- [Lesson: Number systems](/lessons/number-systems)
+
+## Q66 | num | QA · rhombus | 60 | m=3 part=QA
+A rhombus has sides of 36 cm and area 396 square cm. What is the difference between the lengths of its diagonals, in cm?
+
+### Method 1: Shortcut, use the square of the difference
+1. With diagonals p and q: area $\tfrac12 pq = 396$, so $pq = 792$. The diagonals bisect at right angles, so $(\tfrac p2)^2 + (\tfrac q2)^2 = 36^2$, giving $p^2 + q^2 = 5184$.
+2. $(p - q)^2 = p^2 + q^2 - 2pq = 5184 - 1584 = 3600$.
+3. $|p - q| = \sqrt{3600}$. **Answer 60.**
+
+### Check it by computer
+```python
+import math
+print(math.sqrt(4 * 36 ** 2 - 2 * 2 * 396))
+```
+
+### Sources
+- [Lesson: Geometry and mensuration](/lessons/geometry-and-mensuration)
+
+## Q67 | mcq | QA · ratios | a | m=3 neg=1 part=QA
+A school's morning and afternoon shifts had students in the ratio 13 : 9. After 21 students moved from morning to afternoon, the ratio became 19 : 14. Then new students joined the morning and afternoon shifts in the ratio 3 : 8, and the ratio became 5 : 4. How many new students joined?
+- 99
+- 88
+- 121
+- 110
+
+### Method 1: Shortcut, the total does not change when students switch
+1. Before and after the switch the total is the same: 13 + 9 = 22 parts and 19 + 14 = 33 parts. Take the total as 66u: morning goes from 39u to 38u, a drop of u = 21. So the total is 1386, with 798 morning and 588 afternoon after the switch.
+2. New students 3x and 8x: $\frac{798 + 3x}{588 + 8x} = \frac54$, so $3192 + 12x = 2940 + 40x$ and x = 9.
+3. New students 11x. **Answer (a).**
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+t = F(14 * 21 + 19 * 21, 14 * 13 - 19 * 9); m, a = 13 * t - 21, 9 * t + 21
+x = F(5 * a - 4 * m, 12 - 40); print(t, m, a, x, 11 * x)
+```
+
+### Sources
+- [Lesson: Ratios, mixtures and averages](/lessons/ratios-mixtures-averages)
+
+## Q68 | mcq | QA · time and work | d | m=3 neg=1 part=QA
+Arun, Varun and Tarun can each finish a task alone in 24, 21 and 15 days. They charge Rs 2160, Rs 2400 and Rs 2160 a day, and a part of a day is charged as a full day. Any of them may or may not work on a given day. If the task must be finished in at most 10 days, what is the least possible total payment?
+- 47040
+- 34400
+- 38880
+- 38400
+
+### Method 1: Shortcut, price one whole task per worker
+1. Cost of a whole task done by one worker: Arun 24 × 2160 = 51840, Varun 21 × 2400 = 50400, Tarun 15 × 2160 = 32400. Tarun is cheapest per unit of work, so use Tarun for all 10 days: that is 10/15 = 2/3 of the task for Rs 21600.
+2. The other 1/3 is cheaper from Varun (Rs 50400 per task) than Arun (Rs 51840 per task). Varun does 1/3 in exactly 7 days: Rs 16800.
+3. Total 21600 + 16800 = 38400, with no part-days wasted. The options above it come from using Arun or from paying for unused part-days. **Answer (d).**
+
+### Check it by computer
+```python
+from fractions import Fraction as F
+print(min((2160 * x + 2400 * y + 2160 * z, x, y, z) for x in range(11) for y in range(11) for z in range(11)
+          if F(x, 24) + F(y, 21) + F(z, 15) >= 1))
+```
+
+### Sources
+- [Lesson: Time and work](/lessons/time-and-work)
