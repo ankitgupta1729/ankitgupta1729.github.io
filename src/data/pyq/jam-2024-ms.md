@@ -1070,7 +1070,7 @@ Evaluate $\displaystyle\int_0^2\int_x^{\sqrt{8 - x^2}} \frac{3\sqrt{x^2 + y^2}}{
 <line x1="40" y1="260" x2="240" y2="60" stroke="#e8553a" stroke-width="1.5"/>
 <text x="246" y="58" font-size="14" fill="#e8553a">y = x</text>
 <text x="196" y="108" font-size="14" fill="#1b2160">(2, 2)</text>
-<text x="200" y="200" font-size="14" fill="#64748b">r = √8</text>
+<text x="262" y="204" font-size="14" fill="#64748b">r = √8</text>
 <text x="80" y="160" font-size="14" fill="#2a3bd1">region</text>
 <text x="337" y="264" font-size="14" fill="#1b2160">x</text>
 <text x="30" y="16" font-size="14" fill="#1b2160">y</text>

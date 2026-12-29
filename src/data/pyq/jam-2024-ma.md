@@ -746,7 +746,7 @@ $f(x) = \displaystyle\sum_{m\ge0}\frac{(-1)^m x^{2m}}{2^{2m}(m!)^2}$ and $g(x) =
 1. The series are the Bessel functions $J_0$ and $J_1$, and term-by-term differentiation gives $f' = -g$.
 2. Between two consecutive zeros of $f$, Rolle gives a zero of $f' = -g$: so $g$ vanishes in $(x_1, x_2)$.
 3. Also $(xJ_1)' = xJ_0$, that is $(xg)' = xf$. Between consecutive positive zeros of $g$, Rolle applied to $xg$ gives a zero of $xf$, so $f$ vanishes in $(x_3, x_4)$.
-4. Two zeros of one function in a gap of the other would, by the same Rolle steps, force an extra zero inside that gap, so each gap holds exactly one. **Answer (b) and (d).**
+4. Exactly one: if $f$ had two zeros in $(x_3, x_4)$, Rolle would put a zero of $f' = -g$ between them, inside $(x_3, x_4)$, which is impossible. Likewise two zeros of $g$ in $(x_1, x_2)$ would put a zero of $(xg)' = xf$ inside $(x_1, x_2)$. **Answer (b) and (d).**
 
 ### Check it by computer
 ```python
@@ -803,3 +803,365 @@ $G = \{m + n\sqrt2 : m, n \in \mathbb{Z}\}$, a subgroup of $(\mathbb{R}, +)$. Wh
 - [Lesson: Groups and Lagrange's theorem](/lessons/groups-lagrange)
 - [Dense set](https://en.wikipedia.org/wiki/Dense_set)
 
+## Q41 | num | Multivariable calculus · area of a region | 0.24..0.26 | m=1 part=C
+Find the area of $R = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le 1,\ \frac14 \le xy \le \frac12\}$ (to two decimal places).
+
+### Method 1: Shortcut, area above a hyperbola in the unit square
+1. For $0 < c < 1$, the part of the unit square with $xy \ge c$ is $\int_c^1 \left(1 - \frac{c}{x}\right)dx = 1 - c + c\log c$.
+2. With $c = \frac14$: $\frac34 - \frac14\log 4 = \frac34 - \frac12\log 2$. With $c = \frac12$: $\frac12 - \frac12\log 2$.
+3. The region is the difference: $\frac34 - \frac12 = \frac14$; the logarithms cancel. **Answer 0.25.**
+
+### Check it by computer
+```python
+from scipy.integrate import dblquad
+print(dblquad(lambda y, x: 1.0, 0.25, 1, lambda x: 0.25/x, lambda x: min(1, 0.5/x))[0])
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Multiple integral](https://en.wikipedia.org/wiki/Multiple_integral)
+
+## Q42 | num | Differential equations · constant coefficients | 0.19..0.21 | m=1 part=C
+$y$ solves $y'' + 2y' + 5y = 1$ with $y(0) = 0$, $y'(0) = 1$. Find $\lim_{x\to\infty} y(x)$ (to two decimal places).
+
+### Method 1: Shortcut, the transient dies, the constant stays
+1. The roots of $r^2 + 2r + 5 = 0$ are $-1 \pm 2i$, so the homogeneous part is $e^{-x}(\dots)$ and tends to 0 whatever the initial data.
+2. A constant particular solution: $5y = 1$, $y = \frac15$.
+3. The limit is $\frac15$. **Answer 0.20.**
+
+### Sources
+- [Lesson: Differential equations](/lessons/differential-equations)
+- [Linear differential equation](https://en.wikipedia.org/wiki/Linear_differential_equation)
+
+## Q43 | num | Differential equations · critical points of solutions | 1 | m=1 part=C
+For $\alpha > 0$, $y_\alpha$ solves $2y'' - y' - y = 0$ with $y(0) = 1$, $y'(0) = \alpha$. Find the smallest $\alpha$ for which $y_\alpha$ has no critical point in $\mathbb{R}$.
+
+### Method 1: Shortcut, write $y'$ and ask when it can vanish
+1. $2r^2 - r - 1 = (2r + 1)(r - 1)$, so $y = Ae^x + Be^{-x/2}$ with $A + B = 1$ and $A - \frac{B}{2} = \alpha$. Hence $A = \frac{1 + 2\alpha}{3} > 0$ and $B = \frac{2 - 2\alpha}{3}$.
+2. $y' = Ae^x - \frac{B}{2}e^{-x/2} = 0$ means $e^{3x/2} = \frac{B}{2A}$, which has a solution exactly when $B > 0$.
+3. So there is no critical point exactly when $B \le 0$, that is $\alpha \ge 1$. The smallest such $\alpha$ is 1. **Answer 1.**
+4. At $\alpha = 1$ the solution is just $e^x$, which never has a critical point.
+
+### Sources
+- [Lesson: Differential equations](/lessons/differential-equations)
+- [Characteristic equation](https://en.wikipedia.org/wiki/Characteristic_equation_(calculus))
+
+## Q44 | num | Linear algebra · inverse matrices | 0.15..0.18 | m=1 part=C
+$M$ is the $4 \times 4$ matrix with entries $m_{ij} = |i - j|$, that is rows $(0, 1, 2, 3)$, $(1, 0, 1, 2)$, $(2, 1, 0, 1)$, $(3, 2, 1, 0)$. If $a_{ij}$ is the $(i, j)$ entry of $M^{-1}$, find $a_{4,1}$ (to two decimal places).
+
+### Method 1: Shortcut, one cofactor over the determinant
+1. $a_{4,1} = \frac{C_{1,4}}{\det M}$, where $C_{1,4}$ is the cofactor of entry $(1, 4)$.
+2. $\det M = -12$ (expand, or use the known value $(-1)^{n-1}(n - 1)2^{n-2}$ for this distance matrix with $n = 4$).
+3. $C_{1,4} = (-1)^{1+4}\det\begin{pmatrix}1&0&1\\2&1&0\\3&2&1\end{pmatrix} = -(1(1 - 0) - 0 + 1(4 - 3)) = -2$.
+4. $a_{4,1} = \frac{-2}{-12} = \frac16 \approx 0.17$. **Answer 0.17 (key range 0.15 to 0.18).**
+
+### Check it by computer
+```python
+import numpy as np
+M = np.array([[abs(i - j) for j in range(4)] for i in range(4)])
+print(np.linalg.det(M), np.linalg.inv(M)[3, 0])
+```
+
+### Sources
+- [Lesson: Systems of equations and determinants](/lessons/systems-of-equations-and-determinants)
+- [Adjugate matrix](https://en.wikipedia.org/wiki/Adjugate_matrix)
+
+## Q45 | num | Linear algebra · subspaces of polynomials | 6 | m=1 part=C
+$V = \{f \in P_{12}(x) : f(-x) = f(x) \text{ for all } x,\ f(2024) = 0\}$. Find $\dim V$.
+
+### Method 1: Shortcut, count even powers, then subtract one condition
+1. Even polynomials of degree at most 12 are spanned by $1, x^2, x^4, \dots, x^{12}$: dimension 7.
+2. $f \mapsto f(2024)$ is a non-zero linear functional on that space (it sends 1 to 1), so its kernel has dimension $7 - 1 = 6$. **Answer 6.**
+
+### Sources
+- [Lesson: Vector spaces, basis and rank](/lessons/vector-spaces-basis-rank)
+- [Rank–nullity theorem](https://en.wikipedia.org/wiki/Rank%E2%80%93nullity_theorem)
+
+## Q46 | num | Algebra · functional equations for polynomials | 3 | m=1 part=C
+$S$ is the set of polynomials $f : \mathbb{R} \to \mathbb{R}$ with $f(f(x)) = (f(x))^{2024}$ for all $x$. How many elements does $S$ have?
+
+### Method 1: Shortcut, constants or $x^{2024}$
+1. If $f$ is not constant, its range is infinite and $f(t) = t^{2024}$ for every $t$ in the range. Two polynomials that agree at infinitely many points are equal, so $f(x) = x^{2024}$, which works.
+2. If $f \equiv c$, then $c = c^{2024}$: $c = 0$ or $c = 1$ ($c = -1$ fails since $(-1)^{2024} = 1$).
+3. $S = \{0, 1, x^{2024}\}$. **Answer 3.**
+
+### Sources
+- [Lesson: Polynomials and inequalities](/lessons/polynomials-inequalities)
+- [Polynomial](https://en.wikipedia.org/wiki/Polynomial)
+
+## Q47 | num | Real analysis · telescoping series | 1.95..2.05 | m=1 part=C
+$a_1 = 1$, $b_1 = 2$, $c_1 = 3$, and $a_{n+1} = \frac{a_n + b_n}{2}$, $b_{n+1} = \frac{b_n + c_n}{2}$, $c_{n+1} = \frac{c_n + a_n}{2}$. Find $\displaystyle\sum_{n\ge1} b_nc_n(a_{n+1} - a_n) + \sum_{n\ge1}(b_{n+1}c_{n+1} - b_nc_n)\,a_{n+1}$ (to two decimal places).
+
+### Method 1: Shortcut, the two sums telescope together
+1. Add the $n$-th terms: $b_nc_na_{n+1} - b_nc_na_n + b_{n+1}c_{n+1}a_{n+1} - b_nc_na_{n+1} = a_{n+1}b_{n+1}c_{n+1} - a_nb_nc_n$.
+2. So the total is $\lim a_nb_nc_n - a_1b_1c_1$.
+3. The sum $a_n + b_n + c_n = 6$ never changes, and the differences halve each step (the averaging matrix has other eigenvalues of size $\frac12$), so all three tend to 2.
+4. Total $2^3 - 1\cdot2\cdot3 = 8 - 6 = 2$. **Answer 2.00.**
+
+### Check it by computer
+```python
+a, b, c = 1.0, 2.0, 3.0
+total = 0
+for _ in range(200):
+    A, B, C = (a + b)/2, (b + c)/2, (c + a)/2
+    total += b*c*(A - a) + (B*C - b*c)*A
+    a, b, c = A, B, C
+print(total)
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Telescoping series](https://en.wikipedia.org/wiki/Telescoping_series)
+
+## Q48 | num | Multivariable calculus · surface area | 4.50..4.60 | m=1 part=C
+$S = \{(x, y, z) : x^2 + y^2 + z^2 = 4,\ (x - 1)^2 + y^2 \le 1,\ z \ge 0\}$: the part of the upper hemisphere of radius 2 inside the cylinder through the centre (Viviani's window). Find its area (to two decimal places).
+
+### Method 1: Shortcut, project onto the disc and use polar coordinates
+1. For $z = \sqrt{4 - r^2}$, the area element is $\frac{2}{\sqrt{4 - r^2}}\,r\,dr\,d\theta$.
+2. The disc $(x - 1)^2 + y^2 \le 1$ is $r \le 2\cos\theta$, $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$.
+3. Inner integral: $\int_0^{2\cos\theta}\frac{2r}{\sqrt{4 - r^2}}\,dr = 2\left(2 - 2|\sin\theta|\right) = 4 - 4|\sin\theta|$.
+4. Outer: $\int_{-\pi/2}^{\pi/2}(4 - 4|\sin\theta|)\,d\theta = 4\pi - 8 \approx 4.57$. **Answer 4.57.**
+5. A slip is to drop the absolute value on $\sin\theta$, which gives $4\pi$.
+
+### Check it by computer
+```python
+from scipy.integrate import dblquad
+from math import cos, sqrt, pi
+v = dblquad(lambda r, t: 2*r/sqrt(4 - r*r) if r < 2 else 0, -pi/2, pi/2, lambda t: 0, lambda t: 2*cos(t)*(1 - 1e-12))[0]
+print(v, 4*pi - 8)
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Viviani's curve](https://en.wikipedia.org/wiki/Viviani%27s_curve)
+
+## Q49 | num | Combinatorics · Stirling numbers | 14.95..15.05 | m=1 part=C
+In $P_7(x)$ take the basis $s_0 = 1$ and $s_r(x) = x(x - 1)\cdots(x - r + 1)$ for $r = 1, \dots, 7$. If $x^5 = \sum_{k=0}^{7}\alpha_{5,k}\,s_k(x)$, find $\alpha_{5,2}$ (to two decimal places).
+
+### Method 1: Shortcut, the coefficients are Stirling numbers of the second kind
+1. $x^n = \sum_k S(n, k)\,x(x - 1)\cdots(x - k + 1)$, where $S(n, k)$ counts ways to split $n$ objects into $k$ non-empty groups.
+2. $S(5, 2) = 2^4 - 1 = 15$ (each of the last four objects goes with the first object or not, minus the case "all together"). **Answer 15.00.**
+
+### Method 2: Plug in small values
+1. At $x = 0$: $0 = \alpha_{5,0}$. At $x = 1$: $1 = \alpha_{5,1}$.
+2. At $x = 2$: $32 = \alpha_{5,1}\cdot2 + \alpha_{5,2}\cdot2$, so $\alpha_{5,2} = 15$.
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+- [Stirling numbers of the second kind](https://en.wikipedia.org/wiki/Stirling_numbers_of_the_second_kind)
+
+## Q50 | num | Linear algebra · characteristic polynomial | 31 | m=1 part=C
+$M$ is the $5 \times 5$ matrix with 2s just below the diagonal ($m_{21} = m_{32} = m_{43} = m_{54} = 2$), last column $(-1, -4, 0, 3, 2)^T$, and zeros elsewhere. If $p(x)$ is the characteristic polynomial of $M$, find $p(2) - 1$.
+
+### Method 1: Shortcut, a scaled companion matrix
+1. For a companion-type matrix with sub-diagonal entries $d$ and last column $c$, $\det(xI - M) = x^5 - c_5x^4 - d\,c_4x^3 - d^2c_3x^2 - d^3c_2x - d^4c_1$.
+2. With $d = 2$ and $c = (-1, -4, 0, 3, 2)$: $p(x) = x^5 - 2x^4 - 6x^3 - 0\cdot x^2 + 32x + 16$.
+3. $p(2) = 32 - 32 - 48 + 64 + 16 = 32$, so $p(2) - 1 = 31$. **Answer 31.**
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x')
+M = sp.Matrix([[0,0,0,0,-1],[2,0,0,0,-4],[0,2,0,0,0],[0,0,2,0,3],[0,0,0,2,2]])
+p = M.charpoly(x).as_expr()
+print(sp.expand(p), p.subs(x, 2) - 1)
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+- [Companion matrix](https://en.wikipedia.org/wiki/Companion_matrix)
+
+## Q51 | num | Differential equations · Cauchy–Euler equation | 6 | m=2 part=C
+For $\alpha \in (-2\pi, 0)$, consider $x^2y'' + \alpha xy' + y = 0$ for $x > 0$. $D$ is the set of $\alpha \in (-2\pi, 0)$ for which every real solution tends to 0 as $x \to 0^+$. Find the number of integers in $D$.
+
+### Method 1: Shortcut, both roots must have positive real part
+1. Try $y = x^r$: $r(r - 1) + \alpha r + 1 = 0$, that is $r^2 + (\alpha - 1)r + 1 = 0$.
+2. Solutions are built from $x^r$ (or $x^a\cos(b\log x)$, $x^a\sin(b\log x)$ for complex $r = a \pm bi$, or $x^r\log x$ for a double root). All of them tend to 0 as $x \to 0^+$ exactly when the real parts of the roots are positive.
+3. The sum of the roots is $1 - \alpha > 0$ and their product is $1 > 0$. Real roots: same sign and positive sum, so both positive. Complex roots: real part $\frac{1 - \alpha}{2} > 0$. A double root $r = 1$ ($\alpha = -1$) also works, since $x\log x \to 0$.
+4. So $D$ is the whole interval $(-2\pi, 0)$. Since $2\pi \approx 6.28$, its integers are $-6, -5, \dots, -1$. **Answer 6.**
+
+### Sources
+- [Lesson: Differential equations](/lessons/differential-equations)
+- [Cauchy–Euler equation](https://en.wikipedia.org/wiki/Cauchy%E2%80%93Euler_equation)
+
+## Q52 | num | Real analysis · limits of integrals | 0.24..0.26 | m=2 part=C
+Find $\displaystyle\lim_{t\to\infty}\frac{1}{\log\left(t^2 + \frac{1}{t^2}\right)}\int_1^{\pi t}\frac{\sin^2(5x)}{x}\,dx$ (to two decimal places).
+
+### Method 1: Shortcut, $\sin^2$ averages to $\frac12$
+1. $\sin^2(5x) = \frac12 - \frac12\cos(10x)$. So the integral is $\frac12\log(\pi t) - \frac12\int_1^{\pi t}\frac{\cos 10x}{x}\,dx$, and the last integral stays bounded (it converges as $t \to \infty$).
+2. So the numerator behaves like $\frac12\log t$, and the denominator like $\log t^2 = 2\log t$.
+3. The ratio tends to $\frac{1/2}{2} = \frac14$. **Answer 0.25.**
+
+### Check it by computer
+```python
+from math import log, pi
+from scipy.special import sici
+for t in [1e8, 1e50, 1e150]:
+    I = 0.5*log(pi*t) - 0.5*(sici(10*pi*t)[1] - sici(10)[1])
+    print(t, I / (2*log(t) + log(1 + t**-4)))  # creeps down to 0.25
+```
+
+### Sources
+- [Lesson: Riemann integration](/lessons/riemann-integration)
+- [Trigonometric integral](https://en.wikipedia.org/wiki/Trigonometric_integral)
+
+## Q53 | num | Multivariable calculus · change of variables | 1.95..2.05 | m=2 part=C
+$T = \{(x, y) : |x| + |y| \le 1\}$, the square with corners $(\pm1, 0)$, $(0, \pm1)$. Find $\displaystyle\iint_T \left(\cos(\pi(x - y)) - \cos(\pi(x + y))\right)^2 dx\,dy$ (to two decimal places).
+
+### Method 1: Shortcut, rotate with $u = x + y$, $v = x - y$
+1. In $u, v$ the square $T$ becomes $|u| \le 1$, $|v| \le 1$ (since $|x| + |y| = \max(|u|, |v|)$), and $dx\,dy = \frac12\,du\,dv$.
+2. The integrand is $(\cos\pi v - \cos\pi u)^2 = \cos^2\pi v - 2\cos\pi u\cos\pi v + \cos^2\pi u$.
+3. Over $[-1, 1]^2$: $\iint\cos^2\pi v = 2\cdot1 = 2$, the same for $\cos^2\pi u$, and $\iint\cos\pi u\cos\pi v = 0\cdot0 = 0$.
+4. Total $\frac12(2 + 2) = 2$. **Answer 2.00.**
+
+### Check it by computer
+```python
+import numpy as np
+from scipy.integrate import dblquad
+f = lambda y, x: (np.cos(np.pi*(x - y)) - np.cos(np.pi*(x + y)))**2
+print(dblquad(f, -1, 1, lambda x: -(1 - abs(x)), lambda x: 1 - abs(x))[0])
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Change of variables in multiple integrals](https://en.wikipedia.org/wiki/Integration_by_substitution#Substitution_for_multiple_variables)
+
+## Q54 | num | Multivariable calculus · integrals over a ball | 4.70..4.90 | m=2 part=C
+$S$ is the open unit ball in $\mathbb{R}^3$. Find $\displaystyle\frac{1}{\pi}\iiint_S\left((x - 2y + z)^2 + (2x - y - z)^2 + (x - y + 2z)^2\right)dV$ (to two decimal places).
+
+### Method 1: Shortcut, cross terms vanish by symmetry
+1. Over the ball, $\iiint xy\,dV = \iiint yz\,dV = \iiint zx\,dV = 0$ (odd in one variable), and $\iiint x^2\,dV = \frac13\iiint r^2\,dV = \frac13\cdot\frac{4\pi}{5} = \frac{4\pi}{15}$.
+2. So $\iiint(\mathbf{v}\cdot\mathbf{x})^2\,dV = |\mathbf{v}|^2\cdot\frac{4\pi}{15}$ for any fixed vector $\mathbf{v}$.
+3. The three vectors $(1, -2, 1)$, $(2, -1, -1)$, $(1, -1, 2)$ each have $|\mathbf{v}|^2 = 6$, so the integral is $18\cdot\frac{4\pi}{15} = \frac{24\pi}{5}$.
+4. Divided by $\pi$: $\frac{24}{5} = 4.8$. **Answer 4.80.**
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+p = rng.uniform(-1, 1, (2_000_000, 3)); p = p[(p**2).sum(1) < 1]
+x, y, z = p.T
+f = (x - 2*y + z)**2 + (2*x - y - z)**2 + (x - y + 2*z)**2
+print(f.mean() * (4/3))
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Spherical coordinate system](https://en.wikipedia.org/wiki/Spherical_coordinate_system)
+
+## Q55 | num | Real analysis · limits of sums | 0.30..0.40 | m=2 part=C
+$a_n = \displaystyle\sum_{k=1}^{n}\frac{k^2}{n^3 + k}$. Find $\lim_{n\to\infty}a_n$ (to two decimal places).
+
+### Method 1: Shortcut, squeeze between two sums of squares
+1. For $1 \le k \le n$: $\frac{k^2}{n^3 + n} \le \frac{k^2}{n^3 + k} \le \frac{k^2}{n^3}$.
+2. $\sum k^2 = \frac{n(n + 1)(2n + 1)}{6}$, so both bounds tend to $\frac{2}{6} = \frac13$.
+3. The limit is $\frac13 \approx 0.33$. **Answer 0.33.**
+
+### Check it by computer
+```python
+n = 10**6
+print(sum(k*k/(n**3 + k) for k in range(1, n + 1)))
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Squeeze theorem](https://en.wikipedia.org/wiki/Squeeze_theorem)
+
+## Q56 | num | Real analysis · counting roots | 5 | m=2 part=C
+$f(x) = x^3 - 4x^2 + 4x - 6$ and $S(c) = \{x \in \mathbb{R} : f(x) = c\}$. Find $|S(-7)| + |S(-5)| + |S(3)|$.
+
+### Method 1: Shortcut, compare $c$ with the turning values
+1. $f'(x) = 3x^2 - 8x + 4 = (3x - 2)(x - 2)$: local maximum at $x = \frac23$, local minimum at $x = 2$.
+2. $f\left(\frac23\right) = -\frac{130}{27} \approx -4.81$ and $f(2) = -6$.
+3. $c = -7 < -6$: one root. $-6 < -5 < -4.81$: three roots. $c = 3 > -4.81$: one root.
+4. Total $1 + 3 + 1 = 5$. **Answer 5.**
+
+### Check it by computer
+```python
+import numpy as np
+for c in [-7, -5, 3]:
+    r = np.roots([1, -4, 4, -6 - c])
+    print(c, sum(abs(z.imag) < 1e-9 for z in r))
+```
+
+### Sources
+- [Lesson: Maxima and minima](/lessons/maxima-and-minima)
+- [Cubic equation](https://en.wikipedia.org/wiki/Cubic_equation)
+
+## Q57 | num | Multivariable calculus · symmetry of double integrals | 4.4..4.6 | m=2 part=C
+$c > 0$ satisfies $\int_0^c e^{s^2}\,ds = 3$. Find $\displaystyle\int_0^c\left(\int_x^c e^{x^2 + y^2}\,dy\right)dx$ (to one decimal place).
+
+### Method 1: Shortcut, half of a full square
+1. The region $0 \le x \le y \le c$ is half of the square $[0, c]^2$, cut along the diagonal.
+2. The integrand $e^{x^2}e^{y^2}$ is symmetric in $x$ and $y$, so the two halves give equal integrals.
+3. The full square gives $\left(\int_0^c e^{s^2}\,ds\right)^2 = 9$, so the answer is $\frac92 = 4.5$. **Answer 4.5.**
+
+### Check it by computer
+```python
+from scipy.integrate import quad, dblquad
+from scipy.optimize import brentq
+from math import exp
+c = brentq(lambda c: quad(lambda s: exp(s*s), 0, c)[0] - 3, 0.1, 3)
+print(c, dblquad(lambda y, x: exp(x*x + y*y), 0, c, lambda x: x, lambda x: c)[0])
+```
+
+### Sources
+- [Lesson: Integration techniques](/lessons/integration-techniques)
+- [Fubini's theorem](https://en.wikipedia.org/wiki/Fubini%27s_theorem)
+
+## Q58 | num | Linear algebra · spaces of functions | 5 | m=2 part=C
+A function on $[0, 1]$ is piecewise linear with nodes $0 = t_0 < t_1 < \dots < t_k < t_{k+1} = 1$ if on each $(t_{j-1}, t_j)$ it equals $a_j + b_jt$. $V$ is the space of continuous piecewise linear functions on $[0, 1]$ with nodes $\frac14, \frac12, \frac34$. Find $\dim V$.
+
+### Method 1: Shortcut, a continuous one is fixed by its values at the nodes
+1. A continuous piecewise linear function is fixed by its values at $0, \frac14, \frac12, \frac34, 1$: join them by straight lines.
+2. Any five values give such a function, so $V \cong \mathbb{R}^5$ ("hat" functions form a basis). **Answer 5.**
+3. Counting $2 \times 4 = 8$ parameters and subtracting 3 continuity conditions gives the same 5; forgetting continuity gives the wrong 8.
+
+### Sources
+- [Lesson: Vector spaces, basis and rank](/lessons/vector-spaces-basis-rank)
+- [Piecewise linear function](https://en.wikipedia.org/wiki/Piecewise_linear_function)
+
+## Q59 | num | Real analysis · binomial sums | 0.98..1.02 | m=2 part=C
+$a_n = \dfrac{1}{n^{n-1}}\displaystyle\sum_{k=0}^{n}\binom{n}{k}\frac{n^k}{k + 1}$ and $\beta = \lim_{n\to\infty}a_n$. Find $\log\beta$ (to two decimal places).
+
+### Method 1: Shortcut, integrate the binomial theorem
+1. $\int_0^1(1 + nt)^n\,dt = \sum_k\binom{n}{k}\frac{n^k}{k + 1}$ (expand and integrate term by term).
+2. The left side is $\frac{(1 + n)^{n+1} - 1}{n(n + 1)}$.
+3. So $a_n = \frac{(n + 1)^{n+1} - 1}{n^n(n + 1)} \approx \left(1 + \frac1n\right)^n \to e$.
+4. $\beta = e$ and $\log\beta = 1$. **Answer 1.00.**
+
+### Check it by computer
+```python
+from fractions import Fraction
+from math import comb, log
+n = 400
+a = sum(Fraction(comb(n, k) * n**k, k + 1) for k in range(n + 1)) / Fraction(n)**(n - 1)
+print(log(float(a)))
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Binomial theorem](https://en.wikipedia.org/wiki/Binomial_theorem)
+
+## Q60 | num | Real analysis · Taylor series | 1.50..1.70 | m=2 part=C
+$f(x) = \sin^{-1}x$ on $(-1, 1)$. If $a_6$ is the coefficient of $x^6$ in the Taylor series of $(f(x))^2$ about 0, find $9a_6$ (to two decimal places).
+
+### Method 1: Shortcut, the known series of $(\sin^{-1}x)^2$
+1. $(\sin^{-1}x)^2 = \frac12\sum_{n\ge1}\frac{(2x)^{2n}}{n^2\binom{2n}{n}}$.
+2. For $n = 3$: $\frac12\cdot\frac{2^6}{9\cdot20} = \frac{64}{360} = \frac{8}{45}$.
+3. $9a_6 = \frac{8}{5} = 1.6$. **Answer 1.60.**
+
+### Method 2: Square the series of $\sin^{-1}x$
+1. $\sin^{-1}x = x + \frac{x^3}{6} + \frac{3x^5}{40} + \dots$
+2. The $x^6$ coefficient of the square is $2\cdot\frac{3}{40} + \left(\frac16\right)^2 = \frac{3}{20} + \frac{1}{36} = \frac{27 + 5}{180} = \frac{8}{45}$. Same answer.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x')
+print(9 * sp.series(sp.asin(x)**2, x, 0, 8).removeO().coeff(x, 6))
+```
+
+### Sources
+- [Lesson: Mean value theorem and Taylor series](/lessons/mean-value-theorem-and-taylor)
+- [Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions)

@@ -835,3 +835,369 @@ print(1.5*R*T0, 1.5*R*1.5*T0, 4.5*R*T0)        # W, dU (isobaric), the 9/2 RT0 o
 ### Sources
 - [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
 - [Isobaric process](https://en.wikipedia.org/wiki/Isobaric_process)
+
+## Q41 | num | Electronics · p-n junction | 1.6 | m=1 neg=0 part=C hint="Type the width in micrometres, rounded to one decimal place."
+A p-n junction has acceptor concentration $10^{23}$ m$^{-3}$ on the p-side and donor concentration $10^{22}$ m$^{-3}$ on the n-side. The depletion region on the p-side is 0.16 $\mu$m wide. How wide is it on the n-side, in $\mu$m?
+
+### Method 1: Shortcut, the two sides hold equal and opposite charge
+1. The depletion region is neutral overall: $N_Ax_p = N_Dx_n$.
+2. $x_n = x_p\,\dfrac{N_A}{N_D} = 0.16\times10 = 1.6\ \mu$m. **Answer 1.6.**
+3. The lightly doped side gets the wider depletion layer, which is why the n-side is ten times wider here.
+
+### Check it by computer
+```python
+print(0.16 * 1e23 / 1e22)   # 1.6
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Depletion region](https://en.wikipedia.org/wiki/Depletion_region)
+
+## Q42 | num | Mathematical methods · Jacobians | -4 | m=1 neg=0 part=C note="Marks to all (MTA): JAM gave every candidate this mark, probably because the sign of the Jacobian (−4 here) or its size (4) could both be argued as the expected entry."
+The coordinates $(x, y, z)$ are changed to $(u, v, w)$ by $u = 2x + 3y - z$, $v = x - 4y + z$, $w = x + y$. Find the Jacobian $\dfrac{\partial(u, v, w)}{\partial(x, y, z)}$.
+
+### Method 1: Shortcut, determinant of the coefficient matrix
+1. For a linear map the Jacobian is the determinant of its coefficients: $\begin{vmatrix}2 & 3 & -1\\ 1 & -4 & 1\\ 1 & 1 & 0\end{vmatrix}$.
+2. Expand along the last row: $1\cdot(3\cdot1 - (-1)(-4)) - 1\cdot(2\cdot1 - (-1)\cdot1) + 0 = (3 - 4) - (2 + 1) = -4$. **Answer $-4$.**
+3. Its size, 4, is the factor by which the map scales volumes; the minus sign says it reverses orientation.
+
+### Check it by computer
+```python
+import numpy as np
+print(round(np.linalg.det([[2, 3, -1], [1, -4, 1], [1, 1, 0]]), 6))   # -4.0
+```
+
+### Sources
+- [Lesson: Systems of equations and determinants](/lessons/systems-of-equations-and-determinants)
+- [Jacobian matrix and determinant](https://en.wikipedia.org/wiki/Jacobian_matrix_and_determinant)
+
+## Q43 | num | Mathematical methods · cross product | 4.2..4.4 | m=1 neg=0 part=C hint="Round to one decimal place."
+A triangle OAB has $\vec{OA} = \hat x + 2\hat y + \hat z$ and $\vec{OB} = 2\hat x - \hat y + 3\hat z$. Find its area.
+
+### Method 1: Shortcut, half the cross product
+1. $\vec{OA}\times\vec{OB} = (2\cdot3 - 1\cdot(-1),\ 1\cdot2 - 1\cdot3,\ 1\cdot(-1) - 2\cdot2) = (7, -1, -5)$.
+2. Its length is $\sqrt{49 + 1 + 25} = \sqrt{75} = 8.660$.
+3. Area $= \tfrac12\sqrt{75} = 4.33 \approx 4.3$. **Answer 4.3.**
+
+### Check it by computer
+```python
+import numpy as np
+print(np.linalg.norm(np.cross([1, 2, 1], [2, -1, 3])) / 2)   # 4.330
+```
+
+### Sources
+- [Cross product](https://en.wikipedia.org/wiki/Cross_product)
+- [MIT OCW 18.02: Multivariable Calculus](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)
+
+## Q44 | num | Classical mechanics · torque | 85..88 | m=1 neg=0 part=C note="The key's value is the torque of gravity alone about O. The normal force also has a torque about O; the total torque is mg sinθ times the distance from O to the incline, h cosθ, which needs h. See step 4." hint="Type the torque in N m, rounded to the nearest integer."
+A 1 kg particle starts from rest at the top of a frictionless incline that makes $\pi/6$ with the horizontal. In the figure the incline's top is directly above the point O on the ground (the vertical side, of height $h$, runs from the top down to O), and the slope runs down to the right. Take $g = 10$ m/s$^2$. Find the magnitude of the torque on the particle about O after 2 s, in N m.
+
+### Method 1: Shortcut, gravity's lever arm is the horizontal distance from O
+1. Acceleration along the slope: $g\sin30^\circ = 5$ m/s$^2$. In 2 s it slides $s = \tfrac12\cdot5\cdot4 = 10$ m.
+2. Its horizontal distance from the vertical line through O is $s\cos30^\circ = 8.66$ m.
+3. Torque of gravity about O: $mg\times8.66 = 10\times8.66 = 86.6 \approx 87$ N m. **Answer 87** (the key accepts 85 to 88).
+4. Strictly, the normal force $mg\cos30^\circ$ also has a torque about O. Adding it, the total torque equals the net force $mg\sin30^\circ$ times the distance from O to the slope, $h\cos30^\circ$, which is constant and needs $h$ (not given). The expected answer counts gravity's torque only.
+
+### Check it by computer
+```python
+import math
+th = math.pi / 6
+s = 0.5 * 10 * math.sin(th) * 2**2
+print(s, 1 * 10 * s * math.cos(th))   # 10.0 86.6
+```
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [Torque](https://en.wikipedia.org/wiki/Torque)
+
+## Q45 | num | Classical mechanics · centre of mass | 0.36..0.40 | m=1 neg=0 part=C hint="Answer in units of R, rounded to two decimal places."
+A solid hemisphere of mass $M$ and radius $R$ has moment of inertia $\tfrac25MR^2$ about an axis that passes through it parallel to its flat face. How far is this axis from the hemisphere's centre of mass, in units of $R$?
+
+### Method 1: Shortcut, recognise the axis
+1. $\tfrac25MR^2$ is the moment of inertia of the hemisphere about a diameter of its flat face (half a sphere, half the mass, same $\tfrac25MR^2$ form). So the axis lies in the flat face, through its centre.
+2. The centre of mass of a solid hemisphere is $\tfrac38R$ from the flat face along the symmetry axis.
+3. Distance $= \tfrac38 = 0.375 \approx 0.38$. **Answer 0.38** (the key accepts 0.36 to 0.40).
+
+### Method 2: Centre of mass by integration
+1. Slice into discs of radius $\sqrt{R^2 - z^2}$ at height $z$: $\bar z = \dfrac{\int_0^R z(R^2 - z^2)\,dz}{\int_0^R(R^2 - z^2)\,dz} = \dfrac{R^4/4}{2R^3/3} = \dfrac{3R}{8}$.
+
+### Check it by computer
+```python
+import sympy as sp
+z, R = sp.symbols('z R', positive=True)
+print(sp.integrate(z*(R**2 - z**2), (z, 0, R)) / sp.integrate(R**2 - z**2, (z, 0, R)))   # 3*R/8
+```
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [List of moments of inertia](https://en.wikipedia.org/wiki/List_of_moments_of_inertia)
+
+## Q46 | num | Optics · Fresnel reflection | 0.10..0.12 | m=1 neg=0 part=C hint="Answer as a multiple of the incident intensity, rounded to two decimal places."
+A collimated beam of intensity $I_0$ falls normally from air on a flat dielectric of refractive index 2.0. What is the reflected intensity, as a multiple of $I_0$?
+
+### Method 1: Shortcut, $R = \left(\dfrac{n_2 - n_1}{n_2 + n_1}\right)^2$
+1. At normal incidence the reflectance is $\left(\dfrac{2 - 1}{2 + 1}\right)^2 = \dfrac19$.
+2. $I_r = 0.111\,I_0 \approx 0.11\,I_0$. **Answer 0.11.**
+
+### Check it by computer
+```python
+print(((2 - 1) / (2 + 1)) ** 2)   # 0.111
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Fresnel equations](https://en.wikipedia.org/wiki/Fresnel_equations)
+
+## Q47 | num | Electrostatics · dielectrics and bound charge | 7.90..8.10 | m=1 neg=0 part=C hint="Type the charge in coulombs, rounded to two decimal places."
+A charge of $-9$ C sits at the centre of a spherical shell of linear dielectric (relative permittivity 9), inner radius 0.1 m, outer radius 0.2 m. What is the total (bound) charge induced on the inner surface of the shell, in C?
+
+### Method 1: Shortcut, bound charge $= -q\left(1 - \tfrac{1}{\varepsilon_r}\right)$ at the inner surface
+1. Inside the dielectric, $\mathbf D = \dfrac{q}{4\pi r^2}\hat r$ and $\mathbf P = \left(1 - \dfrac1{\varepsilon_r}\right)\mathbf D$.
+2. On the inner surface the outward normal of the dielectric points towards the centre, so $Q_b = -\left(1 - \dfrac1{\varepsilon_r}\right)q$.
+3. With $q = -9$ C and $\varepsilon_r = 9$: $Q_b = -\tfrac89(-9) = +8$ C. **Answer 8.**
+4. It screens the central charge: the field inside the dielectric is that of $-9 + 8 = -1$ C, i.e. reduced by $\varepsilon_r = 9$. The outer surface carries $-8$ C.
+
+### Sources
+- [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
+- [Polarization density](https://en.wikipedia.org/wiki/Polarization_density)
+
+## Q48 | num | Electronics · Zener regulator | 6.2 | m=1 neg=0 part=C hint="Type the voltage in volts, rounded to one decimal place."
+A 20 V battery feeds a 500 Ω resistor into a node X. A Zener diode (10 V, 2 W) runs from X to ground, reverse biased. From X a 1 kΩ resistor and then an ordinary diode (turn-on 0.7 V, forward biased) lead to a 2 kΩ load returning to ground. Find the voltage $V_L$ across the 2 kΩ load, in V.
+
+### Method 1: Shortcut, the Zener pins X at 10 V
+1. Without the Zener, X would sit far above 10 V, so the Zener conducts and holds X at 10 V.
+2. Load branch: $I = \dfrac{10 - 0.7}{1\text{ k} + 2\text{ k}} = 3.1$ mA.
+3. $V_L = 3.1\text{ mA}\times2\text{ k}\Omega = 6.2$ V. **Answer 6.2.**
+4. Check the Zener: the 500 Ω carries $(20 - 10)/500 = 20$ mA, so the Zener takes $20 - 3.1 = 16.9$ mA, dissipating 0.17 W, well under 2 W.
+
+### Check it by computer
+```python
+I = (10 - 0.7) / 3000
+print(I * 2000, (20 - 10) / 500 - I)   # 6.2 V, Zener current 0.0169 A
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Zener diode](https://en.wikipedia.org/wiki/Zener_diode)
+
+## Q49 | num | Statistical mechanics · Fermi-Dirac distribution | 5.55..5.57 | m=1 neg=0 part=C hint="Type the energy in eV, rounded to two decimal places."
+A system has Fermi energy 5.5 eV. At 500 K, at what energy is the occupation probability 0.2? Use $k_B = 8.62\times10^{-5}$ eV/K.
+
+### Method 1: Shortcut, invert the Fermi function
+1. $f = \dfrac{1}{e^{(E - E_F)/kT} + 1} = 0.2$ gives $e^{(E - E_F)/kT} = 4$.
+2. $kT = 8.62\times10^{-5}\times500 = 0.0431$ eV, so $E - E_F = 0.0431\ln4 = 0.0598$ eV.
+3. $E = 5.5 + 0.0598 = 5.56$ eV. **Answer 5.56.**
+4. A probability below one half means a level above $E_F$, as found.
+
+### Check it by computer
+```python
+import math
+print(5.5 + 8.62e-5 * 500 * math.log(4))   # 5.5597
+```
+
+### Sources
+- [Lesson: Statistical mechanics](/lessons/statistical-mechanics)
+- [Fermi-Dirac statistics](https://en.wikipedia.org/wiki/Fermi%E2%80%93Dirac_statistics)
+
+## Q50 | num | Thermodynamics · entropy | 0.44..0.48 | m=1 neg=0 part=C hint="Answer in units of R, rounded to two decimal places."
+One mole of an ideal monatomic gas in a closed rigid container is heated from 273 K to 303 K, then from 303 K to 373 K. Find the total change in its entropy, in units of $R$.
+
+### Method 1: Shortcut, entropy is a state function
+1. At constant volume $\Delta S = C_v\ln\dfrac{T_f}{T_i}$, and only the end points matter: the stop at 303 K changes nothing.
+2. $\Delta S = \tfrac32R\ln\dfrac{373}{273} = 1.5\times0.3121\,R = 0.468\,R \approx 0.47\,R$. **Answer 0.47.**
+3. Using $C_p = \tfrac52R$ (constant pressure) would give 0.78, but a closed container keeps the volume fixed.
+
+### Check it by computer
+```python
+import math
+print(1.5 * math.log(373 / 273))   # 0.468
+```
+
+### Sources
+- [Lesson: Thermodynamics laws](/lessons/thermodynamics-laws)
+- [Entropy (classical thermodynamics)](https://en.wikipedia.org/wiki/Entropy_(classical_thermodynamics))
+
+## Q51 | num | Solid state physics · Bragg's law | 1.32 | m=2 neg=0 part=C hint="Type the spacing in ångström, rounded to two decimal places."
+A simple cubic crystal is studied with monochromatic X-rays of wavelength 1.32 Å. What is the smallest interplanar spacing $d$ that can be measured using second-order diffraction?
+
+### Method 1: Shortcut, $\sin\theta$ cannot exceed 1
+1. Bragg's law in second order: $2d\sin\theta = 2\lambda$, so $d = \lambda/\sin\theta$.
+2. Since $\sin\theta \le 1$, $d \ge \lambda$. The smallest measurable spacing is $d = \lambda = 1.32$ Å (reflection straight back, $\theta = 90^\circ$). **Answer 1.32.**
+3. In first order the limit would be $\lambda/2 = 0.66$ Å; higher orders need larger spacings, which is the point of the question.
+
+### Sources
+- [Bragg's law](https://en.wikipedia.org/wiki/Bragg%27s_law)
+- [MIT OCW 3.091: Introduction to Solid-State Chemistry](https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/)
+
+## Q52 | num | Electronics · BJT biasing | 1.10..1.15 | m=2 neg=0 part=C hint="Type the current in mA, rounded to two decimal places."
+An npn transistor ($\beta = 100$, $V_{BE} = 0.7$ V) runs from $V_{CC} = 15$ V. Its base is fed by a voltage divider: 20 kΩ from $V_{CC}$ to the base and 5 kΩ from the base to ground. The collector connects to $V_{CC}$ through 10 kΩ, and the emitter goes to ground through 2 kΩ. Find the collector current $I_C$ in mA.
+
+### Method 1: Shortcut, divider voltage minus $V_{BE}$ across the emitter resistor
+1. The divider gives $V_B \approx 15\times\dfrac{5}{25} = 3$ V (ignoring the small base current).
+2. $V_E = 3 - 0.7 = 2.3$ V, so $I_E = 2.3/2\text{ k} = 1.15$ mA and $I_C = \tfrac{\beta}{\beta + 1}I_E = 1.14$ mA.
+3. This quick estimate gives about 1.14 mA; the exact value, with the base current included, comes out in Method 2.
+
+### Method 2: Thevenin equivalent of the divider (exact)
+1. $V_{Th} = 3$ V, $R_{Th} = 20\text{ k}\,\|\,5\text{ k} = 4$ kΩ.
+2. Base loop: $V_{Th} = I_BR_{Th} + V_{BE} + (\beta + 1)I_BR_E$, so $I_B = \dfrac{3 - 0.7}{4 + 101\times2}\text{ mA} = 11.17\ \mu$A.
+3. $I_C = \beta I_B = 1.12$ mA. **Answer 1.12.**
+4. Check active mode: $V_{CE} = 15 - 1.117\times10 - 1.128\times2 = 1.58$ V, comfortably above saturation.
+
+### Check it by computer
+```python
+VT, RT = 15 * 5 / 25, 20 * 5 / 25          # volts, kilo-ohms
+IB = (VT - 0.7) / (RT + 101 * 2)           # mA
+print(round(100 * IB, 4), round(15 - 100*IB*10 - 101*IB*2, 3))   # 1.1165 mA, VCE 1.58 V
+```
+
+### Sources
+- [Lesson: Basic electronics](/lessons/basic-electronics)
+- [Bipolar transistor biasing](https://en.wikipedia.org/wiki/Bipolar_transistor_biasing)
+
+## Q53 | num | Mathematical methods · Taylor series | -0.034..-0.032 | m=2 neg=0 part=C hint="Round to three decimal places."
+In the Taylor series of $F(x) = e^x\sin x$ about $x = 0$, what is the coefficient of $x^5$?
+
+### Method 1: Shortcut, $e^x\sin x = \operatorname{Im}e^{(1+i)x}$
+1. $e^{(1+i)x} = \sum \dfrac{(1+i)^n}{n!}x^n$, so the $x^5$ coefficient of $e^x\sin x$ is $\dfrac{\operatorname{Im}(1+i)^5}{5!}$.
+2. $(1+i)^2 = 2i$, $(1+i)^4 = -4$, $(1+i)^5 = -4 - 4i$, so $\operatorname{Im} = -4$.
+3. Coefficient $= -4/120 = -1/30 = -0.033$. **Answer $-0.033$.**
+
+### Method 2: Multiply the series
+1. Collect $x^5$ from $\left(1 + x + \tfrac{x^2}{2} + \tfrac{x^3}{6} + \tfrac{x^4}{24}\right)\left(x - \tfrac{x^3}{6} + \tfrac{x^5}{120}\right)$: $\tfrac{1}{24} - \tfrac{1}{12} + \tfrac{1}{120} = \tfrac{5 - 10 + 1}{120} = -\tfrac{1}{30}$.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x')
+print(sp.series(sp.exp(x) * sp.sin(x), x, 0, 7).removeO().coeff(x, 5))   # -1/30
+```
+
+### Sources
+- [Lesson: Mean value theorem and Taylor](/lessons/mean-value-theorem-and-taylor)
+- [Taylor series](https://en.wikipedia.org/wiki/Taylor_series)
+
+## Q54 | num | Nuclear physics · Q-value | 0.4 | m=2 neg=0 part=C hint="Type the energy in MeV, rounded to one decimal place."
+A nitrogen-14 nucleus at rest is hit by an alpha particle: $^4_2\text{He} + {}^{14}_7\text{N} \to {}^{17}_8\text{O} + {}^1_1\text{H}$. The masses are 4.003 u, 14.003 u, 16.999 u and 1.008 u respectively ($1\text{ u} = 931.5$ MeV/$c^2$). The kinetic energies of the alpha particle and the proton are 5.314 MeV and 4.012 MeV. Find the kinetic energy of the oxygen-17 nucleus, in MeV.
+
+### Method 1: Shortcut, energy balance with the Q-value
+1. $Q = (m_{He} + m_N - m_O - m_H)c^2 = (18.006 - 18.007)\times931.5 = -0.9315$ MeV (the reaction absorbs energy).
+2. Energy conservation: $K_\alpha + Q = K_O + K_p$.
+3. $K_O = 5.314 - 0.9315 - 4.012 = 0.3705 \approx 0.4$ MeV. **Answer 0.4.**
+4. The common slip is to add $|Q|$ instead of subtracting it; the masses show the products are heavier.
+
+### Check it by computer
+```python
+Q = (4.003 + 14.003 - 16.999 - 1.008) * 931.5
+print(round(Q, 4), round(5.314 + Q - 4.012, 4))   # -0.9315 0.3705
+```
+
+### Sources
+- [Q value (nuclear science)](https://en.wikipedia.org/wiki/Q_value_(nuclear_science))
+- [MIT OCW 22.02: Introduction to Applied Nuclear Physics](https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/)
+
+## Q55 | num | Gravitation · circular orbits | -200 | m=2 neg=0 part=C hint="Type the energy in kJ, rounded to the nearest integer."
+A 10 kg satellite moves in a circular orbit around a planet at speed 200 m/s. What is its total energy, in kJ?
+
+### Method 1: Shortcut, $E = -K$ for a circular orbit
+1. In a circular orbit $GMm/r = mv^2$, so $U = -2K$ and $E = K + U = -K$ (the virial theorem for gravity).
+2. $K = \tfrac12\times10\times200^2 = 2\times10^5$ J.
+3. $E = -2\times10^5$ J $= -200$ kJ. **Answer $-200$.**
+4. Typing $+200$ (the kinetic energy) is the usual slip; a bound orbit has negative total energy.
+
+### Sources
+- [Lesson: Work, energy and rotation](/lessons/work-energy-rotation)
+- [Virial theorem](https://en.wikipedia.org/wiki/Virial_theorem)
+
+## Q56 | num | Optics · diffraction grating | 246 | m=2 neg=0 part=C note="The key's 246 is 6 × 41, using the highest order allowed by the grating equation. With slit width 2 µm and period 4 µm every even order falls on a single-slit minimum, so the 6th order is missing; strictly the highest visible order is 5, giving 205. See step 4." hint="Type a whole number."
+A set of long narrow slits, each 2 µm wide and repeating every 4 µm, is lit by a 600 nm laser. Between two neighbouring principal maxima of the pattern there are 40 minima. What is the largest resolving power of the system?
+
+### Method 1: Shortcut, $R = mN$ with the highest order
+1. With $N$ slits there are $N - 1$ minima between neighbouring principal maxima, so $N - 1 = 40$ and $N = 41$.
+2. Grating equation $d\sin\theta = m\lambda$ with $\sin\theta < 1$: $m < d/\lambda = 4/0.6 = 6.67$, so the highest order is $m = 6$.
+3. $R = mN = 6\times41 = 246$. **Answer 246.**
+4. A careful point: the slit width is half the period, so orders 2, 4, 6 fall on zeros of the single-slit envelope and are missing. Counting only visible orders, the highest is 5 and $R = 205$. The official answer uses $m = 6$.
+
+### Check it by computer
+```python
+N = 40 + 1
+m_max = int(4e-6 / 600e-9)          # 6
+print(N, m_max, m_max * N, 5 * N)   # 41 6 246 205
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Diffraction grating: resolving power](https://en.wikipedia.org/wiki/Diffraction_grating)
+
+## Q57 | num | Optics · thick lens with silvered face | 3.55..3.90 | m=2 neg=0 part=C hint="Type the distance in cm, rounded to two decimal places."
+A thick biconvex lens (thickness 4 cm, $n = 1.5$) has radii of curvature 30 cm (first surface, facing the object) and 20 cm (second surface). The second surface is silvered, so it acts as a mirror from inside the glass. A point object A sits on the axis 60 cm in front of the first surface's vertex O. Light enters through surface 1, reflects from surface 2, and comes back out through surface 1, forming an image Q on the object's side. Find $d = OQ$ in cm.
+
+### Method 1: Shortcut, the object is at the first surface's focal point
+1. Refraction at surface 1 (air to glass, centre of curvature 30 cm inside): $\dfrac{1.5}{v} - \dfrac{1}{-60} = \dfrac{0.5}{30}$, giving $\dfrac{1.5}{v} = 0$. The rays travel parallel inside the glass.
+2. Seen from inside, surface 2 is a concave mirror of radius 20 cm, focal length 10 cm. Parallel rays head for its focus, 10 cm in front of it: 6 cm beyond surface 1, outside the glass.
+3. Before getting there they cross surface 1 again (glass to air). Measuring along the light (now moving back towards A): virtual object at $+6$ cm, centre of curvature behind, $R = -30$ cm: $\dfrac{1}{v} - \dfrac{1.5}{6} = \dfrac{1 - 1.5}{-30}$, so $\dfrac1v = 0.25 + 0.0167 = 0.2667$.
+4. $v = 3.75$ cm: the image Q is 3.75 cm from O on the object's side. **Answer 3.75.**
+
+### Check it by computer
+```python
+# step 1: surface 1, air -> glass, u = -60, R = +30
+v1 = 1.5 / (0.5/30 + 1/(-60)) if abs(0.5/30 + 1/(-60)) > 1e-12 else float('inf')
+# step 2: concave mirror f = 10 cm; incoming parallel rays focus 10 cm before it, i.e. 6 cm past surface 1
+u3 = 10 - 4
+# step 3: surface 1, glass -> air, along the returning light: n1 = 1.5, n2 = 1, R = -30
+v3 = 1 / ((1 - 1.5)/(-30) + 1.5/u3)
+print(v1, round(v3, 4))   # inf 3.75
+```
+
+### Sources
+- [Lesson: Optics, ray and wave](/lessons/optics-ray-and-wave)
+- [Refraction at a spherical surface (Lens)](https://en.wikipedia.org/wiki/Lens)
+
+## Q58 | num | Special relativity · time dilation | 2992..2994 | m=2 neg=0 part=C hint="Type the distance in metres, rounded to the nearest integer."
+An unstable particle is created at P and travels at a steady $0.998c$ until it decays at Q. Its lifetime in its own rest frame is 632 ns. How far apart are P and Q, in metres? Take $c = 3\times10^8$ m/s.
+
+### Method 1: Shortcut, dilate the lifetime, then multiply by the speed
+1. $\gamma = 1/\sqrt{1 - 0.998^2} = 15.82$.
+2. In the lab the particle lives $\gamma\tau = 15.82\times632$ ns $= 10.0\ \mu$s.
+3. $PQ = v\gamma\tau = 0.998\times3\times10^8\times15.82\times632\times10^{-9} = 2993$ m. **Answer 2993.**
+4. Without time dilation one would get only $0.998c\times632$ ns $= 189$ m; this is the classic cosmic-ray muon argument.
+
+### Check it by computer
+```python
+g = 1 / (1 - 0.998**2) ** 0.5
+print(round(g, 3), round(g * 0.998 * 3e8 * 632e-9, 1))   # 15.819 2993.3
+```
+
+### Sources
+- [Lesson: Kinematics and Newton's laws](/lessons/kinematics-and-newtons-laws)
+- [Time dilation](https://en.wikipedia.org/wiki/Time_dilation)
+
+## Q59 | num | Electrostatics · potential | 0 | m=2 neg=0 part=C hint="Type the value in volts."
+Charges $Q$ at A $= (-d, 0)$ and $2Q$ at B $= (d, 0)$ lie on the $x$-axis, symmetric about the origin O. MCL is a semicircle of radius $2d$ centred at O, running from M $= (0, -2d)$ through C $= (2d, 0)$ to L $= (0, 2d)$. With $Q = 2$ C and $d = 10$ cm, find $\int_M^L\mathbf E\cdot d\mathbf l$ along MCL, in volts.
+
+### Method 1: Shortcut, the line integral is a potential difference
+1. Electrostatic $\mathbf E$ is conservative, so $\int_M^L\mathbf E\cdot d\mathbf l = V(M) - V(L)$, whatever the path.
+2. M and L are mirror images in the $x$-axis, on which both charges lie. Each is at distance $\sqrt{d^2 + 4d^2} = \sqrt5\,d$ from both A and B.
+3. So $V(M) = V(L)$ and the integral is 0. **Answer 0.**
+4. The values $Q = 2$ C and $d = 10$ cm are not needed; plugging them in only checks the symmetry.
+
+### Sources
+- [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
+- [Electric potential](https://en.wikipedia.org/wiki/Electric_potential)
+
+## Q60 | num | Electromagnetism · Faraday's law | 1.71..1.75 | m=2 neg=0 part=C hint="Type the field in V/m, rounded to two decimal places."
+Inside a long solenoid of radius 0.05 m the magnetic field is $\mathbf B(t) = B_0\sin\omega t\,\hat z$, with $\omega = 100$ rad/s and $B_0 = 0.98$ T. What is the amplitude of the induced electric field at 0.07 m from the axis (outside the solenoid), in V/m?
+
+### Method 1: Shortcut, Faraday's law on a circle outside the coil
+1. Take a circle of radius $r = 0.07$ m around the axis. Only the solenoid's area $\pi R^2$ carries flux: $E\cdot2\pi r = \pi R^2\left|\dfrac{dB}{dt}\right|$.
+2. $E = \dfrac{R^2}{2r}\,\omega B_0\cos\omega t$, so the amplitude is $\dfrac{0.05^2}{2\times0.07}\times100\times0.98 = 1.75$ V/m. **Answer 1.75.**
+3. Using $r^2$ instead of $R^2$ (the inside formula $E = \tfrac r2\dot B$) would give 3.43 V/m, which is wrong outside the coil.
+
+### Check it by computer
+```python
+R, r, w, B0 = 0.05, 0.07, 100, 0.98
+print(R**2 / (2*r) * w * B0)   # 1.75
+```
+
+### Sources
+- [Lesson: Electrostatics to Maxwell](/lessons/electrostatics-to-maxwell)
+- [Faraday's law of induction](https://en.wikipedia.org/wiki/Faraday%27s_law_of_induction)
