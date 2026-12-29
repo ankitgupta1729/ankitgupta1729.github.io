@@ -1,5 +1,276 @@
 [
  {
+  "date": "2026-12-29",
+  "at": "2026-12-29T10:46:58.600Z",
+  "totals": {
+   "w": 12,
+   "r": 184,
+   "s": 0,
+   "l": 10
+  },
+  "examItems": 26,
+  "headlines": 217,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 51,
+  "builds": 30,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "technology",
+    "n": 24,
+    "top": [
+     {
+      "t": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
+      "u": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/",
+      "k": "r"
+     },
+     {
+      "t": "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show",
+      "u": "https://www.thehindu.com/sci-tech/technology/formeropenai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show/article71867349.ece",
+      "k": "r"
+     },
+     {
+      "t": "Why are Indian and U.K. regulators taking on Meta over WhatsApp’s AI restrictions?",
+      "u": "https://www.thehindu.com/sci-tech/technology/why-are-indian-and-uk-regulators-taking-on-meta-over-whatsapps-ai-restrictions/article71867335.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "politics",
+    "n": 24,
+    "top": [
+     {
+      "t": "Red Cross deal renews scrutiny over Trump's presidential library foundation donations",
+      "u": "https://www.npr.org/2026/12/29/nx-s1-6093904/trump-presidential-library-foundation-donations-scrutiny",
+      "k": "r"
+     },
+     {
+      "t": "What the first Muslim U.S. senator will mean to these American Muslims",
+      "u": "https://www.npr.org/2026/12/29/nx-s1-6068146/what-the-first-muslim-u-s-senator-will-mean-to-these-american-muslims",
+      "k": "r"
+     },
+     {
+      "t": "China may prioritize relationship despite rhetoric on U.S. export-control bills",
+      "u": "https://www.npr.org/2026/12/29/nx-s1-6093912/china-us-export-control-response",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 21,
+    "top": [
+     {
+      "t": "Artemis Accords: Building a Moon Base",
+      "u": "https://www.youtube.com/watch?v=rM0njdphTL8",
+      "k": "w"
+     },
+     {
+      "t": "U.S. Spacewalk 104",
+      "u": "https://www.youtube.com/watch?v=3af5fzL9pCg",
+      "k": "w"
+     },
+     {
+      "t": "Stars (part 3) | Earth and space science | Khan Academy",
+      "u": "https://www.youtube.com/watch?v=3Ev1w22uLCg",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 18,
+    "top": [
+     {
+      "t": "Radiation myelitis: Year of the Zebra 2026",
+      "u": "https://www.youtube.com/watch?v=VMSDfCvzLOs",
+      "k": "w"
+     },
+     {
+      "t": "Health economist discusses the annual influx in gym memberships in the new year",
+      "u": "https://www.npr.org/2026/12/29/nx-s1-6085436/health-economist-discusses-the-annual-influx-in-gym-memberships-in-the-new-year",
+      "k": "r"
+     },
+     {
+      "t": "Opinion: We taught Americans to quit smoking. We can do the same for drugs",
+      "u": "https://www.statnews.com/2026/12/29/smoking-drugs-quit-education-schools-dea-prevention-overdose/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 16,
+    "top": [
+     {
+      "t": "Transformers & Diffusion LLMs: Where Language and Vision AI Meet | Afshine & Shervine Amidi",
+      "u": "https://www.youtube.com/watch?v=1ifRzXa_i9A",
+      "k": "w"
+     },
+     {
+      "t": "Black Box: The Chatbots | 14 days | Ep 2 – podcast",
+      "u": "https://www.theguardian.com/news/audio/2026/dec/29/black-box-the-chatbots-14-days-podcast",
+      "k": "r"
+     },
+     {
+      "t": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "u": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 14,
+    "top": [
+     {
+      "t": "We're Getting Close to Solving Alzheimer's | Compilation",
+      "u": "https://www.youtube.com/watch?v=5OhsLSQM_-0",
+      "k": "w"
+     },
+     {
+      "t": "Exposure to climate extremes could soar in fast-growing cities as climate change and urban growth collide",
+      "u": "https://phys.org/news/2026-12-exposure-climate-extremes-soar-fast.html",
+      "k": "r"
+     },
+     {
+      "t": "In 2026, India’s space economy fell out of step with the space programme",
+      "u": "https://www.thehindu.com/sci-tech/science/in-2026-india-space-economy-out-of-step-space-programme/article71862390.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 13,
+    "top": [
+     {
+      "t": "Mongabay’s most-read Southeast Asia stories of 2026",
+      "u": "https://news.mongabay.com/2026/12/mongabays-most-read-southeast-asia-stories-of-2026/",
+      "k": "r"
+     },
+     {
+      "t": "Watch Mongabay’s top videos of 2026",
+      "u": "https://news.mongabay.com/2026/12/watch-mongabays-top-videos-of-2026/",
+      "k": "r"
+     },
+     {
+      "t": "Wildlife shelter to honour farmer",
+      "u": "https://www.bbc.co.uk/news/articles/cm9q89g7j358o",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 12,
+    "top": [
+     {
+      "t": "How Much Is El Niño Going to Cost the Global Economy?",
+      "u": "https://www.youtube.com/watch?v=qbCfz2DSQSU",
+      "k": "w"
+     },
+     {
+      "t": "SBI digital services restored after overnight outage; shares slip over 1%",
+      "u": "https://www.thehindu.com/business/Industry/sbi-digital-services-restored-after-overnight-outage-shares-slip-over-1/article71867774.ece",
+      "k": "r"
+     },
+     {
+      "t": "Man who sofa surfed for two years calls for housing action",
+      "u": "https://www.bbc.co.uk/news/articles/c34gnz0z52jko",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "biology",
+    "n": 9,
+    "top": [
+     {
+      "t": "New cell-level mapping links mitochondrial shape changes to gene expression",
+      "u": "https://phys.org/news/2026-12-cell-links-mitochondrial-gene.html",
+      "k": "r"
+     },
+     {
+      "t": "Top Cell Biology Stories of 2026",
+      "u": "https://www.the-scientist.com/top-cell-biology-stories-of-2026-75391",
+      "k": "r"
+     },
+     {
+      "t": "Postdoc Portrait: Akash Roy Develops Accessible Biomarkers for Parkinson’s Disease",
+      "u": "https://www.the-scientist.com/postdoc-portrait-akash-roy-develops-accessible-biomarkers-for-parkinson-s-disease-75426",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "psychology",
+    "n": 7,
+    "top": [
+     {
+      "t": "Narcissism predicts scorekeeping most strongly in our closest relationships, new psychology research finds",
+      "u": "https://www.psypost.org/why-some-people-keep-score-even-in-their-closest-relationships/",
+      "k": "r"
+     },
+     {
+      "t": "Fifteen minutes of mindfulness may boost teamwork and brain responses to feedback",
+      "u": "https://www.psypost.org/fifteen-minutes-of-mindfulness-may-boost-teamwork-and-brain-responses-to-feedback/",
+      "k": "r"
+     },
+     {
+      "t": "How just 20 minutes of meditation could help you make fewer mistakes",
+      "u": "https://www.sciencedaily.com/releases/2026/12/261221234333.htm",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "physics",
+    "n": 7,
+    "top": [
+     {
+      "t": "Medical physics and biotechnology: highlights of 2026",
+      "u": "https://physicsworld.com/a/medical-physics-and-biotechnology-highlights-of-2026/",
+      "k": "r"
+     },
+     {
+      "t": "Ordered gold nanoparticles spread optical enhancement beyond isolated hot spots",
+      "u": "https://phys.org/news/2026-12-gold-nanoparticles-optical-isolated-hot.html",
+      "k": "r"
+     },
+     {
+      "t": "Microscope tip focuses infrared light to excite carbon monoxide one vibrational step at a time",
+      "u": "https://phys.org/news/2026-12-microscope-focuses-infrared-carbon-monoxide.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "finance",
+    "n": 7,
+    "top": [
+     {
+      "t": "Result of Yield/Price Based Auction of State Government Securities",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64273",
+      "k": "r"
+     },
+     {
+      "t": "Money Market Operations as on December 28, 2026",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64272",
+      "k": "r"
+     },
+     {
+      "t": "Auction of Government of India Dated Securities",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64271",
+      "k": "r"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-28",
   "at": "2026-12-28T11:14:00.982Z",
   "totals": {
