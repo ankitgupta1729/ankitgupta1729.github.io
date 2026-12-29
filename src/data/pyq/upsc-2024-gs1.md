@@ -4,7 +4,7 @@ exam: upsc
 year: 2024
 subject: General Studies Paper I
 title: UPSC Civil Services (Preliminary) 2024, General Studies Paper I
-paper: https://www.upsc.gov.in/recruitment-tests/question-papers/
+paper: https://upsc.gov.in/examinations/Civil%20Services%20(Preliminary)%20Examination,%202024
 source: official
 status: verified
 key: Every answer was checked against UPSC's final answer key for Series A (file AnsKey-CivilServicesPExam-2024-GeneralStudies-I-210525.pdf), published on 21 May 2025 after the 2024 examination cycle ended; it dropped three questions.
