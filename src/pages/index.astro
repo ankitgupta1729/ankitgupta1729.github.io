@@ -49,6 +49,18 @@ const tools = [
   ["circle-help", "Questions and bugs", "Ask, answer and vote for the best solution", "/doubts"],
 ];
 const hot = busy(7);
+// Quote of the day on the home page: the same quote all day, a new one each day, in this order.
+const QUOTES: [string, string][] = [
+  ["Arise, awake, and stop not till the goal is reached.", "Swami Vivekananda"],
+  ["Genius is one percent inspiration, ninety-nine percent perspiration.", "Thomas Edison"],
+  ["I have no special talents. I am only passionately curious.", "Albert Einstein"],
+  ["The important thing is not to stop questioning.", "Albert Einstein"],
+  ["If I have seen further, it is by standing on the shoulders of giants.", "Isaac Newton"],
+  ["Nothing in life is to be feared, it is only to be understood.", "Marie Curie"],
+  ["Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.", "Samuel Beckett"],
+];
+const QSTART = 20817; // 30 Dec 2026, when the first quote showed
+const qi = (((Math.floor(Date.now() / 864e5) - QSTART) % QUOTES.length) + QUOTES.length) % QUOTES.length;
 ---
 
 <BaseLayout>
@@ -58,6 +70,7 @@ const hot = busy(7);
       <div class="relative z-10">
         <p class="home-chip"><span class="home-dot" aria-hidden="true"></span>Free · no ads · no sign-up needed</p>
         <h1 class="mt-5 max-w-xl font-serif text-[2.6rem] font-bold leading-[1.04] tracking-[-0.01em] sm:text-[3.4rem]">Understand how things work, <span class="home-grad">from atoms to algorithms</span></h1>
+        <p class="home-tagline mt-4 font-serif text-xl font-semibold italic sm:text-2xl">Knowledge is free. Effort is yours.</p>
         <p class="mt-5 max-w-lg text-lg leading-relaxed">Mathematics, physics, AI, medicine and eighteen more subjects, explained clearly. With 3D models you can take apart, daily news, and free exam and interview practice.</p>
         <form id="ask" class="home-ask mt-7 flex max-w-lg gap-2 rounded-2xl bg-white p-1.5" role="search">
           <label class="sr-only" for="ask-in">Ask a question</label>
@@ -65,6 +78,10 @@ const hot = busy(7);
           <button class="btn btn-coral">Ask Poly</button>
         </form>
         <div class="mt-5 flex flex-wrap gap-2" aria-label="Popular places">{[["Exam prep", "/exams", "graduation-cap"], ["Interviews", "/interview", "briefcase"], ["3D lab", "/3d", "box"], ["Today's news", "/news", "newspaper"], ["Get the app", "/install", "download"]].map(([t, u, i]) => <a href={u} class="home-pill"><Icon name={i} />{t}</a>)}</div>
+        <figure class="mt-6 max-w-lg border-l-2 border-white/40 pl-4" aria-label="Quote of the day"><blockquote id="qotd-q" class="text-base italic leading-relaxed">“{QUOTES[qi][0]}”</blockquote><figcaption id="qotd-a" class="mt-1 text-sm opacity-80">{QUOTES[qi][1]}</figcaption></figure>
+        <script is:inline define:vars={{ QUOTES, QSTART }}>
+          (function () { const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), q = QUOTES[(((day - QSTART) % QUOTES.length) + QUOTES.length) % QUOTES.length]; const a = document.getElementById("qotd-q"), b = document.getElementById("qotd-a"); if (a && b) { a.textContent = "“" + q[0] + "”"; b.textContent = q[1]; } })();
+        </script>
       </div>
       <div class="-mx-1 sm:mx-0"><Orrery /></div>
     </div>
