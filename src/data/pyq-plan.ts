@@ -19,6 +19,15 @@ export const PLAN: Planned[] = [
   ...each("cmi", Y, [["cmi-{y}-mcs", "CMI M.Sc./Ph.D. Computer Science"], ["cmi-{y}-bsc", "CMI B.Sc. entrance"]]),
   ...each("cat", [2025, 2024], [["cat-{y}-slot1", "CAT slot 1 (public copy, unofficial key)"], ["cat-{y}-slot2", "CAT slot 2 (public copy, unofficial key)"], ["cat-{y}-slot3", "CAT slot 3 (public copy, unofficial key)"]]),
   ...each("iiser-nest", [2026, 2025, 2024], [["iiser-iat-{y}", "IISER Aptitude Test"], ["nest-{y}", "NEST"]]),
+  // More subjects and branches, added on 30 Dec 2026: computer science and mathematics first, then the rest.
+  ...each("gate", Y, [["gate-{y}-ma", "GATE Mathematics"], ["gate-{y}-st", "GATE Statistics"]]),
+  ...each("jest", [2026, 2025, 2024], [["jest-{y}-tcs", "JEST Theoretical Computer Science"]]),
+  ...each("cmi", Y, [["cmi-{y}-msc-maths", "CMI M.Sc. Mathematics"]]),
+  ...each("isi-cmi", Y, [["isi-{y}-mmath", "ISI M.Math (PMA and PMB)"], ["isi-{y}-mstat", "ISI M.Stat (PSA and PSB)"]]),
+  ...each("iit-jam", [2023, 2022, 2021], [["jam-{y}-ma", "IIT JAM Mathematics"], ["jam-{y}-ms", "IIT JAM Mathematical Statistics"], ["jam-{y}-ph", "IIT JAM Physics"]]),
+  ...each("iit-jam", [2026, 2025, 2024], [["jam-{y}-cy", "IIT JAM Chemistry"], ["jam-{y}-bt", "IIT JAM Biotechnology"], ["jam-{y}-en", "IIT JAM Economics"], ["jam-{y}-gg", "IIT JAM Geology"]]),
+  ...each("tifr", Y, [["tifr-{y}-chemistry", "TIFR GS Chemistry"], ["tifr-{y}-biology", "TIFR GS Biology"]]),
+  ...each("gate", [2026, 2025, 2024], [["gate-{y}-ph", "GATE Physics"], ["gate-{y}-cy", "GATE Chemistry"], ["gate-{y}-ec", "GATE Electronics and Communication"], ["gate-{y}-ee", "GATE Electrical"], ["gate-{y}-me", "GATE Mechanical"], ["gate-{y}-ce", "GATE Civil"]]),
 ];
 /** Exams whose bodies don't publish their papers. */
 export const UNPUBLISHED: Record<string, [string, string]> = {
