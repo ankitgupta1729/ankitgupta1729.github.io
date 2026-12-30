@@ -10,7 +10,7 @@ const on = (h: string) => path === h || path.startsWith(h + "/");
 <header class="site-head sticky top-0 z-40 border-b border-gray-200 bg-white dark:border-white/10 dark:bg-ink">
   <nav class="wrap flex h-[4.25rem] items-center gap-2" aria-label="Main">
     <a href="/" class="mr-1 xl:mr-3 flex items-center gap-2.5 text-gray-900 dark:text-white" aria-label={`${SITE.name} home`}>
-      <Logo /><span class="flex flex-col"><span class="font-serif text-[1.35rem] font-bold leading-none tracking-tight">{SITE.name}</span><span class="brand-motto mt-1 text-[0.66rem] font-medium leading-[1.2] tracking-[0.01em] text-gray-500 sm:whitespace-nowrap sm:text-[0.72rem] sm:leading-none lg:whitespace-normal lg:text-[0.66rem] lg:leading-[1.2] xl:whitespace-nowrap xl:text-[0.72rem] xl:leading-none dark:text-gray-400">{SITE.motto.split(". ").map((t, i, a) => <span class="block sm:inline lg:block xl:inline">{t}{i < a.length - 1 ? ". " : ""}</span>)}</span></span>
+      <Logo /><span class="font-serif text-[1.35rem] font-bold tracking-tight">{SITE.name}</span>
     </a>
     <ul class="hidden items-center whitespace-nowrap text-[0.95rem] lg:flex xl:text-base">
       {MENU.map((m, i) => (
