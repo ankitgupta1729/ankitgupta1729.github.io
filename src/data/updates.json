@@ -1,5 +1,276 @@
 [
  {
+  "date": "2026-12-30",
+  "at": "2026-12-30T10:35:34.794Z",
+  "totals": {
+   "w": 22,
+   "r": 186,
+   "s": 3,
+   "l": 4
+  },
+  "examItems": 28,
+  "headlines": 198,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 42,
+  "builds": 33,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "technology",
+    "n": 28,
+    "top": [
+     {
+      "t": "ByteByteGo Live Stream",
+      "u": "https://www.youtube.com/watch?v=PTllXbHx4zA",
+      "k": "w"
+     },
+     {
+      "t": "Stanford EE292R AI and Data for Science | Autumn 2026 | Decoding Regulatory DNA with DL Models",
+      "u": "https://www.youtube.com/watch?v=t_v_KPj00EY",
+      "k": "w"
+     },
+     {
+      "t": "Music to Code by? (Soundcheck Question 2026) - Computerphile",
+      "u": "https://www.youtube.com/watch?v=3ENWTiXvEiI",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 24,
+    "top": [
+     {
+      "t": "Stanford EE292R AI and Data for Science | Autumn 2026 | Decoding Regulatory DNA with DL Models",
+      "u": "https://www.youtube.com/watch?v=t_v_KPj00EY",
+      "k": "w"
+     },
+     {
+      "t": "Prologue | Introduction to Artificial Intelligence (AI 50)",
+      "u": "https://www.youtube.com/watch?v=vrru1R0i2KY",
+      "k": "w"
+     },
+     {
+      "t": "AI growth, rising interest rates and more: five charts that underpin the UK economy in 2027",
+      "u": "https://www.theguardian.com/business/2026/dec/30/ai-interest-rates-uk-economy-2027-iran-war",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "politics",
+    "n": 24,
+    "top": [
+     {
+      "t": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+      "u": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo",
+      "k": "r"
+     },
+     {
+      "t": "Oxford museum to revamp exhibits to end racist portrayal of cultures",
+      "u": "https://www.theguardian.com/education/2026/dec/30/oxford-pitt-rivers-museum-exhibits-colonialism-cultures",
+      "k": "r"
+     },
+     {
+      "t": "Chinese MI6 informant jailed in UK for murder could be freed after 18 years",
+      "u": "https://www.theguardian.com/law/2026/dec/30/chinese-mi6-informant-wang-yam-jailed-uk-murder-could-be-freed",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 19,
+    "top": [
+     {
+      "t": "U.S. Spacewalk 104",
+      "u": "https://www.youtube.com/watch?v=3af5fzL9pCg",
+      "k": "w"
+     },
+     {
+      "t": "APOD: 2026 December 30 – Geminids Above the Road to a New Year",
+      "u": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+      "k": "r"
+     },
+     {
+      "t": "Counting Down to 2027: Two",
+      "u": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 18,
+    "top": [
+     {
+      "t": "Why Saber Tooth Species Always Go Extinct",
+      "u": "https://www.youtube.com/watch?v=NUmN4bMirSY",
+      "k": "w"
+     },
+     {
+      "t": "Mexico City is Sinking Faster than You Realize",
+      "u": "https://www.youtube.com/watch?v=z-AngW6pur8",
+      "k": "w"
+     },
+     {
+      "t": "How raising cows taught city school kids about their food",
+      "u": "https://www.bbc.co.uk/news/videos/cm0ee191835lo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 14,
+    "top": [
+     {
+      "t": "UK house price growth ground to a halt in 2026 as Iran war drove up inflation – business live",
+      "u": "https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates",
+      "k": "r"
+     },
+     {
+      "t": "Young people have 'important part' in politics",
+      "u": "https://www.bbc.co.uk/news/articles/cw077zpv8kyko",
+      "k": "r"
+     },
+     {
+      "t": "Tata Trusts dispute: Charity Commissioner asks SRTT to expand board to six, drop two perpetual members",
+      "u": "https://www.thehindu.com/business/Industry/tata-trusts-dispute-charity-commissioner-asks-srtt-to-expand-board-to-six-drop-two-perpetual-members/article71871403.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 12,
+    "top": [
+     {
+      "t": "Chronic Fatigue Syndrome Update: S10-Ep4",
+      "u": "https://www.youtube.com/watch?v=_zlSiNBF_To",
+      "k": "w"
+     },
+     {
+      "t": "Exercise as Medicine: Improving Cardiovascular Outcomes Through Fitness",
+      "u": "https://www.youtube.com/watch?v=yxqE7zp9_GU",
+      "k": "w"
+     },
+     {
+      "t": "Tumor-Infiltrating Lymphocyte (TIL) Therapy for Melanoma: Your Own Immune Cells Fight Cancer",
+      "u": "https://www.youtube.com/watch?v=JUeUa01OA4A",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "biology",
+    "n": 10,
+    "top": [
+     {
+      "t": "Why Saber Tooth Species Always Go Extinct",
+      "u": "https://www.youtube.com/watch?v=NUmN4bMirSY",
+      "k": "w"
+     },
+     {
+      "t": "Stanford EE292R AI and Data for Science | Autumn 2026 | Decoding Regulatory DNA with DL Models",
+      "u": "https://www.youtube.com/watch?v=t_v_KPj00EY",
+      "k": "w"
+     },
+     {
+      "t": "Top Immunology Stories of 2026",
+      "u": "https://www.the-scientist.com/top-immunology-stories-of-2026-75413",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 10,
+    "top": [
+     {
+      "t": "What is the Best Subatomic Particle?",
+      "u": "https://www.youtube.com/watch?v=BtAwJqtAOxc",
+      "k": "w"
+     },
+     {
+      "t": "New AI method turns rock scans into 3D models with less manual work",
+      "u": "https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
+      "k": "r"
+     },
+     {
+      "t": "Historic breakthrough: 40 years ago, telescopes in Sweden and the US proved that Earth's tectonic plates are moving",
+      "u": "https://phys.org/news/2026-12-historic-breakthrough-years-telescopes-sweden.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "data-science",
+    "n": 8,
+    "top": [
+     {
+      "t": "Data Job Market in 2027",
+      "u": "https://www.youtube.com/watch?v=t_szqQ16-L8",
+      "k": "w"
+     },
+     {
+      "t": "AI in 2027: 8 Predictions Every Engineer Should Know",
+      "u": "https://www.youtube.com/watch?v=WA_fQ0_FmG8",
+      "k": "w"
+     },
+     {
+      "t": "Survey Statistics: Not Asked and Not Answered",
+      "u": "https://statmodeling.stat.columbia.edu/2026/12/29/survey-statistics-not-asked-and-not-answered/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "finance",
+    "n": 7,
+    "top": [
+     {
+      "t": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
+      "k": "r"
+     },
+     {
+      "t": "Money Market Operations as on December 29, 2026",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284",
+      "k": "r"
+     },
+     {
+      "t": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 30, 2026",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64283",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "psychology",
+    "n": 6,
+    "top": [
+     {
+      "t": "The Brain Remembers How It Was Built",
+      "u": "https://www.youtube.com/watch?v=9CInK8_yy5k",
+      "k": "w"
+     },
+     {
+      "t": "Family bonds predict how children with ADHD recover from earthquake trauma",
+      "u": "https://www.psypost.org/family-bonds-predict-how-children-with-adhd-recover-from-earthquake-trauma/",
+      "k": "r"
+     },
+     {
+      "t": "Part of the reason cigarette smoking runs in families is genetic nurture",
+      "u": "https://www.psypost.org/part-of-the-reason-cigarette-smoking-runs-in-families-is-genetic-nurture/",
+      "k": "r"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-29",
   "at": "2026-12-29T10:46:58.600Z",
   "totals": {
