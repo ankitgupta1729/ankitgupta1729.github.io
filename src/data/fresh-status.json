@@ -141,7 +141,9 @@
  },
  "KDnuggets": {
   "ok": "2026-12-30",
-  "n": 10
+  "n": 10,
+  "bad": "2026-12-30",
+  "why": "HTTP 403"
  },
  "Knowable": {
   "ok": "2026-12-30",
@@ -273,7 +275,7 @@
  },
  "Podcast: Short Wave": {
   "ok": "2026-12-30",
-  "n": 128
+  "n": 129
  },
  "Podcast: Software Engineering Radio": {
   "ok": "2026-12-30",
