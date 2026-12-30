@@ -1,4 +1,5 @@
 [
+ "FAIL chemistry Nature Materials empty",
  "ok   ai Ars Technica 14",
  "ok   ai Berkeley AI Research 10",
  "ok   ai IEEE Spectrum 30",
@@ -29,7 +30,6 @@
  "ok   biology eLife 28",
  "ok   chemistry C&EN 394",
  "ok   chemistry MIT News 50",
- "ok   chemistry Nature Materials 8",
  "ok   chemistry Phys.org 30",
  "ok   chemistry ScienceDaily 60",
  "ok   culture Aeon 17",
