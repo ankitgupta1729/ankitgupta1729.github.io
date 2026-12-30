@@ -189,7 +189,7 @@ window.PolyChat = (function () {
   const WHAT = /^(what(?:'s| is| are)|whats|define|explain|describe|tell me about)\b(?!.*\b(difference|between|vs|versus|how|why)\b)/i, HERE = /\b(on |in |of )?(this|the|your) (web)?(site|page|app)\b|(?<!\ban? )\bpolymath\b/i;
   // Good enough to answer from the site: a page about this very thing, not one that only mentions it.
   const strong = (hits, q) => { const h = hits[0]; if (!h || h.cover < 0.85) return false; const t = PolySearch.toks(q), n = new Set(PolySearch.toks(h.d.title + " " + (h.d.head || "")));
-    if (HERE.test(q)) return true; if (WHAT.test(q.trim()) && t.length <= 4) { const all = (s) => { const w = PolySearch.toks((s || "").replace(/ \(.*\)$/, "")); return w.length && w.length <= t.length + 1 && t.every((x) => w.includes(x)); }; const k = hits.findIndex((x, i) => i < 5 && x.d.kind !== "Practice" && x.d.kind !== "Past paper" && x.d.kind !== "Mock test" && (all(x.d.title) || all(x.d.head))); if (k < 0) return false; if (k) hits.unshift(hits.splice(k, 1)[0]); return true; } return h.d.kind === "Site help" || t.filter((x) => n.has(x)).length / t.length >= 0.6; };
+    if (HERE.test(q)) return true; if (WHAT.test(q.trim()) && t.length <= 4) { const all = (s) => { const w = PolySearch.toks((s || "").replace(/ \(.*\)$/, "")); return w.length && w.length <= t.length + 1 && t.every((x) => w.includes(x)); }; const k = hits.findIndex((x, i) => i < 5 && !/^(Practice|Past paper|Mock test|Timeline|3D model|Topic|PDF notes)$/.test(x.d.kind) && (all(x.d.title) || all(x.d.head))); if (k < 0) return false; if (k) hits.unshift(hits.splice(k, 1)[0]); return true; } return h.d.kind === "Site help" || t.filter((x) => n.has(x)).length / t.length >= 0.6; };
   const CREDIT = "Text from Wikipedia, CC BY-SA 4.0. Anyone can edit it, so check what matters.";
   const credit = (r) => { const s = JSON.stringify(r.src || ""); return Object.assign(r, { note: r.note || (r.by ? "Answer by " + r.by + " on Stack Overflow, CC BY-SA 4.0." : r.live ? "Looked up just now on Wikidata and Wikipedia (CC BY-SA 4.0)." : /wikipedia\.org/.test(s) ? CREDIT : /wiktionary\.org/.test(s) ? "From Wiktionary, CC BY-SA 4.0." : "") }); };
   async function instant(q0) {
@@ -200,8 +200,9 @@ window.PolyChat = (function () {
     const m = good ? null : await L.meaning(q).catch(() => null); if (m) return credit(m);
     if (good && !L.world(q)) return site();
     const c = await L.code(q).catch(() => null); if (c) return also(c);
-    if (hits.length && hits[0].cover >= 0.85 && hits[0].d.kind === "Site help") return site();
-    let down = false; const g = await L.general(q).catch(() => ((down = true), null)); if (g && g.sure >= 0.5) return also(g);
+    if (hits.length && hits[0].cover >= 0.85 && hits[0].d.kind === "Site help" && !WHAT.test(q)) return site();
+    if (L.isCode(q)) { if (hits.length && hits[0].cover >= 0.75) return site(); return { text: "I couldn't find a ready answer to that one. Try the search on Stack Overflow, or write it in the code editor and ask me about the error you get.", src: [["Search Stack Overflow", "https://stackoverflow.com/search?q=" + encodeURIComponent(q.slice(0, 150))], ["Code editor", "code/"]], weak: true }; }
+    let down = false; const g = await L.general(q).catch(() => ((down = true), null)); if (g && g.sure >= 0.6) return also(g);
     if (hits.length && hits[0].cover >= 0.62) return site();
     if (g) return credit(Object.assign(g, { note: "I'm not sure this answers your question. It's the closest I found on Wikipedia (CC BY-SA 4.0)." }));
     return { text: (down ? (navigator.onLine === false ? "You're offline, and that isn't on this site." : "That isn't on this site, and Wikipedia isn't answering right now. Try again in a moment.") : "I couldn't find a good answer to that. Try naming the topic, like “entropy” or “binary search”.") + (canModel() && M.state !== "ready" ? " You can also turn on a chat model above." : ""), src: hits.slice(0, 2).map((h) => [h.d.title, h.d.url]), weak: true };
@@ -223,7 +224,7 @@ window.PolyChat = (function () {
     else {
       const cut = (s, max) => { const ss = sentences(s); let r = "", k = 0; while (k < ss.length && (k < 1 || (r.length < max * 0.7 && r.length + ss[k].length < max))) r += (r ? " " : "") + ss[k++]; return r; };
       const skip = /^(test yourself|quiz|watch|the practical takeaway|key takeaways?|in short|further reading|try it)/i, art = (t) => ix.docs.filter((d) => d.title === t && d.kind === "Article");
-      const g = hits.find((h) => h.d.kind === "Glossary" && h.cover > 0.95 && (h === top || h.s > top.s * 0.45));
+      const g = hits.find((h) => h.d.kind === "Glossary" && h.cover > 0.95 && (!WHAT.test(q) || PolySearch.toks(h.d.title).some((t) => qt.has(t))) && (h === top || h.s > top.s * 0.45));
       if (g) out.push("**" + g.d.title + "**: " + g.d.text);
       // The passage that explains it: the best-matching section, or an article's opening and its first real section.
       const long = top.d.kind !== "Glossary" ? top : hits.find((h) => (h.d.kind === "Article" || h.d.kind === "Notes") && h.cover > 0.95);
@@ -261,7 +262,7 @@ window.PolyChat = (function () {
     if (!mine && !host && !useClaude) return instant(q);
     const small = mine && M.dev === "wasm", fq = followUp(q), hits = (await retrieve(fq)).filter((h) => h.cover >= 0.6).slice(0, small ? 2 : 3), lim = small ? 600 : mine ? 1100 : 1400;
     const good = strong(hits, fq), away = L && !fact && (!good || L.world(rq)) && !/^(write|translate|compose|rewrite|correct|imagine|tell me a|give me a)\b/i.test(q) ? await Promise.race([(L.isCode(rq) ? (small ? L.code(rq) : Promise.resolve(null)) : L.general(rq)).catch(() => null), new Promise((ok) => setTimeout(ok, 5000, null))]) : null;
-    const used = away && away.sure >= 0.5 ? away : null, live = fact || used;
+    const used = away && away.sure >= 0.6 ? away : null, live = fact || used;
     const notes = "\n\nToday is " + (L ? L.today() : new Date().toDateString()) + ". " + (fact ? "Looked up just now, and more recent than what you remember: " + fact.text.replace(/\*/g, "") + "\n" : "") + (hits.length || away ? "Notes that may help. Use them only if they fit the question, and trust them over your memory for anything recent:\n" + (away && away.notes ? away.notes.slice(0, small ? 900 : 3200) + "\n" : "") + hits.map((h) => "- " + h.d.title + (h.d.head ? ", " + h.d.head : "") + ": " + h.d.text.slice(0, lim)).join("\n") : "");
     const hist = chat.msgs.slice(0, -1).filter((m) => m.c && !m.quiz).slice(small ? -2 : useClaude ? -12 : -6).map((m) => ({ role: m.r, content: m.c.slice(0, useClaude ? 4000 : 900) })); while (hist.length && hist[0].role !== "user") hist.shift();
     const msgs = [{ role: "system", content: sys() + notes }, ...hist, { role: "user", content: q }];

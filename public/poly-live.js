@@ -33,7 +33,7 @@ window.PolyLive = (function () {
   const firstOf = (t, max) => { let r = ""; for (const s of sents(t)) { if (r && r.length + s.length > max) break; r += (r ? " " : "") + s; } return r; };
 
   /* ---------- facts from Wikidata ---------- */
-  const PLACE = [[/\b(the )?(u\.?s\.?a?\.?|united states of america|america)$/i, "the United States"], [/\b(the )?u\.?k\.?$|\bbritain$|\bgreat britain$/i, "the United Kingdom"], [/\b(the )?u\.?a\.?e\.?$/i, "the United Arab Emirates"], [/\bup$/i, "Uttar Pradesh"], [/\bmp$/i, "Madhya Pradesh"], [/\bwb$/i, "West Bengal"]];
+  const PLACE = [[/\b(the )?(u\.?s\.?a?\.?|united states of america|america)$/i, "the United States"], [/\b(the )?u\.?k\.?$|\bbritain$|\bgreat britain$/i, "the United Kingdom"], [/\b(the )?u\.?a\.?e\.?$/i, "the United Arab Emirates"], [/\bup$/i, "Uttar Pradesh"], [/\bmp$/i, "Madhya Pradesh"], [/\bwb$/i, "West Bengal"], [/\brbi$/i, "the Reserve Bank of India"], [/\b(the )?u\.?n\.?$/i, "the United Nations"], [/\b(the )?eu$/i, "the European Union"], [/^(the )?(world|planet)$/i, "Earth"]];
   const place = (s) => { s = s.trim(); for (const [r, v] of PLACE) if (r.test(s)) return s.replace(r, v); return s; };
   const ADJ = { american: "the United States", us: "the United States", usa: "the United States", "u.s.": "the United States", uk: "the United Kingdom", british: "the United Kingdom", indian: "India", french: "France", german: "Germany", russian: "Russia", chinese: "China", japanese: "Japan", pakistani: "Pakistan", canadian: "Canada", australian: "Australia", italian: "Italy", spanish: "Spain", israeli: "Israel", ukrainian: "Ukraine", brazilian: "Brazil", iranian: "Iran", turkish: "Turkey", korean: "South Korea", nepali: "Nepal", bangladeshi: "Bangladesh" };
   const OFFICE = "vice[- ]president|president|deputy prime minister|prime minister|chief minister|deputy chief minister|home minister|finance minister|foreign minister|external affairs minister|defen[cs]e minister|education minister|health minister|minister of [a-z ]+?|minister for [a-z ]+?|secretary of [a-z ]+?|secretary[- ]general|lieutenant governor|governor|chancellor|chief justice|chief election commissioner|attorney general|solicitor general|speaker|mayor|king|queen|monarch|emperor|pope|head of state|head of government|chief of [a-z ]+? staff|national security advis[eo]r|chairman|chairperson|chair|director[- ]general|director|ceo|chief executive(?: officer)?|cto|cfo|head|leader|pm|cm|vp";
@@ -69,7 +69,7 @@ window.PolyLive = (function () {
     const the = cap(o.role) + " of " + o.of;
     if (!/^(ceo|cto|cfo)$/.test(o.role)) {
       const near = await search(o.role + " of " + o.of, "en", 4).catch(() => []), want = toks(o.role + " " + o.of);
-      pg = (await byName(the)) || near.find((p) => want.every((t) => toks(p.title).includes(t))) || null;
+      pg = (await byName(the)) || near.find((p) => want.every((t) => toks(p.title).includes(t))) || near.find((p) => low(p.title).startsWith(o.role + " of")) || null;
       if (pg && pg.q && !/^(list|cabinet)/i.test(pg.title)) { cs = current(await claims(pg.q, "P1308").catch(() => [])); title = pg.title; }
       if (!cs.length && pg) { // read it from the article itself
         const s = sents(pg.x).filter((s) => /\b(incumbent|current(ly)?|since|assumed office|took office|serving)\b/i.test(s) && /\b(is|has been|was sworn|assumed|took)\b/.test(s) && /[A-Z][a-z]+ [A-Z]/.test(s)).sort((a, b) => /incumbent|current/i.test(b) - /incumbent|current/i.test(a))[0];
@@ -83,9 +83,9 @@ window.PolyLive = (function () {
     }
     if (!cs.length) return null;
     const ids = cs.slice(0, /^(ceo|leader|chair)/.test(o.role) ? 2 : 1).map((c) => val(c).id).filter(Boolean), n = await names(ids), who = ids.map((i) => n[i].n).filter(Boolean); if (!who.length) return null;
-    const st = when(cs[0], "P580"), label = o.role === "ceo" ? "CEO of " + title : /\b(of|to)\b/.test(title) || title !== (pg || {}).title ? low(title.charAt(0)) + title.slice(1) : o.role + " of " + title;
+    const st = when(cs[0], "P580"), label = o.role === "ceo" ? "CEO of " + title : / (of|to|for) /.test(title) ? title : o.role + " of " + title;
     const p1 = n[ids[0]].t ? await byName(n[ids[0]].t).catch(() => null) : null;
-    return { text: "**" + and(who) + "** " + (who.length > 1 ? "are" : "is") + " the " + label.replace(/^the /i, "").replace(/\bof united (states|kingdom|arab)/i, "of the United $1").replace(/^(prime|vice|chief|president|governor|king|chancellor|monarch)/i, (x) => low(x)) + (st ? ", in office since " + date(st) : "") + "." + (p1 ? "\n\n" + firstOf(p1.x, 330) : ""), src: [p1 ? srcOf(p1) : null, pg ? srcOf(pg) : null].filter(Boolean), about: who[0], live: true };
+    return { text: "**" + and(who) + "** " + (who.length > 1 ? "are" : "is") + " the " + label.replace(/^the /i, "").replace(/\bof united (states|kingdom|arab)/i, "of the United $1") + (st ? ", in office since " + date(st) : "") + "." + (p1 ? "\n\n" + firstOf(p1.x, 330) : ""), src: [p1 ? srcOf(p1) : null, pg ? srcOf(pg) : null].filter(Boolean), about: who[0], live: true };
   }
 
   // [pattern with the subject as group 1, property, how to say it, kind]
@@ -95,12 +95,12 @@ window.PolyLive = (function () {
     ["currency (?:of|in|used in) " + T, "P38", "{s} uses the **{v}**."], ["population of " + T, "P1082", "{s} has about **{v}** people{y}."], ["(?:total )?area of " + T, "P2046", "{s} covers **{v}**."],
     ["(?:founders?|co-?founders?) of " + T, "P112", "{s} was founded by **{v}**."], ["(?:author|writer) of " + T, "P50", "{s} was written by **{v}**."], ["director of (?:the )?(?:movie|film) " + T, "P57", "{s} was directed by **{v}**."],
     ["(?:wife|husband|spouse) of " + T, "P26", "{s}'s spouse: **{v}**."], ["(?:birthday|date of birth|birth ?date) of " + T, "P569", "{s} was born on **{v}**."], ["height of " + T, "H", "{s} is **{v}** high."], ["length of " + T, "P2043", "{s} is **{v}** long."],
-    ["national anthem of " + T, "P85", "The national anthem of {s} is **{v}**."], ["highest (?:mountain|peak|point) (?:of|in|on) " + T, "P610", "The highest point of {s} is **{v}**."], ["headquarters of " + T, "P159", "The headquarters of {s}: **{v}**."],
+    ["national anthem of " + T, "P85", "The national anthem of {s} is **{v}**."], ["(?:highest|tallest) (?:mountain|peak|point) (?:of|in|on) " + T, "P610", "The highest point of {s} is **{v}**."], ["headquarters of " + T, "P159", "The headquarters of {s}: **{v}**."],
   ].map(([p, ...r]) => [new RegExp("^(?:tell me |do you know )?(?:what(?:'s| is| are| was)?|whats|who(?:'s| is| was| are| were)?|which is|name|give me|find)? ?(?:the )?" + p + "$", "i"), ...r]).concat([
     [/^(?:when|on what date|in (?:what|which) year) (?:was|were) (.+?) born(?: on| in)?$/i, "P569", "{s} was born on **{v}**."], [/^(?:when|in (?:what|which) year) did (.+?) (?:die|pass away)$/i, "P570", "{s} died on **{v}**."],
     [/^where (?:was|were) (.+?) born$/i, "P19", "{s} was born in **{v}**."], [/^how old (?:is|was) (.+)$/i, "AGE", ""], [/^how (?:tall|high) is (?:the )?(.+)$/i, "H", "{s} is **{v}** tall."], [/^how long is (?:the )?(river .+|.+ river|.+ wall|nile|ganges|ganga|amazon)$/i, "P2043", "{s} is **{v}** long."],
     [/^who (?:wrote|authored) (?:the (?:book|novel|play|poem) )?(.+)$/i, "P50", "{s} was written by **{v}**."], [/^who directed (?:the (?:movie|film) )?(.+)$/i, "P57", "{s} was directed by **{v}**."], [/^who (?:composed) (.+)$/i, "P86", "{s} was composed by **{v}**."], [/^who painted (?:the )?(.+)$/i, "P170", "{s} was painted by **{v}**."],
-    [/^who (?:invented|discovered) (?:the )?(.+)$/i, "P61", "{s}: discovered or invented by **{v}**."], [/^who (?:founded|started|co-?founded|established) (?:the )?(.+)$/i, "P112", "{s} was founded by **{v}**."], [/^(?:when|in (?:what|which) year) was (?:the )?(.+?) (?:founded|established|formed|created|started)$/i, "P571", "{s} was founded in **{v}**."],
+    [/^who (?:invented|discovered) (?:the )?(.+)$/i, "P61", "{s} is credited to **{v}**."], [/^who (?:founded|started|co-?founded|established) (?:the )?(.+)$/i, "P112", "{s} was founded by **{v}**."], [/^(?:when|in (?:what|which) year) was (?:the )?(.+?) (?:founded|established|formed|created|started)$/i, "P571", "{s} was founded in **{v}**."],
     [/^who (?:is|was) (.+?)(?:'s)? (?:wife|husband|spouse|married to)$/i, "P26", "{s}'s spouse: **{v}**."], [/^(?:what is )?(?:the )?(.+?)(?:'s)? capital(?: city)?$/i, "P36", "The capital of {s} is **{v}**."], [/^how many people (?:live|are(?: there)?) in (?:the )?(.+)$/i, "P1082", "{s} has about **{v}** people{y}."],
   ]);
   const UNIT = { Q11573: "m", Q828224: "km", Q712226: "km²", Q25343: "m²", Q3710: "ft", Q174728: "cm", Q232291: "sq mi", Q218593: "in", Q253276: "miles" };
@@ -119,6 +119,7 @@ window.PolyLive = (function () {
         return { text: d ? S + " died on " + date(d) + ", aged **" + a + "**." : S + " is **" + a + "** years old, born on " + date(b) + ".", src, about: e.title, live: true };
       }
       if (p === "H") { let c = current(await claims(e.q, "P2048")); if (!c.length) c = current(await claims(e.q, "P2044")); return c.length ? out(qty(val(c[0]))) : null; }
+      if (p === "P1082") { const d = (await PolySearch.ready()).docs.find((d) => d.kind === "Country" && low(d.title) === low(e.title)), n = d && d.text.match(/Population: ([^.]+(?:\.\d+)?[^.]*)\./); if (n) return { text: S + " has about **" + n[1] + "** people.", src: [[d.title + " in the World atlas", d.url], srcOf(e)], about: e.title, note: "World Bank figures, from this site's atlas." }; }
       const c = current(await claims(e.q, p)); if (!c.length) return null; const v = val(c[0]);
       if (v.time) return out(date(v)); if (v.amount) { const at = when(c[0], "P585"); return p === "P1082" ? out(big(+v.amount), at ? " (" + at.time.slice(1, 5) + ")" : "") : out(qty(v)); }
       if (v.id) { const ids = c.slice(0, 5).map((x) => val(x).id), n = await names(ids), l = ids.map((i) => n[i].n).filter(Boolean); return l.length ? out(and(l)) : null; }
@@ -130,29 +131,47 @@ window.PolyLive = (function () {
   /* ---------- general knowledge from Wikipedia ---------- */
   const ASK = /^(please |can you |could you |tell me |do you know |i want to know |explain to me )*(what(?:'s| is| are| was| were| does| do| did)?|whats|who(?:'s| is| are| was| were)?|whos|define|explain|describe|tell me about|give me (?:an? )?(?:overview|introduction|summary) of|meaning of|introduction to|about)\s+(?:is |are )?(?:meant by |the (?:concept|meaning|definition|idea|theory) of )?(?:the |a |an )?/i;
   const subject = (q) => q.trim().replace(/[?!.\s]+$/, "").replace(ASK, "").replace(/\s+(mean|means|in (?:simple|easy|plain) (?:words|terms|language|english)|briefly|in short|in detail|with examples?|simply)$/i, "").trim();
-  function best(text, qt, kind, max) { // the run of sentences that best answers the question
-    const S = sents(text.replace(/^=+.*=+\s*$/gm, "")), df = {}; const W = S.map((s) => new Set(toks(s))); qt.forEach((t) => (df[t] = 1 + W.filter((w) => w.has(t)).length));
-    const own = S.map((s, i) => { let v = 0; qt.forEach((t) => { if (W[i].has(t)) v += Math.log(1 + S.length / df[t]); }); if (!v) return 0; if (kind === "why" && /\b(because|due to|caused?|result(s|ed)? (in|from|of)|owing to|reason|since)\b/i.test(s)) v *= 1.5; if (kind === "when" && /\b(1\d{3}|20\d\d)\b/.test(s)) v *= 1.5; if (kind === "num" && /\d/.test(s)) v *= 1.6; if (kind === "who" && /[a-z] [A-Z][a-z]+ [A-Z][a-z]+/.test(s)) v *= 1.3; if (s.length > 520 || s.length < 25) v *= 0.4; return v / (1 + i / (S.length * 2 + 30)); });
-    let at = 0, top = 0; own.forEach((v, i) => { const w = v + 0.5 * (own[i + 1] || 0) + 0.25 * (own[i + 2] || 0); if (w > top) { top = w; at = i; } });
-    if (!top) return null; let r = ""; for (let i = at; i < S.length && i < at + 5; i++) { if (r && r.length + S[i].length > max) break; r += (r ? " " : "") + S[i]; } const hit = [...qt].filter((t) => sents(r).some((s) => toks(s).includes(t))).length;
-    return { r, cover: hit / qt.size, top };
+  // Words that mean the same in an answer as in its question.
+  const ALSO = { won: ["win", "won", "winner", "champion", "defeat", "victory", "beat"], win: ["won", "winner", "champion"], end: ["ended", "surrender", "until", "conclud"], start: ["began", "begin", "start", "started"], begin: ["began", "start"], die: ["died", "death"], tallest: ["highest", "tallest"], biggest: ["largest", "biggest"], discover: ["discover", "discovery"], made: ["made", "produc", "form"], first: ["first"] };
+  const NUM = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|hundred|thousand|million|billion)\b/i;
+  const fits = { why: /\b(because|due to|caused?|causes|results? (in|from|of)|resulting from|owing to|reason|purpose|explain|occurs? when)\b/i, when: /\b(1\d{3}|20\d\d)\b/, num: NUM, who: /[a-z,] [A-Z][a-zé]+ [A-Z][a-zé]+|^[A-Z][a-zé]+ [A-Z][a-zé]+/ };
+  // The run of sentences that best answers the question. `lead` is how many sentences belong to the article's opening.
+  function best(text, qt, kind, max, lead) {
+    const S = sents(text.replace(/^=+.*=+\s*$/gm, "")), W = S.map((s) => new Set(toks(s))), has = (i, t) => W[i].has(t) || (ALSO[t] || []).some((x) => W[i].has(x) || low(S[i]).includes(" " + x)), df = {}; qt.forEach((t) => (df[t] = 1 + S.filter((_, i) => has(i, t)).length));
+    const own = S.map((s, i) => { let v = 0; qt.forEach((t) => { if (has(i, t)) v += Math.log(1.5 + S.length / df[t]); }); if (!qt.size) v = 1; if (kind && fits[kind].test(s)) v *= kind === "why" || !qt.size ? 1.9 : 1.5; else if (kind && !qt.size) v = 0; if (!v) return 0; if (s.length > 520 || s.length < 25) v *= 0.4; if (/video game|soundtrack|album|\bsong\b|episode/i.test(s) && !/game|song|album|episode|music/i.test([...qt].join(" "))) v *= 0.3; return i < (lead || 0) ? v * 1.6 : v / (1 + i / 60); });
+    let at = -1, top = 0; own.forEach((v, i) => { const w = v + (v ? 0.25 * (own[i + 1] || 0) : 0); if (w > top) { top = w; at = i; } });
+    if (at < 0) return null; let r = "", k = at; for (; k < S.length && k < at + 4; k++) { if (r && r.length + S[k].length > max) break; r += (r ? " " : "") + S[k]; }
+    const cov = [...qt].filter((t) => { for (let i = at; i < k; i++) if (has(i, t)) return true; }).length; return { r, cover: qt.size ? cov / qt.size : 1, top, first: S[at] };
   }
-  const kindOf = (q) => (/^why\b|\breason\b|\bcauses?\b/i.test(q) ? "why" : /^(when|(in )?(what|which) (year|date))\b/i.test(q) ? "when" : /\bhow (many|much|far|long|big|tall|high|deep|fast|old|hot|heavy)\b/i.test(q) ? "num" : /^(who|whom|whose)\b/i.test(q) ? "who" : "");
+  const kindOf = (q) => (/^why\b|\breason\b|\bcauses?\b/i.test(q) ? "why" : /^(when|(in )?(what|which) (year|date))\b/i.test(q) ? "when" : /\bhow (many|much|far|long|big|tall|high|deep|fast|old|hot|heavy)\b/i.test(q) ? "num" : /^(who|whom|whose|which (person|team|country))\b/i.test(q) ? "who" : "");
+  // "how does a car engine work" is about a car engine, "who won the 2022 World Cup" about the 2022 World Cup.
+  const core = (q) => subject(q).replace(/^(why|how|when|where|who|whom|which|in (what|which) year)\s+(many |much |far |long |big |tall |old )?/i, "").replace(/^((do|does|did|is|are|was|were|has|have|had|can|could|will|would|should)( not|n't)?|causes?|caused|won|win|makes?|invented|discovered|built|made|started|killed|leads?|happened (to|in|at|during)|to)\s+/i, "").replace(/^(we|you|i|people|humans|there|the|a|an|some)\s+/i, "").replace(/\s+(works?|working|happens?|occurs?|forms?|formed|ends?|ended|starts?|started|begin|began|exists?|die|made|caused|important|used for|useful|take place|get their .*|turn \w+|change \w+)$/i, "").trim();
+  const spare = /^(see also|references|notes|further reading|external links|in popular culture|bibliography|citations)$/i;
+  const body = (x) => { const m = [...x.matchAll(/^=+ (.+?) =+\s*$/gm)].find((m) => spare.test(m[1])); return m ? x.slice(0, m.index) : x; };
+  const whole = (t, lang) => wiki(lang, { titles: t, prop: "extracts", explaintext: 1 }).then((j) => body(clean(((j.query.pages || [])[0] || {}).extract))).catch(() => "");
+  const WHO = /कौन|কে |யார்|ఎవరు|ಯಾರು|ആര|કોણ|ਕੌਣ|کون|谁|誰|кто/i;
   async function general(q) {
-    const lang = langOf(q), sub = subject(q), kind = kindOf(q), qt = new Set(toks(sub.length > 2 ? sub : q)); let list = [];
-    if (lang === "en" && ASK.test(q.trim()) && sub.split(" ").length <= 7) { const p = await byName(sub).catch(() => null); if (p) { return { text: "**" + p.title + "**\n\n" + firstOf(p.x, 620), src: [srcOf(p)], about: p.title, notes: note(p.title, p.x), sure: 1 }; } }
-    list = await search(lang === "en" ? sub || q : q.replace(/[?？।]/g, ""), lang, 5); if (!list.length && qt.size > 2 && lang === "en") list = await search([...qt].join(" "), lang, 5);
+    const lang = langOf(q), sub = subject(q), kind = kindOf(q.trim()), all = new Set(toks(q));
+    if (lang !== "en") {
+      const l = await search(q.replace(/[?？।]/g, ""), lang, 4); if (!l.length) return null; const p = l[0];
+      if (WHO.test(q) && p.q) { const c = current(await claims(p.q, "P1308").catch(() => []))[0], id = c && val(c).id; if (id) { const j = await wd({ action: "wbgetentities", ids: id, props: "labels|sitelinks", languages: lang + "|en", sitefilter: lang + "wiki" }), e = j.entities[id], n = (e.labels[lang] || e.labels.en || {}).value, t = ((e.sitelinks || {})[lang + "wiki"] || {}).title, pp = t ? await byName(t, lang).catch(() => null) : null; if (n) return { text: "**" + n + "**\n\n" + (pp ? firstOf(pp.x, 400) : p.title), src: [pp ? srcOf(pp, lang) : null, srcOf(p, lang)].filter(Boolean), about: n, live: true, notes: note(p.title, n), sure: 1 }; } }
+      return { text: "**" + p.title + "**\n\n" + firstOf(p.x, 620), src: l.slice(0, 2).map((p) => srcOf(p, lang)), about: p.title, notes: l.slice(0, 3).map((p) => note(p.title, p.x)).join("\n"), sure: 0.6 };
+    }
+    const c = core(q), open = (p) => ({ text: "**" + p.title + "**\n\n" + firstOf(p.x, 620), src: [srcOf(p)], about: p.title, notes: note(p.title, p.x), sure: 1 });
+    const named = c && c.split(" ").length <= 8 ? await byName(c) : null, list = named && !kind && ASK.test(q.trim()) ? [] : await search(sub || q, "en", 5);
+    if (named && !list.length) return open(named);
+    const page = named || list.find((p) => { const t = toks(p.title.replace(/ \(.*\)$/, "")); return t.length && t.every((x) => all.has(x)) && t.length >= all.size - 1; });
+    if (page) { // one article is about exactly this: find the sentence in it, or give its opening
+      const ti = new Set(toks(named ? c + " " + page.title : page.title)), rest = new Set([...all].filter((t) => !ti.has(t))); if (!rest.size && (!kind || kind === "who")) return open(page);
+      let b = best(page.x, rest, kind, 520, 99); if (!b || b.cover < 0.7 || (kind && !fits[kind].test(b.first))) { const f = best(await whole(page.title, "en"), rest, kind, 520, 12); if (f && (!b || f.cover > b.cover || (kind && fits[kind].test(f.first) && !fits[kind].test(b.first)))) b = f; }
+      if (b && b.cover >= 0.5) return { text: b.r, src: [srcOf(page)], about: page.title, notes: note(page.title, b.r) + "\n" + note(page.title, page.x), sure: 0.5 + b.cover / 2 }; return Object.assign(open(page), { sure: 0.6 });
+    }
     if (!list.length) return null;
-    if (lang !== "en" || !qt.size) { const p = list[0]; return { text: "**" + p.title + "**\n\n" + firstOf(p.x, 620), src: list.slice(0, 2).map((p) => srcOf(p, lang)), about: p.title, notes: list.slice(0, 3).map((p) => note(p.title, p.x)).join("\n"), sure: 0.6 }; }
-    // The page whose name is what was asked about: its opening is the answer.
-    const same = (p) => { const t = toks(p.title.replace(/ \(.*\)$/, "")); return t.length && t.every((x) => qt.has(x)) && t.length / qt.size; };
-    const exact = list.find((p) => same(p) === 1);
-    if (exact && !kind) return { text: "**" + exact.title + "**\n\n" + firstOf(exact.x, 620), src: [srcOf(exact)], about: exact.title, notes: note(exact.title, exact.x), sure: 1 };
-    // Otherwise look for the passage, in the openings first and then in the whole of the two likeliest articles.
-    const full = await Promise.all(list.slice(0, 2).map((p) => wiki(lang, { titles: p.title, prop: "extracts", explaintext: 1 }).then((j) => clean(((j.query.pages || [])[0] || {}).extract)).catch(() => "")));
-    const c = []; list.forEach((p, i) => { const b = best(p.x, qt, kind, 520); if (b) c.push({ p, b, v: b.top * (0.4 + b.cover) * (1.25 - i * 0.12) * (same(p) ? 1.15 : 1) }); if (full[i]) { const f = best(full[i].split(/\n=+ (?:See also|References|Notes|Further reading|External links) =+/)[0], qt, kind, 520); if (f) c.push({ p, b: f, v: f.top * (0.4 + f.cover) * (1.15 - i * 0.12) * (same(p) ? 1.15 : 1) }); } });
-    if (!c.length) return null; c.sort((a, b) => b.v - a.v); const w = c[0];
-    return { text: w.b.r, src: [srcOf(w.p), ...list.filter((p) => p !== w.p).slice(0, 1).map((p) => srcOf(p))], about: w.p.title, notes: [note(w.p.title, w.b.r), ...list.slice(0, 3).map((p) => note(p.title, p.x))].join("\n"), sure: w.b.cover };
+    // Otherwise look through the likeliest articles, preferring ones whose name is made of the question's own words.
+    const near = (p) => { const t = toks(p.title.replace(/ \(.*\)$/, "")); return t.filter((x) => all.has(x)).length / (t.length || 1); };
+    const full = await Promise.all(list.slice(0, 2).map((p) => whole(p.title, "en"))), out = []; list.forEach((p, i) => { for (const [x, lead] of [[p.x, 99], [full[i], 12]]) { const b = x && best(x, all, kind, 520, lead); if (b) out.push({ p, b, v: b.top * (0.3 + b.cover) * (0.5 + near(p)) * (1.2 - i * 0.12) }); } });
+    if (!out.length) return null; out.sort((a, b) => b.v - a.v); const w = out[0];
+    return { text: w.b.r, src: [srcOf(w.p), ...list.filter((p) => p !== w.p && near(p) > 0.4).slice(0, 1).map((p) => srcOf(p))], about: w.p.title, notes: [note(w.p.title, w.b.r), ...list.slice(0, 3).map((p) => note(p.title, p.x))].join("\n"), sure: w.b.cover * (0.55 + 0.45 * near(w.p)) * (kind && !fits[kind].test(w.b.r) ? 0.6 : 1) };
   }
   const note = (t, x) => "- " + t + " (Wikipedia): " + x.replace(/\s+/g, " ").slice(0, 900);
 
@@ -202,5 +221,5 @@ window.PolyLive = (function () {
   async function fact(q) { if (langOf(q) !== "en") return null; const l = await local(q).catch(() => null); if (l) return l; const o = office(q); if (o) return officeAnswer(o).catch(() => null); return attribute(q).catch(() => null); }
   // Does this look like a question about the world, and not about something the site teaches?
   const world = (q) => /^(who|when|where|whose|whom|how many|which (country|city|state|year|team|person|planet))\b/i.test(q.trim()) || !!office(q);
-  return { fact, general, meaning, code, isCode, world, today, _office: office, _best: best, _sents: sents, _md: md, _subject: subject };
+  return { fact, general, meaning, code, isCode, world, today, _office: office, _best: best, _sents: sents, _md: md, _core: core };
 })();
