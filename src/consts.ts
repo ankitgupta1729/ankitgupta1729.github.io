@@ -3,6 +3,7 @@
 export const SITE = {
   name: "Polymath",
   tagline: "Understand how things work, from atoms to algorithms.",
+  motto: "Knowledge is free. Effort is yours.",
   description:
     "Polymath is a free home for curious people: clear explainers across 22 subjects, from mathematics and physics to AI and medicine, with daily news, interactive labs, exam practice and an assistant that runs on your own device.",
   // Set SITE_URL / BASE at build time when you deploy somewhere else.
