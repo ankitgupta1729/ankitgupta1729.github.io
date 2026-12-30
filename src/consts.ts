@@ -41,7 +41,7 @@ export const AI = {
   // The hosted open-weight model: the address of the Cloudflare Worker in
   // server/ask-poly, which holds no key and stops at its free daily allowance
   // instead of charging. Leave url empty to run without it.
-  host: { url: "", name: "Gemma 4 26B" },
+  host: { url: "https://ask-poly.ankitgupta1729.workers.dev/", name: "Gemma 4 26B" },
   // In order of preference. `device: "webgpu"` entries are offered only when the
   // browser really has a usable graphics adapter; "wasm" ones run on any processor.
   models: [
