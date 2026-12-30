@@ -176,7 +176,7 @@ Every model gets the same tools from `Lab.tsx` and `tools.ts`: Run / Stop, Step,
 
 `public/chat.js` answers in this order: small talk, sums, algebra and units (math.js), quizzes and exam dates; then facts that change, always looked up live; then the best model available, or an instant answer. Instant answers come from the site's own index (`public/search.js`) and from `public/poly-live.js`, which asks Wikipedia, Wikidata, Wiktionary, Stack Overflow and Open-Meteo from the reader's browser. None of those needs a key.
 
-A free hosted model can answer everyone without a download: `server/ask-poly` is a Cloudflare Worker that runs open-weight models on Workers AI. It holds no key, and on the Workers Free plan it stops at the daily allowance instead of charging, after which Poly carries on with instant answers until midnight UTC. To switch it on, deploy that folder and put its address in `AI.host.url` in `src/consts.ts`. **Keep the Cloudflare account on the Workers Free plan and never add a card to it.**
+A free hosted model can answer everyone without a download: `server/ask-poly` is a Cloudflare Worker that runs open-weight models on Workers AI. It holds no key, and on the Workers Free plan it stops at the daily allowance instead of charging, after which Poly carries on with instant answers until midnight UTC. It is on. To move it, deploy that folder again and put the new address in `AI.host.url` in `src/consts.ts`. **Keep the Cloudflare account on the Workers Free plan and never add a card to it.**
 
 ## Solved past papers and Poly's solutions
 

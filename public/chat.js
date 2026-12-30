@@ -257,7 +257,7 @@ window.PolyChat = (function () {
   }
 
   /* ---------- answering ---------- */
-  const SYS = "You are Poly, the friendly assistant on Polymath, a free learning site built by Ankit Gupta. Answer any question, on the site's subjects or not: general knowledge, science, maths, coding, exams, writing. Reply in the language of the question. Lead with the answer, keep it short unless asked for more, use Markdown, put code in fenced blocks with its language, and write maths as $LaTeX$. If you are not sure, say so, and never invent a source. ";
+  const SYS = "You are Poly, the friendly assistant on Polymath, a free learning site built by Ankit Gupta. Answer any question, on the site's subjects or not: general knowledge, science, maths, coding, exams, writing. Reply in the language of the question. Lead with the answer, keep it short unless asked for more, use Markdown, put code in fenced blocks with its language, and write maths as $LaTeX$. If you are not sure, say so, and never invent a source. The site has articles, syllabus lessons, solved past papers, mock tests, practice, formula sheets, flashcards, a 3D lab, simulations, a code editor, an arcade and a planner, all in the menu. ";
   const STYLES = { plain: ["Explain", ""], hint: ["Hints only", "Act as a Socratic tutor: don't give the answer. Give one hint or ask one guiding question at a time. "], notes: ["Short notes", "Answer as compact revision notes: bullet points, key formulas and one common mistake. "], hindi: ["हिन्दी", "Answer in simple Hindi, keeping technical terms in English. "] };
   const sys = () => SYS + (STYLES[store.get("polyStyle", "plain")] || STYLES.plain)[1];
   const styleBox = () => '<label class="flex items-center gap-2"><span class="sr-only">Answer style</span><select data-style>' + Object.keys(STYLES).map((k) => '<option value="' + k + '"' + (k === store.get("polyStyle", "plain") ? " selected" : "") + ">" + STYLES[k][0] + "</option>").join("") + "</select></label>";
@@ -275,11 +275,11 @@ window.PolyChat = (function () {
     // One right answer, and it may have changed since any model was trained: look it up.
     const fact = L ? await L.fact(rq).catch(() => null) : null; if (fact && (plain || !(mine || host || useClaude))) return credit(fact);
     if (!mine && !host && !useClaude) return instant(q);
-    const small = mine && M.dev === "wasm", fq = followUp(q), hits = (await retrieve(fq)).filter((h) => h.cover >= 0.6).slice(0, small ? 2 : 3), lim = small ? 600 : mine ? 1100 : 1400;
-    const good = strong(hits, fq), away = L && !fact && (!good || L.world(rq)) && !/^(write|translate|compose|rewrite|correct|imagine|tell me a|give me a)\b/i.test(q) ? await Promise.race([(L.isCode(rq) ? (small ? L.code(rq) : Promise.resolve(null)) : L.general(rq)).catch(() => null), new Promise((ok) => setTimeout(ok, 5000, null))]) : null;
+    const small = mine && M.dev === "wasm", fq = followUp(q), own = !!chatty(q), hits = own ? [] : (await retrieve(fq)).filter((h) => h.cover >= 0.6).slice(0, small ? 2 : 3), lim = small ? 600 : mine ? 1100 : 1400;
+    const good = strong(hits, fq), away = L && !fact && !own && (!good || L.world(rq)) && !/^(write|translate|compose|rewrite|correct|imagine|tell me a|give me a)\b/i.test(q) ? await Promise.race([(L.isCode(rq) ? (small ? L.code(rq) : Promise.resolve(null)) : L.general(rq)).catch(() => null), new Promise((ok) => setTimeout(ok, 5000, null))]) : null;
     const used = away && away.sure >= 0.6 ? away : null, live = fact || used;
     const notes = "\n\nToday is " + (L ? L.today() : new Date().toDateString()) + ". " + (fact ? "Looked up just now, and more recent than what you remember: " + fact.text.replace(/\*/g, "") + "\n" : "") + (hits.length || away ? "Notes that may help. Use them only if they fit the question, and trust them over your memory for anything recent:\n" + (away && away.notes ? away.notes.slice(0, small ? 900 : 3200) + "\n" : "") + hits.map((h) => "- " + h.d.title + (h.d.head ? ", " + h.d.head : "") + ": " + h.d.text.slice(0, lim)).join("\n") : "");
-    const hist = chat.msgs.slice(0, -1).filter((m) => m.c && !m.quiz).slice(small ? -2 : useClaude ? -12 : -6).map((m) => ({ role: m.r, content: m.c.slice(0, useClaude ? 4000 : 900) })); while (hist.length && hist[0].role !== "user") hist.shift();
+    const hist = chat.msgs.slice(0, -1).filter((m) => m.c && !m.quiz).slice(small ? -2 : useClaude ? -12 : -6).map((m, i, a) => ({ role: m.r, content: m.c.slice(0, useClaude ? 4000 : host && i === a.length - 1 ? 3000 : 900) })); while (hist.length && hist[0].role !== "user") hist.shift();
     const msgs = [{ role: "system", content: sys() + notes }, ...hist, { role: "user", content: q }];
     try {
       let text;
