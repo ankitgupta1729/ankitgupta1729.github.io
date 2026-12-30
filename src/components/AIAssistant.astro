@@ -18,6 +18,7 @@ const page = Astro.url.pathname.startsWith("/assistant");
   .dark .pc-model { background: #1e2461; color: #e4e7fb; }
   .pc-model .pc-b { border: 1.5px solid currentColor; } .pc-model .pc-on { background: #2a3bd1; border-color: #2a3bd1; color: #fff; }
   .pc-model select { min-height: 2.5rem; max-width: 100%; border-radius: 0.5rem; border: 1.5px solid #8b8fb0; background: transparent; padding: 0 0.5rem; }
+  @media (max-width: 639px) { .pc-model select { flex: 1 1 8rem; min-width: 0; } .pc-going .pc-model .pc-say { display: none; } }
   .pc-dot { display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.5rem; border-radius: 9px; background: #2b9a4a; }
   .pc-bar { margin-top: 0.5rem; height: 0.4rem; border-radius: 9px; background: rgb(20 23 58 / 0.15); overflow: hidden; } .pc-bar i { display: block; height: 100%; background: #ff6f52; }
   .pc-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; display: flex; flex-direction: column; gap: 1.1rem; }

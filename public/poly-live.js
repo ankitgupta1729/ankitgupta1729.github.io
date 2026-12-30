@@ -72,7 +72,7 @@ window.PolyLive = (function () {
       pg = (await byName(the)) || near.find((p) => want.every((t) => toks(p.title).includes(t))) || near.find((p) => low(p.title).startsWith(o.role + " of")) || null;
       if (pg && pg.q && !/^(list|cabinet)/i.test(pg.title)) { cs = current(await claims(pg.q, "P1308").catch(() => [])); title = pg.title; }
       if (!cs.length && pg) { // read it from the article itself
-        const s = sents(pg.x).filter((s) => /\b(incumbent|current(ly)?|since|assumed office|took office|serving)\b/i.test(s) && /\b(is|has been|was sworn|assumed|took)\b/.test(s) && /[A-Z][a-z]+ [A-Z]/.test(s)).sort((a, b) => /incumbent|current/i.test(b) - /incumbent|current/i.test(a))[0];
+        const pick = (x) => sents(x).filter((s) => /\b(incumbent|current(ly)?|since|assumed office|took office|serving)\b/i.test(s) && /\b(is|has been|was sworn|assumed|took)\b/.test(s) && /[A-Z][a-z]+ [A-Z]/.test(s)).sort((a, b) => /incumbent|current/i.test(b) - /incumbent|current/i.test(a))[0], s = pick(pg.x) || pick((await whole(pg.title, "en")).slice(0, 20000));
         if (s) return { text: s, src: [srcOf(pg)], about: pg.title, live: true };
       }
     }
@@ -145,10 +145,12 @@ window.PolyLive = (function () {
   }
   const kindOf = (q) => (/^why\b|\breason\b|\bcauses?\b/i.test(q) ? "why" : /^(when|(in )?(what|which) (year|date))\b/i.test(q) ? "when" : /\bhow (many|much|far|long|big|tall|high|deep|fast|old|hot|heavy)\b/i.test(q) ? "num" : /^(who|whom|whose|which (person|team|country))\b/i.test(q) ? "who" : "");
   // "how does a car engine work" is about a car engine, "who won the 2022 World Cup" about the 2022 World Cup.
-  const core = (q) => subject(q).replace(/^(why|how|when|where|who|whom|which|in (what|which) year)\s+(many |much |far |long |big |tall |old )?/i, "").replace(/^((do|does|did|is|are|was|were|has|have|had|can|could|will|would|should)( not|n't)?|causes?|caused|won|win|makes?|invented|discovered|built|made|started|killed|leads?|happened (to|in|at|during)|to)\s+/i, "").replace(/^(we|you|i|people|humans|there|the|a|an|some)\s+/i, "").replace(/\s+(works?|working|happens?|occurs?|forms?|formed|ends?|ended|starts?|started|begin|began|exists?|die|made|caused|important|used for|useful|take place|get their .*|turn \w+|change \w+)$/i, "").trim();
+  const core = (q) => subject(q).replace(/^(why|how|when|where|who|whom|which|in (what|which) year)\s+(many |much |far |long |big |tall |old )?/i, "").replace(/^((do|does|did|is|are|was|were|has|have|had|can|could|will|would|should)( not|n't)?|causes?|caused|won|win|makes?|invented|discovered|built|made|started|killed|leads?|happened (to|in|at|during)|to)\s+/i, "").replace(/^(we|you|i|people|humans|there|the|a|an|some)\s+/i, "").replace(/\s+(works?|working|happens?|occurs?|forms?|formed|ends?|ended|starts?|started|begin|began|exists?|die|made|caused|fly|flies|swim|sleep|burn|grow|fall|move|important|used for|useful|take place|get their .*|turn \w+|change \w+)$/i, "").trim();
   const spare = /^(see also|references|notes|further reading|external links|in popular culture|bibliography|citations)$/i;
   const body = (x) => { const m = [...x.matchAll(/^=+ (.+?) =+\s*$/gm)].find((m) => spare.test(m[1])); return m ? x.slice(0, m.index) : x; };
   const whole = (t, lang) => wiki(lang, { titles: t, prop: "extracts", explaintext: 1 }).then((j) => body(clean(((j.query.pages || [])[0] || {}).extract))).catch(() => "");
+  // Rankings and firsts are easy to misread in a passage, so they are never given as certain.
+  const RISKY = /\b(first|second|third|father|mother|latest|newest|current|best|worst|\w{3,}est|most|least|next|last)\b/i, fair = (q, r) => (r && !r.live && (RISKY.test(core(q)) || RISKY.test(subject(q)) || office(q)) && kindOf(q.trim()) !== "why" && r.sure > 0.55 ? Object.assign(r, { sure: 0.55 }) : r);
   const WHO = /कौन|কে |யார்|ఎవరు|ಯಾರು|ആര|કોણ|ਕੌਣ|کون|谁|誰|кто/i;
   async function general(q) {
     const lang = langOf(q), sub = subject(q), kind = kindOf(q.trim()), all = new Set(toks(q));
@@ -221,5 +223,5 @@ window.PolyLive = (function () {
   async function fact(q) { if (langOf(q) !== "en") return null; const l = await local(q).catch(() => null); if (l) return l; const o = office(q); if (o) return officeAnswer(o).catch(() => null); return attribute(q).catch(() => null); }
   // Does this look like a question about the world, and not about something the site teaches?
   const world = (q) => /^(who|when|where|whose|whom|how many|which (country|city|state|year|team|person|planet))\b/i.test(q.trim()) || !!office(q);
-  return { fact, general, meaning, code, isCode, world, today, _office: office, _best: best, _sents: sents, _md: md, _core: core };
+  return { fact, general: async (q) => fair(q, await general(q)), meaning, code, isCode, world, today, _office: office, _best: best, _sents: sents, _md: md, _core: core };
 })();

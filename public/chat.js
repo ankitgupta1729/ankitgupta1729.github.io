@@ -27,7 +27,7 @@ window.PolyChat = (function () {
   let chromeP = null;
   const chromeAI = () => chromeP || (chromeP = (async () => { try { if (!("LanguageModel" in window)) return "unavailable"; return await window.LanguageModel.availability(LANG); } catch (e) { return "unavailable"; } })());
   const CHROME = { id: "browser", name: "Your browser's own AI", mb: 0, device: "browser" };
-  async function options() { const g = await gpu(), c = await chromeAI(); return (c === "unavailable" ? [] : [CHROME]).concat(MODELS).filter((m) => m === CHROME || (m.device === "webgpu" ? g && (!m.f16 || g.f16) : true)); }
+  async function options() { const g = await gpu(), c = await chromeAI(); return (c === "available" ? [CHROME] : []).concat(MODELS, c === "downloadable" || c === "downloading" ? [CHROME] : []).filter((m) => m === CHROME || (m.device === "webgpu" ? g && (!m.f16 || g.f16) : true)); }
   const pick = async () => { const o = await options(), want = store.get("polyModel", null); return o.find((m) => m.id === want) || o[0]; };
   const canModel = () => !window.__flat && typeof Worker !== "undefined" && MODELS.length > 0;
   async function tryBrowser() { // downloads the browser's model the first time, with the browser's own rules on size
@@ -196,14 +196,14 @@ window.PolyChat = (function () {
     const L = await liveLib().catch(() => null), site = () => fromSite(q0); if (!L || /^summari[sz]e\b/i.test(q0.trim())) return site();
     const q = resolve(q0), about = HERE.test(q0), sq = followUp(q0).replace(about ? HERE : /$^/, "").trim(), hits = await retrieve(sq), good = strong(hits, sq) || (about && hits.length && hits[0].cover >= 0.5); if (about && good) return fromSite(sq);
     // Where the site also covers it, say so under an answer from elsewhere.
-    const also = (r) => { const h = hits.find((h) => h.cover > 0.95 && h.d.kind !== "Past paper"); if (h && r.src && r.src.length < 3) r.src.push([h.d.title + " (on Polymath)", h.d.url]); return credit(r); };
+    const also = (r) => { const h = hits.find((h) => h.cover > 0.95 && !/^(Past paper|Practice|Mock test|PDF notes|Interview question)$/.test(h.d.kind) && PolySearch.toks(h.d.title).some((t) => PolySearch.toks(r.about || "").includes(t))); if (h && r.src && r.src.length < 3) r.src.push([h.d.title + " (on Polymath)", h.d.url]); return credit(r); };
     const m = good ? null : await L.meaning(q).catch(() => null); if (m) return credit(m);
     if (good && !L.world(q)) return site();
     const c = await L.code(q).catch(() => null); if (c) return also(c);
     if (hits.length && hits[0].cover >= 0.85 && hits[0].d.kind === "Site help" && !WHAT.test(q)) return site();
     if (L.isCode(q)) { if (hits.length && hits[0].cover >= 0.75) return site(); return { text: "I couldn't find a ready answer to that one. Try the search on Stack Overflow, or write it in the code editor and ask me about the error you get.", src: [["Search Stack Overflow", "https://stackoverflow.com/search?q=" + encodeURIComponent(q.slice(0, 150))], ["Code editor", "code/"]], weak: true }; }
     let down = false; const g = await L.general(q).catch(() => ((down = true), null)); if (g && g.sure >= 0.6) return also(g);
-    if (hits.length && hits[0].cover >= 0.62) return site();
+    if (hits.length && hits[0].cover >= 0.62 && !(g && (L.world(q) || g.sure >= 0.5 || /^(Past paper|Practice)$/.test(hits[0].d.kind)))) return site();
     if (g) return credit(Object.assign(g, { note: "I'm not sure this answers your question. It's the closest I found on Wikipedia (CC BY-SA 4.0)." }));
     return { text: (down ? (navigator.onLine === false ? "You're offline, and that isn't on this site." : "That isn't on this site, and Wikipedia isn't answering right now. Try again in a moment.") : "I couldn't find a good answer to that. Try naming the topic, like “entropy” or “binary search”.") + (canModel() && M.state !== "ready" ? " You can also turn on a chat model above." : ""), src: hits.slice(0, 2).map((h) => [h.d.title, h.d.url]), weak: true };
   }
@@ -271,7 +271,7 @@ window.PolyChat = (function () {
       if (mine) text = await runModel(msgs, el.stream);
       else if (host) text = await runHost(msgs, el.stream);
       else { const ctl = new AbortController(); stopFn = () => ctl.abort(); try { const r = await sample([...hist, { role: "user", content: sys() + notes + "\n\nQuestion: " + q }], { onText: (x) => el.stream(x.text), signal: ctl.signal, cache: false }); text = r.text; } catch (e) { if (ctl.signal.aborted) text = el.cur() || "Stopped."; else throw e; } }
-      if (text) return { text, src: (live && live.src ? live.src.slice(0, 2) : []).concat(hits.filter((h) => h.cover > 0.75).map((h) => [h.d.title, h.d.url])).slice(0, 3), about: live ? live.about : hits[0] && good ? hits[0].d.title : "", eng: mine ? M.name : host ? HOST.name : "Claude" };
+      if (text) return { text, src: (live && live.src ? live.src.slice(0, 2) : []).concat(hits.filter((h) => h.cover > 0.75 && (good || !/^(Past paper|Practice|Mock test|PDF notes)$/.test(h.d.kind))).map((h) => [h.d.title, h.d.url])).slice(0, 3), about: live ? live.about : hits[0] && good ? hits[0].d.title : "", eng: mine ? M.name : host ? HOST.name : "Claude" };
     } catch (e) {
       if (useClaude && e && (e.code === "not_granted" || e.code === "consent_denied")) store.set("polyClaude", false);
       paintModel(); const r = await instant(q);
@@ -330,7 +330,7 @@ window.PolyChat = (function () {
     else if (sample) { const on = store.get("polyClaude", false); el.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2"><span>' + (on ? '<span class="pc-dot"></span>Claude is answering, on your own account' : "Answering instantly from this site and live look-ups") + '</span><span class="flex items-center gap-2">' + (on ? styleBox() : "") + '<button type="button" data-a="claude" class="pc-b">' + (on ? "Use instant answers" : "Chat with Claude instead") + "</button></span></div>"; }
     else if (canModel()) {
       const o = await options(); if (!o.length || M.state === "loading") return; const cur = await pick();
-      el.innerHTML = '<div class="flex flex-wrap items-center gap-2"><span class="min-w-40 flex-1">' + (M.state === "failed" ? "That model wouldn't start on this device. Instant answers still work." : "Answering from this site and live look-ups. For open conversation, load a free model onto your device:") + "</span>" + (o.length > 1 ? '<select data-mpick aria-label="Model">' + o.map((m) => '<option value="' + m.id + '"' + (m === cur ? " selected" : "") + ">" + esc(m.name) + (m.mb ? ", " + m.mb + " MB" : "") + "</option>").join("") + "</select>" : "") + '<button type="button" data-a="load" class="pc-b pc-on">' + (M.state === "failed" ? "Try again" : store.get("polyModelOn", false) ? "Turn on" : "Load model" + (o.length > 1 || !o[0].mb ? "" : " (" + o[0].mb + " MB)")) + "</button></div>";
+      el.innerHTML = '<div class="flex flex-wrap items-center gap-2"><span class="pc-say min-w-40 flex-1">' + (M.state === "failed" ? "That model wouldn't start on this device. Instant answers still work." : "Answering from this site and live look-ups. For open conversation, load a free model onto your device:") + "</span>" + (o.length > 1 ? '<select data-mpick aria-label="Model">' + o.map((m) => '<option value="' + m.id + '"' + (m === cur ? " selected" : "") + ">" + esc(m.name) + (m.mb ? ", " + m.mb + " MB" : store.get("polyModelOn", false) ? "" : ", large download") + "</option>").join("") + "</select>" : "") + '<button type="button" data-a="load" class="pc-b pc-on">' + (M.state === "failed" ? "Try again" : store.get("polyModelOn", false) ? "Turn on" : "Load model" + (o.length > 1 || !o[0].mb ? "" : " (" + o[0].mb + " MB)")) + "</button></div>";
     } else el.innerHTML = "<span>Answering from this site and live look-ups</span>";
   }
   function row(m, i) {
@@ -344,7 +344,7 @@ window.PolyChat = (function () {
     return h + "</div>";
   }
   function draw() {
-    if (!view) return; const log = view.root.querySelector(".pc-log");
+    if (!view) return; const log = view.root.querySelector(".pc-log"); view.root.classList.toggle("pc-going", chat.msgs.length > 0);
     log.innerHTML = chat.msgs.length ? chat.msgs.map(row).join("") : '<div class="pc-empty"><p class="font-serif text-2xl font-bold text-gray-900 dark:text-white">What are you curious about?</p><p>Ask about any subject, a line of code, or this site. I know every article, note, formula and mock test here, and I look up the rest.</p><div class="mt-4 flex flex-wrap gap-2">' + TRY.map((t) => '<button type="button" data-a="try" class="pc-c">' + t + "</button>").join("") + "</div></div>";
     chat.msgs.forEach((m, i) => { if (m.r === "assistant" && m.c && !m.h) Poly.markdown(m.c).then((h) => { Object.defineProperty(m, "h", { value: h, enumerable: false, configurable: true }); const e = log.querySelector('[data-md="' + i + '"]'); if (e) { e.innerHTML = h; Poly.highlight(e); } }).catch(() => {}); });
     log.scrollTop = log.scrollHeight;

@@ -5,7 +5,7 @@ export const SITE = {
   tagline: "Understand how things work, from atoms to algorithms.",
   motto: "Knowledge is free. Effort is yours.",
   description:
-    "Polymath is a free home for curious people: clear explainers across 22 subjects, from mathematics and physics to AI and medicine, with daily news, interactive labs, exam practice and an assistant that runs on your own device.",
+    "Polymath is a free home for curious people: clear explainers across 22 subjects, from mathematics and physics to AI and medicine, with daily news, interactive labs, exam practice and an assistant you can ask anything.",
   // Set SITE_URL / BASE at build time when you deploy somewhere else.
   url: (process.env.SITE_URL as string) || "https://ankitgupta1729.github.io",
   author: "Ankit Gupta",
@@ -402,7 +402,7 @@ export const PROJECTS: Project[] = [
     name: "Polymath",
     tagline: "This site — a free, open knowledge hub",
     description:
-      "Explainers across 22 subjects, daily news, a world atlas, exam prep, interactive models, a community forum and an assistant that runs on your own device.",
+      "Explainers across 22 subjects, daily news, a world atlas, exam prep, interactive models, a community forum and an assistant you can ask anything.",
     icon: "🧠",
     gradient: ["#2a3bd1", "#4a5ae8"],
     kind: "web",

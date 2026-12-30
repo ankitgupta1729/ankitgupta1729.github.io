@@ -35,7 +35,7 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Questions and bugs | [/doubts](https://ankitgupta1729.github.io/doubts/) | The full board, with search |
 | Chat | [/chat](https://ankitgupta1729.github.io/chat/) | Seven community rooms and private messages |
 | How it is made | [/how-its-made](https://ankitgupta1729.github.io/how-its-made/) | Every language, tool and service, part by part |
-| Ask Poly | on every page | Answers from the site, or with an open-weight model on your device |
+| Ask Poly | on every page | Answers from the site, then from live look-ups, or with an open-weight model |
 
 ## The apps
 
@@ -171,6 +171,12 @@ Reports from the rest of the site, and the button that deletes an account, need 
 `/3d` has 122 models in `src/lab3d`. Each file in `sims` exports one function that receives a stage and the control values, and returns `frame`, `read` and, if needed, `change` and `press`. Names, controls and explanations are in `meta.ts` and `meta-more.ts`. The pictures in `public/3d` are screenshots of the models.
 
 Every model gets the same tools from `Lab.tsx` and `tools.ts`: Run / Stop, Step, Speed (0.25× to 4×, done in small steps so the physics stays accurate), Reset view, Reset all, Full screen; Front, Side and Top views, Turn by itself, Wireframe, Grid and Model facts (frame rate, parts, triangles, size); a photo (PNG), an 8-second video (WebM) and a 3D file: STL (50 mm, Z up, for slicers), GLB with colours, or OBJ. Copy link puts the settings in the address (`#s=…`). Keys on the model: Space, `.`, R, 1 2 3, A, W, G, F and the arrows. `/3d/viewer` opens a visitor's own STL, OBJ, GLB, glTF, PLY or 3MF file in the browser, and `/3d/guide` is the guide to 3D models and printers.
+
+## Ask Poly
+
+`public/chat.js` answers in this order: small talk, sums, algebra and units (math.js), quizzes and exam dates; then facts that change, always looked up live; then the best model available, or an instant answer. Instant answers come from the site's own index (`public/search.js`) and from `public/poly-live.js`, which asks Wikipedia, Wikidata, Wiktionary, Stack Overflow and Open-Meteo from the reader's browser. None of those needs a key.
+
+A free hosted model can answer everyone without a download: `server/ask-poly` is a Cloudflare Worker that runs open-weight models on Workers AI. It holds no key, and on the Workers Free plan it stops at the daily allowance instead of charging, after which Poly carries on with instant answers until midnight UTC. To switch it on, deploy that folder and put its address in `AI.host.url` in `src/consts.ts`. **Keep the Cloudflare account on the Workers Free plan and never add a card to it.**
 
 ## Solved past papers and Poly's solutions
 
