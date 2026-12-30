@@ -150,7 +150,7 @@ window.PolyLive = (function () {
   const body = (x) => { const m = [...x.matchAll(/^=+ (.+?) =+\s*$/gm)].find((m) => spare.test(m[1])); return m ? x.slice(0, m.index) : x; };
   const whole = (t, lang) => wiki(lang, { titles: t, prop: "extracts", explaintext: 1 }).then((j) => body(clean(((j.query.pages || [])[0] || {}).extract))).catch(() => "");
   // Rankings and firsts are easy to misread in a passage, so they are never given as certain.
-  const RISKY = /\b(first|second|third|father|mother|latest|newest|current|best|worst|\w{3,}est|most|least|next|last)\b/i, fair = (q, r) => (r && !r.live && (RISKY.test(core(q)) || RISKY.test(subject(q)) || office(q)) && kindOf(q.trim()) !== "why" && r.sure > 0.55 ? Object.assign(r, { sure: 0.55 }) : r);
+  const RISKY = /\b(first|second|third|father|mother|latest|newest|current|best|worst|(?!(?:inter|for|harv|requ|prot|cont|conqu|arr|sugg|dig|inv|man)est\b)\w{3,}est|most|least|next|last)\b/i, fair = (q, r) => (r && !r.live && (RISKY.test(core(q)) || RISKY.test(subject(q)) || office(q)) && kindOf(q.trim()) !== "why" && r.sure > 0.55 ? Object.assign(r, { sure: 0.55 }) : r);
   const WHO = /कौन|কে |யார்|ఎవరు|ಯಾರು|ആര|કોણ|ਕੌਣ|کون|谁|誰|кто/i;
   async function general(q) {
     const lang = langOf(q), sub = subject(q), kind = kindOf(q.trim()), all = new Set(toks(q));
