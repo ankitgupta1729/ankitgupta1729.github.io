@@ -72,8 +72,8 @@ window.PolyLive = (function () {
       pg = (await byName(the)) || near.find((p) => want.every((t) => toks(p.title).includes(t))) || near.find((p) => low(p.title).startsWith(o.role + " of")) || null;
       if (pg && pg.q && !/^(list|cabinet)/i.test(pg.title)) { cs = current(await claims(pg.q, "P1308").catch(() => [])); title = pg.title; }
       if (!cs.length && pg) { // read it from the article itself
-        const pick = (x) => sents(x).filter((s) => /\b(incumbent|current(ly)?|since|assumed office|took office|serving)\b/i.test(s) && /\b(is|has been|was sworn|assumed|took)\b/.test(s) && /[A-Z][a-z]+ [A-Z]/.test(s)).sort((a, b) => /incumbent|current/i.test(b) - /incumbent|current/i.test(a))[0], s = pick(pg.x) || pick((await whole(pg.title, "en")).slice(0, 20000));
-        if (s) return { text: s, src: [srcOf(pg)], about: pg.title, live: true };
+        const isNow = new RegExp("\\b[A-Z][a-z]+ is the (?:[a-z0-9-]+ ){0,3}" + o.role + "\\b", "i"), pick = (x) => sents(x).filter((s) => (/\b(incumbent|current(ly)?|since|assumed office|took office|serving)\b/i.test(s) || isNow.test(s)) && !/\b(longest|shortest|inaugural|former|oldest|youngest|convention|considered)\b/i.test(s) && /\b(is|has been|was sworn|assumed|took)\b/.test(s) && /[A-Z][a-z]+ [A-Z]/.test(s)).sort((a, b) => /incumbent|current/i.test(b) - /incumbent|current/i.test(a))[0], s = pick(pg.x) || pick((await whole(pg.title, "en")).slice(0, 20000));
+        if (s) return { text: s, src: [srcOf(pg)], about: pg.title, live: true, soft: true, notes: note(pg.title, s) + "\n" + note(pg.title, pg.x, 1600) };
       }
     }
     if (!cs.length) {
@@ -175,7 +175,7 @@ window.PolyLive = (function () {
     if (!out.length) return null; out.sort((a, b) => b.v - a.v); const w = out[0];
     return { text: w.b.r, src: [srcOf(w.p), ...list.filter((p) => p !== w.p && near(p) > 0.4).slice(0, 1).map((p) => srcOf(p))], about: w.p.title, notes: [note(w.p.title, w.b.r), ...list.slice(0, 3).map((p) => note(p.title, p.x))].join("\n"), sure: w.b.cover * (0.55 + 0.45 * near(w.p)) * (kind && !fits[kind].test(w.b.r) ? 0.6 : 1) };
   }
-  const note = (t, x) => "- " + t + " (Wikipedia): " + x.replace(/\s+/g, " ").slice(0, 900);
+  const note = (t, x, n) => "- " + t + " (Wikipedia): " + x.replace(/\s+/g, " ").slice(0, n || 900);
 
   /* ---------- meanings, weather, time ---------- */
   async function meaning(q) {
