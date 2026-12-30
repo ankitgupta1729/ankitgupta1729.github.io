@@ -34,11 +34,15 @@ export const AUTH = {
   providers: ["github", "google"] as ("google" | "github" | "facebook")[],
 };
 
-// "Ask Poly", the site assistant. It answers from the site's own content at
-// once, and can load an open-weight chat model that runs on the visitor's own
-// device through Transformers.js. No API key, no server, no running cost.
+// "Ask Poly", the site assistant. It answers from the site's own content and
+// from free live look-ups (public/poly-live.js), and can load an open-weight
+// chat model that runs on the visitor's own device through Transformers.js.
 export const AI = {
   enabled: true,
+  // The hosted open-weight model: the address of the Cloudflare Worker in
+  // server/ask-poly, which holds no key and stops at its free daily allowance
+  // instead of charging. Leave url empty to run without it.
+  host: { url: "", name: "Gemma 4 26B" },
   // In order of preference. `device: "webgpu"` entries are offered only when the
   // browser really has a usable graphics adapter; "wasm" ones run on any processor.
   models: [

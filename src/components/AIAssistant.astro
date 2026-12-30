@@ -36,7 +36,7 @@ const page = Astro.url.pathname.startsWith("/assistant");
   @keyframes pcd { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .pc-dots i { animation: none; } }
 </style>
-<script is:inline define:vars={{ models: AI.models }}>window.PolyModels = models;</script>
+<script is:inline define:vars={{ models: AI.models, host: AI.host.url ? AI.host : null }}>window.PolyModels = models; window.PolyHost = host;</script>
 <script is:inline src="/search.js"></script>
 <script is:inline src="/chat.js"></script>
 <script is:inline>PolyChat.boot();</script>
