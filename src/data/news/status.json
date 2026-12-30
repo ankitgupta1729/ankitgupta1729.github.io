@@ -1,4 +1,5 @@
 [
+ "FAIL india ThePrint empty",
  "FAIL space NASA JPL HTTP 403",
  "ok   ai Ars Technica 14",
  "ok   ai Berkeley AI Research 10",
@@ -27,7 +28,7 @@
  "ok   biology Phys.org 30",
  "ok   biology Quanta Magazine 5",
  "ok   biology ScienceDaily 60",
- "ok   biology eLife 99",
+ "ok   biology eLife 28",
  "ok   chemistry C&EN 394",
  "ok   chemistry MIT News 50",
  "ok   chemistry Nature Materials 8",
@@ -62,7 +63,6 @@
  "ok   india BBC News 26",
  "ok   india Hindustan Times 100",
  "ok   india The Hindu 60",
- "ok   india ThePrint 20",
  "ok   india Times of India 20",
  "ok   maths MIT News 50",
  "ok   maths Phys.org 30",
