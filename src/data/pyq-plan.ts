@@ -22,6 +22,8 @@ export const PLAN: Planned[] = [
   // More subjects and branches, added on 30 Dec 2026: computer science and mathematics first, then the rest.
   ...each("gate", Y, [["gate-{y}-ma", "GATE Mathematics"], ["gate-{y}-st", "GATE Statistics"]]),
   ...each("jest", [2026, 2025, 2024], [["jest-{y}-tcs", "JEST Theoretical Computer Science"]]),
+  // JEST does not publish its papers; the 2021 TCS paper is the one it shares as a sample.
+  ...each("jest", [2021], [["jest-{y}-tcs", "JEST Theoretical Computer Science"]]),
   ...each("cmi", Y, [["cmi-{y}-msc-maths", "CMI M.Sc. Mathematics"]]),
   ...each("isi-cmi", Y, [["isi-{y}-mmath", "ISI M.Math (PMA and PMB)"], ["isi-{y}-mstat", "ISI M.Stat (PSA and PSB)"]]),
   ...each("iit-jam", [2023, 2022, 2021], [["jam-{y}-ma", "IIT JAM Mathematics"], ["jam-{y}-ms", "IIT JAM Mathematical Statistics"], ["jam-{y}-ph", "IIT JAM Physics"]]),
