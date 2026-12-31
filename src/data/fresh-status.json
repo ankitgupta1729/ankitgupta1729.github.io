@@ -103,7 +103,9 @@
  },
  "Harvard Law Review": {
   "ok": "2026-12-31",
-  "n": 10
+  "n": 10,
+  "bad": "2026-12-31",
+  "why": "HTTP 403"
  },
  "History Today": {
   "ok": "2026-12-31",
@@ -229,9 +231,7 @@
  },
  "Podcast: Houston We Have a Podcast": {
   "ok": "2026-12-31",
-  "n": 267,
-  "bad": "2026-12-31",
-  "why": "HTTP 429"
+  "n": 267
  },
  "Podcast: Machine Learning Street Talk": {
   "ok": "2026-12-31",
@@ -307,7 +307,7 @@
  },
  "Podcast: The Indicator from Planet Money": {
   "ok": "2026-12-31",
-  "n": 104
+  "n": 103
  },
  "Podcast: The Numberphile Podcast": {
   "ok": "2026-12-31",
