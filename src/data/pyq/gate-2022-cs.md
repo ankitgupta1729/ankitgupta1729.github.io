@@ -676,3 +676,329 @@ A resolver looks up www.gate.org.in. No records are cached anywhere and queries 
 
 ### Sources
 - [Lesson: Application layer](/lessons/application-layer)
+
+## Q36 | mcq | Discrete mathematics · generating functions | a | m=2 neg=0.66 part=CS
+Find the closed form of the generating function $\sum_{n \ge 0} a_n x^n$, where $a_n = n + 1$ for odd $n$ and $a_n = 1$ otherwise.
+- $\dfrac{x(1+x^2)}{(1-x^2)^2} + \dfrac{1}{1-x}$
+- $\dfrac{x(3-x^2)}{(1-x^2)^2} + \dfrac{1}{1-x}$
+- $\dfrac{2x}{(1-x^2)^2} + \dfrac{1}{1-x}$
+- $\dfrac{x}{(1-x^2)^2} + \dfrac{1}{1-x}$
+
+### Method 1: Shortcut, split off the 1s and check the first terms
+1. Write $a_n = 1 + b_n$, where $b_n = n$ for odd $n$ and 0 for even $n$. The 1s give $\dfrac{1}{1-x}$, which every option has.
+2. So we need $\sum_{n\ \text{odd}} n x^n = x + 3x^3 + 5x^5 + \dots$. Its coefficients start 1, 0, 3.
+3. Expand (a)'s first part: $x(1 + x^2)(1 + 2x^2 + \dots) = x + 3x^3 + \dots$. That matches. **Answer (a).**
+4. (b) starts $3x$, (c) starts $2x$, and (d) gives $x + 2x^3$, so none of them fits.
+
+### Method 2: Derive it
+1. $\sum_{n \ge 0} n x^n = \dfrac{x}{(1-x)^2}$. The odd part of a series $F(x)$ is $\tfrac12\big(F(x) - F(-x)\big)$.
+2. $\tfrac12\left(\dfrac{x}{(1-x)^2} + \dfrac{x}{(1+x)^2}\right) = \dfrac{x\big((1+x)^2 + (1-x)^2\big)}{2(1-x^2)^2} = \dfrac{x(1+x^2)}{(1-x^2)^2}$.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x')
+g = x*(1 + x**2)/(1 - x**2)**2 + 1/(1 - x)
+print(sp.Poly(sp.series(g, x, 0, 8).removeO(), x).all_coeffs()[::-1])
+print([n + 1 if n % 2 else 1 for n in range(8)])
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+
+## Q37 | mcq | Graph theory · counting triangles | d | m=2 neg=0.66 part=CS
+A simple undirected graph with at least 3 vertices has adjacency matrix $A$. The number of 3-cycles equals the trace of which matrix?
+- $A^3$
+- $A^3$ divided by 2
+- $A^3$ divided by 3
+- $A^3$ divided by 6
+
+### Method 1: Shortcut, count closed walks of length 3
+1. $(A^3)_{ii}$ counts closed walks of length 3 from vertex $i$, so $\mathrm{tr}(A^3)$ counts all closed 3-walks.
+2. Each triangle gives 6 such walks: 3 choices of starting vertex times 2 directions. So the number of triangles is $\mathrm{tr}(A^3)/6$. **Answer (d).**
+3. Dividing by 2 or 3 accounts for only the directions or only the starting points.
+
+### Check it by computer
+```python
+import numpy as np
+A = np.ones((4, 4), int) - np.eye(4, dtype=int)   # K4 has 4 triangles
+print(np.trace(np.linalg.matrix_power(A, 3)) // 6)
+```
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
+
+## Q38 | mcq | Operating systems · TLB and page tables | c | m=2 neg=0.66 part=CS
+Which statement is false?
+- The TLB searches all its valid entries in parallel (associatively) using the page number of the virtual address.
+- If a virtual address hits in the TLB but then misses in the cache, the word is certainly in main memory.
+- With an inverted page table, the memory access time is the same for every virtual address.
+- With a hashed page table, if two different virtual addresses V1 and V2 hash to the same value, their access times will differ.
+
+### Method 1: Shortcut, which lookups take a variable time?
+1. An inverted page table has one entry per physical frame and must be searched (or hashed with chains) to find the matching virtual page. The search length depends on the address, so access times differ. (c) is false. **Answer (c).**
+2. (a) is how a TLB works. (b) A TLB hit means the page is mapped to a frame, so it is resident in memory; a cache miss just fetches it from there.
+3. (d) Colliding addresses sit on the same chain, so one is found later than the other: their times differ, as stated.
+
+### Sources
+- [Lesson: Processes and threads](/lessons/processes-and-threads)
+- [Wikipedia: Page table](https://en.wikipedia.org/wiki/Page_table)
+
+## Q39 | mcq | Databases · conflict serialisability | a | m=2 neg=0.66 part=CS
+$R_i(z)$ and $W_i(z)$ are a read and a write of item $z$ by transaction $T_i$. Schedule S: $R_4(x)\,R_2(x)\,R_3(x)\,R_1(y)\,W_1(y)\,W_2(x)\,W_3(y)\,R_4(y)$. Which serial schedule is conflict equivalent to S?
+- $T_1 \to T_3 \to T_4 \to T_2$
+- $T_1 \to T_4 \to T_3 \to T_2$
+- $T_4 \to T_1 \to T_3 \to T_2$
+- $T_3 \to T_1 \to T_4 \to T_2$
+
+### Method 1: Shortcut, list conflicting pairs in order
+1. On x: $R_4(x)$ and $R_3(x)$ come before $W_2(x)$, giving $T_4 \to T_2$ and $T_3 \to T_2$.
+2. On y: $R_1(y), W_1(y)$ before $W_3(y)$ gives $T_1 \to T_3$; $W_1(y)$ before $R_4(y)$ gives $T_1 \to T_4$; $W_3(y)$ before $R_4(y)$ gives $T_3 \to T_4$.
+3. The only order respecting all edges is $T_1, T_3, T_4, T_2$. **Answer (a).**
+4. (b) puts $T_4$ before $T_3$, (c) puts $T_4$ before $T_1$, and (d) puts $T_3$ before $T_1$, each breaking an edge.
+
+### Check it by computer
+```python
+from itertools import permutations
+S = [(4,'R','x'),(2,'R','x'),(3,'R','x'),(1,'R','y'),(1,'W','y'),(2,'W','x'),(3,'W','y'),(4,'R','y')]
+edges = {(a[0], b[0]) for i, a in enumerate(S) for b in S[i+1:]
+         if a[0] != b[0] and a[2] == b[2] and 'W' in (a[1], b[1])}
+print([p for p in permutations([1,2,3,4]) if all(p.index(u) < p.index(v) for u, v in edges)])
+```
+
+### Sources
+- [Lesson: Transactions and concurrency](/lessons/transactions-and-concurrency)
+
+## Q40 | mcq | Digital logic · decoders and multiplexers | c | m=2 neg=0.66 part=CS hint="The block diagram is described in words."
+A display system shows the contents of register X. A 16-bit code word has a mode bit M, an S-address field and an R-address field. S is a 1024-word memory segment and R is a 32-word register file. Block P takes the S-address and selects a word of S; block Q takes the R-address and selects a word of R. The outputs of S and R go into block T, which also gets M and passes one of them on to load X. What are P, Q and T?
+- P: 10:1 multiplexer; Q: 5:1 multiplexer; T: 2:1 multiplexer
+- P: 10:$2^{10}$ decoder; Q: 5:$2^5$ decoder; T: 2:1 encoder
+- P: 10:$2^{10}$ decoder; Q: 5:$2^5$ decoder; T: 2:1 multiplexer
+- P: 1:10 demultiplexer; Q: 1:5 demultiplexer; T: 2:1 multiplexer
+
+### Method 1: Shortcut, addresses need decoders, choosing needs a multiplexer
+1. Picking one of 1024 words from a 10-bit address means turning 10 bits into one active line out of $2^{10}$: a 10:$2^{10}$ decoder. Likewise Q is a 5:$2^5$ decoder for 32 registers.
+2. T chooses one of two data words under control of M: a 2:1 multiplexer. **Answer (c).**
+3. (a) and (d) use multiplexers or demultiplexers of the wrong sizes for address decoding; (b) calls T an encoder, which converts lines to a code rather than selecting data.
+
+### Sources
+- [Lesson: Combinational circuits](/lessons/combinational-circuits)
+
+## Q41 | mcq | Digital logic · IEEE 754 floating point | b | m=2 neg=0.66 part=CS
+In IEEE 754 single precision, registers hold $R_A$ = 0xC1400000, $R_B$ = 0x42100000 and $R_C$ = 0x41400000 for numbers A, B, C. Which is false?
+- $A + C = 0$
+- $C = A + B$
+- $B = 3C$
+- $B - C > 0$
+
+### Method 1: Shortcut, decode sign, exponent and fraction
+1. 0x41400000: sign 0, exponent bits 1000 0010 = 130, so $2^{3}$, fraction .1 in binary = 0.5. $C = 1.5 \times 8 = 12$.
+2. 0xC1400000 is the same with the sign bit set: $A = -12$.
+3. 0x42100000: exponent 1000 0100 = 132, so $2^5$, fraction .001 = 0.125. $B = 1.125 \times 32 = 36$.
+4. $A + C = 0$ ✓, $B = 3C$ ✓, $B - C = 24 > 0$ ✓, but $A + B = 24 \ne 12$. **Answer (b).**
+
+### Check it by computer
+```python
+import struct
+f = lambda h: struct.unpack('>f', bytes.fromhex(h))[0]
+A, B, C = f('C1400000'), f('42100000'), f('41400000')
+print(A, B, C, A + C == 0, C == A + B, B == 3*C, B - C > 0)
+```
+
+### Sources
+- [Lesson: Number representation](/lessons/number-representation)
+
+## Q42 | mcq | Operating systems · round robin scheduling | d | m=2 neg=0.66 part=CS
+Processes P, Q, R, S arrive at time 0 in that order and run round robin with quantum 4. There is exactly one context switch from S to Q, exactly one from R to Q, exactly two from Q to R, and none from S to P. Switching to a ready process after one finishes counts as a context switch. Which burst times are not possible?
+- P = 4, Q = 10, R = 6, S = 2
+- P = 2, Q = 9, R = 5, S = 1
+- P = 4, Q = 12, R = 5, S = 4
+- P = 3, Q = 7, R = 7, S = 3
+
+### Method 1: Shortcut, trace the queue for (d)
+1. (d): P runs 3 and ends; Q runs 4 (3 left); R runs 4 (3 left); S runs 3 and ends; Q runs 3 and ends; R runs its last 3.
+2. Order P, Q, R, S, Q, R: the switches are P→Q, Q→R, R→S, S→Q, Q→R. There is no R→Q switch, but one is required. **Answer (d).**
+3. In (a), (b) and (c), Q needs more than 8 units in all, so the order is P, Q, R, S, Q, R, Q: exactly one S→Q, one R→Q, two Q→R and no S→P, as required.
+
+### Check it by computer
+```python
+from collections import deque, Counter
+def switches(b, q=4):
+    rem, Q, seq = dict(b), deque(b), []
+    while Q:
+        p = Q.popleft(); rem[p] -= min(q, rem[p])
+        if not seq or seq[-1] != p: seq.append(p)
+        if rem[p]: Q.append(p)
+    return Counter(zip(seq, seq[1:]))
+for b in [dict(P=4,Q=10,R=6,S=2), dict(P=2,Q=9,R=5,S=1), dict(P=4,Q=12,R=5,S=4), dict(P=3,Q=7,R=7,S=3)]:
+    c = switches(b)
+    print(c[('S','Q')] == 1 and c[('R','Q')] == 1 and c[('Q','R')] == 2 and c[('S','P')] == 0)
+```
+
+### Sources
+- [Lesson: CPU and disk scheduling](/lessons/cpu-and-disk-scheduling)
+
+## Q43 | mcq | Programming in C · multidimensional arrays | a | m=2 neg=0.66 part=CS
+`int a[3][3][3]` is initialised as `{{1,...,9}, {10,...,18}, {19,...,27}}` (each inner list fills one 3×3 block row by row). With `j = 0` fixed, the program runs `for (i = 0; i < 3; i++) { for (k = 0; k < 3; k++) printf("%d ", a[i][j][k]); printf("\n"); }`. What is printed?
+- 1 2 3 / 10 11 12 / 19 20 21
+- 1 4 7 / 10 13 16 / 19 22 25
+- 1 2 3 / 4 5 6 / 7 8 9
+- 1 2 3 / 13 14 15 / 25 26 27
+
+### Method 1: Shortcut, first row of each block
+1. `a[i][0][k]` is the first row of block $i$. Block 0 starts 1 2 3, block 1 starts 10 11 12, block 2 starts 19 20 21. **Answer (a).**
+2. (b) walks down columns (varying j), (c) stays in block 0, and (d) takes the diagonal rows a[i][i][k].
+
+### Check it by computer
+```python
+import numpy as np
+a = np.arange(1, 28).reshape(3, 3, 3)
+print([list(a[i][0]) for i in range(3)])
+```
+
+### Sources
+- [Lesson: C programming and recursion](/lessons/c-programming-and-recursion)
+
+## Q44 | mcq | Programming in C · bitwise operators | a | m=2 neg=0.66 part=CS
+With `char a = 'P'`, `char b = 'x'`, the program sets `c = (a & b) + '*'`, `d = (a | b) - '-'`, `e = (a ^ b) + '+'` and prints `%c %c %c` for c, d, e. ASCII: A to Z are 65 to 90, a to z are 97 to 122, '*' = 42, '+' = 43, '-' = 45. What is printed?
+- z K S
+- 122 75 83
+- * - +
+- P x +
+
+### Method 1: Shortcut, work in binary
+1. 'P' = 80 = 0101 0000 and 'x' = 120 = 0111 1000.
+2. AND = 0101 0000 = 80, plus 42 = 122 = 'z'. OR = 0111 1000 = 120, minus 45 = 75 = 'K'. XOR = 0010 1000 = 40, plus 43 = 83 = 'S'.
+3. `%c` prints characters: z K S. **Answer (a).**
+4. (b) prints the codes, which `%d` would do, not `%c`; (c) and (d) ignore the arithmetic.
+
+### Check it by computer
+```python
+a, b = ord('P'), ord('x')
+print(chr((a & b) + 42), chr((a | b) - 45), chr((a ^ b) + 43))
+```
+
+### Sources
+- [Lesson: C programming and recursion](/lessons/c-programming-and-recursion)
+
+## Q45 | mcq | Linear algebra · LU decomposition | d | m=2 neg=0.66 part=CS
+The system $x_1 + x_2 - 2x_3 = 4$, $x_1 + 3x_2 - x_3 = 7$, $2x_1 + x_2 - 5x_3 = 7$ is solved by LU decomposition, with $L$ lower triangular (entries $L_{ij}$) and $U$ upper triangular (entries $U_{ij}$). Which combination of $L_{32}$, $U_{33}$ and $x_1$ is right?
+- $L_{32} = 2$, $U_{33} = -\tfrac12$, $x_1 = -1$
+- $L_{32} = 2$, $U_{33} = 2$, $x_1 = -1$
+- $L_{32} = -\tfrac12$, $U_{33} = 2$, $x_1 = 0$
+- $L_{32} = -\tfrac12$, $U_{33} = -\tfrac12$, $x_1 = 0$
+
+### Method 1: Shortcut, Gaussian elimination gives the multipliers
+1. Take $L$ with 1s on the diagonal (Doolittle). Row 2 minus 1 × row 1: $(0, 2, 1 \mid 3)$. Row 3 minus 2 × row 1: $(0, -1, -1 \mid -1)$. So $L_{21} = 1$, $L_{31} = 2$.
+2. Row 3 minus $(-\tfrac12)$ × row 2: $(0, 0, -\tfrac12 \mid \tfrac12)$. So $L_{32} = -\tfrac12$ and $U_{33} = -\tfrac12$.
+3. Back-substitute: $x_3 = -1$, then $2x_2 + x_3 = 3$ gives $x_2 = 2$, then $x_1 = 4 - 2 - 2 = 0$. **Answer (d).**
+4. $x_1 = 0$ alone rules out (a) and (b); the sign of $U_{33}$ rules out (c).
+
+### Check it by computer
+```python
+import numpy as np
+A = np.array([[1., 1, -2], [1, 3, -1], [2, 1, -5]]); b = np.array([4., 7, 7])
+L, U = np.eye(3), A.copy()
+for j in range(3):
+    for i in range(j + 1, 3):
+        L[i, j] = U[i, j] / U[j, j]; U[i] -= L[i, j] * U[j]
+print(L[2, 1], U[2, 2], np.linalg.solve(A, b))
+```
+
+### Sources
+- [Lesson: LU decomposition](/lessons/lu-decomposition)
+
+## Q46 | msq | Theory of computation · undecidability | a;b;c | m=2 neg=0 part=CS
+Which problems are undecidable?
+- Given Turing machines $M_1$, $M_2$, decide whether $L(M_1) = L(M_2)$.
+- Given a Turing machine $M$, decide whether $L(M)$ is regular.
+- Given a Turing machine $M$, decide whether $M$ accepts all strings.
+- Given a Turing machine $M$, decide whether $M$ takes more than 1073 steps on every string.
+
+### Method 1: Shortcut, Rice's theorem versus a bounded simulation
+1. (b) and (c) ask about a non-trivial property of the language $L(M)$, so Rice's theorem makes them undecidable. (a) is at least as hard as (c): compare $M$ with a machine that accepts everything. **Answer (a), (b), (c).**
+2. (d) is decidable: in 1073 steps a machine reads at most the first 1073 symbols, so it is enough to run $M$ for 1073 steps on every string of length at most 1073, a finite check.
+
+### Sources
+- [Lesson: Decidability](/lessons/decidability)
+- [Wikipedia: Rice's theorem](https://en.wikipedia.org/wiki/Rice%27s_theorem)
+
+## Q47 | msq | Theory of computation · regular languages | a;b;c | m=2 neg=0 part=CS
+$L_1 = \{a^n w a^n \mid w \in \{a,b\}^*\}$ and $L_2 = \{w x w^R \mid w, x \in \{a,b\}^*,\ |w|, |x| > 0\}$, where $w^R$ is $w$ reversed. Which statements are true?
+- $L_1$ and $L_2$ are regular.
+- $L_1$ and $L_2$ are context-free.
+- $L_1$ is regular and $L_2$ is context-free.
+- $L_1$ and $L_2$ are context-free but not regular.
+
+### Method 1: Shortcut, let the free middle part absorb everything
+1. In $L_1$, $n = 0$ is allowed, so every string $w$ is in it: $L_1 = \{a,b\}^*$, regular. (Even with $n \ge 1$ it would be $a\{a,b\}^*a$, still regular.)
+2. In $L_2$, take $w$ to be just the first letter: then $w^R$ is the same letter at the end, and $x$ is anything non-empty. So $L_2$ is all strings of length at least 3 that start and end with the same letter: $a(a+b)^+a + b(a+b)^+b$, regular.
+3. Regular languages are context-free, so (a), (b) and (c) are all true. **Answer (a), (b), (c).**
+4. (d) is false because both languages are regular.
+
+### Sources
+- [Lesson: Finite automata](/lessons/finite-automata)
+- [Lesson: Pumping lemma and closure](/lessons/pumping-lemma-and-closure)
+
+## Q48 | msq | Theory of computation · context-free languages | b;c;d | m=2 neg=0 part=CS
+$L_1 = \{ww \mid w \in \{a,b\}^*\}$, $L_2 = \{a^n b^n c^m \mid m, n \ge 0\}$, $L_3 = \{a^m b^n c^n \mid m, n \ge 0\}$. Which statements are false?
+- $L_1$ is not context-free, but $L_2$ and $L_3$ are deterministic context-free.
+- Neither $L_1$ nor $L_2$ is context-free.
+- $L_2$, $L_3$ and $L_2 \cap L_3$ are all context-free.
+- Neither $L_1$ nor its complement is context-free.
+
+### Method 1: Shortcut, recall the classic examples
+1. $L_1$ (copy language) is not context-free, while $L_2$ and $L_3$ are each recognised by a deterministic PDA (match $a$'s with $b$'s, or $b$'s with $c$'s). So (a) is true.
+2. (b) is false: $L_2$ is context-free.
+3. (c) is false: $L_2 \cap L_3 = \{a^n b^n c^n\}$, which is not context-free.
+4. (d) is false: the complement of $\{ww\}$ is context-free (guess a position where the two halves differ, or the length is odd). **Answer (b), (c), (d).**
+
+### Sources
+- [Lesson: Context-free grammars and PDAs](/lessons/context-free-grammars-pda)
+- [Lesson: Pumping lemma and closure](/lessons/pumping-lemma-and-closure)
+
+## Q49 | msq | Algorithms · minimum spanning trees | a;b;c | m=2 neg=0 part=CS
+$G$ is a simple undirected weighted graph with all edge weights distinct. Which statements about its minimum spanning trees are true?
+- The edge with the second smallest weight is in every MST.
+- One or both of the edges with the third and fourth smallest weights are in every MST.
+- For any non-empty proper subset $S$ of the vertices, the lightest edge between $S$ and the rest is in every MST.
+- $G$ can have more than one MST.
+
+### Method 1: Shortcut, think like Kruskal
+1. (a) Kruskal takes the two lightest edges: two edges cannot form a cycle in a simple graph. True.
+2. (b) The third edge is rejected only if it closes a triangle with the first two, which then form a path $u$–$v$–$w$ with the third edge $uw$. The fourth edge could only be rejected by joining two of $u, v, w$ again, which needs a parallel edge. So at least one of the two is taken. True.
+3. (c) is the cut property. True. **Answer (a), (b), (c).**
+4. (d) With distinct weights the MST is unique, so it is false.
+
+### Sources
+- [Lesson: MST and shortest paths](/lessons/mst-and-shortest-paths)
+
+## Q50 | msq | Graph theory · Petersen graph | a;b;c | m=2 neg=0 part=CS hint="Both graphs are given as edge lists."
+The Petersen graph (spelt "Peterson" in the paper): an outer 5-cycle 0–1–2–3–4–0, spokes $i$–$(i+5)$, and an inner star 5–7–9–6–8–5. Which statements are true?
+- Its chromatic number is 3.
+- It has a Hamiltonian path.
+- The graph on vertices $v_0, \dots, v_8$ and $c$, with the 9-cycle $v_0 v_1 \dots v_8 v_0$, edges $c v_0$, $c v_3$, $c v_6$ and chords $v_1 v_5$, $v_2 v_7$, $v_4 v_8$, is isomorphic to the Petersen graph.
+- Its largest independent set has 3 vertices.
+
+### Method 1: Shortcut, use known facts and check the third graph's girth
+1. (a) It has 5-cycles (odd), so it needs 3 colours, and 3 colours suffice. True.
+2. (b) The Petersen graph has no Hamiltonian cycle, but it does have a Hamiltonian path, for example 0, 1, 2, 3, 4, 9, 6, 8, 5, 7. True.
+3. (c) The second graph has 10 vertices, every vertex has degree 3 and its shortest cycle has length 5. The Petersen graph is the only 3-regular graph on 10 vertices with girth 5, so they are isomorphic. True. **Answer (a), (b), (c).**
+4. (d) False: $\{0, 2, 8, 9\}$ is an independent set of size 4 (and 4 is the largest).
+
+### Check it by computer
+```python
+import itertools
+P = [(i,(i+1)%5) for i in range(5)] + [(i,i+5) for i in range(5)] + [(5+i,5+(i+2)%5) for i in range(5)]
+E = [(i,(i+1)%9) for i in range(9)] + [(9,0),(9,3),(9,6),(1,5),(7,2),(8,4)]
+Es = {frozenset(e) for e in E}
+print(any({frozenset((p[a], p[b])) for a, b in P} == Es for p in itertools.permutations(range(10))))
+adj = {v: set() for v in range(10)}
+for a, b in P: adj[a].add(b); adj[b].add(a)
+print(max(len(s) for r in range(1, 6) for s in itertools.combinations(range(10), r)
+          if all(b not in adj[a] for a, b in itertools.combinations(s, 2))))
+```
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
+- [Wikipedia: Petersen graph](https://en.wikipedia.org/wiki/Petersen_graph)
