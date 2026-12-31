@@ -904,3 +904,199 @@ print(win(2, 1))  # 11/16
 ### Sources
 - [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
 - [Problem of points](https://en.wikipedia.org/wiki/Problem_of_points)
+
+## C8 | mcq | Linear algebra · consistency condition | a
+Real numbers $a, b, c$ are such that the system $x + 2y + 3z = a$, $8x + 10y + 12z = b$, $7x + 8y + 9z = c - 1$ has a solution. With $A = \begin{pmatrix} a & 1 & c \\ b & 1 & 0 \\ -1 & 0 & 1 \end{pmatrix}$, what is $\det A$?
+- 1
+- 2
+- 3
+- 4
+- 5
+
+### Method 1: Shortcut, spot the dependent rows
+1. The second left-hand side minus the first is $7x + 8y + 9z$, the third left-hand side. So a solution exists only if $b - a = c - 1$, i.e. $a - b + c = 1$.
+2. Expanding $\det A$ along the first row: $a(1\cdot1 - 0) - 1(b\cdot1 - 0) + c(0 - (-1)) = a - b + c$.
+3. So $\det A = 1$. **Answer (a).**
+4. The other values would need $a - b + c \ne 1$, which makes the system inconsistent.
+
+### Check it by computer
+```python
+import sympy as sp
+a, b, c = sp.symbols('a b c')
+print(sp.Matrix([[a, 1, c], [b, 1, 0], [-1, 0, 1]]).det())  # a - b + c, which consistency forces to be 1
+```
+
+### Sources
+- [Lesson: Systems of equations and determinants](/lessons/systems-of-equations-and-determinants)
+- [Rouché–Capelli theorem](https://en.wikipedia.org/wiki/Rouch%C3%A9%E2%80%93Capelli_theorem)
+
+## C9 | mcq | Probability · distance of a random point in a disc | b
+A dart lands uniformly at random on a disc of radius 1. What is the probability density $f(x)$ of its distance from the centre?
+- $f(x) = 1$ for $0 \le x \le 1$, 0 otherwise
+- $f(x) = 2x$ for $0 \le x \le 1$, 0 otherwise
+- $f(x) = 3x^2$ for $0 \le x \le 1$, 0 otherwise
+- $f(x) = 4x^3$ for $0 \le x \le 1$, 0 otherwise
+- None of the above
+
+### Method 1: Shortcut, area of a smaller disc
+1. $P(\text{distance} \le x) = \dfrac{\pi x^2}{\pi} = x^2$ for $0 \le x \le 1$.
+2. Differentiate: $f(x) = 2x$ on $[0,1]$. **Answer (b).**
+3. The uniform density (a) ignores that outer rings have more area; $3x^2$ is the answer for a ball in 3D, and $4x^3$ for 4D.
+
+### Check it by computer
+```python
+import numpy as np
+p = np.random.default_rng(0).uniform(-1, 1, (1_000_000, 2)); r = np.hypot(*p.T); r = r[r <= 1]
+print((r <= 0.5).mean(), 0.25)  # CDF x^2 at x = 0.5
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Probability density function](https://en.wikipedia.org/wiki/Probability_density_function)
+
+## C10 | mcq | Linear algebra · orthogonal projection | a
+Among all vectors of the form $a(1, 1, 1) + b(0, 1, -1)$ with real $a, b$, which is closest in Euclidean distance to $(-1, 1, 1)$?
+- $\tfrac13(1, 1, 1)$
+- $\tfrac12(0, 1, -1)$
+- $\tfrac13(1, 1, 1) + \tfrac12(0, 1, -1)$
+- $-\tfrac13(1, 1, 1) + \tfrac12(0, 1, -1)$
+- None of the above
+
+### Method 1: Shortcut, the spanning vectors are orthogonal
+1. $(1,1,1)\cdot(0,1,-1) = 0$, so the closest point is the sum of the separate projections.
+2. $a = \dfrac{(-1,1,1)\cdot(1,1,1)}{3} = \dfrac13$ and $b = \dfrac{(-1,1,1)\cdot(0,1,-1)}{2} = 0$.
+3. The closest vector is $\tfrac13(1,1,1)$. **Answer (a).**
+4. Every option with a non-zero multiple of $(0, 1, -1)$ moves away from the target, since the target has no component in that direction.
+
+### Check it by computer
+```python
+import numpy as np
+A = np.array([[1, 0], [1, 1], [1, -1]]); t = np.array([-1, 1, 1])
+print(np.linalg.lstsq(A, t, rcond=None)[0])  # [1/3, 0]
+```
+
+### Sources
+- [Lesson: Inner products and projections](/lessons/inner-products-and-projections)
+- [Projection (linear algebra)](https://en.wikipedia.org/wiki/Projection_(linear_algebra))
+
+## C11 | mcq | Probability · simple random walk | a
+A person on a straight lane moves 1 unit forwards or backwards, each with probability $\tfrac12$, at every second. What is the expected square of the distance from the start after 100 seconds? (The paper hints that the position is a sum of i.i.d. steps.)
+- 100
+- $\dfrac{\sqrt{300}}{4}$
+- 40
+- 200
+- $20\pi$
+
+### Method 1: Shortcut, variances add
+1. The position is $S = X_1 + \dots + X_{100}$ with independent $X_i = \pm1$, so $E[X_i] = 0$ and $E[X_i^2] = 1$.
+2. $E[S^2] = \sum E[X_i^2] + \sum_{i \ne j} E[X_i]E[X_j] = 100 + 0$. **Answer (a).**
+3. The typical distance is about $\sqrt{100} = 10$, but the question asks for the mean square, not the mean distance; 200 double-counts.
+
+### Check it by computer
+```python
+import numpy as np
+S = np.random.default_rng(0).choice([-1, 1], (200000, 100)).sum(1)
+print((S**2).mean())  # about 100
+```
+
+### Sources
+- [Lesson: Random variables and distributions](/lessons/random-variables-and-distributions)
+- [Random walk](https://en.wikipedia.org/wiki/Random_walk)
+
+## C12 | mcq | Linear algebra · permutation matrices | e
+An $n \times n$ matrix $P$ is a permutation matrix if every row and every column contains exactly one 1 and $n - 1$ zeros. Statements: (1) $\det P$ is $+1$ or $-1$; (2) every eigenvalue $\lambda$ of $P$ has $|\lambda| = 1$; (3) $P^T = P^{-1}$. Which is true?
+- Only statement 1 is correct
+- Only statements 1 and 2 are correct
+- Only statements 1 and 3 are correct
+- Only statements 2 and 3 are correct
+- All of statements 1, 2 and 3 are correct
+
+### Method 1: Shortcut, a permutation matrix is orthogonal and has finite order
+1. The columns of $P$ are the standard basis vectors in some order, so they are orthonormal: $P^TP = I$, giving (3).
+2. Then $\det(P)^2 = 1$, so $\det P = \pm1$ (it is the sign of the permutation), giving (1).
+3. Some power $P^k = I$ (with $k$ the order of the permutation), so every eigenvalue satisfies $\lambda^k = 1$ and $|\lambda| = 1$, giving (2). **Answer (e).**
+
+### Check it by computer
+```python
+import numpy as np, itertools
+ok = True
+for perm in itertools.permutations(range(4)):
+    P = np.eye(4)[list(perm)]
+    ok &= np.isclose(abs(np.linalg.det(P)), 1) and np.allclose(abs(np.linalg.eigvals(P)), 1) and np.allclose(P.T, np.linalg.inv(P))
+print(ok)  # True
+```
+
+### Sources
+- [Lesson: Permutation and cyclic groups](/lessons/permutation-and-cyclic-groups)
+- [Permutation matrix](https://en.wikipedia.org/wiki/Permutation_matrix)
+
+## C13 | mcq | Calculus · minimum on an interval | e
+Find the minimum value of $\sin(\pi x) - \sqrt2\,\pi x^2$ for $x \in [0, 1]$.
+- $\dfrac{1}{\sqrt2}\left(1 - \dfrac\pi8\right)$
+- 0
+- $1 - \dfrac{\pi}{2\sqrt2}$
+- $-\dfrac{1}{\sqrt2}\left(1 + \dfrac{9\pi}{8}\right)$
+- $-\sqrt2\,\pi$
+
+### Method 1: Shortcut, the function is concave, so check the ends
+1. $g(x) = \sin(\pi x) - \sqrt2\pi x^2$ has $g''(x) = -\pi^2\sin(\pi x) - 2\sqrt2\pi < 0$ on $[0,1]$, so $g$ is concave and its minimum is at an endpoint.
+2. $g(0) = 0$ and $g(1) = 0 - \sqrt2\pi$. The minimum is $-\sqrt2\pi \approx -4.44$. **Answer (e).**
+3. Option (a) is $g(\tfrac14)$ and (c) is $g(\tfrac12)$, interior values that are larger; (b) is $g(0)$; (d), about $-3.21$, looks like a sign slip in $g(\tfrac34) = \tfrac{1}{\sqrt2}\left(1 - \tfrac{9\pi}{8}\right)$ and is still above $-\sqrt2\pi$.
+
+### Check it by computer
+```python
+import numpy as np
+x = np.linspace(0, 1, 100001); g = np.sin(np.pi*x) - np.sqrt(2)*np.pi*x**2
+print(g.min(), -np.sqrt(2)*np.pi)  # both -4.4429
+```
+
+### Sources
+- [Lesson: Maxima and minima](/lessons/maxima-and-minima)
+- [Concave function](https://en.wikipedia.org/wiki/Concave_function)
+
+## C14 | mcq | Probability · increasing order of three draws | d
+A bag holds 10 balls numbered 1 to 10. Three balls are drawn one after another without replacement, giving numbers $n_1, n_2, n_3$. What is the probability that $n_1 < n_2 < n_3$?
+- $1/3$
+- $1/12$
+- $1/4$
+- $1/6$
+- None of the above
+
+### Method 1: Shortcut, all orders of the same three numbers are equally likely
+1. Whatever three numbers are drawn, each of their $3! = 6$ orders is equally likely.
+2. Exactly one order is increasing, so $P = \tfrac16$. **Answer (d).**
+3. $\tfrac13$ is the chance that a particular one of the three is the largest; $\tfrac14$ and $\tfrac1{12}$ match no natural count here.
+
+### Check it by computer
+```python
+import itertools
+print(sum(1 for p in itertools.permutations(range(10), 3) if p[0] < p[1] < p[2]) / 720)  # 0.1667
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+- [Permutation](https://en.wikipedia.org/wiki/Permutation)
+
+## C15 | mcq | Series · comparing a sum with an integral | b
+For $m \ge 5$ let $D(m) = \displaystyle\sum_{n=1}^{m-1}\frac{1}{(1+n)^2} - \int_{1}^{m}\frac{dx}{(1+x)^2}$. Which statement is true?
+- $D(m)$ is positive for infinitely many $m \ge 5$ and negative for infinitely many $m \ge 5$
+- $D(m)$ is positive for all $m \ge 5$ and increases with $m$
+- $D(m)$ is negative for finitely many $m \ge 5$ and positive for infinitely many $m$
+- $D(m)$ is positive for all $m \ge 5$ and decreases as $m$ increases
+- $D(m)$ is negative for all $m \ge 5$
+
+### Method 1: Shortcut, pair each term with one unit of the integral
+1. Split the integral into pieces $\int_n^{n+1}$ for $n = 1, \dots, m-1$. Then $D(m) = \sum_{n=1}^{m-1}\left(\dfrac{1}{(1+n)^2} - \int_n^{n+1}\dfrac{dx}{(1+x)^2}\right)$.
+2. Since $\tfrac{1}{(1+x)^2}$ decreases, its value at the left end $x = n$ exceeds its average over $[n, n+1]$, so every bracket is positive.
+3. So $D(m) > 0$, and going from $m$ to $m+1$ adds one more positive bracket, so $D$ increases. **Answer (b).**
+4. Every bracket is positive, which rules out (a), (c) and (e); (d) contradicts step 3.
+
+### Check it by computer
+```python
+for m in [5, 6, 10, 100, 1000]:
+    print(m, sum(1/(1+n)**2 for n in range(1, m)) - (0.5 - 1/(m+1)))  # positive and increasing
+```
+
+### Sources
+- [Lesson: Sequences and series](/lessons/sequences-and-series)
+- [Integral test for convergence](https://en.wikipedia.org/wiki/Integral_test_for_convergence)

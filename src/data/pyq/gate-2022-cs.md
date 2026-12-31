@@ -67,7 +67,8 @@ $r$ is a root of $x^2 + 2x + 6 = 0$. Find $(r+2)(r+3)(r+4)(r+5)$.
 ```python
 import numpy as np
 r = np.roots([1, 2, 6])[0]
-print(np.round((r+2)*(r+3)*(r+4)*(r+5), 6))
+v = (r+2)*(r+3)*(r+4)*(r+5)
+print(round(v.real, 6), round(abs(v.imag), 6))
 ```
 
 ### Sources
@@ -182,7 +183,7 @@ for perm in itertools.permutations(p):
             and L['P'] in side[L['T']]
             and not any(L['S'] in s and L['U'] in s for s in side.values())):
         ok.append(L)
-print(len(ok), any(L['S'] in side for L in ok))   # S never at a corner
+print(len(ok), 'S ever at a corner:', any(L['S'] in side for L in ok))
 ```
 
 ### Sources
@@ -853,7 +854,7 @@ for b in [dict(P=4,Q=10,R=6,S=2), dict(P=2,Q=9,R=5,S=1), dict(P=4,Q=12,R=5,S=4),
 ```python
 import numpy as np
 a = np.arange(1, 28).reshape(3, 3, 3)
-print([list(a[i][0]) for i in range(3)])
+print([a[i][0].tolist() for i in range(3)])
 ```
 
 ### Sources
@@ -902,7 +903,7 @@ L, U = np.eye(3), A.copy()
 for j in range(3):
     for i in range(j + 1, 3):
         L[i, j] = U[i, j] / U[j, j]; U[i] -= L[i, j] * U[j]
-print(L[2, 1], U[2, 2], np.linalg.solve(A, b))
+print(L[2, 1], U[2, 2], np.round(np.linalg.solve(A, b), 6) + 0.0)
 ```
 
 ### Sources
@@ -1002,3 +1003,326 @@ print(max(len(s) for r in range(1, 6) for s in itertools.combinations(range(10),
 ### Sources
 - [Lesson: Graph theory](/lessons/graph-theory)
 - [Wikipedia: Petersen graph](https://en.wikipedia.org/wiki/Petersen_graph)
+
+## Q51 | msq | Discrete mathematics · recurrences | a;b;c | m=2 neg=0 part=CS
+$f(1) = 1$, $f(2n) = 2f(n) - 1$ and $f(2n+1) = 2f(n) + 1$ for $n \ge 1$. Which statements are true?
+- $f(2^n - 1) = 2^n - 1$
+- $f(2^n) = 1$
+- $f(5 \cdot 2^n) = 2^{n+1} + 1$
+- $f(2^n + 1) = 2^n + 1$
+
+### Method 1: Shortcut, read the binary digits
+1. Writing $m$ in binary, each further bit 0 sends $f \mapsto 2f - 1$ and each bit 1 sends $f \mapsto 2f + 1$, starting from the leading 1 with $f = 1$.
+2. (a) $2^n - 1$ is all 1s: $1, 3, 7, 15, \dots$, so $f = 2^n - 1$. True. (b) $2^n$ is 1 followed by 0s: $2 \cdot 1 - 1 = 1$ every time, so $f = 1$. True.
+3. (c) $f(5) = 2f(2) + 1 = 3$, then each 0 bit gives $3 \to 5 \to 9 \to \dots$, which is $2^{n+1} + 1$. True. **Answer (a), (b), (c).**
+4. (d) $f(2^n + 1) = 2f(2^{n-1}) + 1 = 3$, not $2^n + 1$ once $n \ge 2$ (for example $f(5) = 3$).
+
+### Check it by computer
+```python
+from functools import lru_cache
+@lru_cache(None)
+def f(m):
+    if m == 1: return 1
+    return 2*f(m//2) - 1 if m % 2 == 0 else 2*f(m//2) + 1
+ns = range(1, 12)
+print(all(f(2**n - 1) == 2**n - 1 for n in ns), all(f(2**n) == 1 for n in ns),
+      all(f(5 * 2**n) == 2**(n+1) + 1 for n in ns), all(f(2**n + 1) == 2**n + 1 for n in ns))
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+
+## Q52 | msq | Graph theory · adjacency matrices | a | m=2 neg=0 part=CS
+$A$ is the adjacency matrix of a simple undirected unweighted graph on $n$ vertices. Which properties hold?
+- The diagonal entries of $A^2$ are the degrees of the vertices.
+- If the graph is connected, no entry of $A^{n-1} + I_n$ is zero.
+- If the sum of all entries of $A$ is at most $2(n-1)$, the graph has no cycle.
+- If every row and every column of $A$ contains a 1, the graph is connected.
+
+### Method 1: Shortcut, a small counterexample for each false one
+1. (a) $(A^2)_{ii} = \sum_j a_{ij} a_{ji}$ counts the neighbours of $i$: its degree. True. **Answer (a).**
+2. (b) Path 1–2–3 ($n = 3$): $A^2 + I$ has entry $(1,2) = 0$, because no walk of length exactly 2 goes from 1 to 2. ($(A + I)^{n-1}$ would have no zeros, but that is a different matrix.)
+3. (c) The entry sum is twice the number of edges, so at most $n - 1$ edges. A triangle plus isolated vertices ($n = 5$, 3 edges) still has a cycle.
+4. (d) Two separate edges on 4 vertices: every row and column has a 1, yet the graph is disconnected.
+
+### Check it by computer
+```python
+import numpy as np
+A = np.array([[0,1,0],[1,0,1],[0,1,0]])
+print(np.diag(A @ A), (np.linalg.matrix_power(A, 2) + np.eye(3, dtype=int))[0, 1])
+```
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
+
+## Q53 | msq | Linear algebra · eigenvectors | a;c;d | m=2 neg=0 part=CS
+Which of these are eigenvectors of
+$M = \begin{pmatrix} -9 & -6 & -2 & -4 \\ -8 & -6 & -3 & -1 \\ 20 & 15 & 8 & 5 \\ 32 & 21 & 7 & 12 \end{pmatrix}$?
+- $(-1, 1, 0, 1)^T$
+- $(1, 0, -1, 0)^T$
+- $(-1, 0, 2, 2)^T$
+- $(0, 1, -3, 0)^T$
+
+### Method 1: Shortcut, multiply and see if the vector comes back scaled
+1. (a) $M(-1,1,0,1)^T = (9 - 6 - 4,\ 8 - 6 - 1,\ -20 + 15 + 5,\ -32 + 21 + 12) = (-1, 1, 0, 1)$: eigenvalue 1.
+2. (c) $M(-1,0,2,2)^T = (-3, 0, 6, 6) = 3(-1, 0, 2, 2)$: eigenvalue 3.
+3. (d) $M(0,1,-3,0)^T = (0, 3, -9, 0) = 3(0, 1, -3, 0)$: eigenvalue 3. **Answer (a), (c), (d).**
+4. (b) gives $(-7, -5, 12, 25)$, not a multiple of $(1, 0, -1, 0)$.
+
+### Check it by computer
+```python
+import numpy as np
+M = np.array([[-9,-6,-2,-4],[-8,-6,-3,-1],[20,15,8,5],[32,21,7,12]])
+for v in ([-1,1,0,1], [1,0,-1,0], [-1,0,2,2], [0,1,-3,0]):
+    print(v, M @ np.array(v))
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+
+## Q54 | msq | Computer organisation · direct-mapped cache | a;b;d | m=2 neg=0 part=CS
+A 2 KB direct-mapped data cache has 64-byte blocks; physical addresses are 16 bits (64 KB) and words are 16 bits. Words P, Q, R, S, whose first bytes are at 0xA248, 0xC28A, 0xCA8A and 0xA262, are accessed in the order PQRS ten times (40 accesses). The cache starts empty and nothing else is accessed. Which statements are true?
+- Every access to S is a hit.
+- Once P is brought into the cache, it is never evicted.
+- At the end, only R and S are in the cache.
+- Every access to R evicts Q from the cache.
+
+### Method 1: Shortcut, split each address into tag, line and offset
+1. 2 KB / 64 B = 32 lines. Address = 5-bit tag, 5-bit line, 6-bit offset; the line number is (address div 64) mod 32.
+2. P: block 649, line 9. S: block 649, line 9, the same block as P. Q: block 778, line 10. R: block 810, line 10. (Each word's two bytes stay inside its block.)
+3. P and S share a block that nothing else uses, so after P's first miss, P stays and every S access hits: (a) and (b) are true.
+4. Q and R fight over line 10, so each R access throws Q out (and each Q throws R out): (d) is true. **Answer (a), (b), (d).**
+5. (c) is false: at the end line 9 holds the P–S block, so P is in the cache as well as R and S.
+
+### Check it by computer
+```python
+addr = {'P':0xA248, 'Q':0xC28A, 'R':0xCA8A, 'S':0xA262}
+cache, log = {}, []
+for _ in range(10):
+    for w in 'PQRS':
+        b = addr[w] // 64; line = b % 32
+        old = cache.get(line); cache[line] = b
+        log.append((w, old == b, old))
+print(all(h for w, h, o in log if w == 'S'),
+      all(o == 0xC28A // 64 for w, h, o in log if w == 'R' and o is not None), cache)
+```
+
+### Sources
+- [Lesson: Cache memory](/lessons/cache-memory)
+
+## Q55 | msq | Computer networks · route aggregation | b;d | m=2 neg=0 part=CS
+A router's table lists 12.20.164.0/255.255.252.0 (to R1), 12.20.170.0/255.255.254.0 (to R2), 12.20.168.0/255.255.254.0 (interface 0), 12.20.166.0/255.255.254.0 (interface 1) and a default route (to R3). Which CIDR prefixes can together correctly aggregate all these subnets?
+- 12.20.164.0/20
+- 12.20.164.0/22
+- 12.20.164.0/21
+- 12.20.168.0/22
+
+### Method 1: Shortcut, look at the third byte
+1. The subnets cover third-byte values 164 to 167 (the /22), 166 to 167, 168 to 169 and 170 to 171.
+2. 12.20.164.0/22 covers 164 to 167 and 12.20.168.0/22 covers 168 to 171. Together they cover exactly the listed subnets. **Answer (b), (d).**
+3. A /21 must start at a multiple of 8 in the third byte and a /20 at a multiple of 16; 164 is neither, so (a) and (c) are not valid prefixes for those blocks (the real /21 and /20 around them, 160.0/21 and 160.0/20, would also take in addresses not in the table).
+
+### Check it by computer
+```python
+import ipaddress as ip
+nets = [ip.ip_network(s) for s in ['12.20.164.0/22','12.20.170.0/23','12.20.168.0/23','12.20.166.0/23']]
+agg = [ip.ip_network('12.20.164.0/22'), ip.ip_network('12.20.168.0/22')]
+print(all(any(n.subnet_of(a) for a in agg) for n in nets), list(ip.collapse_addresses(nets)))
+```
+
+### Sources
+- [Lesson: IP subnetting](/lessons/ip-subnetting)
+
+## Q56 | num | Databases · SQL with NOT EXISTS | 2 | m=2 neg=0 part=CS
+Tables: Student(sNo, sName, dNo) = (S01, James, D01), (S02, Rocky, D01), (S03, Jackson, D02), (S04, Jane, D01), (S05, Milli, D02). Dept(dNo, dName) = (D01, CSE), (D02, EEE). Course(cNo, cName, dNo) = (C11, DS, D01), (C12, OS, D01), (C21, DE, D02), (C22, PT, D02), (C23, CV, D03). Register(sNo, cNo) = (S01, C11), (S01, C12), (S02, C11), (S03, C21), (S03, C22), (S03, C23), (S04, C11), (S04, C12), (S05, C11), (S05, C21). How many rows does this query return?
+```sql
+SELECT * FROM Student AS S WHERE NOT EXISTS
+  (SELECT cNo FROM Course WHERE dNo = 'D01'
+   EXCEPT
+   SELECT cNo FROM Register WHERE sNo = S.sNo)
+```
+
+### Method 1: Shortcut, the query is "registered for every D01 course"
+1. The inner query lists D01 courses the student has not registered for. NOT EXISTS keeps students for whom that list is empty.
+2. D01 courses are C11 and C12. S01 has both, S02 only C11, S03 neither, S04 both, S05 only C11.
+3. S01 and S04 qualify: 2 rows. **Answer 2.**
+
+### Check it by computer
+```python
+reg = {('S01','C11'),('S01','C12'),('S02','C11'),('S03','C21'),('S03','C22'),('S03','C23'),
+       ('S04','C11'),('S04','C12'),('S05','C11'),('S05','C21')}
+d01 = {'C11', 'C12'}
+print(sum(d01 <= {c for s2, c in reg if s2 == s} for s in ['S01','S02','S03','S04','S05']))
+```
+
+### Sources
+- [Lesson: Relational algebra and SQL](/lessons/relational-algebra-and-sql)
+
+## Q57 | num | Computer networks · count to infinity | 0.5 | m=2 neg=0 part=CS hint="The network is described in words. Round off to one decimal place."
+Routers P, Q, R are connected in a line, P–Q–R, every link with cost 1. Distance-vector routing has converged. Then the link Q–R fails. P and Q send their updates at random times, at the same average rate. What is the probability that a routing loop forms between P and Q (leading to count to infinity)?
+
+### Method 1: Shortcut, who speaks first after the failure?
+1. Before the failure, P's vector says R is at distance 2 (through Q). Q sees the failure directly.
+2. If Q sends first, it tells P that R is unreachable, and P drops its route: no loop.
+3. If P sends first, Q hears "R at distance 2" from P and sets its route to R through P at cost 3, while P still routes through Q: a loop, and the counts climb.
+4. With equal rates, each is equally likely to send first, so the probability is $\tfrac12$. **Answer 0.5.**
+
+### Sources
+- [Lesson: Computer networks](/lessons/computer-networks)
+- [Wikipedia: Distance-vector routing protocol](https://en.wikipedia.org/wiki/Distance-vector_routing_protocol)
+
+## Q58 | num | Graph theory · directed spanning trees | 24 | m=2 neg=0 part=CS
+A directed graph on $V = \{1, 2, 3, 4, 5\}$ has an edge $i \to j$ exactly when $1 \le j \le i \le 5$. A directed spanning tree rooted at $r$ is a subgraph whose undirected version is a tree and which has a directed path from $r$ to every vertex. How many directed spanning trees are rooted at vertex 5?
+
+### Method 1: Shortcut, every vertex picks a parent with a larger label
+1. In a tree rooted at 5, every other vertex has exactly one incoming tree edge, from its parent. An edge $u \to v$ with $u \ne v$ exists only when $u > v$ (self-loops are useless).
+2. Any choice of parents works, because labels strictly drop along every edge, so no cycle can form and each vertex traces back up to 5.
+3. Vertex 4 has 1 choice (5), vertex 3 has 2, vertex 2 has 3 and vertex 1 has 4: $1 \cdot 2 \cdot 3 \cdot 4 = 24$. **Answer 24.**
+
+### Method 2: Matrix-tree theorem
+1. For trees directed away from the root, use the in-degree Laplacian $L = D_{in} - A$ (self-loops dropped) and delete the root's row and column. The determinant counts the trees.
+2. With the root 5 removed, $L$ is triangular with diagonal 4, 3, 2, 1 (the in-degrees of 1 to 4 from larger labels), so the count is $24$.
+
+### Check it by computer
+```python
+import numpy as np, itertools
+A = np.array([[1 if j <= i else 0 for j in range(1, 6)] for i in range(1, 6)])
+np.fill_diagonal(A, 0)
+L = np.diag(A.sum(axis=0)) - A          # in-degree Laplacian
+print(round(np.linalg.det(np.delete(np.delete(L, 4, 0), 4, 1))))
+```
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
+- [Wikipedia: Kirchhoff's theorem](https://en.wikipedia.org/wiki/Kirchhoff%27s_theorem)
+
+## Q59 | num | Computer networks · transmission and propagation delay | 7.07..7.09 | m=2 neg=0 part=CS hint="Answer in milliseconds, rounded off to two decimal places."
+A 100 Mbps link runs from an earth station (sender) to a satellite (receiver) at an altitude of 2100 km. Signals travel at $3 \times 10^8$ m/s. How long, in milliseconds, until the receiver has completely received a 1000-byte packet?
+
+### Method 1: Shortcut, transmission plus propagation
+1. Transmission: $8000 \text{ bits} / 10^8 \text{ bit/s} = 0.08$ ms.
+2. Propagation: $2.1 \times 10^6 \text{ m} / 3 \times 10^8 \text{ m/s} = 7$ ms.
+3. The last bit leaves after 0.08 ms and arrives 7 ms later: $7.08$ ms. **Answer 7.08.**
+
+### Check it by computer
+```python
+print(round((8000 / 100e6 + 2100e3 / 3e8) * 1000, 2))
+```
+
+### Sources
+- [Lesson: Switching and delays](/lessons/switching-and-delays)
+
+## Q60 | num | Computer networks · TCP sequence numbers | 33 | m=2 neg=0 part=CS
+TCP runs over a 1 Gbps link and the maximum segment lifetime (MSL) is 60 seconds. What is the least number of bits in the sequence number field so that sequence numbers do not wrap around within one MSL?
+
+### Method 1: Shortcut, count bytes sent in one MSL
+1. TCP numbers bytes. In 60 s at $10^9$ bit/s the sender can send $60 \times 10^9 / 8 = 7.5 \times 10^9$ bytes.
+2. We need $2^k \ge 7.5 \times 10^9$. Since $2^{32} \approx 4.29 \times 10^9$ is too small and $2^{33} \approx 8.59 \times 10^9$ is enough, $k = 33$. **Answer 33.**
+
+### Check it by computer
+```python
+import math
+print(math.ceil(math.log2(60 * 1e9 / 8)))
+```
+
+### Sources
+- [Lesson: Computer networks](/lessons/computer-networks)
+
+## Q61 | num | Computer organisation · branch prediction speedup | 1.42..1.45 | m=2 neg=0 part=CS hint="Round off to two decimal places."
+Processor X1 (2 GHz, 5-stage RISC pipeline, ideal CPI 1) runs a program in which 30% of instructions are branches, each costing a 2-cycle stall. X2 is identical but adds a branch predictor that is right 80% of the time: correctly predicted branches cost nothing, mispredicted ones still cost 2 cycles. There are no other hazards. What is the speedup of X2 over X1?
+
+### Method 1: Shortcut, compare average CPIs
+1. X1: CPI $= 1 + 0.3 \times 2 = 1.6$.
+2. X2: only 20% of branches stall, so CPI $= 1 + 0.3 \times 0.2 \times 2 = 1.12$.
+3. Same clock, so speedup $= 1.6 / 1.12 \approx 1.43$. **Answer 1.43.**
+
+### Check it by computer
+```python
+print(round((1 + 0.3*2) / (1 + 0.3*0.2*2), 4))
+```
+
+### Sources
+- [Lesson: Pipelining and hazards](/lessons/pipelining-hazards)
+
+## Q62 | num | Data structures · queues | 0 | m=2 neg=0 part=CS hint="The figure is described in words."
+Queue Q1 holds 1, 2, 3, 4 with 1 at the head; Q2 is empty. Only Enqueue(Q, element) and Dequeue(Q) are allowed, with no other storage. The goal is Q2 holding 4, 3, 2, 1 with 4 at the head (and Q1 empty). What is the least number of Enqueue operations on Q1 needed?
+
+### Method 1: Shortcut, rotate Q2 instead of Q1
+1. Move 1 into Q2: Q2 = [1].
+2. Move 2 into Q2, then dequeue 1 from Q2 and enqueue it back: Q2 = [2, 1].
+3. Move 3 in and rotate Q2 twice: [3, 2, 1]. Move 4 in and rotate three times: [4, 3, 2, 1].
+4. Every Enqueue went to Q2; Q1 was only dequeued. So 0 Enqueues on Q1 are needed. **Answer 0.**
+
+### Check it by computer
+```python
+from collections import deque
+Q1, Q2, enq_q1 = deque([1, 2, 3, 4]), deque(), 0
+for k in range(4):
+    Q2.append(Q1.popleft())
+    for _ in range(k): Q2.append(Q2.popleft())
+print(list(Q2), enq_q1)
+```
+
+### Sources
+- [Lesson: Arrays, stacks, queues and lists](/lessons/arrays-stacks-queues-lists)
+
+## Q63 | num | Operating systems · file allocation | 153 | m=2 neg=0 part=CS
+File system A uses contiguous allocation and B uses linked allocation. A 100-block file is stored in each. A new block, already in memory, must be inserted between blocks 50 and 51. There are free blocks after the file, and the file control blocks are in memory. With $n_A$ and $n_B$ the numbers of disk accesses needed in A and B, find $n_A + n_B$.
+
+### Method 1: Shortcut, count reads and writes
+1. A (contiguous): blocks 51 to 100 each move one place down: 50 reads and 50 writes. Then write the new block: 1. So $n_A = 101$.
+2. B (linked): follow the chain to block 50: 50 reads. Write the new block with its pointer set to block 51: 1 write. Rewrite block 50 so it points to the new block: 1 write. So $n_B = 52$.
+3. $n_A + n_B = 153$. **Answer 153.**
+
+### Sources
+- [Lesson: File systems](/lessons/file-systems)
+
+## Q64 | num | Operating systems · LRU page replacement | 0.6 | m=2 neg=0 part=CS hint="Round off to one decimal place."
+Demand paging with 4 page frames (initially empty) and LRU replacement runs the reference string 7, 2, 7, 3, 2, 5, 3, 4, 6, 7, 7, 1, 5, 6, 1. What is the page fault rate (faults divided by references)?
+
+### Method 1: Shortcut, track the four most recent pages
+1. 7, 2 fault; 7 hits; 3 faults; 2 hits; 5 faults (frames full: 7, 2, 3, 5); 3 hits.
+2. 4 faults, evicting 7 (least recent); 6 faults, evicting 2; 7 faults, evicting 5; 7 hits.
+3. 1 faults, evicting 3; 5 faults, evicting 4; 6 hits; 1 hits.
+4. Faults: 9 out of 15, so the rate is $9/15 = 0.6$. **Answer 0.6.**
+
+### Check it by computer
+```python
+ref = [7,2,7,3,2,5,3,4,6,7,7,1,5,6,1]
+fr, faults = [], 0
+for p in ref:
+    if p in fr: fr.remove(p)
+    else:
+        faults += 1
+        if len(fr) == 4: fr.pop(0)
+    fr.append(p)
+print(faults, faults / len(ref))
+```
+
+### Sources
+- [Lesson: Processes and threads](/lessons/processes-and-threads)
+
+## Q65 | num | Compiler design · syntax-directed translation | 80 | m=2 neg=0 part=CS
+A translation scheme: $S \to S_1 \# T$ with $S.val = S_1.val \times T.val$; $S \to T$ with $S.val = T.val$; $T \to T_1 \% R$ with $T.val = T_1.val \div R.val$; $T \to R$ with $T.val = R.val$; $R \to id$ with $R.val = id.val$. What is $S.val$ at the root for the expression $20 \# 10 \% 5 \# 8 \% 2 \% 2$?
+
+### Method 1: Shortcut, read off precedence and associativity
+1. % sits lower in the grammar (inside T), so it binds tighter than #. Both rules are left recursive, so both are left associative.
+2. The expression groups as $\big(20 \# (10 \% 5)\big) \# \big((8 \% 2) \% 2\big)$.
+3. % is division: $10 \div 5 = 2$ and $(8 \div 2) \div 2 = 2$. # is multiplication: $20 \times 2 \times 2 = 80$. **Answer 80.**
+4. Reading left to right with no precedence would give a different value, which is the usual trap.
+
+### Check it by computer
+```python
+expr = "20#10%5#8%2%2"
+terms = [t.split('%') for t in expr.split('#')]
+val = 1
+for t in terms:
+    v = int(t[0])
+    for r in t[1:]: v //= int(r)
+    val *= v
+print(val)
+```
+
+### Sources
+- [Lesson: Intermediate code generation](/lessons/intermediate-code-generation)
+- [Lesson: Lexing and parsing](/lessons/lexing-and-parsing)
