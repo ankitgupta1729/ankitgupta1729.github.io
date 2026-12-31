@@ -87,12 +87,12 @@ export const IDEAS: Idea[] = [
     risks: "Cards live only in your browser, so clearing site data deletes them until there is a way to save a copy. Some papers here use unofficial answer keys, so the card says so when that is the case.",
     smallest: "When you answer a question wrongly in any solved paper, it is saved on your device. A new Mistakes deck in Flashcards shows them again after one day, three days, a week and so on.",
     steps: [
-      { t: "Save each wrong answer from a past paper on your device" },
-      { t: "Show them in a Mistakes deck in Flashcards, spaced out over days" },
+      { t: "Save each wrong answer from a past paper on your device", done: true },
+      { t: "Show them in a Mistakes deck in Flashcards, spaced out over days", done: true },
       { t: "Show which topics you miss most, week by week" },
       { t: "Let you save the deck to a file and load it on another device" },
     ],
-    log: [{ d: "2026-12-31", t: "Chosen as the first idea to build. Plan written in four steps; step 1 is next." }],
+    log: [{ d: "2026-12-31", t: "Steps 1 and 2 are live: a wrong answer in any solved paper now joins a Mistakes deck in Flashcards, and answering it right later takes it out. Try it from the Review my mistakes button on any paper." }, { d: "2026-12-31", t: "Chosen as the first idea to build. Plan written in four steps." }],
     sources: [{ name: "Learning Scientists: summary of Adesope, Trevisan and Sundararajan (2017), 217 retrieval practice studies", url: "https://www.learningscientists.org/blog/2017/2/9-1" }],
   },
   {

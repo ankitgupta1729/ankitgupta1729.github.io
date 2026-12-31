@@ -12,7 +12,7 @@ const cards = [
 ];
 ---
 <BaseLayout title="Flashcards" description={`${cards.length} ready-made cards with spaced repetition, plus your own. Progress stays in your browser.`}>
-  <section class="aurora"><div class="wrap flex flex-wrap items-end justify-between gap-6 py-10"><div><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Flashcards</h1><p class="mt-2 max-w-xl text-lg">Cards you know come back later. Cards you miss come back soon.</p></div>
+  <section class="aurora"><div class="wrap flex flex-wrap items-end justify-between gap-6 py-10"><div><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Flashcards</h1><p class="mt-2 max-w-xl text-lg">Cards you know come back later. Cards you miss come back soon. Questions you get wrong in any past paper join your Mistakes deck by themselves.</p></div>
     <dl class="flex gap-8 text-white"><div><dd id="due" class="font-serif text-4xl font-bold">0</dd><dt>due now</dt></div><div><dd id="kn" class="font-serif text-4xl font-bold">0</dd><dt>learned</dt></div><div><dd id="tod" class="font-serif text-4xl font-bold">0</dd><dt>today</dt></div></dl></div></section>
   <section class="wrap grid gap-8 py-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
     <div><label for="deck" class="font-semibold">Deck</label><select id="deck" class="field mt-1"></select>
@@ -32,8 +32,8 @@ const cards = [
     (function () {
       const $ = (i) => document.getElementById(i), DAY = 864e5, S = () => Poly.store.get("srs", {}), day = () => new Date().toDateString();
       let own = Poly.store.get("myCards", []), cur = null, open = false, st = S(), pool = [];
-      const all = () => cards.concat(own), names = () => [...new Set(all().map((c) => c.d))];
-      function decks() { const v = $("deck").value || Poly.store.get("deck", "") || "*"; $("deck").innerHTML = [["*", "All cards"], ["!", "Starred formulas"]].concat(names().map((n) => [n, n])).map(([k, n]) => '<option value="' + Poly.esc(k) + '">' + Poly.esc(n) + "</option>").join(""); $("deck").value = v; if (!$("deck").value) $("deck").value = "*"; }
+      const MIST = "Mistakes from past papers", mist = () => Poly.store.get("pyqMistakes", []), all = () => cards.concat(own, mist()), names = () => [...new Set(all().map((c) => c.d))];
+      function decks() { const v = $("deck").value || Poly.store.get("deck", "") || "*"; $("deck").innerHTML = [["*", "All cards"], ["!", "Starred formulas"], [MIST, MIST]].concat(names().filter((n) => n !== MIST).map((n) => [n, n])).map(([k, n]) => '<option value="' + Poly.esc(k) + '">' + Poly.esc(n) + "</option>").join(""); $("deck").value = v; if (!$("deck").value) $("deck").value = "*"; }
       function sel() { const v = $("deck").value, stars = new Set(Poly.store.get("formulaStars", []).map((x) => "f:" + x)); pool = all().filter((c) => v === "*" || (v === "!" ? stars.has(c.id) : c.d === v)); }
       // SM-2 with whole-day steps; a miss returns after ten minutes.
       function next(s, g) { s = s || { e: 2.5, i: 0, n: 0 }; let e = Math.max(1.3, s.e + [-0.2, -0.15, 0, 0.15][g]), i = s.i, n = s.n; if (g === 0) return { e, i: 0, n: 0, due: Date.now() + 6e5 }; n++; if (n === 1) i = [0, 1, 1, 4][g]; else if (n === 2 && g > 1) i = Math.max(i + 1, g === 3 ? 7 : 3); else i = Math.max(i + 1, Math.round(i * (g === 1 ? 1.2 : g === 3 ? e * 1.3 : e))); return { e, i, n, due: Date.now() + i * DAY }; }
@@ -42,8 +42,8 @@ const cards = [
       function pick() {
         const now = Date.now(), due = pool.filter((c) => st[c.id] && st[c.id].due <= now && (!cur || c.id !== cur.id)).sort((a, b) => st[a.id].due - st[b.id].due), fresh = pool.filter((c) => !st[c.id] && (!cur || c.id !== cur.id));
         const c = due[0] || fresh[Math.floor(Math.random() * fresh.length)]; stats(); open = false; $("ca").hidden = true; $("b1").hidden = false; $("b2").hidden = true;
-        if (!c) { cur = null; $("cq").textContent = pool.length ? "You're done for now." : "This deck is empty."; $("cd").textContent = pool.length ? "Come back tomorrow, or choose another deck." : "Star some formulas or add a card."; $("b1").hidden = true; $("del").hidden = true; return; }
-        cur = c; $("cd").textContent = c.d; $("cq").textContent = c.q; $("del").hidden = !c.id.startsWith("m:");
+        if (!c) { cur = null; $("cq").textContent = pool.length ? "You're done for now." : "This deck is empty."; $("cd").textContent = pool.length ? "Come back tomorrow, or choose another deck." : $("deck").value === MIST ? "Questions you get wrong in a past paper land here." : "Star some formulas or add a card."; $("b1").hidden = true; $("del").hidden = true; return; }
+        cur = c; $("cd").textContent = c.d; $("cq").textContent = c.q; $("del").hidden = !/^[mx]:/.test(c.id);
       }
       async function flip() { if (!cur || open) return; open = true; const me = cur; $("ca").innerHTML = await Poly.markdown(cur.a); if (me !== cur) return; $("ca").hidden = false; $("b1").hidden = true; $("b2").hidden = false; document.querySelectorAll("[data-iv]").forEach((x, g) => (x.textContent = span(next(st[cur.id], g)))); }
       function grade(g) { if (!cur || !open) return; st[cur.id] = next(st[cur.id], g); Poly.store.set("srs", st); const t = Poly.store.get("srsDay", {}); Poly.store.set("srsDay", { d: day(), n: t.d === day() ? t.n + 1 : 1 }); pick(); }
@@ -51,8 +51,9 @@ const cards = [
       document.addEventListener("keydown", (e) => { if (/^(INPUT|TEXTAREA|SELECT|SUMMARY|BUTTON|A)$/.test(e.target.tagName) || e.metaKey || e.ctrlKey || document.querySelector("dialog[open]")) return; if (e.key === " ") { e.preventDefault(); flip(); } else if (/^[1-4]$/.test(e.key)) grade(+e.key - 1); });
       $("deck").addEventListener("change", () => { Poly.store.set("deck", $("deck").value); cur = null; sel(); pick(); });
       $("add").addEventListener("submit", (e) => { e.preventDefault(); const q = $("nq").value.trim(), a = $("na").value.trim(); if (!q || !a) return; own.push({ id: "m:" + Date.now().toString(36), d: "My cards", q, a }); Poly.store.set("myCards", own); e.target.reset(); decks(); $("deck").value = "My cards"; cur = null; sel(); pick(); Poly.toast("Card added"); });
-      $("del").addEventListener("click", async () => { if (!cur || !(await Poly.ask("Delete this card?", cur.q, "Delete"))) return; own = own.filter((c) => c.id !== cur.id); Poly.store.set("myCards", own); cur = null; decks(); sel(); pick(); });
+      $("del").addEventListener("click", async () => { if (!cur || !(await Poly.ask("Delete this card?", cur.q, "Delete"))) return; if (cur.id.startsWith("x:")) Poly.store.set("pyqMistakes", mist().filter((c) => c.id !== cur.id)); else { own = own.filter((c) => c.id !== cur.id); Poly.store.set("myCards", own); } cur = null; decks(); sel(); pick(); });
       $("reset").addEventListener("click", async () => { if (!(await Poly.ask("Reset progress?", "Every card in this deck becomes new again.", "Reset"))) return; pool.forEach((c) => delete st[c.id]); Poly.store.set("srs", st); cur = null; pick(); });
+      if (/[?&]deck=mistakes/.test(location.search)) Poly.store.set("deck", MIST);
       decks(); sel(); pick();
     })();
   </script>
