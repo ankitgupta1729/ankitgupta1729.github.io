@@ -507,7 +507,7 @@ For $f(n) = n$ and $g(n) = n^2$ on the natural numbers, which are true?
 - [Wikipedia: Big O notation](https://en.wikipedia.org/wiki/Big_O_notation)
 
 ## Q30 | num | Linear algebra · eigenvalues and trace | 2 | m=1 neg=0 part=CS hint="The graph is given as an edge list." note="IIT Kanpur's key accepts 2 or 4: 4 comes from counting each self-loop as 2 on the diagonal."
-A graph on vertices 1 to 5 has edges 1–2, 2–3, 2–4, 3–5, 4–5, and a self-loop at vertex 3 and at vertex 4. $A$ is its adjacency matrix with eigenvalues $\lambda_1, \dots, \lambda_5$ (not necessarily distinct). Find $\lambda_1 + \lambda_2 + \lambda_3 + \lambda_4 + \lambda_5$.
+A graph on vertices 1 to 5 has edges 1-2, 2-3, 2-4, 3-5, 4-5, and a self-loop at vertex 3 and at vertex 4. $A$ is its adjacency matrix with eigenvalues $\lambda_1, \dots, \lambda_5$ (not necessarily distinct). Find $\lambda_1 + \lambda_2 + \lambda_3 + \lambda_4 + \lambda_5$.
 
 ### Method 1: Shortcut, sum of eigenvalues is the trace
 1. For any square matrix, the sum of eigenvalues equals the trace (sum of diagonal entries).
@@ -1021,3 +1021,191 @@ $G$ is a simple finite undirected graph on $v_1, \dots, v_n$ with maximum degree
 
 ### Sources
 - [Lesson: Graph theory](/lessons/graph-theory)
+
+## Q56 | num | Graph theory · breadth-first search | 5040 | m=2 neg=0 part=CS
+Let $U = \{1, 2, 3\}$. Graph $G$ has the 8 subsets of $U$ as vertices, and $A$, $B$ are joined by an edge exactly when $A \ne B$ and one is a proper subset of the other. $\mathcal{B}(A)$ is the set of all orders in which a BFS starting at $A$ can visit the vertices. Find $|\mathcal{B}(\emptyset)|$.
+
+### Method 1: Shortcut, the empty set is next to everyone
+1. $\emptyset$ is a proper subset of each of the other 7 subsets, so it is joined to all of them.
+2. A BFS from $\emptyset$ visits $\emptyset$ first and then puts all 7 neighbours in the queue in whatever order it scans them; every vertex is then already discovered.
+3. Any order of the 7 is possible, so there are $7! = 5040$ BFS orders. **Answer 5040.**
+4. The trap is to draw only the Hasse diagram (edges between sets that differ by one element); the question joins every comparable pair.
+
+### Check it by computer
+```python
+from math import factorial
+from itertools import combinations
+subsets = [frozenset(c) for r in range(4) for c in combinations({1, 2, 3}, r)]
+nbrs = [s for s in subsets if s and frozenset() < s]
+print(len(nbrs), factorial(len(nbrs)))
+```
+
+### Sources
+- [Lesson: Graph traversals](/lessons/graph-traversals)
+
+## Q57 | num | Operating systems · page faults with LRU | 4096 | m=2 neg=0 part=CS
+`int D[128][128]` is stored row-major. Each page frame holds 512 elements of D, replacement is LRU, and the process has 30 frames. It runs `for (i = 0; i < 128; i++) for (j = 0; j < 128; j++) D[j][i] *= 10;`. How many page faults occur?
+
+### Method 1: Shortcut, column walk over 32 pages with 30 frames
+1. A row has 128 elements, so one page holds 4 rows, and D spans $128 / 4 = 32$ pages.
+2. The inner loop walks down column $i$: rows 0 to 127, touching pages 0, 1, ..., 31 in turn (4 accesses each).
+3. With only 30 frames and LRU, a cyclic sweep over 32 pages evicts each page just before it is needed again, so every new page in the sweep faults: 32 faults per column.
+4. 128 columns × 32 = 4096. **Answer 4096.**
+
+### Check it by computer
+```python
+from collections import OrderedDict
+frames, faults = OrderedDict(), 0
+for i in range(128):
+    for j in range(128):
+        p = (j * 128 + i) // 512
+        if p in frames: frames.move_to_end(p)
+        else:
+            faults += 1
+            if len(frames) == 30: frames.popitem(last=False)
+            frames[p] = True
+print(faults)
+```
+
+### Sources
+- [Lesson: Processes and threads](/lessons/processes-and-threads)
+- [Wikipedia: Page replacement algorithm](https://en.wikipedia.org/wiki/Page_replacement_algorithm)
+
+## Q58 | num | Operating systems · multi-level paging | 5 | m=2 neg=0 part=CS
+A system has 57-bit virtual addresses and $L$-level tree-structured page tables. Pages are 4 KB and every page-table entry is 8 bytes. Find $L$.
+
+### Method 1: Shortcut, each level eats 9 bits
+1. 4 KB pages give a 12-bit offset, leaving $57 - 12 = 45$ bits for the page number.
+2. Each page-table page holds $4096 / 8 = 512 = 2^9$ entries, so each level resolves 9 bits.
+3. $L = 45 / 9 = 5$. **Answer 5.** (This is the 5-level paging scheme of recent x86-64 processors.)
+
+### Sources
+- [Wikipedia: Intel 5-level paging](https://en.wikipedia.org/wiki/Intel_5-level_paging)
+
+## Q59 | num | Data structures · stacks and queues | 8 | m=2 neg=0 part=CS
+Elements $a_0, \dots, a_5$ are 1, 5, 7, 8, 9, 2. Stack S and queue Q start empty. I: push $a_0$ to $a_5$ onto S in order. II: enqueue $a_0$ to $a_5$ into Q in order. III: pop S. IV: dequeue Q. V: pop S. VI: dequeue Q. VII: dequeue Q and push that element onto S. VIII: repeat VII three times. IX: pop S. X: pop S. What is on top of S at the end?
+
+### Method 1: Shortcut, track both lists
+1. After I and II: S = [1, 5, 7, 8, 9, 2] (top at the right), Q = [1, 5, 7, 8, 9, 2] (front at the left).
+2. III pops 2; IV removes 1; V pops 9; VI removes 5. Now S = [1, 5, 7, 8], Q = [7, 8, 9, 2].
+3. VII moves 7; VIII moves 8, 9, 2. S = [1, 5, 7, 8, 7, 8, 9, 2], Q is empty.
+4. IX pops 2, X pops 9. The top is 8. **Answer 8.**
+
+### Check it by computer
+```python
+from collections import deque
+a = [1, 5, 7, 8, 9, 2]
+S, Q = list(a), deque(a)
+S.pop(); Q.popleft(); S.pop(); Q.popleft()
+for _ in range(4): S.append(Q.popleft())
+S.pop(); S.pop()
+print(S[-1])
+```
+
+### Sources
+- [Lesson: Arrays, stacks, queues and lists](/lessons/arrays-stacks-queues-lists)
+
+## Q60 | num | Compiler design · syntax-directed translation | 2.374..2.376 | m=2 neg=0 part=CS hint="Round off to three decimal places." note="IIT Kanpur's key accepts any value from 2.374 to 2.376."
+A translation scheme with start symbol N and tokens #, 0, 1 (with 0.val = 0 and 1.val = 1):
+N → I # F with N.val = I.val + F.val;
+I → I₁ B with I.val = 2·I₁.val + B.val; I → B with I.val = B.val;
+F → B F₁ with F.val = ½(B.val + F₁.val); F → B with F.val = ½·B.val;
+B → 0 with B.val = 0; B → 1 with B.val = 1.
+What value does it compute for the input `10#011`?
+
+### Method 1: Shortcut, it reads a binary fraction
+1. I builds the binary integer: "10" gives $2 \cdot 1 + 0 = 2$.
+2. F builds a binary fraction from the right: "1" gives $0.5$; "11" gives $\tfrac12(1 + 0.5) = 0.75$; "011" gives $\tfrac12(0 + 0.75) = 0.375$. That is $0.011_2$.
+3. N.val $= 2 + 0.375 = 2.375$. **Answer 2.375.**
+
+### Check it by computer
+```python
+def F(s):
+    return 0.5 * int(s[0]) if len(s) == 1 else 0.5 * (int(s[0]) + F(s[1:]))
+print(int("10", 2) + F("011"))
+```
+
+### Sources
+- [Lesson: Intermediate code generation](/lessons/intermediate-code-generation)
+
+## Q61 | num | Databases · SQL selection | 2 | m=2 neg=0 part=CS
+Table Student (primary key rollNum) has rows (1, Naman, M, 62), (2, Aliya, F, 70), (3, Aliya, F, 80), (4, James, M, 82), (5, Swati, F, 65), with columns rollNum, name, gender, marks. How many rows does `SELECT * FROM Student WHERE gender = 'F' AND marks > 65;` return?
+
+### Method 1: Shortcut, filter row by row
+1. Rows with gender F: rollNum 2 (70), 3 (80), 5 (65).
+2. marks > 65 is strict, so Swati's 65 fails. Rows 2 and 3 remain. **Answer 2.**
+3. The two Aliya rows are different tuples (different rollNum), and SELECT * without DISTINCT keeps both.
+
+### Sources
+- [Lesson: Relational algebra and SQL](/lessons/relational-algebra-and-sql)
+
+## Q62 | num | Databases · primary indexing | 6 | m=2 neg=0 part=CS
+An ordered file has 25,000 fixed-length records of 100 bytes each (the primary key is 15 bytes). Records do not span blocks. A primary index, also block-aligned and ordered, has one entry per data block: a block-anchor key and a block pointer. Blocks are 1024 bytes and a block pointer is 5 bytes. Binary search on an index of $b$ blocks takes $\lceil \log_2 b \rceil$ block accesses in the worst case. How many block accesses does it take, in the worst case, to identify the data block that may hold a given key?
+
+### Method 1: Shortcut, data blocks, then index blocks, then log
+1. Records per block: $\lfloor 1024 / 100 \rfloor = 10$, so the data file has $25000 / 10 = 2500$ blocks, and the index has 2500 entries.
+2. An index entry is $15 + 5 = 20$ bytes, so a block holds $\lfloor 1024 / 20 \rfloor = 51$ entries, and the index needs $\lceil 2500 / 51 \rceil = 50$ blocks.
+3. Binary search: $\lceil \log_2 50 \rceil = 6$ accesses. **Answer 6.**
+4. The question asks only for identifying the block, so the final read of the data block itself (which would make 7) is not counted.
+
+### Check it by computer
+```python
+import math
+data_blocks = math.ceil(25000 / (1024 // 100))
+index_blocks = math.ceil(data_blocks / (1024 // 20))
+print(data_blocks, index_blocks, math.ceil(math.log2(index_blocks)))
+```
+
+### Sources
+- [Lesson: Indexing and B+ trees](/lessons/indexing-b-plus-trees)
+
+## Q63 | num | Theory of computation · minimal DFA | 4 | m=2 neg=0 part=CS
+$L$ is the set of strings over $\{0, 1\}$ that do not contain three or more consecutive 1s. What is the minimum number of states of a DFA for $L$?
+
+### Method 1: Shortcut, remember the current run of 1s
+1. Track how many 1s end the input so far: 0, 1 or 2 (all accepting). A 0 sends you back to the "0" state; a 1 moves you up one.
+2. A third 1 in a row sends you to a dead state that loops on both symbols. That is 4 states.
+3. They are all distinguishable: from the states for 0, 1 and 2 trailing 1s, the suffixes "11", "1" and "" respectively separate them (for example "11" is fine after 0 trailing 1s but not after 1), and the dead state rejects everything. **Answer 4.**
+
+### Check it by computer
+```python
+from itertools import product
+def inL(w): return "111" not in w
+states = ["", "1", "11", "111"]
+tests = ["".join(p) for n in range(5) for p in product("01", repeat=n)]
+sig = {s: tuple(inL(s + t) for t in tests) for s in states}
+print(len(set(sig.values())))
+```
+
+### Sources
+- [Lesson: Finite automata](/lessons/finite-automata)
+
+## Q64 | num | Computer organisation · set-associative caches | 19 | m=2 neg=0 part=CS
+An 8-way set-associative cache of 64 KB is used with 32-bit addresses, split into tag, index and block offset. How many tag bits are there?
+
+### Method 1: Shortcut, one way's size fixes index + offset
+1. Each of the 8 ways holds $64\text{ KB} / 8 = 8\text{ KB} = 2^{13}$ bytes.
+2. Index and offset together address one way, so they take 13 bits, whatever the block size.
+3. Tag $= 32 - 13 = 19$ bits. **Answer 19.**
+
+### Sources
+- [Lesson: Cache memory](/lessons/cache-memory)
+
+## Q65 | num | Computer networks · longest prefix match | 3 | m=2 neg=0 part=CS
+A router's table: 200.150.0.0 mask 255.255.0.0 → interface 1; 200.150.64.0 mask 255.255.224.0 → 2; 200.150.68.0 mask 255.255.255.0 → 3; 200.150.68.64 mask 255.255.255.224 → 4; default → 0. A packet for 200.150.68.118 arrives. Which interface does it leave on?
+
+### Method 1: Shortcut, test from the longest mask down
+1. /27 entry 200.150.68.64: it covers last octets 64 to 95. 118 is outside, so no match.
+2. /24 entry 200.150.68.0: it covers 200.150.68.x, so it matches. This is the longest match. **Answer 3.**
+3. The /19 (third octet 64 to 95) and /16 entries also match, but they are shorter prefixes and lose.
+
+### Check it by computer
+```python
+import ipaddress
+table = [("200.150.0.0/16", 1), ("200.150.64.0/19", 2), ("200.150.68.0/24", 3), ("200.150.68.64/27", 4)]
+a = ipaddress.ip_address("200.150.68.118")
+print(max((ipaddress.ip_network(n).prefixlen, i) for n, i in table if a in ipaddress.ip_network(n))[1])
+```
+
+### Sources
+- [Lesson: IP subnetting](/lessons/ip-subnetting)
