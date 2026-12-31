@@ -43,7 +43,9 @@ jobs:
           git add src/data/news src/data/daily src/data/fresh.json src/data/fresh-status.json src/data/archive.json src/data/learn.json src/data/worldbank.json || git add src/data/news src/data/daily
           if ! git diff --cached --quiet; then
             git commit -m "News and digest, $(TZ=Asia/Kolkata date '+%d %b %Y %H:%M IST')"
-            git pull --rebase origin main && git push || echo "::warning::Couldn't save the headlines to the repository. They are still published."
+            # If a newer push changed the same files, give up saving this refresh and build from it anyway; a failed rebase would leave conflict marks in the data.
+            if git pull --rebase origin main; then git push || echo "::warning::Couldn't save the headlines to the repository. They are still published."
+            else git rebase --abort; echo "::warning::A newer commit touched the same data, so this refresh isn't saved to the repository. It is still published."; fi
           fi
       - run: npm run build
         env:
