@@ -160,10 +160,11 @@ The three corners and the three side midpoints of a triangle are labelled with t
 - R cannot be at a corner.
 
 ### Method 1: Shortcut, parallel lines come from a side and the midsegment facing it
-1. Among these six points, two lines are parallel only when one joins two midpoints and the other lies along the opposite side (the midpoint theorem). So one of PR, QS joins two midpoints, and the other uses two points of the third side.
-2. T is a corner. Suppose S were a corner. If QS were the midsegment, S would be a midpoint, so QS must lie along a side, and PR joins two midpoints. P is then a midpoint on the side opposite T, so it is the midpoint of the side that does not contain T.
-3. Now U is the one remaining point. Working through where the labels can go, every such placement puts U on a side with S, which is not allowed. So S can never be a corner. **Answer (b).**
-4. A full check of all $6! = 720$ labellings (below) finds 30 valid ones, with P, U and R each appearing both at a corner and at a midpoint, so (a), (c) and (d) are false.
+1. Among these six points, two lines are parallel only when one joins two midpoints and the other lies along the opposite side (the midpoint theorem). So one of PR, QS joins two midpoints, and the other uses two points of the side that midsegment faces.
+2. T is a corner. Suppose S were also a corner. A midsegment joins two midpoints, so QS lies along a side and PR is the midsegment: P and R are both midpoints.
+3. Call the other corners X and Y. P is on the side opposite T, so P is the midpoint of XY. Say R is the midpoint of TY (the other case is the mirror image). The side parallel to PR is then TX, so Q and S are on TX. T is already used, so S = X and Q is the midpoint of TX.
+4. The only label left is U, and the only point left is the corner Y. But X and Y both lie on side XY, so S and U share a side, which is forbidden. So S can never be a corner. **Answer (b).**
+5. A full check of all $6! = 720$ labellings (below) finds 30 valid ones, with P, U and R each appearing both at a corner and at a midpoint, so (a), (c) and (d) are false.
 
 ### Check it by computer
 ```python
@@ -200,7 +201,7 @@ Poles stand at the integer points $(x, y)$ with $0 \le x, y \le 6$. The plot is 
 2. Top right: R2 plus a rope from $(4,4)$ to $(6,4)$ cuts off the square $4 \le x \le 6$, $4 \le y \le 6$ with its cut corner. Bottom left: R1 plus a rope from $(2,2)$ to $(2,0)$ cuts off the matching small piece.
 3. The rest is split by one diagonal rope from $(2,2)$ through $(3,3)$ to $(4,4)$: the top-left piece is the $4 \times 4$ square $0 \le x \le 4$, $2 \le y \le 6$ with its corner at $(4,2)$ cut, and the bottom-right piece is the $4 \times 4$ square $2 \le x \le 6$, $0 \le y \le 4$ with its corner at $(2,4)$ cut.
 4. All four pieces are squares with one corner cut at the same proportion, so they are similar. That used 3 ropes. **Answer (d).**
-5. Two ropes cannot close off four pieces together with R1 and R2 here, and 4 or 5 is more than needed.
+5. This split shows 3 ropes are enough, and IIT Kharagpur's key confirms 3 as the least; 4 and 5 are simply more ropes than needed.
 
 ### Check it by computer
 ```python
@@ -215,3 +216,463 @@ print(area(plot), sum(area(q) for q in pieces), [area(q) for q in pieces])
 
 ### Sources
 - [Lesson: Spatial reasoning](/lessons/spatial-reasoning)
+
+## Q11 | mcq | Algorithms · asymptotic notation | a | m=1 neg=0.33 part=CS
+Which statement is true for all positive functions $f(n)$?
+- $f(n^2) = \Theta(f(n)^2)$ when $f(n)$ is a polynomial
+- $f(n^2) = o(f(n)^2)$
+- $f(n^2) = O(f(n)^2)$ when $f(n)$ is an exponential function
+- $f(n^2) = \Omega(f(n)^2)$
+
+### Method 1: Shortcut, test one example from each family
+1. Polynomial: if the leading term is $c\,n^k$, then $f(n^2)$ grows like $c\,n^{2k}$ and $f(n)^2$ like $c^2 n^{2k}$. Same degree, so they are within constant factors: $\Theta$. **Answer (a).**
+2. (b) fails for $f(n) = n$: both sides are $n^2$, so neither is little-o of the other.
+3. (c) fails for $f(n) = 2^n$: $f(n^2) = 2^{n^2}$ while $f(n)^2 = 2^{2n}$, and $2^{n^2}$ is far bigger.
+4. (d) fails for the positive function $f(n) = 2^{-n}$: $f(n^2) = 2^{-n^2}$ shrinks much faster than $f(n)^2 = 2^{-2n}$.
+
+### Sources
+- [Lesson: Searching and sorting](/lessons/searching-and-sorting)
+- [Wikipedia: Big O notation](https://en.wikipedia.org/wiki/Big_O_notation)
+
+## Q12 | mcq | Theory of computation · automaton to regular expression | d | m=1 neg=0.33 part=CS hint="The automaton is given as a list of transitions."
+A finite automaton has start state $q_0$ (not accepting) and accepting states $q_1$, $q_2$. Transitions: $q_0 \xrightarrow{a} q_1$, $q_1 \xrightarrow{b} q_1$, $q_1 \xrightarrow{b} q_0$, $q_0 \xrightarrow{b} q_2$, $q_2 \xrightarrow{a} q_2$, $q_2 \xrightarrow{a} q_0$. Which regular expression gives its language?
+- $ab^*bab^* + ba^*aba^*$
+- $(ab^*b)^*ab^* + (ba^*a)^*ba^*$
+- $(ab^*b + ba^*a)^*(a^* + b^*)$
+- $(ba^*a + ab^*b)^*(ab^* + ba^*)$
+
+### Method 1: Shortcut, loops back to the start, then one final excursion
+1. Every return to $q_0$ is either $a\,b^*\,b$ (go to $q_1$, loop on $b$, take the $b$ back) or $b\,a^*\,a$ (go to $q_2$, loop on $a$, take the $a$ back). So the strings that end at $q_0$ are $(ab^*b + ba^*a)^*$.
+2. To accept, finish with one last trip into an accepting state and stay there: $ab^*$ (ending in $q_1$) or $ba^*$ (ending in $q_2$).
+3. Language: $(ba^*a + ab^*b)^*(ab^* + ba^*)$. **Answer (d).**
+4. (a) allows only one round trip. (b) does not let the two kinds of round trip mix (it misses $ab\,ba$). (c) accepts the empty string, but the start state is not accepting.
+
+### Check it by computer
+```python
+import re, itertools
+d = {(0,'a'):{1}, (0,'b'):{2}, (1,'b'):{0,1}, (2,'a'):{0,2}}
+def acc(w):
+    S = {0}
+    for c in w:
+        S = set().union(*[d.get((q, c), set()) for q in S]) if S else set()
+    return bool(S & {1, 2})
+r = r'(ba*a|ab*b)*(ab*|ba*)'
+print(all(bool(re.fullmatch(r, ''.join(w))) == acc(w)
+          for n in range(11) for w in itertools.product('ab', repeat=n)))
+```
+
+### Sources
+- [Lesson: Finite automata](/lessons/finite-automata)
+
+## Q13 | mcq | Compiler design · parsing | d | m=1 neg=0.33 part=CS
+Which statement is true?
+- If the LR(1) parser for a grammar G has no reduce-reduce conflict, the LALR(1) parser for G cannot have one either.
+- The symbol table is used only during lexical analysis.
+- Data flow analysis is needed for run-time memory management.
+- LR(1) parsing is sufficient for deterministic context-free languages.
+
+### Method 1: Shortcut, recall what each tool is for
+1. Every deterministic context-free language has an LR(1) grammar (Knuth's theorem), so LR(1) parsing suffices for them. **Answer (d).**
+2. (a) is false: LALR(1) merges LR(1) states with the same core, and merging can create a new reduce-reduce conflict that LR(1) did not have (it cannot create shift-reduce conflicts).
+3. (b) is false: the symbol table is used by the parser, semantic analysis and code generation too. (c) is false: data flow analysis is a compile-time optimisation tool; run-time memory is managed by the run-time system (stack, heap, garbage collector).
+
+### Sources
+- [Lesson: Lexing and parsing](/lessons/lexing-and-parsing)
+- [Wikipedia: LALR parser](https://en.wikipedia.org/wiki/LALR_parser)
+
+## Q14 | mcq | Databases · normal forms | a | m=1 neg=0.33 part=CS
+In the relational model, which statement is true?
+- A relation with only two attributes is always in BCNF.
+- If all attributes of a relation are prime, the relation is in BCNF.
+- Every relation has at least one non-prime attribute.
+- BCNF decompositions preserve functional dependencies.
+
+### Method 1: Shortcut, check the two-attribute cases
+1. With attributes A, B the only possible non-trivial dependencies are A → B and B → A. If A → B holds, A is a key; if B → A holds, B is a key; if neither, the key is AB and nothing violates BCNF. Every left side is a superkey. **Answer (a).**
+2. (b): all-prime only guarantees 3NF. R(A, B, C) with AB → C and C → B has every attribute prime, but C → B breaks BCNF.
+3. (c): R(A, B) with no dependencies has key AB and no non-prime attribute. (d): BCNF decomposition can lose dependencies (the same R(A, B, C) example loses AB → C).
+
+### Sources
+- [Lesson: Normal forms](/lessons/normal-forms)
+
+## Q15 | mcq | Data structures · linked lists | a | m=1 neg=0.33 part=CS hint="The figure only shows a short list before and after reversal."
+Consider algorithms that reverse a singly linked list of $n$ nodes using $O(1)$ extra space (the figure shows a list and its reversal). Which statement is true?
+- The best such algorithm takes $\Theta(n)$ time in the worst case.
+- The best such algorithm takes $\Theta(n \log n)$ time in the worst case.
+- The best such algorithm takes $\Theta(n^2)$ time in the worst case.
+- It is not possible to reverse a singly linked list in $O(1)$ space.
+
+### Method 1: Shortcut, three pointers in one pass
+1. Walk the list once with pointers prev, curr and next: save curr.next in next, point curr.next at prev, then move prev and curr forward. That is $O(1)$ extra space.
+2. Each node is visited once, and every algorithm must at least touch each node's pointer, so $\Theta(n)$ is both achievable and necessary. **Answer (a).**
+3. So (b) and (c) are slower than the best, and (d) is false.
+
+### Check it by computer
+```python
+class N:
+    def __init__(s, v, nx=None): s.v, s.nx = v, nx
+h = None
+for v in [5, 4, 3, 2, 1]: h = N(v, h)          # list 1 -> 2 -> 3 -> 4 -> 5
+prev, cur = None, h
+while cur: cur.nx, prev, cur = prev, cur, cur.nx
+out = []
+while prev: out.append(prev.v); prev = prev.nx
+print(out)
+```
+
+### Sources
+- [Lesson: Arrays, stacks, queues and lists](/lessons/arrays-stacks-queues-lists)
+
+## Q16 | mcq | Data structures · hashing | b | m=1 neg=0.33 part=CS
+$n$ keys go into a hash table with $m$ slots. Odd keys are hashed with $h_1$, even keys with $h_2$; both are simple uniform hash functions. What is the expected number of keys in a slot?
+- $m/n$
+- $n/m$
+- $2n/m$
+- $n^2/m$
+
+### Method 1: Shortcut, each key still lands uniformly
+1. Whichever function a key uses, it lands in any given slot with probability $1/m$.
+2. By linearity of expectation, a slot expects $n \cdot \tfrac1m = n/m$ keys. **Answer (b).**
+3. Using two functions does not double anything, so (c) is a trap; (a) is the reciprocal of the load factor and (d) has no basis.
+
+### Sources
+- [Lesson: Hashing](/lessons/hashing)
+
+## Q17 | mcq | Computer organisation · I/O transfer | a | m=1 neg=0.33 part=CS
+Which method moves bulk data from hard disk to main memory with the highest throughput?
+- DMA-based I/O transfer
+- Interrupt-driven I/O transfer
+- Polling-based I/O transfer
+- Programmed I/O transfer
+
+### Method 1: Shortcut, keep the CPU out of the data path
+1. With DMA the controller copies whole blocks straight into memory and interrupts the CPU once at the end, so a bulk transfer runs at bus speed. **Answer (a).**
+2. Interrupt-driven, polling and programmed I/O all pass each word (or small unit) through the CPU, which caps the throughput.
+
+### Sources
+- [Lesson: I/O, interrupts and DMA](/lessons/io-interrupts-dma)
+
+## Q18 | mcq | Digital logic · two's complement overflow | b | m=1 neg=0.33 part=CS
+R1 and R2 are 4-bit registers holding two's complement numbers. For R1 + R2, which pair overflows?
+- R1 = 1011, R2 = 1110
+- R1 = 1100, R2 = 1010
+- R1 = 0011, R2 = 0100
+- R1 = 1001, R2 = 1111
+
+### Method 1: Shortcut, convert and compare with the range $-8$ to $7$
+1. (a) $-5 + (-2) = -7$; (b) $-4 + (-6) = -10$; (c) $3 + 4 = 7$; (d) $-7 + (-1) = -8$.
+2. Only $-10$ falls outside $[-8, 7]$. In bits: $1100 + 1010 = 1\,0110$, and the kept 4 bits 0110 are positive although both inputs were negative. **Answer (b).**
+3. (c) and (d) sit exactly on the edges of the range, which is the usual trap.
+
+### Check it by computer
+```python
+def s4(b): v = int(b, 2); return v - 16 if v >= 8 else v
+for a, b in [('1011','1110'), ('1100','1010'), ('0011','0100'), ('1001','1111')]:
+    t = s4(a) + s4(b); print(a, b, t, not -8 <= t <= 7)
+```
+
+### Sources
+- [Lesson: Number representation](/lessons/number-representation)
+
+## Q19 | mcq | Operating systems · semaphores | c | m=1 neg=0.33 part=CS
+Three threads run forever on one processor with binary semaphores S1, S2, S3. T1: wait(S3); print "C"; signal(S2). T2: wait(S1); print "B"; signal(S3). T3: wait(S2); print "A"; signal(S1). Context switches may happen at any time. Which initial values print BCABCABCA... ?
+- S1 = 1, S2 = 1, S3 = 1
+- S1 = 1, S2 = 1, S3 = 0
+- S1 = 1, S2 = 0, S3 = 0
+- S1 = 0, S2 = 1, S3 = 1
+
+### Method 1: Shortcut, exactly one token, starting at B
+1. The output must begin with B, so only T2 may run first: S1 = 1 and the other two 0.
+2. Then T2 prints B and frees S3; T1 prints C and frees S2; T3 prints A and frees S1; and the cycle repeats with one token passing around. **Answer (c).**
+3. (a) and (b) let T3 (and in (a) T1) start too, so A or C could come first. (d) starts with S1 = 0, so B cannot be first.
+
+### Sources
+- [Lesson: Synchronisation](/lessons/synchronisation)
+
+## Q20 | mcq | Linear algebra · trace | c | m=1 neg=0.33 part=CS
+$A$ is $m \times n$, $B$ is $n \times m$, and $C$, $D$ are $n \times n$. Statement 1: $\mathrm{tr}(AB) = \mathrm{tr}(BA)$. Statement 2: $\mathrm{tr}(CD) = \mathrm{tr}(DC)$. Which is right?
+- Statement 1 correct, Statement 2 wrong
+- Statement 1 wrong, Statement 2 correct
+- Both correct
+- Both wrong
+
+### Method 1: Shortcut, swap the order of a double sum
+1. $\mathrm{tr}(AB) = \sum_i \sum_j a_{ij} b_{ji}$ and $\mathrm{tr}(BA) = \sum_j \sum_i b_{ji} a_{ij}$: the same terms, so they are equal even though $AB$ is $m \times m$ and $BA$ is $n \times n$.
+2. Statement 2 is the square case of the same fact. **Answer (c).**
+3. The trap in (b) is thinking the sizes must match; only the products need to be square.
+
+### Check it by computer
+```python
+import numpy as np
+rng = np.random.default_rng(1)
+A, B = rng.random((3, 5)), rng.random((5, 3))
+C, D = rng.random((5, 5)), rng.random((5, 5))
+print(np.isclose(np.trace(A@B), np.trace(B@A)), np.isclose(np.trace(C@D), np.trace(D@C)))
+```
+
+### Sources
+- [Lesson: Eigenvalues and eigenvectors](/lessons/eigenvalues-eigenvectors)
+
+## Q21 | mcq | Programming in C · pointers | d | m=1 neg=0.33 part=CS
+What does this C program print?
+```c
+int x = 1, z[2] = {10, 11};
+int *p = NULL;
+p = &x;
+*p = 10;
+p = &z[1];
+*(&z[0] + 1) += 3;
+printf("%d, %d, %d\n", x, z[0], z[1]);
+```
+- 1, 10, 11
+- 1, 10, 14
+- 10, 14, 11
+- 10, 10, 14
+
+### Method 1: Shortcut, follow each write
+1. `p = &x; *p = 10;` sets x to 10.
+2. `&z[0] + 1` is the address of z[1], so `+= 3` makes z[1] = 14. z[0] stays 10. (The line `p = &z[1]` changes nothing by itself.)
+3. Output: 10, 10, 14. **Answer (d).**
+4. (a) and (b) forget that writing through p changed x; (c) adds 3 to the wrong element.
+
+### Sources
+- [Lesson: C programming and recursion](/lessons/c-programming-and-recursion)
+
+## Q22 | mcq | Computer networks · subnets | c | m=1 neg=0.33 part=CS hint="The network is described in words."
+An enterprise network: a firewall connects to the Internet. Inside, the firewall has one link to router R1 and another link to router R2. R2 has a separate link to the web server and another link to router R3. R1 serves Ethernet segment 1 (a group of hosts) and R3 serves Ethernet segment 2. How many subnets are inside the enterprise network?
+- 3
+- 12
+- 6
+- 8
+
+### Method 1: Shortcut, every link between router or firewall interfaces is its own subnet
+1. A router separates subnets: each of its interfaces sits on a different network. So count the separate links inside.
+2. Firewall to R1, firewall to R2, R2 to the web server, R2 to R3: 4 subnets.
+3. The two Ethernet segments behind R1 and R3: 2 more. Total 6. **Answer (c).**
+4. (a) counts only the three routers, and (b) and (d) count individual hosts or interfaces instead of networks.
+
+### Sources
+- [Lesson: IP subnetting](/lessons/ip-subnetting)
+- [Lesson: Computer networks](/lessons/computer-networks)
+
+## Q23 | msq | Theory of computation · decidability and closure | b;c;d | m=1 neg=0 part=CS
+Which statements are true?
+- Every subset of a recursively enumerable language is recursive.
+- If a language $L$ and its complement $\overline{L}$ are both recursively enumerable, then $L$ is recursive.
+- The complement of a context-free language is recursive.
+- If $L_1$ and $L_2$ are regular, then $L_1 \cap L_2$ is deterministic context-free.
+
+### Method 1: Shortcut, recall the standard theorems
+1. (b) Run the recognisers for $L$ and $\overline{L}$ side by side; one of them must accept, so we always get an answer. True.
+2. (c) Every context-free language is decidable (CYK), and decidable languages are closed under complement. True.
+3. (d) Regular languages are closed under intersection, and every regular language is deterministic context-free. True. **Answer (b), (c), (d).**
+4. (a) is false: $\Sigma^*$ is recursively enumerable, and its subsets include the halting language, which is not recursive.
+
+### Sources
+- [Lesson: Decidability](/lessons/decidability)
+- [Lesson: Pumping lemma and closure](/lessons/pumping-lemma-and-closure)
+
+## Q24 | msq | Computer organisation · write-back and write-through caches | a;b;d | m=1 neg=0 part=CS
+WB and WT are set-associative caches with LRU replacement; WB is write-back and WT is write-through. Which statements are false?
+- Each cache block in WB and WT has a dirty bit.
+- Every write hit in WB transfers data from the cache to main memory.
+- Evicting a block from WT does not transfer data from the cache to main memory.
+- A read miss in WB never evicts a dirty block from WB.
+
+### Method 1: Shortcut, what does each policy keep in sync?
+1. (a) False: WT keeps memory always up to date, so its blocks need no dirty bit; only WB does.
+2. (b) False: WB writes to memory only when a dirty block is evicted, not on every write hit.
+3. (c) True: in WT, memory already holds the latest data, so eviction just drops the block.
+4. (d) False: a read miss needs a slot, and if the LRU victim is dirty, WB must write it back. **Answer (a), (b), (d).**
+
+### Sources
+- [Lesson: Cache memory](/lessons/cache-memory)
+
+## Q25 | msq | Databases · relational algebra division | a;b | m=1 neg=0 part=CS
+Relations Employee(eId, Name), Brand(bId, bName) and Own(eId, bId). Which expressions give the eIds of employees who own every brand?
+- $\Pi_{eId}\big(\Pi_{eId,bId}(Own) / \Pi_{bId}(Brand)\big)$
+- $\Pi_{eId}(Own) - \Pi_{eId}\big((\Pi_{eId}(Own) \times \Pi_{bId}(Brand)) - \Pi_{eId,bId}(Own)\big)$
+- $\Pi_{eId}\big(\Pi_{eId,bId}(Own) / \Pi_{bId}(Own)\big)$
+- $\Pi_{eId}\big((\Pi_{eId}(Own) \times \Pi_{bId}(Own)) / \Pi_{bId}(Brand)\big)$
+
+### Method 1: Shortcut, division means "paired with every"
+1. (a) is the textbook division: eIds that appear in Own with every bId of Brand. True.
+2. (b) builds every (employee, brand) pair, removes the pairs that really exist, and so keeps the employees missing at least one brand; subtracting them leaves those who own all. This is division written out. True. **Answer (a), (b).**
+3. (c) divides by the brands that someone owns, not by all brands; a brand nobody owns would be ignored.
+4. (d) divides a full cross product: every employee in Own is paired with every owned brand, so the result is all employees in Own (or none), not those who own all brands.
+
+### Sources
+- [Lesson: Relational algebra and SQL](/lessons/relational-algebra-and-sql)
+
+## Q26 | msq | Operating systems · deadlock | a;d | m=1 neg=0 part=CS
+Which statements about deadlock are true?
+- Circular wait is a necessary condition for deadlock.
+- If every resource has more than one instance, a cycle in the wait-for graph means deadlock.
+- If the current allocation leaves the system in an unsafe state, deadlock will surely occur.
+- In a resource allocation graph where every edge is an assignment edge, there is no deadlock.
+
+### Method 1: Shortcut, separate necessary from sufficient
+1. (a) True: circular wait is one of the four Coffman conditions, all necessary.
+2. (d) True: with only assignment edges, no process is waiting for anything, so nobody can be stuck. **Answer (a), (d).**
+3. (b) False: with several instances a cycle is necessary but not sufficient; another instance may be freed and break it.
+4. (c) False: unsafe means deadlock is possible, not certain; processes may release resources early.
+
+### Sources
+- [Lesson: Deadlock](/lessons/deadlock)
+
+## Q27 | msq | Group theory · abelian groups | a;b;c | m=1 neg=0 part=CS
+$G$ is a group with identity 1. Which statements are true?
+- If $(xy)^2 = x^2y^2$ for all $x, y \in G$, then $G$ is commutative.
+- If $x^2 = 1$ for all $x \in G$, then $G$ is commutative.
+- If $G$ has exactly 2 elements, then $G$ is commutative.
+- If $G$ is commutative, a subgroup of $G$ need not be commutative.
+
+### Method 1: Shortcut, cancel and compare
+1. (a) $xyxy = xxyy$; cancel $x$ on the left and $y$ on the right: $yx = xy$. True.
+2. (b) Every element is its own inverse, so $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$. True.
+3. (c) A group of order 2 is $\{1, a\}$, and every pair of its elements commutes. True. **Answer (a), (b), (c).**
+4. (d) False: a subgroup uses the same operation, so if all of $G$ commutes, so does every subgroup.
+
+### Sources
+- [Lesson: Groups and Lagrange's theorem](/lessons/groups-lagrange)
+
+## Q28 | num | Data structures · binary search trees | 509 | m=1 neg=0 part=CS
+A binary search tree holding 1000 distinct elements is also a complete binary tree, stored in an array like a binary heap (children of index $i$ at $2i+1$ and $2i+2$, indices from 0). At which index is the 3rd largest element?
+
+### Method 1: Shortcut, walk right, then find predecessors
+1. Indices run 0 to 999. The largest element is at the end of the rightmost path: 0, 2, 6, 14, 30, 62, 126, 254, 510 (the next, 1022, is past 999).
+2. Index 510 has no left child (1021 > 999), so the 2nd largest is its parent, index 254.
+3. The 3rd largest is the largest in 254's left subtree: go to 509, then right to 1020, which does not exist. So it is at index 509. **Answer 509.**
+
+### Check it by computer
+```python
+n, order = 1000, []
+def ino(i):
+    if i < n: ino(2*i + 1); order.append(i); ino(2*i + 2)
+ino(0)
+print(order[-3])
+```
+
+### Sources
+- [Lesson: Trees, BSTs and heaps](/lessons/trees-bst-heaps)
+
+## Q29 | num | Compiler design · LR(0) items | 5 | m=1 neg=0 part=CS
+The augmented grammar, with terminals $+$, $*$, (, ), id, is $S' \to S$, $S \to S + R \mid R$, $R \to R * P \mid P$, $P \to (S) \mid id$. Let $I_0 = \{[S' \to S\cdot],\ [S \to S\cdot + R]\}$. How many items are in $\mathrm{goto}(\mathrm{closure}(I_0), +)$?
+
+### Method 1: Shortcut, move the dot over +, then close
+1. Closure of $I_0$ adds nothing: the dots stand before $+$ or at the end, not before a non-terminal.
+2. Moving over $+$ gives $[S \to S + \cdot R]$.
+3. The dot is before $R$, so add $[R \to \cdot R * P]$ and $[R \to \cdot P]$; the dot before $P$ adds $[P \to \cdot (S)]$ and $[P \to \cdot\, id]$.
+4. Total: $1 + 2 + 2 = 5$ items. **Answer 5.**
+
+### Sources
+- [Lesson: Lexing and parsing](/lessons/lexing-and-parsing)
+
+## Q30 | num | Graph theory · disconnected graphs | 36 | m=1 neg=0 part=CS
+A simple undirected graph on 10 vertices is disconnected. What is the largest number of edges it can have?
+
+### Method 1: Shortcut, one isolated vertex and a complete rest
+1. A disconnected graph splits into at least two parts with no edges between them. Splitting into sizes $k$ and $10-k$ allows at most $\binom{k}{2} + \binom{10-k}{2}$ edges.
+2. This is largest when the split is as uneven as possible: $k = 9$ gives $\binom92 = 36$ edges (a complete graph on 9 vertices plus one isolated vertex). **Answer 36.**
+
+### Check it by computer
+```python
+from math import comb
+print(max(comb(k, 2) + comb(10 - k, 2) for k in range(1, 10)))
+```
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
+
+## Q31 | num | Databases · keys and superkeys | 8 | m=1 neg=0 part=CS
+Relation R(A, B, C, D, E) has the functional dependencies AB → C, BC → D and C → E. How many superkeys does R have?
+
+### Method 1: Shortcut, find the only key and add anything
+1. A and B never appear on a right-hand side, so every key must contain both.
+2. AB gives C, then BC gives D, and C gives E: $\{A,B\}^+$ is everything, so AB is the only candidate key.
+3. A superkey is AB plus any subset of $\{C, D, E\}$: $2^3 = 8$. **Answer 8.**
+
+### Check it by computer
+```python
+from itertools import combinations
+fds = [('AB','C'), ('BC','D'), ('C','E')]
+def clos(s):
+    s = set(s)
+    while True:
+        new = s | {r for l, r in fds if set(l) <= s}
+        if new == s: return s
+        s = new
+print(sum(clos(c) >= set('ABCDE') for k in range(1, 6) for c in combinations('ABCDE', k)))
+```
+
+### Sources
+- [Lesson: Normal forms](/lessons/normal-forms)
+
+## Q32 | num | Combinatorics · partitions | 7 | m=1 neg=0 part=CS
+In how many ways can six identical balls go into three identical bins (bins may be empty)?
+
+### Method 1: Shortcut, list partitions of 6 into at most 3 parts
+1. Identical balls and identical bins: only the multiset of bin sizes matters, so we count partitions of 6 into at most 3 parts.
+2. They are 6; 5+1; 4+2; 3+3; 4+1+1; 3+2+1; 2+2+2. That is 7. **Answer 7.**
+
+### Check it by computer
+```python
+def p(n, k, m):                      # partitions of n into at most k parts, each <= m
+    if n == 0: return 1
+    if k == 0: return 0
+    return sum(p(n - i, k - 1, i) for i in range(1, min(n, m) + 1))
+print(p(6, 3, 6))
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+
+## Q33 | num | Computer organisation · average memory access time | 0.85 | m=1 neg=0 part=CS hint="Round off to two decimal places."
+A cache has hit rate 0.8, access latency 10 ns and miss penalty 100 ns. An optimisation lowers the miss rate but raises the access latency to 15 ns; the miss penalty is unchanged. What is the least hit rate after the change so that the average memory access time does not go up?
+
+### Method 1: Shortcut, AMAT = hit time + miss rate × miss penalty
+1. Before: $10 + 0.2 \times 100 = 30$ ns.
+2. After: $15 + (1 - h) \times 100 \le 30$ gives $1 - h \le 0.15$, so $h \ge 0.85$. **Answer 0.85.**
+
+### Method 2: The other common formula gives the same rounded answer
+1. With AMAT $= h \cdot t_{hit} + (1-h) \cdot t_{miss}$: before, $0.8(10) + 0.2(100) = 28$ ns.
+2. After: $15h + 100(1-h) \le 28$ gives $h \ge 72/85 \approx 0.847$, which rounds to 0.85 too.
+
+### Check it by computer
+```python
+print(round(1 - (30 - 15) / 100, 2), round(72 / 85, 2))
+```
+
+### Sources
+- [Lesson: Cache memory](/lessons/cache-memory)
+
+## Q34 | num | Calculus · limits | -0.5 | m=1 neg=0 part=CS
+Find $\displaystyle\lim_{x \to 0^+} \frac{\sqrt{x}}{1 - e^{2\sqrt{x}}}$.
+
+### Method 1: Shortcut, use $e^u \approx 1 + u$ for small $u$
+1. Put $u = \sqrt{x} \to 0^+$. Then $1 - e^{2u} \approx -2u$.
+2. The ratio becomes $\dfrac{u}{-2u} = -\tfrac12$. **Answer $-0.5$.**
+
+### Method 2: L'Hôpital's rule in $u$
+1. With $u = \sqrt{x}$ the limit is $\lim_{u \to 0^+} \dfrac{u}{1 - e^{2u}}$, of the form $0/0$.
+2. Differentiate top and bottom: $\dfrac{1}{-2e^{2u}} \to -\tfrac12$.
+
+### Check it by computer
+```python
+import sympy as sp
+x = sp.symbols('x', positive=True)
+print(sp.limit(sp.sqrt(x) / (1 - sp.exp(2*sp.sqrt(x))), x, 0, '+'))
+```
+
+### Sources
+- [Lesson: Limits, continuity and differentiability](/lessons/limits-continuity-differentiability)
+
+## Q35 | num | Computer networks · DNS | 4 | m=1 neg=0 part=CS
+A resolver looks up www.gate.org.in. No records are cached anywhere and queries are iterative. How many DNS query-response pairs are needed to resolve the name completely?
+
+### Method 1: Shortcut, one pair per level of the hierarchy
+1. With iterative queries the resolver itself asks each server in turn, and each answer points one level down.
+2. Ask the root (refers to .in), then the .in server (refers to org.in), then the org.in server (refers to gate.org.in), then the gate.org.in server (gives the address of www). That is 4 pairs. **Answer 4.**
+
+### Sources
+- [Lesson: Application layer](/lessons/application-layer)
