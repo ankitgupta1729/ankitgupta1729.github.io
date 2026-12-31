@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { MORE } from "../../lib/videos";
+const total = MORE.reduce((n, g) => n + g.channels.length, 0);
+// Only what the page needs: each channel's name, line and six newest videos.
+const data = MORE.map((g) => ({ id: g.id, group: g.group, channels: g.channels.map((c) => ({ h: c.h, n: c.n, d: c.d, v: c.videos.slice(0, 6).map((v) => [v.v, v.t, v.d]) })) }));
+---
+<BaseLayout title="Your video feed" description={`Build your own feed from ${total} YouTube channels in AI, coding, maths, science, news and exams. Pick the channels you want and see their newest videos together.`}>
+  <section class="aurora"><div class="wrap py-12">
+    <p class="font-semibold">Your video feed</p>
+    <h1 class="mt-2 max-w-3xl font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">Pick your channels, get one feed</h1>
+    <p class="mt-3 max-w-2xl text-lg">{total} more channels, apart from the <a class="link" href="/channels">site's own list</a>. Choose the ones you like and their newest videos appear together below. Your choices stay on this device.</p>
+  </div></section>
+  <section class="wrap py-10">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Your feed</h2><p id="fd-count" class="mt-1 text-gray-600 dark:text-gray-300" aria-live="polite"></p></div>
+      <div class="flex flex-wrap gap-2"><button type="button" id="fd-all" class="btn btn-line">Add every channel</button><button type="button" id="fd-none" class="btn btn-line">Clear my choices</button></div>
+    </div>
+    <ul id="fd-list" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></ul>
+    <p id="fd-empty" class="card mt-6 p-6 text-lg">Nothing here yet. Choose some channels below, or add a whole group at once.</p>
+    <p class="mt-4"><button type="button" id="fd-more" class="btn btn-line" hidden>Show more videos</button></p>
+
+    <h2 class="mt-14 font-serif text-3xl font-bold text-gray-900 dark:text-white">Choose channels</h2>
+    <nav class="mt-4 flex flex-wrap gap-2" aria-label="Jump to a group">{data.map((g) => <a class="filter-chip" href={`#g-${g.id}`}>{g.group}</a>)}</nav>
+    {data.map((g) => <section id={`g-${g.id}`} class="scroll-mt-24 pt-10">
+      <div class="flex flex-wrap items-center justify-between gap-3"><h3 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">{g.group}</h3><button type="button" class="btn btn-line !min-h-10" data-group={g.id}>Add all {g.channels.length}</button></div>
+      {g.id === "news" && <p class="mt-2 max-w-2xl text-gray-600 dark:text-gray-300">A mix of public broadcasters, national outlets and independent newsrooms, each labelled by name. Hearing from more than one is a good habit.</p>}
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{g.channels.map((c) => <li><label class="pick card flex h-full cursor-pointer gap-3 p-4"><input type="checkbox" class="mt-1.5 size-5 shrink-0" data-h={c.h} data-g={g.id} /><span class="min-w-0"><span class="block font-bold text-gray-900 dark:text-white">{c.n}</span><span class="block text-gray-600 dark:text-gray-300">{c.d}</span><span class="mt-1 block text-sm text-gray-500 dark:text-gray-400">{c.v.length ? `${c.v.length} recent videos` : "Videos load within a day"}</span></span></label></li>)}</ul>
+    </section>)}
+    <p class="mt-12 text-sm text-gray-600 dark:text-gray-300">Videos come from each channel's public YouTube feed and refresh through the day. Links open on YouTube.</p>
+  </section>
+  <style>.pick:has(input:checked) { border-color: #2a3bd1; box-shadow: 0 0 0 1px #2a3bd1; } :global(.dark) .pick:has(input:checked) { border-color: #9aa5ff; box-shadow: 0 0 0 1px #9aa5ff; }</style>
+  <script is:inline define:vars={{ data }}>
+    (function () {
+      const KEY = "polymath:feed:v1", boxes = [...document.querySelectorAll("input[data-h]")], list = document.getElementById("fd-list"), more = document.getElementById("fd-more");
+      let picked = new Set(), shown = 12;
+      try { picked = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
+      const byH = {}; data.forEach((g) => g.channels.forEach((c) => (byH[c.h] = c)));
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const day = (d) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(d);
+      function render() {
+        boxes.forEach((b) => (b.checked = picked.has(b.dataset.h)));
+        const vids = [...picked].flatMap((h) => (byH[h] ? byH[h].v.map((v) => ({ id: v[0], t: v[1], d: v[2], by: byH[h].n })) : [])).sort((a, b) => b.d - a.d);
+        list.innerHTML = vids.slice(0, shown).map((v) => '<li><a class="card card-lift flex h-full flex-col overflow-hidden" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" class="aspect-video w-full bg-gray-100 object-cover dark:bg-white/10"><span class="flex flex-1 flex-col p-4"><span class="font-semibold leading-snug text-gray-900 dark:text-white">' + esc(v.t) + '</span><span class="mt-auto pt-2 text-sm text-gray-600 dark:text-gray-300">' + esc(v.by) + ", " + day(v.d) + "</span></span></a></li>").join("");
+        document.getElementById("fd-empty").hidden = picked.size > 0;
+        document.getElementById("fd-count").textContent = picked.size ? picked.size + " channel" + (picked.size > 1 ? "s" : "") + " chosen, " + vids.length + " recent videos" : "No channels chosen yet";
+        more.hidden = vids.length <= shown;
+        try { localStorage.setItem(KEY, JSON.stringify([...picked])); } catch (e) {}
+      }
+      boxes.forEach((b) => b.addEventListener("change", () => { b.checked ? picked.add(b.dataset.h) : picked.delete(b.dataset.h); render(); }));
+      document.querySelectorAll("[data-group]").forEach((b) => b.addEventListener("click", () => { boxes.filter((x) => x.dataset.g === b.dataset.group).forEach((x) => picked.add(x.dataset.h)); render(); document.getElementById("fd-count").scrollIntoView({ behavior: "smooth", block: "center" }); }));
+      document.getElementById("fd-all").addEventListener("click", () => { boxes.forEach((x) => picked.add(x.dataset.h)); render(); });
+      document.getElementById("fd-none").addEventListener("click", () => { picked.clear(); shown = 12; render(); });
+      more.addEventListener("click", () => { shown += 12; render(); });
+      render();
+    })();
+  </script>
+</BaseLayout>

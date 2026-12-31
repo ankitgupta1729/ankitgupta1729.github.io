@@ -1,4 +1,4 @@
-// Finds the newest full-length videos of the channels in src/data/channels.json. Runs in .github/workflows/deploy.yml, before update-fresh.mjs.
+// Finds the newest full-length videos of the channels in src/data/channels.json and src/data/channels-more.json (the visitor-chosen feed). Runs in .github/workflows/deploy.yml, before update-fresh.mjs.
 // It uses YouTube's public feeds, so there is no key and no cost. If a channel doesn't answer, its last good list stays.
 import { XMLParser } from "fast-xml-parser";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -18,7 +18,7 @@ export async function channelFeed(id) {
 /** Matches names loosely, so "NPTEL" fits "nptelhrd", but another channel's name doesn't. */
 export const plain = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, ""), same = (a, b) => plain(a).includes(plain(b).slice(0, 6)) || plain(b).includes(plain(a).slice(0, 6));
 if (process.argv[1]?.endsWith("update-videos.mjs")) {
-  const old = read(FILE, { channels: {} }), out = { updated: old.updated, channels: {} }, list = read("src/data/channels.json", []).flatMap((g) => g.channels), log = []; let good = 0;
+  const old = read(FILE, { channels: {} }), out = { updated: old.updated, channels: {} }, list = [...read("src/data/channels.json", []), ...read("src/data/channels-more.json", [])].flatMap((g) => g.channels), log = []; let good = 0;
   const one = async (c) => {
     const was = old.channels[c.h];
     try {
