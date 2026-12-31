@@ -135,6 +135,7 @@ export const MENU = [
     { name: "Subjects and topics", href: "/categories", icon: "shapes", desc: "Courses, books and news for each" },
     { name: "Glossary", href: "/glossary", icon: "book-a", desc: "Key terms in plain words" },
     { name: "Open frontiers", href: "/frontiers", icon: "telescope", desc: "Unsolved problems of science" },
+    { name: "Ideas lab", href: "/ideas", icon: "lightbulb", desc: "New product ideas, built in the open" },
     { name: "Notebook", href: "/notebook", icon: "notebook-pen", desc: "Your notes, with maths and checklists" },
     { name: "Whiteboard", href: "/whiteboard", icon: "presentation", desc: "Draw, write and plan on an endless board" },
     { name: "Bookmarks", href: "/reading-list", icon: "bookmark", desc: "Pages, articles and PDF pages you saved" },

@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { IDEAS } from "../../data/ideas";
+const tone = { Building: "bg-emerald-100 text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-200", Researching: "bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200", Idea: "bg-brand-50 text-brand-800 dark:bg-white/10 dark:text-brand-100" } as const;
+const building = IDEAS.find((i) => i.status === "Building");
+---
+<BaseLayout title="Ideas lab" description="New ideas for products that could help people, worked on a little each day, in the open.">
+  <section class="aurora"><div class="wrap py-12">
+    <p class="font-semibold text-brand-700 dark:text-brand-200">Ideas lab</p>
+    <h1 class="mt-2 font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">Ideas worth building, built in the open</h1>
+    <p class="mt-4 max-w-2xl text-lg">Each idea starts with a real problem. It gets a fair look at what already exists, what would be new, how it could pay for itself and what could go wrong. Then the smallest useful version gets built, a little each day, and every step is logged here.</p>
+    {building && <p class="mt-5"><a class="btn btn-primary" href={`/ideas/${building.slug}`}>See what is being built now</a></p>}
+  </div></section>
+  <section class="wrap py-10">
+    <ul class="grid gap-6 md:grid-cols-2">{IDEAS.map((i) => <li class="card card-lift flex min-w-0 flex-col p-6">
+      <div class="flex flex-wrap items-center gap-2 text-sm"><span class:list={["rounded-full px-2.5 py-0.5 font-semibold", tone[i.status]]}>{i.status}</span><span class="text-gray-600 dark:text-gray-300">{i.field}</span></div>
+      <h2 class="mt-3 font-serif text-2xl font-bold leading-snug"><a class="text-gray-900 hover:underline dark:text-white" href={`/ideas/${i.slug}`}>{i.title}</a></h2>
+      <p class="mt-2 flex-1">{i.line}</p>
+      <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Latest: {i.log[0].t}</p>
+    </li>)}</ul>
+    <div class="card mt-10 p-6 sm:p-8">
+      <h2 class="font-serif text-2xl font-bold">How this works</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        <li class="flex gap-3"><Icon name="search" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>Every idea says what already exists, with sources, so nothing is reinvented by accident.</span></li>
+        <li class="flex gap-3"><Icon name="flask-conical" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>What has been tested is kept apart from what is still a guess. There are no promised earnings and no medical claims.</span></li>
+        <li class="flex gap-3"><Icon name="sparkles" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>Prototypes run free in your browser, so anyone can try them.</span></li>
+        <li class="flex gap-3"><Icon name="users" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>You can help: suggest an idea, point out a flaw or offer a skill on the <a class="underline" href="/feedback">feedback page</a>, or send code to the <a class="underline" href="https://github.com/ankitgupta1729/ankitgupta1729.github.io" target="_blank" rel="noopener">site's GitHub</a>.</span></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
