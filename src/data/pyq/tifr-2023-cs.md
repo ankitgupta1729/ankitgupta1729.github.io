@@ -298,7 +298,7 @@ A fair coin is tossed until the last three tosses read HTH or HHT, and then the 
 - 1/3
 - 1/2
 
-### Method 1: Shortcut, look at what follows the first time two heads... or the first HH vs HT
+### Method 1: Shortcut, look at the toss after the first head
 1. Nothing can finish before the first H. From the first H, the next toss is H or T, each with probability $\tfrac12$.
 2. If it is H (we have HH): HHT wins as soon as a T comes, and further H's keep us at "HH". HTH can never appear first. So HHT wins with probability 1 from here.
 3. If it is T (we have HT): the next toss H gives HTH (HHT loses); T gives HTT, and we wait for a fresh H, back to the start. So from "HT", HHT wins with probability $\tfrac12 \cdot p$, where $p$ is the probability from the start.
