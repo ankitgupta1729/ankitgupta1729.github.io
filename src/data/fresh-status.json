@@ -103,9 +103,7 @@
  },
  "Harvard Law Review": {
   "ok": "2026-12-31",
-  "n": 10,
-  "bad": "2026-12-31",
-  "why": "HTTP 403"
+  "n": 10
  },
  "History Today": {
   "ok": "2026-12-31",
@@ -267,7 +265,7 @@
  },
  "Podcast: Science Friday": {
   "ok": "2026-12-31",
-  "n": 83
+  "n": 84
  },
  "Podcast: Security Now": {
   "ok": "2026-12-31",
@@ -303,7 +301,7 @@
  },
  "Podcast: The History of English": {
   "ok": "2026-12-31",
-  "n": 204
+  "n": 205
  },
  "Podcast: The Indicator from Planet Money": {
   "ok": "2026-12-31",
