@@ -153,6 +153,7 @@ export const MENU = [
     { name: "Look it up", href: "/explore", icon: "search", desc: "Wikipedia, in 12 languages" },
     { name: "AI playground", href: "/playground", icon: "brain-circuit", desc: "Forty tools on your own device" },
     { name: "YouTube channels", href: "/channels", icon: "tv", desc: "The best to follow, by subject" },
+    { name: "Strategy games", href: "/games", icon: "crown", desc: "Chess and more, against a friend or the computer" },
     { name: "Arcade", href: "/play", icon: "gamepad-2", desc: "Quick games for the mind" },
     { name: "Newsletter", href: "/newsletter", icon: "mail", desc: "A free daily email" },
   ] },

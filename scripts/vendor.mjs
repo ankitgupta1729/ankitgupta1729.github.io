@@ -37,4 +37,6 @@ for (const f of ["build/pdf.min.mjs", "build/pdf.worker.min.mjs", "build/pdf.ren
 for (const f of ["wasm", "standard_fonts", "cmaps", "iccs"]) copy("pdfjs-dist/" + f, "pdf/" + f);
 copy("pdfjs-dist/web/images", "pdf/images");
 for (const f of ["core", "lists", "random", "statistics", "format", "charsio", "os", "js"].map((x) => x + ".js")) copy("tau-prolog/modules/" + f, "prolog/" + f);
+// The chess board's piece and marker pictures (Wikimedia pieces, CC BY-SA 3.0; code MIT).
+for (const f of ["pieces/standard.svg", "extensions/markers/markers.svg", "extensions/arrows/arrows.svg"]) copy("cm-chessboard/assets/" + f, "cm-chessboard/" + f);
 await import("./runtimes.mjs");

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+const games = [
+  { href: "/games/chess", name: "Chess", icon: "crown", line: "Against the computer at six levels, with a friend, or watch two engines. Hints with reasons and a review after each game.", ready: true },
+  { href: null, name: "Go", icon: "circle-dot", line: "Surround territory on a 9×9 board first, then 13×13 and 19×19. Coming next.", ready: false },
+  { href: null, name: "A card game of skill", icon: "spade", line: "A card game where planning beats luck. Coming after Go.", ready: false },
+];
+---
+<BaseLayout title="Strategy games" description="Free strategy games in your browser: play a friend, play the computer, or watch two computers play, with help as you go.">
+  <section class="aurora"><div class="wrap py-12">
+    <h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">Strategy games</h1>
+    <p class="mt-4 max-w-2xl text-lg">Games of logic, planning and calculation. Play a friend on the same device, play the computer at a level that suits you, or watch two computers play and learn from them. Hints explain the reason behind a move, and every game can be reviewed.</p>
+  </div></section>
+  <section class="wrap py-10">
+    <ul class="grid gap-6 md:grid-cols-3">{games.map((g) => <li class:list={["card flex min-w-0 flex-col p-6", g.ready && "card-lift"]}>
+      <span class="grid size-12 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-white/10 dark:text-brand-200"><Icon name={g.icon} size="1.6rem" /></span>
+      <h2 class="mt-4 font-serif text-2xl font-bold">{g.href ? <a class="text-gray-900 hover:underline dark:text-white" href={g.href}>{g.name}</a> : g.name}</h2>
+      <p class="mt-2 flex-1">{g.line}</p>
+      {g.ready ? <a class="btn btn-primary mt-5 self-start" href={g.href} tabindex="-1" aria-hidden="true">Play now</a> : <p class="mt-5 font-semibold text-gray-600 dark:text-gray-300">Being built</p>}
+    </li>)}</ul>
+    <p class="mt-10 max-w-2xl">No money, bets or prizes, and no chat with strangers. Games save on your own device, so you can come back to one later. For quicker brain breaks, try the <a class="underline" href="/play">Arcade</a>.</p>
+  </section>
+</BaseLayout>
