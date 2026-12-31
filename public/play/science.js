@@ -186,4 +186,96 @@
     }
     sim();
   };
+  /* ---------- Self-making molecules (autocatalytic sets) ---------- */
+  tools["autocatalytic"] = (ui) => {
+    // The binary polymer model: molecules are bit strings up to length n; food is every string of length 1 or 2.
+    // Reactions join two strings or split one. Each molecule catalyses each reaction with chance f / (number of reactions).
+    const n = ui.slider("Longest molecule", 4, 8, 1, 6, () => build()), f = ui.slider("Reactions each molecule speeds up (average)", 0.25, 3, 0.25, 2.5, () => build(), { fmt: (v) => v.toFixed(2) });
+    ui.button("New random network", () => build(), { primary: true }); ui.button("Chart: how often a self-making set appears", () => sweep());
+    const stats = ui.stats(), say = ui.status(); let res = null, curve = [], seed = 3;
+    function model(N, F, r) {
+      const mols = []; for (let L = 1; L <= N; L++) for (let k = 0; k < 1 << L; k++) mols.push(k.toString(2).padStart(L, "0"));
+      const id = new Map(mols.map((m, i) => [m, i])), R = [];
+      for (const m of mols) if (m.length > 1) for (let c = 1; c < m.length; c++) { const a = id.get(m.slice(0, c)), b = id.get(m.slice(c)), ab = id.get(m); R.push({ in: [a, b], out: [ab] }, { in: [ab], out: [a, b] }); }
+      const p = F / R.length; for (const x of R) { x.cat = []; for (let i = 0; i < mols.length; i++) if (r() < p) x.cat.push(i); }
+      const food = mols.map((m) => m.length <= 2);
+      // Hordijk and Steel's algorithm: keep removing reactions that can't run from food or have no catalyst that can be made.
+      let keep = R.slice(), changed = true;
+      while (changed) {
+        const have = food.slice(); let grow = true;
+        while (grow) { grow = false; for (const x of keep) if (x.in.every((i) => have[i])) for (const o of x.out) if (!have[o]) { have[o] = true; grow = true; } }
+        const next = keep.filter((x) => x.in.every((i) => have[i]) && x.cat.some((c) => have[c])); changed = next.length !== keep.length; keep = next;
+      }
+      const made = new Set(); keep.forEach((x) => x.out.forEach((o) => !food[o] && made.add(o)));
+      return { mols, R, keep, made: [...made].map((i) => mols[i]) };
+    }
+    const cv = ui.canvas("The molecules made by the self-making set, as bit strings, longest at the bottom.", 0.5, (g, w, h, C) => {
+      g.fillStyle = C.bg; g.fillRect(0, 0, w, h); if (!res) return; const by = {}; res.made.forEach((m) => (by[m.length] = by[m.length] || []).push(m));
+      if (!res.made.length) { g.fillStyle = C.mut; g.fillText("No self-making set in this network.", 14, h / 2 - 10); g.fillText("Raise the catalysis or make another.", 14, h / 2 + 12); return; }
+      let y = 26; g.font = g.font.replace(/\d+px/, "12px"); Object.keys(by).sort((a, b) => a - b).forEach((L) => { let x = 12; g.fillStyle = C.mut; g.fillText("length " + L, x, y); x += 70; by[L].slice(0, 40).forEach((m) => { g.fillStyle = C.c[(+L) % 10]; const tw = g.measureText(m).width + 10; if (x + tw > w - 8) return; g.globalAlpha = 0.18; g.fillRect(x - 4, y - 13, tw, 18); g.globalAlpha = 1; g.fillStyle = C.ink; g.fillText(m, x + 1, y); x += tw + 4; }); if (by[L].length > 40) { g.fillStyle = C.mut; } y += 24; });
+    });
+    const ch = ui.canvas("Chance that a random network contains a self-making set, against the catalysis level.", 0.36, (g, w, h, C) => {
+      const ax = axes(g, w, h, C, { x: [0.25, 3], y: [0, 1], fy: (v) => Math.round(v * 100) + "%" }); if (curve.length > 1) line(g, curve.map(([x, y]) => [ax.X(x), ax.Y(y)]), C.c[0], 2.2);
+      g.strokeStyle = C.c[1]; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(ax.X(f.v), ax.Y(0)); g.lineTo(ax.X(f.v), ax.Y(1)); g.stroke(); g.setLineDash([]);
+    });
+    function build() { const t = Date.now(); res = model(n.v, f.v, rng(seed++)); stats({ Molecules: res.mols.length, Reactions: res.R.length, "Reactions in the self-making set": res.keep.length, "New molecules it makes": res.made.length }); say(`Built in ${Date.now() - t} ms.`); cv.draw(); ch.draw(); }
+    function sweep() { say("Running 20 networks at each level…"); setTimeout(() => { curve = []; for (let F = 0.25; F <= 3.001; F += 0.25) { let hit = 0; for (let k = 0; k < 20; k++) if (model(Math.min(n.v, 7), F, rng(1000 + k + F * 100)).keep.length) hit++; curve.push([F, hit / 20]); } say("Each point is 20 random networks. Notice how suddenly the chance rises."); ch.draw(); }, 30); }
+    build(); sweep();
+  };
+
+  /* ---------- An honest Drake equation ---------- */
+  tools["drake"] = (ui) => {
+    // Each factor gets a range, drawn on a log scale. N = R* · fp · ne · fl · fi · fc · L.
+    const F = [["New stars a year in our galaxy", 1, 100], ["Share of stars with planets", 0.1, 1], ["Habitable planets per such star", 0.1, 1], ["Share where life starts", 1e-30, 1], ["Share of those where intelligence evolves", 1e-3, 1], ["Share that become detectable", 1e-2, 1], ["Years a civilisation stays detectable", 100, 1e10]];
+    const lg = (v) => Math.log10(v), fmt = (v) => (v >= 1e4 || v < 0.01 ? "10^" + lg(v).toFixed(0) : String(+v.toPrecision(2)));
+    const S = F.map(([name, a, b]) => { const lo = ui.slider(name + ": from", lg(a) - 2, lg(b), 0.5, lg(a), () => run(), { fmt: (v) => fmt(10 ** v) }), hi = ui.slider("to", lg(a), lg(b) + 2, 0.5, lg(b), () => run(), { fmt: (v) => fmt(10 ** v) }); return [lo, hi]; });
+    const point = ui.check("Also mark the answer from the middle of each range", true, () => run());
+    const stats = ui.stats(); let logs = [];
+    const cv = ui.canvas("How many civilisations we could detect in our galaxy: the spread of answers from many random draws.", 0.5, (g, w, h, C) => {
+      const lo = -40, hi = 12, bins = 52, cnt = new Array(bins).fill(0); logs.forEach((v) => cnt[clamp(Math.floor(((v - lo) / (hi - lo)) * bins), 0, bins - 1)]++);
+      const mx = Math.max(1, ...cnt), ax = axes(g, w, h, C, { x: [lo, hi], y: [0, mx / logs.length], fx: (v) => "10^" + v, fy: (v) => Math.round(v * 100) + "%" }), bw = (ax.X(hi) - ax.X(lo)) / bins;
+      cnt.forEach((c, i) => { const x = ax.X(lo + (i * (hi - lo)) / bins); g.fillStyle = lo + (i * (hi - lo)) / bins < 0 ? C.c[1] : C.c[0]; g.fillRect(x + 1, ax.Y(c / logs.length), bw - 2, ax.Y(0) - ax.Y(c / logs.length)); });
+      g.strokeStyle = C.ink; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(ax.X(0), ax.Y(0)); g.lineTo(ax.X(0), 8); g.stroke(); g.setLineDash([]); g.fillStyle = C.mut; g.fillText("fewer than one ←   → more than one", ax.X(0) - 118, 20);
+      if (point.v) { const mid = S.reduce((s2, [a, b]) => s2 + (a.v + b.v) / 2, 0); g.strokeStyle = C.c[2]; g.lineWidth = 3; g.beginPath(); g.moveTo(ax.X(clamp(mid, lo, hi)), ax.Y(0)); g.lineTo(ax.X(clamp(mid, lo, hi)), ax.Y(mx / logs.length)); g.stroke(); }
+    });
+    function run() {
+      const r = rng(11), out = []; for (let k = 0; k < 20000; k++) { let s2 = 0; for (const [a, b] of S) { const x = Math.min(a.v, b.v), y = Math.max(a.v, b.v); s2 += x + (y - x) * r(); } out.push(s2); }
+      logs = out; const alone = out.filter((v) => v < 0).length / out.length, sorted = out.slice().sort((a, b) => a - b), med = sorted[out.length >> 1];
+      stats({ "Chance of fewer than one (an empty galaxy)": Math.round(alone * 100) + "%", "Chance of more than 1,000": Math.round((out.filter((v) => v > 3).length / out.length) * 100) + "%", "Middle of the spread": "10^" + med.toFixed(1) });
+      cv.draw();
+    }
+    run();
+  };
+
+  /* ---------- Genetic algorithm for the travelling salesperson ---------- */
+  tools["genetic-tsp"] = (ui) => {
+    const nC = ui.slider("Cities", 8, 60, 1, 30, () => reset()), pop = ui.slider("Population", 20, 300, 10, 120, () => reset()), mut = ui.slider("Mutation rate", 0, 0.5, 0.01, 0.08, null, { fmt: (v) => Math.round(v * 100) + "%" });
+    const sp = ui.slider("Generations per frame", 1, 30, 1, 5);
+    const stats = ui.stats(); let C = [], P = [], best = null, gen = 0, hist = [], greedy = 0, seed = 5, r = rng(1);
+    const dist = (t) => { let d = 0; for (let i = 0; i < t.length; i++) { const a = C[t[i]], b = C[t[(i + 1) % t.length]]; d += Math.hypot(a[0] - b[0], a[1] - b[1]); } return d; };
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const ox = (a, b) => { const n = a.length, i = Math.floor(r() * n), j = i + Math.floor(r() * (n - i)), child = new Array(n).fill(-1), used = new Set(); for (let k = i; k <= j; k++) { child[k] = a[k]; used.add(a[k]); } let q = 0; for (let k = 0; k < n; k++) { if (child[k] >= 0) continue; while (used.has(b[q])) q++; child[k] = b[q++]; } return child; };
+    const mutate = (t) => { if (r() < mut.v) { const i = Math.floor(r() * t.length), j = Math.floor(r() * t.length); const [a, b] = [Math.min(i, j), Math.max(i, j)]; t.splice(a, b - a + 1, ...t.slice(a, b + 1).reverse()); } return t; };
+    function reset() {
+      r = rng(seed++); C = Array.from({ length: nC.v }, () => [0.05 + 0.9 * r(), 0.05 + 0.9 * r()]); P = Array.from({ length: pop.v }, () => shuffle([...Array(nC.v).keys()])); gen = 0; hist = []; best = null;
+      // Nearest-neighbour tour, a simple yardstick.
+      const left = new Set([...Array(nC.v).keys()]), t = [0]; left.delete(0); while (left.size) { const a = C[t[t.length - 1]]; let bj = -1, bd = 9; for (const j of left) { const d = Math.hypot(a[0] - C[j][0], a[1] - C[j][1]); if (d < bd) { bd = d; bj = j; } } t.push(bj); left.delete(bj); } greedy = dist(t);
+      step(); cv.draw(); ch.draw();
+    }
+    function step() {
+      const scored = P.map((t) => [t, dist(t)]).sort((a, b) => a[1] - b[1]); if (!best || scored[0][1] < best[1]) best = [scored[0][0].slice(), scored[0][1]];
+      const pick = () => { const a = scored[Math.floor(r() * scored.length)], b = scored[Math.floor(r() * scored.length)]; return (a[1] < b[1] ? a : b)[0]; };
+      const next = scored.slice(0, 2).map((x) => x[0].slice()); while (next.length < P.length) next.push(mutate(ox(pick(), pick()))); P = next; gen++; hist.push(best[1]);
+    }
+    const cv = ui.canvas("Cities and the best route found so far.", 0.75, (g, w, h, Cc) => {
+      g.fillStyle = Cc.bg; g.fillRect(0, 0, w, h); const X = (v) => v * w, Y = (v) => v * h;
+      if (best) { g.strokeStyle = Cc.c[0]; g.lineWidth = 2; g.beginPath(); best[0].forEach((i, k) => (k ? g.lineTo(X(C[i][0]), Y(C[i][1])) : g.moveTo(X(C[i][0]), Y(C[i][1])))); g.closePath(); g.stroke(); }
+      g.fillStyle = Cc.c[1]; C.forEach(([x, y]) => { g.beginPath(); g.arc(X(x), Y(y), 4.5, 0, 7); g.fill(); });
+    });
+    const ch = ui.canvas("Length of the best route, generation by generation, with the nearest-neighbour route dashed.", 0.3, (g, w, h, Cc) => {
+      if (hist.length < 2) return; const ax = axes(g, w, h, Cc, { x: [0, Math.max(50, gen)], y: [Math.min(greedy, ...hist) * 0.95, Math.max(...hist) * 1.02] }); line(g, hist.map((v, i) => [ax.X(i), ax.Y(v)]), Cc.c[0], 2); line(g, [[ax.X(0), ax.Y(greedy)], [ax.X(Math.max(50, gen)), ax.Y(greedy)]], Cc.c[2], 1.5, [6, 5]);
+    });
+    const lp = ui.loop(() => { for (let k = 0; k < sp.v; k++) step(); if (hist.length > 3000) hist = hist.filter((_, i) => i % 2 === 0); stats({ Generation: gen, "Best route": best[1].toFixed(3), "Nearest-neighbour route": greedy.toFixed(3), "Better than nearest neighbour by": Math.round((1 - best[1] / greedy) * 100) + "%" }); cv.draw(); ch.draw(); });
+    const play = ui.play(lp, "Evolve", "Pause"); ui.button("New cities", () => reset()); reset(); stats({ Generation: 0, "Nearest-neighbour route": greedy.toFixed(3) });
+  };
 })();
