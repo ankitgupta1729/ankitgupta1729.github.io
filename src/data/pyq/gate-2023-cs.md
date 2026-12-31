@@ -622,3 +622,402 @@ print(x + y)
 
 ### Sources
 - [Lesson: C programming and recursion](/lessons/c-programming-and-recursion)
+
+## Q36 | mcq | Compiler design · activation trees | a | m=2 neg=0.66 part=CS hint="The four trees are written as nested lists: a node followed by its children in brackets."
+A C program: `main` calls `f1()`, then `f2(2)`, then `f3()`, then returns 0. `f1()` returns 1. `f3()` returns 5. `f2(int X)` first calls `f3()`; then if `X == 1` it returns `f1()`, otherwise it returns `X * f2(X - 1)`. Which is the activation tree of `main`?
+- main [f1, f2 [f3, f2 [f3, f1]], f3]
+- main [f1, f2 [f3, f1], f3]
+- main [f1 [f2 [f3, f1]]]
+- main [f1, f2 [f3, f2, f1], f3]
+
+### Method 1: Shortcut, trace the calls in order
+1. `main` makes three calls in order: `f1`, `f2(2)`, `f3`. These are its three children.
+2. `f2(2)` calls `f3`, then (since 2 ≠ 1) calls `f2(1)`. So `f2(2)` has children `f3` and `f2(1)`.
+3. `f2(1)` calls `f3`, then (since X = 1) calls `f1`. So `f2(1)` has children `f3` and `f1`. **Answer (a).**
+4. (b) leaves out the recursive call `f2(1)`. (c) makes `f2` a child of `f1`, but `f1` calls nothing. (d) hangs `f1` under `f2(2)` instead of under `f2(1)`.
+
+### Sources
+- [Lesson: Runtime environments](/lessons/runtime-environments)
+
+## Q37 | mcq | Compiler design · live variable analysis | d | m=2 neg=0.66 part=CS hint="The control flow graph is given as a list of blocks and edges."
+A control flow graph: B1 is `i = m - 1; j = n; a = 10`. B2 is `i = i + 1; j = j - 1`. B3 is `a = 20`. B4 is `i = a + 1`. Edges: ENTRY → B1 → B2; B2 → B3; B2 → B4; B3 → B4; B4 → B2; B4 → EXIT. Which lists the live variables at the exit of each block?
+- B1: {}, B2: {a}, B3: {a}, B4: {a}
+- B1: {i, j}, B2: {a}, B3: {a}, B4: {i}
+- B1: {a, i, j}, B2: {a, i, j}, B3: {a, i}, B4: {a}
+- B1: {a, i, j}, B2: {a, j}, B3: {a, j}, B4: {a, i, j}
+
+### Method 1: Shortcut, use and def of each block
+1. $IN(B) = USE(B) \cup (OUT(B) - DEF(B))$, and $OUT(B)$ is the union of $IN$ of its successors. USE/DEF: B2 uses $i, j$ before defining them; B3 defines $a$; B4 uses $a$ and defines $i$.
+2. B2 always needs $i$ and $j$, so $IN(B2) \supseteq \{i, j\}$. $OUT(B4) = IN(B2)$ (EXIT needs nothing).
+3. $IN(B4) = \{a\} \cup (OUT(B4) - \{i\})$, which contains $a$ and $j$ but not $i$ (B4 overwrites $i$). $IN(B3) = IN(B4) - \{a\} = \{j\}$.
+4. So $OUT(B2) = IN(B3) \cup IN(B4) = \{a, j\}$, $IN(B2) = \{i, j\} \cup \{a, j\} = \{a, i, j\}$, $OUT(B4) = \{a, i, j\}$, $OUT(B3) = IN(B4) = \{a, j\}$, $OUT(B1) = IN(B2) = \{a, i, j\}$. **Answer (d).**
+5. The trap in (c) is to keep $i$ live after B2; but every path from B2 reaches B4, which redefines $i$ before using it.
+
+### Check it by computer
+```python
+succ = {'B1': ['B2'], 'B2': ['B3', 'B4'], 'B3': ['B4'], 'B4': ['B2', 'EXIT']}
+use = {'B1': {'m', 'n'}, 'B2': {'i', 'j'}, 'B3': set(), 'B4': {'a'}}
+dfn = {'B1': {'i', 'j', 'a'}, 'B2': {'i', 'j'}, 'B3': {'a'}, 'B4': {'i'}}
+IN = {b: set() for b in succ}; IN['EXIT'] = set()
+for _ in range(10):
+    for b in succ:
+        IN[b] = use[b] | (set().union(*[IN[s] for s in succ[b]]) - dfn[b])
+print({b: sorted(set().union(*[IN[s] for s in succ[b]])) for b in succ})
+```
+
+### Sources
+- [Lesson: Code optimisation and data flow](/lessons/code-optimisation-data-flow)
+
+## Q38 | mcq | Operating systems · semaphores | c | m=2 neg=0.66 part=CS
+`incr()` does wait(s); X = X + 1; signal(s). `decr()` does wait(s); X = X − 1; signal(s). Five threads call `incr` once each and three threads call `decr` once each, all on a shared X that starts at 10. I-1: s is a binary semaphore starting at 1. I-2: s is a counting semaphore starting at 2. V1 and V2 are the final values of X under I-1 and I-2. What are the smallest possible V1 and V2?
+- 15, 7
+- 7, 7
+- 12, 7
+- 12, 8
+
+### Method 1: Shortcut, I-1 is safe, I-2 lets two threads race
+1. With a binary semaphore only one thread is in the critical section at a time, so every update counts: $V1 = 10 + 5 - 3 = 12$.
+2. With the count at 2, two threads can be inside together, and X = X ± 1 is a read, a change and a write, so updates can be lost.
+3. Worst case: one decr thread reads X = 10 and pauses. Meanwhile the five incr threads pass one by one through the other slot and push X to 15. The paused decr now writes 9, wiping out all five increments. The two remaining decr threads take X to 7.
+4. Losing decrements would only raise X, so 7 is the minimum. **Answer (c).**
+
+### Sources
+- [Lesson: Synchronisation](/lessons/synchronisation)
+
+## Q39 | mcq | Theory of computation · context-free grammars | b | m=2 neg=0.66 part=CS
+Grammar G with start symbol S: $S \to aSb \mid X$, $X \to aX \mid Xb \mid a \mid b$. Which is correct?
+- $L(G) = (a+b)^*$
+- $L(G) = a^*(a+b)b^*$
+- $L(G) = a^*b^*(a+b)$
+- $L(G)$ is not regular
+
+### Method 1: Shortcut, find what X makes, then wrap
+1. $X$ adds $a$'s on the left and $b$'s on the right around a single $a$ or $b$: $L(X) = a^*(a+b)b^*$.
+2. $S$ wraps $X$ in $a^n \dots b^n$, giving $a^n a^* (a+b) b^* b^n$, which is still $a^*(a+b)b^*$, because the extra $a$'s and $b$'s are already allowed. **Answer (b).**
+3. (a) includes "ba", which G cannot make (every $a$ comes before every $b$ except possibly the middle letter). (c) includes "ba" too. (d) fails because the matching $a^n b^n$ is swallowed by the free $a^*$ and $b^*$.
+
+### Sources
+- [Lesson: Context-free grammars and PDA](/lessons/context-free-grammars-pda)
+
+## Q40 | mcq | Theory of computation · pushdown automata | a | m=2 neg=0.66 part=CS hint="Transitions are written as input / pop / push."
+A PDA over $\{a, b\}$ with stack symbols $\{\bot, A\}$, states $s$ (start), $p$, $q$, accepting by empty stack (the stack starts as $\bot$). Transitions: at $s$, loops $a/\bot/A\bot$ and $a/A/AA$; $s \to p$ on $b/A/\varepsilon$; at $p$, loop $b/A/\varepsilon$; $s \to q$ on $\varepsilon/A/\varepsilon$; $p \to q$ on $\varepsilon/A/\varepsilon$; at $q$, loops $\varepsilon/A/\varepsilon$ and $\varepsilon/\bot/\varepsilon$. Which language does it accept?
+- $\{a^m b^n \mid 1 \le m \text{ and } n < m\}$
+- $\{a^m b^n \mid 0 \le n \le m\}$
+- $\{a^m b^n \mid 0 \le m,\ 0 \le n\}$
+- $\{a^m \mid 0 \le m\} \cup \{b^n \mid 0 \le n\}$
+
+### Method 1: Shortcut, follow the stack
+1. Each $a$ pushes one $A$, so after $a^m$ the stack is $A^m\bot$. Each $b$ pops one $A$.
+2. The only way to empty the stack is in $q$, and both entries into $q$ need an $A$ on top. So at least one $A$ must remain after the $b$'s: $n < m$, which also forces $m \ge 1$.
+3. Then $q$ pops the rest, $\bot$ included, and the stack is empty. **Answer (a).**
+4. (b) allows $n = m$ (for example "ab"), but then the top is $\bot$ and $q$ cannot be entered. (b), (c) and (d) also include the empty string, which is rejected because $s$ cannot move without reading an $a$ first.
+
+### Sources
+- [Lesson: Context-free grammars and PDA](/lessons/context-free-grammars-pda)
+
+## Q41 | mcq | Computer organisation · assembly for array loops | b | m=2 neg=0.66 part=CS
+C code: `int a[10], b[10], i;` (int is 32 bits) and `for (i = 0; i < 10; i++) a[i] = b[i] * 8;`. Memory is byte-addressable. The assembly starts with r1 = 0, r2 = 10, r3 = base of a, r4 = base of b, and runs: L01 `jeq r1, r2, end`; L02 `lw r5, 0(r4)`; L03 `shl r5, r5, U1`; L04 `sw r5, 0(r3)`; L05 `add r3, r3, U2`; L06 `add r4, r4, U3`; L07 `add r1, r1, 1`; L08 `jmp U4`; L09 `end`. What are (U1, U2, U3, U4)?
+- (8, 4, 1, L02)
+- (3, 4, 4, L01)
+- (8, 1, 1, L02)
+- (3, 1, 1, L01)
+
+### Method 1: Shortcut, multiply by 8, step by 4 bytes, recheck the test
+1. Multiplying by 8 is a left shift by 3, so U1 = 3.
+2. Each int is 4 bytes, so both pointers move by 4: U2 = U3 = 4.
+3. The loop must test `r1 == r2` again each time, so it jumps back to L01. **Answer (b).**
+4. Shifting by 8 multiplies by 256; steps of 1 byte land inside an int; jumping to L02 skips the exit test, so the loop never ends.
+
+### Sources
+- [Lesson: Instructions and addressing modes](/lessons/instructions-and-addressing-modes)
+
+## Q42 | mcq | Computer organisation · memory interfacing | c | m=2 neg=0.66 part=CS hint="The wiring is described in words."
+A 4 KB byte-addressable memory uses four 1 KB blocks X1 to X4. Address lines IA4 and IA3 drive a 2-to-4 decoder (IA4 to input A1, IA3 to input A0), whose outputs Q0, Q1, Q2, Q3 drive the active-high chip selects of X1, X2, X3, X4. The other ten lines (IA11 to IA5 and IA2 to IA0) go to each block's address port. What are the input addresses (IA11 to IA0, in decimal) of location 0 of X1, X2, X3, X4?
+- (0, 1, 2, 3)
+- (0, 1024, 2048, 3072)
+- (0, 8, 16, 24)
+- (0, 0, 0, 0)
+
+### Method 1: Shortcut, only bits 4 and 3 choose the block
+1. Location 0 of a block means all ten address-port lines are 0; only IA4 and IA3 can be 1.
+2. X1: IA4 IA3 = 00, address 0. X2: 01, so only bit 3 is set, address 8. X3: 10, address 16. X4: 11, address 24. **Answer (c).**
+3. (b) is what you would get if the top two lines IA11 and IA10 drove the decoder, which is the usual design but not this one.
+
+### Sources
+- [Lesson: Cache memory](/lessons/cache-memory)
+- [Lesson: Combinational circuits](/lessons/combinational-circuits)
+
+## Q43 | mcq | Digital logic · counters | a | m=2 neg=0.66 part=CS hint="The circuit is described in words."
+Three flip-flops share the clock CLKIN. Flip-flop 1 is a T flip-flop whose input is the complement of Q3. Flip-flop 2 is a D flip-flop whose input is Q1. Flip-flop 3 is a T flip-flop whose input is Q2. Initially (Q1, Q2, Q3) = (0, 1, 1). Which state can never occur?
+- (0, 0, 1)
+- (1, 0, 0)
+- (1, 0, 1)
+- (1, 1, 1)
+
+### Method 1: Shortcut, step the state table
+1. Next state: $Q_1^+ = Q_1 \oplus \overline{Q_3}$, $Q_2^+ = Q_1$, $Q_3^+ = Q_3 \oplus Q_2$.
+2. From 011: 000, then 100, 010, 101, 111, 110, and back to 011.
+3. The cycle has seven states; 001 is the one missing. **Answer (a).**
+
+### Check it by computer
+```python
+s, seen = (0, 1, 1), set()
+while s not in seen:
+    seen.add(s)
+    q1, q2, q3 = s
+    s = (q1 ^ (1 - q3), q1, q3 ^ q2)
+print(sorted(set((a, b, c) for a in (0, 1) for b in (0, 1) for c in (0, 1)) - seen))
+```
+
+### Sources
+- [Lesson: Sequential circuits](/lessons/sequential-circuits)
+
+## Q44 | mcq | Digital logic · multiplexers | c | m=2 neg=0.66 part=CS hint="The circuit is described in words."
+M1 and M2 are 4-to-1 multiplexers with select lines S1 = A and S0 = C; M1 has data inputs X0 to X3 and M2 has X4 to X7, each tied to 0 or 1. Their outputs go to inputs 0 and 1 of a 2-to-1 multiplexer M3 whose select is B. Which $(X_0, \dots, X_7)$ makes the output equal $\bar A + \bar A\bar C + A\bar B C$?
+- (1, 1, 0, 0, 1, 1, 1, 0)
+- (1, 1, 0, 0, 1, 1, 0, 1)
+- (1, 1, 0, 1, 1, 1, 0, 0)
+- (0, 0, 1, 1, 0, 1, 1, 1)
+
+### Method 1: Shortcut, split on B, then read off (A, C)
+1. Simplify: $\bar A\bar C$ is already inside $\bar A$, so $F = \bar A + A\bar B C$.
+2. B = 0 (M1 is chosen): $F = \bar A + AC$. Index $2A + C$: 00 gives 1, 01 gives 1, 10 gives 0, 11 gives 1. So $X_0..X_3 = 1, 1, 0, 1$.
+3. B = 1 (M2 is chosen): $F = \bar A$. So $X_4..X_7 = 1, 1, 0, 0$. **Answer (c).**
+
+### Check it by computer
+```python
+X = (1, 1, 0, 1, 1, 1, 0, 0)
+ok = True
+for A in (0, 1):
+    for B in (0, 1):
+        for C in (0, 1):
+            out = X[4*B + 2*A + C]
+            F = (1-A) | ((1-A) & (1-C)) | (A & (1-B) & C)
+            ok &= out == F
+print(ok)
+```
+
+### Sources
+- [Lesson: Combinational circuits](/lessons/combinational-circuits)
+
+## Q45 | mcq | Digital logic · IEEE 754 floating point | c | m=2 neg=0.66 part=CS
+$P$ = 0xC1800000 and $Q$ = 0x3F5C2EF4 are IEEE 754 single-precision numbers. What is $P \times Q$ in the same format?
+- 0x404C2EF4
+- 0x405C2EF4
+- 0xC15C2EF4
+- 0xC14C2EF4
+
+### Method 1: Shortcut, P is a power of two
+1. 0xC1800000: sign 1, exponent bits 1000 0011 = 131, so $2^{131-127} = 16$, mantissa 0. So $P = -16$.
+2. Multiplying by $-16 = -2^4$ flips the sign and adds 4 to the exponent; the mantissa bits stay the same.
+3. $Q$'s exponent bits are 0111 1110 = 126; adding 4 gives 130 = 1000 0010. With sign 1 the top bits become 1 1000 0010 101 1100..., which is 0xC15C2EF4. **Answer (c).**
+4. (a) and (b) have the wrong sign; (d) changes the mantissa, which a power-of-two factor never does.
+
+### Check it by computer
+```python
+import struct
+f = lambda h: struct.unpack('>f', bytes.fromhex(h))[0]
+print(struct.pack('>f', f('C1800000') * f('3F5C2EF4')).hex().upper())
+```
+
+### Sources
+- [Lesson: Number representation](/lessons/number-representation)
+
+## Q46 | mcq | Data structures · priority queues | b | m=2 neg=0.66 part=CS
+A priority queue A with $n$ elements is kept as a max-heap. Extract-Max(A) removes and returns the largest element, and Insert(A, key) adds an element; both restore the heap property. What are their worst-case times?
+- Both $O(1)$
+- Both $O(\log n)$
+- Extract-Max $O(1)$ and Insert $O(n)$
+- Extract-Max $O(1)$ and Insert $O(\log n)$
+
+### Method 1: Shortcut, each repair walks one root-to-leaf path
+1. Extract-Max takes the root in $O(1)$, but then moves the last element to the root and sifts it down, up to the height $\lfloor \log_2 n \rfloor$: $O(\log n)$.
+2. Insert puts the key at the next leaf and sifts it up, again at most the height: $O(\log n)$. **Answer (b).**
+3. The options with Extract-Max in $O(1)$ forget the sift-down; $O(n)$ for Insert would be a sorted array, not a heap.
+
+### Sources
+- [Lesson: Trees, BSTs and heaps](/lessons/trees-bst-heaps)
+
+## Q47 | mcq | Programming in C · recursion on trees | c | m=2 neg=0.66 part=CS hint="The tree is described in words."
+`foo(p)` returns 0 for a NULL pointer; otherwise it computes `retval = p->val + foo(p->left) + foo(p->right)`, prints `retval` followed by a space, and returns it. The binary tree has root 10; the root's left child is 5 (with children 3 and 8) and its right child is 11 (with only a right child, 13). What does `foo(root)` print?
+- 3 8 5 13 11 10
+- 3 5 8 10 11 13
+- 3 8 16 13 24 50
+- 3 16 8 50 24 13
+
+### Method 1: Shortcut, postorder printing of subtree sums
+1. A node prints after both its subtrees finish, so the order is postorder: 3, 8, 5, 13, 11, 10. What is printed is each node's subtree sum.
+2. Sums: leaf 3 gives 3; leaf 8 gives 8; node 5 gives $5 + 3 + 8 = 16$; leaf 13 gives 13; node 11 gives $11 + 0 + 13 = 24$; root gives $10 + 16 + 24 = 50$. **Answer (c).**
+3. (a) prints node values instead of sums; (b) is the sorted (inorder) order of values; (d) mixes the order up.
+
+### Check it by computer
+```python
+tree = (10, (5, (3, None, None), (8, None, None)), (11, None, (13, None, None)))
+out = []
+def foo(t):
+    if t is None: return 0
+    v, l, r = t
+    s = v + foo(l) + foo(r)
+    out.append(s)
+    return s
+foo(tree); print(*out)
+```
+
+### Sources
+- [Lesson: C programming and recursion](/lessons/c-programming-and-recursion)
+- [Lesson: Trees, BSTs and heaps](/lessons/trees-bst-heaps)
+
+## Q48 | mcq | Combinatorics · permutations | d | m=2 neg=0.66 part=CS
+$U = \{1, \dots, n\}$ with $n > 1000$, and $k < n$ is a positive integer. $A, B \subseteq U$ with $|A| = |B| = k$ and $A \cap B = \emptyset$. A permutation of $U$ separates $A$ from $B$ if all of $A$ comes before all of $B$, or all of $B$ before all of $A$. How many permutations separate $A$ from $B$?
+- $n!$
+- $\binom{n}{2k}(n-2k)!$
+- $\binom{n}{2k}(n-2k)!\,(k!)^2$
+- $2\binom{n}{2k}(n-2k)!\,(k!)^2$
+
+### Method 1: Shortcut, choose places, then fill them
+1. Choose which $2k$ of the $n$ positions hold the members of $A \cup B$: $\binom{n}{2k}$ ways. Arrange the other $n - 2k$ elements in the rest: $(n-2k)!$.
+2. Within the chosen positions, the first $k$ go to one set and the last $k$ to the other: 2 choices of which set comes first.
+3. Order $A$'s members among their $k$ places and $B$'s among theirs: $(k!)^2$. Total $2\binom{n}{2k}(n-2k)!(k!)^2$. **Answer (d).**
+4. (c) counts only "A before B"; the factor 2 for "B before A" is the step most people drop.
+
+### Check it by computer
+```python
+import itertools
+from math import comb, factorial
+n, k, A, B = 7, 2, {0, 1}, {2, 3}
+cnt = 0
+for p in itertools.permutations(range(n)):
+    pos = {v: i for i, v in enumerate(p)}
+    a = [pos[x] for x in A]; b = [pos[x] for x in B]
+    cnt += max(a) < min(b) or max(b) < min(a)
+print(cnt, 2 * comb(n, 2*k) * factorial(n - 2*k) * factorial(k)**2)
+```
+
+### Sources
+- [Lesson: Counting and recurrences](/lessons/counting-and-recurrences)
+
+## Q49 | msq | Discrete mathematics · equivalence relations | b;c;d | m=2 neg=0 part=CS
+$f: A \to B$ is onto, with $A, B$ nonempty. Define $a_1 \sim a_2$ when $f(a_1) = f(a_2)$. Let $E = \{[x] : x \in A\}$ be the set of equivalence classes and $F: E \to B$ be $F([x]) = f(x)$. Which statements are true?
+- $F$ is not well-defined
+- $F$ is onto
+- $F$ is one-to-one
+- $F$ is a bijection
+
+### Method 1: Shortcut, the classes are exactly the fibres of f
+1. Well-defined: if $[x] = [y]$ then $x \sim y$, so $f(x) = f(y)$. $F$ does not depend on the representative, so (a) is false.
+2. Onto: every $b \in B$ equals $f(x)$ for some $x$ (since $f$ is onto), and then $F([x]) = b$.
+3. One-to-one: $F([x]) = F([y])$ means $f(x) = f(y)$, which is $x \sim y$, so $[x] = [y]$.
+4. Onto and one-to-one together make $F$ a bijection. **Answer (b), (c), (d).**
+
+### Sources
+- [Lesson: Sets, relations and lattices](/lessons/sets-relations-lattices)
+
+## Q50 | msq | Computer networks · sequence number wrap-around | b;c;d | m=2 neg=0 part=CS
+A reliable byte-stream protocol, myTCP, runs on a 100 Mbps network with a round-trip time of 150 ms and a maximum segment lifetime (MSL) of 2 minutes. Each byte gets a sequence number. Which lengths of the sequence-number field are valid?
+- 30 bits
+- 32 bits
+- 34 bits
+- 36 bits
+
+### Method 1: Shortcut, no wrap-around within one MSL
+1. A sequence number must not be reused while an old segment carrying it may still be alive, that is within one MSL.
+2. Bytes sent in 120 s at 100 Mbps: $\dfrac{100 \times 10^6}{8} \times 120 = 1.5 \times 10^9$.
+3. Need $2^b \ge 1.5 \times 10^9$. $2^{30} \approx 1.07 \times 10^9$ is too small; $2^{31} \approx 2.15 \times 10^9$ is enough, so at least 31 bits. **Answer (b), (c), (d).**
+4. The RTT is a distractor here; it matters for the window size, not for wrap-around.
+
+### Check it by computer
+```python
+import math
+print(math.ceil(math.log2(100e6 / 8 * 120)))
+```
+
+### Sources
+- [Lesson: Computer networks](/lessons/computer-networks)
+- [RFC 9293: Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293)
+
+## Q51 | msq | Group theory · symmetric difference | a;d | m=2 neg=0 part=CS
+For a set $X$ with power set $2^X$, define $A \,\Delta\, B = (A - B) \cup (B - A)$ and $H = (2^X, \Delta)$. Which are correct?
+- $H$ is a group
+- Every element of $H$ has an inverse, but $H$ is not a group
+- The inverse of every $A$ is its complement
+- The inverse of every $A$ is $A$ itself
+
+### Method 1: Shortcut, Δ is XOR on membership
+1. Think of each subset as a bit vector; $\Delta$ is bitwise XOR. XOR is closed and associative.
+2. Identity: $A \,\Delta\, \emptyset = A$, so $\emptyset$ is the identity.
+3. $A \,\Delta\, A = \emptyset$, so each element is its own inverse. With closure, associativity, identity and inverses, $H$ is a group. **Answer (a), (d).**
+4. (c): $A \,\Delta\, A^c = X$, not the identity $\emptyset$ (unless $X$ is empty). (b) contradicts the group proof.
+
+### Sources
+- [Lesson: Groups and Lagrange's theorem](/lessons/groups-lagrange)
+
+## Q52 | msq | Computer networks · DNS and HTTP timing | c;d | m=2 neg=0 part=CS
+You open www.gate-2023.in with an empty browser cache. DNS resolution uses a 3-tier hierarchy in iterative mode with nothing cached. The RTT to each DNS server equals the RTT to the web server. The HTML file is small and refers to 10 equally small objects on the same server. Which statements about the minimum time until everything is loaded are correct?
+- 7 RTTs with non-persistent HTTP and 5 parallel TCP connections
+- 5 RTTs with persistent HTTP with pipelining
+- 9 RTTs with non-persistent HTTP and 5 parallel TCP connections
+- 6 RTTs with persistent HTTP with pipelining
+
+### Method 1: Shortcut, add DNS, base page and objects
+1. Iterative DNS through three tiers (root, top-level domain, authoritative): 3 RTTs.
+2. Base HTML: 1 RTT for the TCP handshake and 1 for the request: 2 RTTs.
+3. Non-persistent, 5 parallel connections: the 10 objects go in 2 rounds, each round needing a new handshake and a request, so $2 \times 2 = 4$ RTTs. Total $3 + 2 + 4 = 9$.
+4. Persistent with pipelining: the connection stays open and all 10 requests go out together: 1 RTT. Total $3 + 2 + 1 = 6$. **Answer (c), (d).**
+
+### Sources
+- [Lesson: Application layer](/lessons/application-layer)
+
+## Q53 | msq | Probability · independence | c;d | m=2 neg=0 part=CS
+Two fair coins are tossed. A: both are heads. B: the first is heads. C: the second is heads. Which are true?
+- A and B are independent
+- A and C are independent
+- B and C are independent
+- $P(B \mid C) = P(B)$
+
+### Method 1: Shortcut, compare P(X ∩ Y) with P(X)P(Y)
+1. $P(A) = 1/4$, $P(B) = P(C) = 1/2$.
+2. $A \subset B$, so $P(A \cap B) = 1/4 \ne 1/8 = P(A)P(B)$: not independent. The same holds for A and C.
+3. $P(B \cap C) = 1/4 = P(B)P(C)$, so B and C are independent, which is the same as saying $P(B \mid C) = P(B)$. **Answer (c), (d).**
+
+### Sources
+- [Lesson: Conditional probability and Bayes](/lessons/conditional-probability-bayes)
+
+## Q54 | msq | Algorithms · counting loop iterations | a;d | m=2 neg=0 part=CS
+Function 1: while $n > 1$, run `x = x + 1` $n$ times, then halve $n$. Function 2: run `x = x + 1` $100n$ times. Let $f_1(n)$ and $f_2(n)$ count how often `x = x + 1` runs. Which are true?
+- $f_1(n) \in \Theta(f_2(n))$
+- $f_1(n) \in o(f_2(n))$
+- $f_1(n) \in \omega(f_2(n))$
+- $f_1(n) \in O(n)$
+
+### Method 1: Shortcut, a halving geometric series
+1. $f_1(n) = n + n/2 + n/4 + \dots < 2n$, and at least $n$, so $f_1(n) = \Theta(n)$.
+2. $f_2(n) = 100n = \Theta(n)$. The two differ only by a constant factor, so $f_1 \in \Theta(f_2)$ and $f_1 \in O(n)$. **Answer (a), (d).**
+3. Little-o and little-omega need the ratio to go to 0 or infinity; here it settles near $2/100$.
+
+### Check it by computer
+```python
+def f1(n):
+    c = 0
+    while n > 1:
+        c += n; n //= 2
+    return c
+print([round(f1(2**i) / (100 * 2**i), 4) for i in (10, 15, 20)])
+```
+
+### Sources
+- [Lesson: Searching and sorting](/lessons/searching-and-sorting)
+
+## Q55 | msq | Graph theory · greedy colouring | a;b | m=2 neg=0 part=CS
+$G$ is a simple finite undirected graph on $v_1, \dots, v_n$ with maximum degree $\Delta(G)$. Colours are $1, 2, 3, \dots$. Greedy colouring: for $i = 1$ to $n$, give $v_i$ the smallest colour not used by any already coloured neighbour. Which are true?
+- It produces a proper vertex colouring of $G$
+- It uses at most $\Delta(G) + 1$ colours
+- It uses at most $\Delta(G)$ colours
+- It uses exactly the chromatic number of colours
+
+### Method 1: Shortcut, a vertex has at most Δ neighbours to avoid
+1. Each vertex avoids every colour already on its neighbours, so no edge gets the same colour at both ends: proper.
+2. A vertex has at most $\Delta$ neighbours, so among the colours $1, \dots, \Delta + 1$ at least one is free. Never more than $\Delta + 1$ colours. **Answer (a), (b).**
+3. (c) fails for a triangle: $\Delta = 2$ but 3 colours are needed. (d) fails because the result depends on the order: on a path $v_1 - v_3 - v_4 - v_2$, colouring in the order $v_1, v_2, v_3, v_4$ gives $v_1 = 1$, $v_2 = 1$, $v_3 = 2$, $v_4 = 3$, while 2 colours suffice.
+
+### Sources
+- [Lesson: Graph theory](/lessons/graph-theory)
