@@ -107,7 +107,7 @@ export function think(g0: Go, komi: number, opts: { playouts: number; ms: number
     for (const p of g.points()) if (!g.eye(p, c) && g.legal(p, c)) {
       // Prior knowledge counts as a few imagined playouts: captures and rescues look good, self-atari and the first line early look bad.
       const j = g.judge(p, c); let pn = 0, pw = 0;
-      if (j.takes) { pn += 20; pw += 19; } if (j.saves) { pn += 15; pw += 13; } if (j.atari) { pn += 6; pw += 4; } if (j.selfAtari) { pn += 20; pw += 1; }
+      if (j.takes) { pn += 40 + 10 * j.takes; pw += 38 + 10 * j.takes; } if (j.saves) { pn += 30; pw += 26; } if (j.atari) { pn += 6; pw += 4; } if (j.selfAtari) { pn += 20; pw += 1; }
       if (early && edge(p) === 0) { pn += 10; pw += 2; } else if (early && edge(p) === 2 && g.n >= 9) { pn += 6; pw += 4; }
       node.kids.push({ move: p, parent: node, kids: null, n: pn, w: pw, rn: 0, rw: 0, who: c });
     }
