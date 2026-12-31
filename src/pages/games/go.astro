@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { GO_LEVELS } from "../../games/go/engine";
+const lv = GO_LEVELS.map((l, i) => ({ v: i + 1, n: `${i + 1}. ${l.name}` }));
+---
+<BaseLayout title="Go" description="Play Go free in your browser on a 9×9 or 13×13 board: against the computer, with a friend on one device, or watch two computers. Hints explain why, and a territory view shows who owns what.">
+  <section class="wrap pb-14 pt-8">
+    <nav class="text-sm" aria-label="Breadcrumb"><a class="font-semibold text-brand-700 hover:underline dark:text-brand-200" href="/games">Strategy games</a></nav>
+    <h1 class="mt-2 font-serif text-4xl font-bold text-gray-900 dark:text-white">Go</h1>
+    <p class="mt-2 max-w-2xl text-lg">Surround more of the board than your opponent. Simple rules, endless depth. Everything runs on your own device, free, with no account.</p>
+    <div class="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
+      <div class="min-w-0">
+        <p id="players" class="mb-2 font-semibold text-gray-800 dark:text-gray-100"></p>
+        <svg id="goboard" class="go-board" role="application" tabindex="0" aria-describedby="cursor-say"></svg>
+        <p id="cursor-say" class="sr-only" aria-live="polite"></p>
+        <p id="status" class="mt-3 text-lg font-semibold text-gray-900 dark:text-white" role="status" aria-live="polite"></p>
+        <p id="caps" class="mt-1 text-gray-600 dark:text-gray-300"></p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" id="hint" class="btn btn-primary"><Icon name="lightbulb" />Hint</button>
+          <button type="button" id="pass" class="btn btn-line">Pass</button>
+          <button type="button" id="undo" class="btn btn-line"><Icon name="undo-2" />Undo</button>
+          <button type="button" id="terr" class="btn btn-line">Show territory</button>
+          <button type="button" id="pause" class="btn btn-line" hidden>Pause</button>
+          <button type="button" id="resign" class="btn btn-line"><Icon name="flag" />Resign</button>
+        </div>
+        <div id="hint-box" class="card mt-4 p-4" hidden><p class="font-semibold">Hint</p><p id="hint-text" class="mt-1" aria-live="polite"></p></div>
+        <div id="scoring" class="card mt-4 border-2 border-brand-600 p-5" hidden>
+          <p class="font-serif text-xl font-bold">Counting the score</p>
+          <p class="mt-1">Stones marked with a cross look dead and count for the other side. Tap a group to change it. When you both agree, count the score.</p>
+          <p id="score-text" class="mt-2 font-semibold" aria-live="polite"></p>
+          <div class="mt-3 flex flex-wrap gap-2"><button type="button" id="count" class="btn btn-primary">Count the score</button><button type="button" id="resume" class="btn btn-line">Keep playing</button></div>
+        </div>
+        <div id="over" class="card mt-4 border-2 border-brand-600 p-5" hidden role="alert"><p id="over-text" class="font-serif text-xl font-bold"></p><div class="mt-3"><button type="button" id="gagain" class="btn btn-primary">Play again</button></div></div>
+      </div>
+      <div class="grid min-w-0 gap-6">
+        <form id="gsetup" class="card grid gap-4 p-5">
+          <h2 class="font-serif text-xl font-bold">New game</h2>
+          <fieldset><legend class="font-semibold">How to play</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-3">
+              <label class="choice"><input type="radio" name="mode" value="ai" checked /> Against the computer</label>
+              <label class="choice"><input type="radio" name="mode" value="friends" /> Two players, one device</label>
+              <label class="choice"><input type="radio" name="mode" value="watch" /> Computer against computer</label>
+            </div>
+          </fieldset>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="grid gap-1"><span class="font-semibold">Board</span><select name="size" class="field"><option value="9" selected>9×9, quick games</option><option value="13">13×13, longer games</option></select></label>
+            <label data-for="ai" class="grid gap-1"><span class="font-semibold">You play</span><select name="you" class="field"><option value="b">Black (you move first)</option><option value="w">White</option><option value="r">Either, at random</option></select></label>
+            <label data-for="ai" class="grid gap-1"><span class="font-semibold">Computer level</span><select name="level" class="field">{lv.map((l) => <option value={l.v} selected={l.v === 2}>{l.n}</option>)}</select></label>
+            <label data-for="watch" class="grid gap-1" hidden><span class="font-semibold">Black's level</span><select name="bl" class="field">{lv.map((l) => <option value={l.v} selected={l.v === 2}>{l.n}</option>)}</select></label>
+            <label data-for="watch" class="grid gap-1" hidden><span class="font-semibold">White's level</span><select name="wl" class="field">{lv.map((l) => <option value={l.v} selected={l.v === 2}>{l.n}</option>)}</select></label>
+            <label data-for="watch" class="grid gap-1" hidden><span class="font-semibold">Speed</span><select name="speed" class="field"><option value="0">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select></label>
+          </div>
+          <div><button class="btn btn-primary" type="submit">Start a new game</button></div>
+        </form>
+        <div class="card p-5"><h2 class="font-serif text-xl font-bold">Moves</h2><div class="mt-3 max-h-64 overflow-y-auto"><ol id="gmoves" class="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3"></ol></div></div>
+      </div>
+    </div>
+    <div class="mt-14 grid gap-8 lg:grid-cols-2">
+      <section class="card p-6"><h2 class="font-serif text-2xl font-bold">How to play</h2>
+        <ul class="mt-3 grid gap-1.5">
+          <li><b>Placing:</b> players take turns putting one stone on an empty point where the lines cross. Black goes first. Stones never move.</li>
+          <li><b>Liberties:</b> the empty points next to a stone, along the lines, are its liberties. Stones touching along the lines share them as a group.</li>
+          <li><b>Capturing:</b> a group whose last liberty is filled is captured and taken off the board.</li>
+          <li><b>No suicide:</b> you may not play where your stones would have no liberties, unless the move captures.</li>
+          <li><b>Ko:</b> you may not take back a single stone straight away if that would repeat the position. Play elsewhere first.</li>
+          <li><b>Passing and the end:</b> when both players pass in a row, the game ends. Stones that could not escape capture are agreed to be dead and removed.</li>
+          <li><b>Scoring:</b> here each side scores its stones plus the empty points it surrounds (area scoring). White gets {7.5} points of komi for moving second.</li>
+        </ul>
+      </section>
+      <section class="card p-6"><h2 class="font-serif text-2xl font-bold">Getting better</h2>
+        <ul class="mt-3 grid gap-1.5">
+          <li><b>Corners first:</b> territory is easiest to make in the corners, then on the sides, and hardest in the middle.</li>
+          <li><b>Two eyes live:</b> a group with two separate empty points inside it can never be captured. One eye is not enough.</li>
+          <li><b>Watch for atari:</b> a group with one liberty left is in atari. Rescue it, or let it go if it's small.</li>
+          <li><b>Show territory:</b> the territory view estimates who owns each point. Use it to find the biggest move.</li>
+        </ul>
+        <h3 class="mt-4 font-semibold">Using a keyboard</h3>
+        <p class="mt-1.5">Tab to the board, move with the arrow keys and press Enter or Space to play. The point under the cursor is announced.</p>
+        <h3 class="mt-4 font-semibold">About the computer</h3>
+        <p class="mt-1.5">The computer plays thousands of quick random games from each position and keeps the moves that win most often, a method called Monte Carlo tree search. It was written for this site and runs in your browser. Higher levels play more games before each move, so they are stronger but slower. It's a fair opponent for beginners and improving players, far from professional strength.</p>
+      </section>
+    </div>
+  </section>
+  <style is:global>
+    .go-board { display: block; width: 100%; max-width: 36rem; touch-action: manipulation; border-radius: 10px; outline-offset: 4px; }
+    .go-wood { fill: #dcb35c; } .dark .go-wood { fill: #c49a48; }
+    .go-line { stroke: #3d2b12; stroke-width: 1.1; } .go-star { fill: #3d2b12; }
+    .go-coord { font: 600 11px system-ui, sans-serif; fill: #4a3415; text-anchor: middle; }
+    .go-shadow { fill: rgb(0 0 0 / 0.25); } .go-w { stroke: #8a8d99; stroke-width: 0.6; }
+    .go-last-b { fill: none; stroke: #fff; stroke-width: 2.2; } .go-last-w { fill: none; stroke: #111; stroke-width: 2.2; }
+    .go-hint { fill: rgb(42 59 209 / 0.25); stroke: #2a3bd1; stroke-width: 3; stroke-dasharray: 5 4; }
+    .go-cursor { fill: none; stroke: #c2410c; stroke-width: 3; }
+    .go-own-b { fill: #111; opacity: 0.75; } .go-own-w { fill: #fff; opacity: 0.9; stroke: #444; stroke-width: 0.6; }
+    .go-dead { stroke: #d12a2a; stroke-width: 3.2; stroke-linecap: round; }
+    .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; border-radius: 0.75rem; border: 1.5px solid var(--color-gray-300); padding: 0.4rem 0.75rem; font-weight: 600; cursor: pointer; }
+    .choice:has(input:checked) { border-color: #2a3bd1; background: rgb(42 59 209 / 0.07); }
+    .dark .choice { border-color: rgb(255 255 255 / 0.25); } .dark .choice:has(input:checked) { border-color: #9aa5ff; background: rgb(154 165 255 / 0.12); }
+  </style>
+  <script>import "../../games/go/app.ts";</script>
+</BaseLayout>
