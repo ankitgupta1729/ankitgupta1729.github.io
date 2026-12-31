@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { IDEAS, type Idea } from "../../data/ideas";
+const tone = { Building: "bg-emerald-100 text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-200", Researching: "bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200", Idea: "bg-brand-50 text-brand-800 dark:bg-white/10 dark:text-brand-100" } as const;
+const building = IDEAS.find((i) => i.status === "Building");
+const mysteries = IDEAS.filter((i) => i.kind === "mystery"), products = IDEAS.filter((i) => i.kind === "product");
+const fields = [...new Set(IDEAS.map((i) => i.field))];
+---
+<BaseLayout title="Innovation Lab" description="Open mysteries of science and new product ideas, each researched, given a business model, and built a little each day, in the open.">
+  <section class="aurora"><div class="wrap py-12">
+    <p class="font-semibold">Innovation Lab</p>
+    <h1 class="mt-2 max-w-3xl font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">Curious questions, new ideas, built in the open</h1>
+    <p class="mt-4 max-w-2xl text-lg">Some of the biggest questions still have no answer: how life began, what dark matter is, what goes on inside an AI. Here each one gets a fair summary of what is known, with sources, and a tool or product that lets you explore it. Every idea also says how it could pay for itself, what could go wrong, and the smallest version worth building first.</p>
+    <div class="mt-5 flex flex-wrap gap-3">{building && <a class="btn btn-coral" href={`/innovation/${building.slug}`}>See what is being built now</a>}<a class="btn btn-line !border-white/60 !text-white" href="#mysteries">Open mysteries</a><a class="btn btn-line !border-white/60 !text-white" href="#products">Product ideas</a></div>
+  </div></section>
+  <section class="wrap py-10">
+    <div id="fl" class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by field"><button type="button" class="filter-chip active" aria-pressed="true" data-f="">All fields</button>{fields.map((f) => <button type="button" class="filter-chip" aria-pressed="false" data-f={f}>{f}</button>)}</div>
+    {[["mysteries", "Open mysteries", "Questions science hasn't answered yet, and a way to explore each one.", mysteries], ["products", "Product ideas", "Problems people have today, and the smallest useful thing that could solve them.", products]].map(([id, h, sub, list]) => <div id={id as string} class="mb-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">{h}</h2><p class="mt-1 text-gray-600 dark:text-gray-300">{sub}</p>
+      <ul class="mt-6 grid gap-6 md:grid-cols-2">{(list as Idea[]).map((i) => <li class="card card-lift flex min-w-0 flex-col p-6" data-field={i.field}>
+        <div class="flex flex-wrap items-center gap-2 text-sm"><span class:list={["rounded-full px-2.5 py-0.5 font-semibold", tone[i.status]]}>{i.status}</span><span class="text-gray-600 dark:text-gray-300">{i.field}</span></div>
+        <h3 class="mt-3 font-serif text-2xl font-bold leading-snug"><a class="text-gray-900 hover:underline dark:text-white" href={`/innovation/${i.slug}`}>{i.title}</a></h3>
+        <p class="mt-2 flex-1">{i.line}</p>
+        <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Latest: {i.log[0].t}</p>
+      </li>)}</ul>
+    </div>)}
+    <div class="card p-6 sm:p-8">
+      <h2 class="font-serif text-2xl font-bold">How this works</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        <li class="flex gap-3"><Icon name="search" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>Every idea starts from research, says what already exists, and lists its sources.</span></li>
+        <li class="flex gap-3"><Icon name="flask-conical" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>What has been tested is kept apart from what is still a guess. There are no promised earnings and no medical claims.</span></li>
+        <li class="flex gap-3"><Icon name="coins" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>Each idea has a business model that keeps learning free: sponsors, licences for schools and museums, or paid help for companies.</span></li>
+        <li class="flex gap-3"><Icon name="users" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>You can help: suggest an idea, point out a flaw or offer a skill on the <a class="underline" href="/feedback">feedback page</a>, or send code to the <a class="underline" href="https://github.com/ankitgupta1729/ankitgupta1729.github.io" target="_blank" rel="noopener">site's GitHub</a>.</span></li>
+      </ul>
+    </div>
+  </section>
+  <script is:inline>
+    (function () { const bs = [...document.querySelectorAll("#fl button")]; bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); document.querySelectorAll("[data-field]").forEach((c) => (c.hidden = !!b.dataset.f && c.dataset.field !== b.dataset.f)); })); })();
+  </script>
+</BaseLayout>

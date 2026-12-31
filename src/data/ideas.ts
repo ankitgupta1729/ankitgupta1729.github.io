@@ -1,7 +1,7 @@
-/** The ideas lab: ideas worked on a little at a time, in the open. Newest log line first. Keep "tested" and "guess" honest. */
+/** The Innovation Lab: open mysteries and product ideas, worked on a little at a time, in the open. Newest log line first. Keep "tested" and "guess" honest. */
 export interface Source { name: string; url: string }
 export interface Idea {
-  slug: string; title: string; field: string; line: string;
+  slug: string; title: string; field: string; line: string; kind: "mystery" | "product";
   status: "Building" | "Researching" | "Idea";
   problem: string; who: string; exists: string; isNew: string; money: string; risks: string; smallest: string;
   steps?: { t: string; done?: boolean }[];
@@ -11,7 +11,73 @@ export interface Idea {
 
 export const IDEAS: Idea[] = [
   {
-    slug: "learn-from-mistakes", title: "A revision deck made from your own wrong answers", field: "Education", status: "Building",
+    slug: "origin-of-life", kind: "mystery", title: "How did chemistry come alive? A lab for self-making molecules", field: "Origin of life", status: "Researching",
+    line: "Build networks of reactions in your browser and watch for the moment a set of molecules starts making itself.",
+    problem: "Nobody knows how lifeless chemistry on the early Earth became the first living system. One leading idea is that some mixtures of molecules started to speed up each other's formation, so the whole set kept itself going before genes existed.",
+    who: "Students and curious readers, teachers of biology and chemistry, and researchers who want a quick way to explore reaction networks.",
+    exists: "Wim Hordijk and Mike Steel describe reflexively autocatalytic, food-generated (RAF) sets: groups of reactions where every reaction is helped along by a molecule from the group or from the food supply, and everything can be built from food. They argue such sets are a necessary but not sufficient condition for life-like behaviour, and that early helpers may have been simple metal ions.",
+    isNew: "A hands-on simulator anyone can open: choose how many molecule types there are and how likely each is to catalyse a reaction, then let the tool search for self-sustaining sets and show them growing, splitting and competing.",
+    money: "Free for learners. A science centre or museum could license a large touch-screen version as an exhibit, and research groups could pay for custom network tools built on the same code. Both are guesses to test by asking a few centres and labs.",
+    risks: "A simulation of abstract molecules is not real chemistry, so the page says plainly that it explores one hypothesis among several, alongside ideas such as an RNA world and metabolism first.",
+    smallest: "A playground tool that makes random binary polymers, assigns catalysis at random, finds the largest RAF set with the standard algorithm, and shows how its size changes as catalysis becomes more common.",
+    steps: [{ t: "Write the RAF-finding algorithm and test it on small hand-made networks" }, { t: "Build the playground tool with the network drawn live" }, { t: "Add a chart of how often self-making sets appear as catalysis rises" }, { t: "Explain the competing origin-of-life ideas, with sources" }],
+    log: [{ d: "2026-12-31", t: "Read Hordijk and Steel's review of autocatalytic networks; plan written." }],
+    sources: [{ name: "Hordijk and Steel (2018), Autocatalytic networks at the basis of life's origin and organization, Life", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6315399" }],
+  },
+  {
+    slug: "weigh-a-galaxy", kind: "mystery", title: "Weigh a galaxy and look for the missing mass", field: "Space and dark matter", status: "Idea",
+    line: "Fit real rotation curves of galaxies with visible matter alone, with dark matter, and with modified gravity, and judge for yourself.",
+    problem: "Stars in the outer parts of spiral galaxies move faster than the visible stars and gas can explain. Most astronomers think an unseen dark matter supplies the extra pull; a minority think gravity itself behaves differently at low accelerations. What dark matter is, if it exists, is unknown.",
+    who: "Physics and astronomy students, teachers, planetariums and anyone who has heard of dark matter and wondered what the evidence looks like.",
+    exists: "The SPARC database from Case Western Reserve University holds 175 disk galaxies with infrared photometry from the Spitzer telescope and rotation curves measured from hydrogen gas and starlight. Its site offers the data for download and asks users to cite the main paper.",
+    isNew: "Instead of a single famous picture, every galaxy can be loaded and fitted in the browser, with the three explanations side by side and a score for how well each fits.",
+    money: "Free for learners. Universities and online courses might pay for a teaching version with assignments and marking, and planetariums for a show mode. A science grant is the likeliest first funding. All are guesses.",
+    risks: "The data's terms of use must be checked before any of it is bundled into the site, and the fits are simplified, so the tool says what it leaves out, such as uncertain distances and inclinations.",
+    smallest: "One galaxy's curve drawn by hand from the published table, with sliders for the stars' mass-to-light ratio and a dark halo, and the fit quality shown as you move them.",
+    log: [{ d: "2026-12-31", t: "Found the SPARC database and what it contains; checking its terms of use comes next." }],
+    sources: [{ name: "SPARC: Spitzer photometry and accurate rotation curves, 175 galaxies", url: "https://astroweb.case.edu/SPARC/" }],
+  },
+  {
+    slug: "look-inside-ai", kind: "mystery", title: "Look inside a small language model", field: "AI and machine learning", status: "Idea",
+    line: "Split a tiny model's neurons into readable features in your browser, and label what each one means.",
+    problem: "We can train neural networks that write and reason, but we mostly can't say what happens inside them. Single neurons often respond to many unrelated things, which makes them hard to read.",
+    who: "Students of machine learning, engineers who ship models and want to check them, and anyone worried about how AI decides.",
+    exists: "Anthropic's 2023 work on dictionary learning took a small transformer with one layer of 512 neurons and split its activity into more than 4,000 features. Many features matched clear concepts, such as DNA sequences, legal language or Hebrew text, which single neurons did not show cleanly.",
+    isNew: "A free, in-browser version at toy scale: a small model runs on your device, a sparse autoencoder trains on its activity while you watch, and you can browse, label and share the features it finds.",
+    money: "Free for learners. Companies that must explain their models to customers or regulators could pay for training workshops and for help applying the same methods to their own systems. A guess to test with a few teams.",
+    risks: "Toy models can mislead about large ones, so the page keeps claims to what the small model shows. Training in the browser is slow, so the first version uses a pre-trained autoencoder and lets visitors retrain a smaller one.",
+    smallest: "Use one of the site's existing small models, record activations on a few thousand sentences, train a sparse autoencoder offline, and publish a feature browser showing the top examples for each feature.",
+    log: [{ d: "2026-12-31", t: "Read Anthropic's dictionary-learning results; idea written up." }],
+    sources: [{ name: "Anthropic (2023): Towards monosemanticity, decomposing language models with dictionary learning", url: "https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning" }],
+  },
+  {
+    slug: "are-we-alone", kind: "mystery", title: "Are we alone? An honest Drake equation", field: "Space and life", status: "Idea",
+    line: "Put real uncertainty into the famous equation and see why the answer could be almost anything, including no one.",
+    problem: "The galaxy is old and huge, yet we see no sign of other civilisations. This puzzle, the Fermi paradox, has dozens of proposed answers and no agreed one.",
+    who: "Students, astronomy fans, teachers of statistics who want a vivid example of uncertainty.",
+    exists: "Anders Sandberg, Eric Drexler and Toby Ord (2018) argue that once each factor in the Drake equation gets its realistic uncertainty, spanning many orders of magnitude, there is a substantial chance that we are the only intelligent life in the observable universe, which dissolves much of the paradox.",
+    isNew: "A calculator that takes ranges instead of single guesses, runs thousands of random draws in the browser, and shows the whole spread of answers, with the chance of an empty galaxy written out.",
+    money: "Free. It is a strong teaching piece for statistics and astronomy courses, which might license a classroom version; planetariums might use it in shows. Guesses to test.",
+    risks: "The result depends on the ranges chosen, so the tool shows the authors' ranges as a starting point and lets visitors set their own, and says that it estimates uncertainty, not the true answer.",
+    smallest: "A playground tool with seven range sliders on a log scale, a histogram of the number of civilisations, and the share of draws below one.",
+    log: [{ d: "2026-12-31", t: "Read Sandberg, Drexler and Ord's paper; idea written up." }],
+    sources: [{ name: "Sandberg, Drexler and Ord (2018): Dissolving the Fermi paradox", url: "https://arxiv.org/abs/1806.02404" }],
+  },
+  {
+    slug: "browser-conjectures", kind: "mystery", title: "Lend your browser to a famous unsolved problem", field: "Mathematics", status: "Idea",
+    line: "Opt in, and your device checks a range of numbers for a famous conjecture while you read.",
+    problem: "Conjectures such as Collatz and Goldbach have been checked for enormous ranges of numbers but never proved. Checking can't prove them, but it can find record-breaking cases that guide mathematicians, and a single counterexample would settle the question.",
+    who: "Anyone who wants to take part in real mathematics, and teachers who want to show what proof is and isn't.",
+    exists: "Volunteer computing is well established: BOINC, from the University of California, Berkeley, has run many science projects on volunteers' computers. Browser-based volunteering is rarer and easier to join.",
+    isNew: "No install: a page on this site runs the check in a web worker only after you press Start, shows your contribution, and explains the mathematics behind the record you might find.",
+    money: "Free, with no ads. It could be funded by sponsorship from a maths society or a university as public outreach. A guess to test.",
+    risks: "It uses your battery and electricity, so it never starts by itself, stops when the page is hidden or the battery is low, and shows its cost. Results need checking by a second device before they count, and the page says clearly that checking numbers proves nothing.",
+    smallest: "A Collatz record hunter: each visitor checks one block of numbers for the longest path to 1, results are verified twice, and a public table shows the longest paths found.",
+    log: [{ d: "2026-12-31", t: "Idea written up; how to verify results from strangers' devices is the first question to settle." }],
+    sources: [{ name: "Anderson (2019): BOINC, a platform for volunteer computing", url: "https://arxiv.org/abs/1903.01699" }],
+  },
+  {
+    slug: "learn-from-mistakes", kind: "product", title: "A revision deck made from your own wrong answers", field: "Education", status: "Building",
     line: "Every question you get wrong in a past paper comes back to you later, at the right time, until you get it right.",
     problem: "Students solve past papers, check the answers and move on. The questions they got wrong are the most useful ones to see again, but they rarely come back to them.",
     who: "Anyone preparing for GATE, JEE, NEET, JAM, CAT, UPSC or the other exams on this site, especially those studying alone with no teacher to set revision.",
@@ -30,7 +96,7 @@ export const IDEAS: Idea[] = [
     sources: [{ name: "Learning Scientists: summary of Adesope, Trevisan and Sundararajan (2017), 217 retrieval practice studies", url: "https://www.learningscientists.org/blog/2017/2/9-1" }],
   },
   {
-    slug: "honest-ai-video", title: "Explainer videos made with AI, and labelled as AI", field: "AI and media", status: "Idea",
+    slug: "honest-ai-video", kind: "product", title: "Explainer videos made with AI, and labelled as AI", field: "AI and media", status: "Idea",
     line: "Turn a lesson into a short narrated video, trained only on video that may be used, and always marked as made with AI.",
     problem: "A good explainer video takes days to make, so most topics never get one, and most of those that exist are in English.",
     who: "Teachers and students, and viewers in languages that few explainers are made in.",
@@ -46,7 +112,7 @@ export const IDEAS: Idea[] = [
     ],
   },
   {
-    slug: "heat-alerts", title: "Heat risk warnings in Indian languages", field: "Climate and health", status: "Researching",
+    slug: "heat-alerts", kind: "product", title: "Heat risk warnings in Indian languages", field: "Climate and health", status: "Researching",
     line: "A plain page that says how dangerous the next three days' heat is where you are, in your language.",
     problem: "Heatwaves in India can kill. Temperature alone hides the danger, because humid heat stops sweat from cooling the body, and warnings often don't reach people in a language and form they use.",
     who: "Outdoor workers, older people, families without cooling, and the people who look after them.",
@@ -62,7 +128,7 @@ export const IDEAS: Idea[] = [
     ],
   },
   {
-    slug: "offline-tutor", title: "A study kit that works with no internet", field: "Education", status: "Idea",
+    slug: "offline-tutor", kind: "product", title: "A study kit that works with no internet", field: "Education", status: "Idea",
     line: "Papers, lessons and a small AI helper that keep working on a phone with no signal.",
     problem: "Many students study where the internet is slow, costly or missing, so online study tools fail them just when they need them.",
     who: "Students in villages and small towns, and anyone on a tight data plan.",
