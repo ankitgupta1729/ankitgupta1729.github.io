@@ -151,7 +151,7 @@ export const MENU = [
     { name: "Periodic table", href: "/elements", icon: "grid-3x3", desc: "All 118 elements" },
     { name: "Timeline", href: "/timeline", icon: "hourglass", desc: "The big moments, in order" },
     { name: "Look it up", href: "/explore", icon: "search", desc: "Wikipedia, in 12 languages" },
-    { name: "AI playground", href: "/playground", icon: "brain-circuit", desc: "Forty tools on your own device" },
+    { name: "AI and science playground", href: "/playground", icon: "brain-circuit", desc: "AI and science tools on your own device" },
     { name: "YouTube channels", href: "/channels", icon: "tv", desc: "The best to follow, by subject" },
     { name: "Strategy games", href: "/games", icon: "crown", desc: "Chess and more, against a friend or the computer" },
     { name: "Arcade", href: "/play", icon: "gamepad-2", desc: "Quick games for the mind" },

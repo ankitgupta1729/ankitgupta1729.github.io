@@ -1,0 +1,189 @@
+/* Science tools for the playground: orbits, the three-body problem, the Riemann zeta function, genetic drift and a PID controller. No dependencies. */
+(function () {
+  const { tools, axes, line, clamp, rng } = Lab;
+  const f2 = (v, d = 2) => (Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-3 && v) ? v.toExponential(2) : v.toFixed(d));
+
+  /* ---------- Gravity and orbits ---------- */
+  tools["orbits"] = (ui) => {
+    // Units: the star's GM = 1. A planet is launched from where you press, with the speed and direction you drag.
+    let P = null, trail = [], sweep = [], t = 0, lastSweep = 0, aim = null, launches = 0;
+    const GM = 1, scale = () => Math.min(cv.w, cv.h) / 5.2, dt = 0.002;
+    const sp = ui.slider("Time speed", 1, 20, 1, 6, null, { fmt: (v) => v + "×" });
+    const areas = ui.check("Shade equal times (Kepler's second law)", true);
+    ui.text("Press anywhere on the picture and drag to launch a planet. The drag sets its speed and direction. Or choose a preset:");
+    const row = ui.row();
+    const launch = (x, y, vx, vy) => { P = { x, y, vx, vy }; trail = []; sweep = []; t = 0; lastSweep = 0; launches++; lp.start(); play.sync(); };
+    ui.button("Circle", () => launch(1.5, 0, 0, Math.sqrt(GM / 1.5)), { in: row });
+    ui.button("Ellipse", () => launch(1.8, 0, 0, 0.5), { in: row });
+    ui.button("Comet", () => launch(2.3, 0, 0, 0.22), { in: row });
+    ui.button("Escape", () => launch(1.2, 0, 0, 1.35), { in: row });
+    const stats = ui.stats();
+    const cv = ui.canvas("A star with an orbiting planet and its path. Press and drag to launch a planet.", 0.75, (g, w, h, C) => {
+      const s = scale(), cx = w / 2, cy = h / 2;
+      g.fillStyle = C.bg; g.fillRect(0, 0, w, h);
+      if (areas.v) sweep.forEach((wedge, k) => { g.fillStyle = C.c[k % 2 ? 2 : 0]; g.globalAlpha = 0.22; g.beginPath(); g.moveTo(cx, cy); wedge.forEach(([x, y]) => g.lineTo(cx + x * s, cy - y * s)); g.closePath(); g.fill(); g.globalAlpha = 1; });
+      if (trail.length > 1) line(g, trail.map(([x, y]) => [cx + x * s, cy - y * s]), C.mut, 1.5);
+      const grad = g.createRadialGradient(cx, cy, 2, cx, cy, 22); grad.addColorStop(0, "#fff6c9"); grad.addColorStop(0.4, "#ffc53d"); grad.addColorStop(1, "rgba(255,170,40,0)"); g.fillStyle = grad; g.beginPath(); g.arc(cx, cy, 22, 0, 7); g.fill();
+      if (P) { g.fillStyle = C.c[0]; g.beginPath(); g.arc(cx + P.x * s, cy - P.y * s, 7, 0, 7); g.fill(); }
+      if (aim) { g.strokeStyle = C.c[1]; g.lineWidth = 2.5; g.beginPath(); g.moveTo(aim[0], aim[1]); g.lineTo(aim[2], aim[3]); g.stroke(); g.fillStyle = C.c[1]; g.beginPath(); g.arc(aim[0], aim[1], 6, 0, 7); g.fill(); }
+      g.fillStyle = C.mut; g.font = g.font.replace(/\d+px/, "13px"); g.fillText(P ? `time ${t.toFixed(1)}` : "Press and drag to launch", 12, h - 12);
+    });
+    cv.drag((x, y, phase) => {
+      if (phase === "down") { aim = [x, y, x, y]; lp.stop(); } else if (aim) { aim[2] = x; aim[3] = y; }
+      cv.draw();
+    }, () => { if (!aim) return; const s = scale(), px = (aim[0] - cv.w / 2) / s, py = -(aim[1] - cv.h / 2) / s, k = 0.012; aim[2] === aim[0] && aim[3] === aim[1] ? launch(px, py, -py * 0.7 / Math.max(0.3, Math.hypot(px, py)) ** 1.5, px * 0.7 / Math.max(0.3, Math.hypot(px, py)) ** 1.5) : launch(px, py, (aim[2] - aim[0]) * k, -(aim[3] - aim[1]) * k); aim = null; cv.draw(); });
+    const orbit = () => {
+      if (!P) return {}; const r = Math.hypot(P.x, P.y), v2 = P.vx ** 2 + P.vy ** 2, E = v2 / 2 - GM / r, L = P.x * P.vy - P.y * P.vx, e = Math.sqrt(Math.max(0, 1 + (2 * E * L * L) / (GM * GM)));
+      const out = { Energy: f2(E), Eccentricity: f2(e), Shape: E >= 0 ? "Escapes: an open path" : e < 0.02 ? "Circle" : "Ellipse" };
+      if (E < 0) { const a = -GM / (2 * E); out["Period"] = f2(2 * Math.PI * Math.sqrt(a ** 3 / GM)); out["Longest distance"] = f2(a * (1 + e)); out["Closest distance"] = f2(a * (1 - e)); }
+      return out;
+    };
+    const lp = ui.loop(() => {
+      if (!P) return; let wedge = sweep[sweep.length - 1];
+      for (let i = 0; i < sp.v * 8; i++) {
+        // Velocity Verlet: keeps energy steady over many orbits.
+        const r3 = Math.hypot(P.x, P.y) ** 3, ax = -GM * P.x / r3, ay = -GM * P.y / r3;
+        P.x += P.vx * dt + 0.5 * ax * dt * dt; P.y += P.vy * dt + 0.5 * ay * dt * dt;
+        const q3 = Math.hypot(P.x, P.y) ** 3, bx = -GM * P.x / q3, by = -GM * P.y / q3; P.vx += 0.5 * (ax + bx) * dt; P.vy += 0.5 * (ay + by) * dt; t += dt;
+        if (Math.hypot(P.x, P.y) < 0.06) { P = null; stats({ Result: "The planet fell into the star." }); lp.stop(); play.sync(); cv.draw(); return; }
+        if (t - lastSweep >= 0.6 || !wedge) { lastSweep = t; wedge = []; sweep.push(wedge); if (sweep.length > 12) sweep.shift(); }
+        if (i % 4 === 0) wedge.push([P.x, P.y]);
+      }
+      trail.push([P.x, P.y]); if (trail.length > 1500) trail.shift();
+      if (Math.hypot(P.x, P.y) > 12) { stats({ ...orbit(), Result: "Gone: the planet escaped." }); lp.stop(); play.sync(); }
+      else stats(orbit()); cv.draw();
+    });
+    const play = ui.play(lp, "Run", "Pause"); launch(1.8, 0, 0, 0.5);
+  };
+
+  /* ---------- The three-body problem ---------- */
+  tools["three-body"] = (ui) => {
+    const PRE = {
+      eight: { name: "Figure eight (stable)", m: [1, 1, 1], s: [[0.97000436, -0.24308753, 0.466203685, 0.43236573], [-0.97000436, 0.24308753, 0.466203685, 0.43236573], [0, 0, -0.93240737, -0.86473146]], view: 1.4 },
+      pyth: { name: "Pythagorean (chaotic)", m: [3, 4, 5], s: [[1, 3, 0, 0], [-2, -1, 0, 0], [1, -1, 0, 0]], view: 5 },
+      lagrange: { name: "Equal triangle", m: [1, 1, 1], s: (() => { const r = 1, v = Math.sqrt(1 / (Math.sqrt(3) * r)); return [0, 1, 2].map((k) => { const a = (k * 2 * Math.PI) / 3; return [r * Math.cos(a), r * Math.sin(a), -v * Math.sin(a), v * Math.cos(a)]; }); })(), view: 1.8 },
+    };
+    let A, Bs, m, t, hist, view, trails;
+    const which = ui.select("Starting arrangement", Object.entries(PRE).map(([k, p]) => [k, p.name]), "eight", () => reset());
+    const nudge = ui.slider("Nudge for the twin", -9, -1, 1, -6, () => reset(), { fmt: (v) => "10^" + v });
+    const sp = ui.slider("Speed", 1, 10, 1, 4);
+    ui.text("A faint twin starts with one body moved by the nudge, far too small to see. The lower chart shows how far apart the twins drift.");
+    const stats = ui.stats();
+    const acc = (s) => { const a = s.map(() => [0, 0]); for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { const dx = s[j][0] - s[i][0], dy = s[j][1] - s[i][1], r2 = dx * dx + dy * dy + 1e-6, r3 = r2 * Math.sqrt(r2); a[i][0] += m[j] * dx / r3; a[i][1] += m[j] * dy / r3; a[j][0] -= m[i] * dx / r3; a[j][1] -= m[i] * dy / r3; } return a; };
+    const step = (s, h) => { const a = acc(s); for (let i = 0; i < 3; i++) { s[i][2] += 0.5 * h * a[i][0]; s[i][3] += 0.5 * h * a[i][1]; s[i][0] += h * s[i][2]; s[i][1] += h * s[i][3]; } const b = acc(s); for (let i = 0; i < 3; i++) { s[i][2] += 0.5 * h * b[i][0]; s[i][3] += 0.5 * h * b[i][1]; } };
+    const energy = (s) => { let E = 0; for (let i = 0; i < 3; i++) { E += 0.5 * m[i] * (s[i][2] ** 2 + s[i][3] ** 2); for (let j = i + 1; j < 3; j++) E -= m[i] * m[j] / Math.hypot(s[j][0] - s[i][0], s[j][1] - s[i][1]); } return E; };
+    let E0 = 0;
+    function reset() { const p = PRE[which.v]; m = p.m; A = p.s.map((r) => r.slice()); Bs = p.s.map((r) => r.slice()); Bs[0][0] += 10 ** nudge.v; t = 0; hist = []; view = p.view; trails = [[], [], []]; E0 = energy(A); cv && cv.draw(); chart && chart.draw(); }
+    const cols = (C) => [C.c[0], C.c[1], C.c[2]];
+    const cv = ui.canvas("Three bodies moving under each other's gravity, with their paths.", 0.75, (g, w, h, C) => {
+      g.fillStyle = C.bg; g.fillRect(0, 0, w, h); const s = Math.min(w, h) / (2 * view * 1.15), X = (x) => w / 2 + x * s, Y = (y) => h / 2 - y * s;
+      trails.forEach((tr, i) => tr.length > 1 && line(g, tr.map(([x, y]) => [X(x), Y(y)]), cols(C)[i], 1.4));
+      Bs.forEach((b, i) => { g.globalAlpha = 0.35; g.fillStyle = cols(C)[i]; g.beginPath(); g.arc(X(b[0]), Y(b[1]), 4 + m[i], 0, 7); g.fill(); g.globalAlpha = 1; });
+      A.forEach((b, i) => { g.fillStyle = cols(C)[i]; g.beginPath(); g.arc(X(b[0]), Y(b[1]), 4 + m[i] * 1.6, 0, 7); g.fill(); });
+    });
+    const chart = ui.canvas("How far the twin simulations have drifted apart over time, on a log scale.", 0.32, (g, w, h, C) => {
+      const T = Math.max(10, t), ax = axes(g, w, h, C, { x: [0, T], y: [-10, 1], fy: (v) => "10^" + Math.round(v) });
+      if (hist.length > 1) line(g, hist.map(([tt, d]) => [ax.X(tt), ax.Y(clamp(Math.log10(d), -10, 1))]), C.c[3], 2);
+    });
+    const lp = ui.loop(() => {
+      const h = 0.001; for (let k = 0; k < sp.v * 12; k++) { step(A, h); step(Bs, h); t += h; }
+      A.forEach((b, i) => { trails[i].push([b[0], b[1]]); if (trails[i].length > 900) trails[i].shift(); });
+      const d = Math.hypot(...[0, 1, 2].flatMap((i) => [A[i][0] - Bs[i][0], A[i][1] - Bs[i][1]])); hist.push([t, d || 1e-12]); if (hist.length > 4000) hist.splice(0, 2);
+      stats({ Time: t.toFixed(1), "Twin gap": f2(d), "Energy error": f2(Math.abs((energy(A) - E0) / E0)) });
+      cv.draw(); chart.draw();
+    });
+    const play = ui.play(lp, "Run", "Pause"); ui.button("Restart", () => { reset(); }); reset(); lp.start(); play.sync();
+  };
+
+  /* ---------- Riemann zeta zeros ---------- */
+  tools["zeta"] = (ui) => {
+    const theta = (t) => (t / 2) * Math.log(t / (2 * Math.PI)) - t / 2 - Math.PI / 8 + 1 / (48 * t) + 7 / (5760 * t ** 3);
+    // Hardy's Z(t) by the Riemann–Siegel formula with two correction terms. Z(t) is real and has the same zeros as zeta on the critical line.
+    const Phi = (p) => Math.cos(2 * Math.PI * (p * p - p - 1 / 16)) / Math.cos(2 * Math.PI * p);
+    const d3 = (p) => { let q = p; if (Math.abs(Math.cos(2 * Math.PI * q)) < 1e-3) q += 2e-3; const e = 1e-3; return (Phi(q + 2 * e) - 2 * Phi(q + e) + 2 * Phi(q - e) - Phi(q - 2 * e)) / (2 * e ** 3); };
+    const Z = (t) => { const a = Math.sqrt(t / (2 * Math.PI)), N = Math.floor(a), p = a - N, th = theta(t); let s = 0; for (let n = 1; n <= N; n++) s += Math.cos(th - t * Math.log(n)) / Math.sqrt(n); const u = Math.pow(t / (2 * Math.PI), -0.25); return 2 * s + (N % 2 ? 1 : -1) * u * (Phi(p) - (u * u * d3(p)) / (96 * Math.PI ** 2)); };
+    const zeros = []; { let prev = Z(10), t = 10; while (t < 300) { const nt = t + 0.02, v = Z(nt); if (prev * v < 0) { let a = t, b = nt; for (let k = 0; k < 40; k++) { const c = (a + b) / 2; Z(a) * Z(c) <= 0 ? (b = c) : (a = c); } zeros.push((a + b) / 2); } prev = v; t = nt; } }
+    const KNOWN = [14.134725, 21.02204, 25.010858, 30.424876, 32.935062, 37.586178, 40.918719, 43.327073, 48.005151, 49.773832];
+    const T = ui.slider("Height on the critical line (t up to)", 20, 120, 1, 50, () => { a.draw(); b.draw(); show(); });
+    const K = ui.slider("Zeros used for the prime staircase", 0, Math.min(150, zeros.length), 1, 10, () => c.draw());
+    ui.text("Top: Hardy's Z(t), which crosses zero exactly where zeta has a zero on the critical line. Middle: zeta(½ + it) traced in the complex plane; each zero is a pass through the centre. Bottom: the prime-counting staircase rebuilt from the zeros.");
+    const stats = ui.stats();
+    const show = () => { const n = zeros.filter((z) => z <= T.v).length, err = Math.max(...KNOWN.map((k, i) => Math.abs((zeros[i] ?? 0) - k))); stats({ "Zeros up to t": n, "First zero": zeros[0].toFixed(3), "Largest error vs published": err.toExponential(1), "Zeros found to t=300": zeros.length }); };
+    const a = ui.canvas("Hardy's Z function along the critical line, with its zeros marked.", 0.38, (g, w, h, C) => {
+      const ax = axes(g, w, h, C, { x: [10, T.v], y: [-4, 4] }), pts = []; for (let i = 0; i <= 600; i++) { const t = 10 + (T.v - 10) * i / 600; pts.push([ax.X(t), ax.Y(clamp(Z(t), -4, 4))]); }
+      g.strokeStyle = C.line; g.beginPath(); g.moveTo(ax.X(10), ax.Y(0)); g.lineTo(ax.X(T.v), ax.Y(0)); g.stroke(); line(g, pts, C.c[0], 2);
+      g.fillStyle = C.c[1]; zeros.filter((z) => z <= T.v).forEach((z) => { g.beginPath(); g.arc(ax.X(z), ax.Y(0), 3.5, 0, 7); g.fill(); });
+    });
+    const b = ui.canvas("The values of zeta along the critical line, drawn as a path in the complex plane.", 0.6, (g, w, h, C) => {
+      g.fillStyle = C.bg; g.fillRect(0, 0, w, h); const s = Math.min(w, h) / 8, X = (x) => w / 2 + x * s, Y = (y) => h / 2 - y * s;
+      g.strokeStyle = C.line; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.moveTo(X(0), 0); g.lineTo(X(0), h); g.stroke();
+      const pts = []; for (let i = 0; i <= 1600; i++) { const t = 10 + (T.v - 10) * i / 1600, z = Z(t), th = theta(t); pts.push([X(clamp(z * Math.cos(th), -4, 4)), Y(clamp(-z * Math.sin(th), -4, 4))]); }
+      line(g, pts, C.c[2], 1.6); g.fillStyle = C.c[1]; g.beginPath(); g.arc(X(0), Y(0), 4, 0, 7); g.fill(); g.fillStyle = C.mut; g.fillText("0", X(0) + 7, Y(0) - 7);
+    });
+    // Chebyshev's psi(x) and Riemann's explicit formula: psi(x) ≈ x − Σ 2 Re(x^ρ / ρ) − log 2π − ½ log(1 − x⁻²).
+    const vm = (n) => { for (let p = 2; p * p <= n; p++) if (n % p === 0) { let q = n; while (q % p === 0) q /= p; return q === 1 ? Math.log(p) : 0; } return n > 1 ? Math.log(n) : 0; };
+    const c = ui.canvas("The prime staircase psi(x) and Riemann's explicit formula built from the chosen number of zeros.", 0.38, (g, w, h, C) => {
+      const X0 = 2, X1 = 50, ax = axes(g, w, h, C, { x: [X0, X1], y: [0, 55] }), st = []; let s = 0;
+      for (let n = 2; n <= X1; n++) { st.push([ax.X(n), ax.Y(s)]); s += vm(n); st.push([ax.X(n), ax.Y(s)]); }
+      line(g, st, C.mut, 2);
+      const pts = []; for (let i = 0; i <= 700; i++) { const x = X0 + (X1 - X0) * i / 700, lx = Math.log(x); let v = x - Math.log(2 * Math.PI) - 0.5 * Math.log(1 - 1 / (x * x));
+        for (let k = 0; k < K.v; k++) { const gm = zeros[k], r = Math.sqrt(x), ang = gm * lx, re = r * Math.cos(ang), im = r * Math.sin(ang), den = 0.25 + gm * gm; v -= 2 * (re * 0.5 + im * gm) / den; }
+        pts.push([ax.X(x), ax.Y(v)]); }
+      line(g, pts, C.c[0], 2);
+    });
+    show();
+  };
+
+  /* ---------- Genetic drift and selection ---------- */
+  tools["genetic-drift"] = (ui) => {
+    const N = ui.slider("Population size (gene copies)", 10, 2000, 10, 100, () => run());
+    const p0 = ui.slider("Starting share of the variant", 0.01, 0.99, 0.01, 0.5, () => run(), { fmt: (v) => Math.round(v * 100) + "%" });
+    const s = ui.slider("Selection advantage", -0.1, 0.1, 0.005, 0, () => run(), { fmt: (v) => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%" });
+    const L = ui.slider("Populations side by side", 1, 40, 1, 20, () => run());
+    const G = ui.slider("Generations", 50, 1000, 50, 200, () => run());
+    ui.button("Run again", () => run(), { primary: true });
+    const stats = ui.stats(); let lines = [], seed = 1;
+    const binom = (n, p, r) => { if (n < 60) { let k = 0; for (let i = 0; i < n; i++) if (r() < p) k++; return k; } const m = n * p, sd = Math.sqrt(n * p * (1 - p)); return clamp(Math.round(m + sd * r.n()), 0, n); };
+    const cv = ui.canvas("The share of the variant in each population, generation by generation.", 0.55, (g, w, h, C) => {
+      const ax = axes(g, w, h, C, { x: [0, G.v], y: [0, 1], fy: (v) => Math.round(v * 100) + "%" });
+      lines.forEach((l, i) => line(g, l.map((v, k) => [ax.X(k), ax.Y(v)]), C.c[i % 10], 1.4));
+    });
+    function run() {
+      const r = rng(seed++), n = N.v, out = [];
+      for (let j = 0; j < L.v; j++) { let p = p0.v; const l = [p]; for (let k = 0; k < G.v; k++) { const w = (p * (1 + s.v)) / (p * (1 + s.v) + (1 - p)); p = binom(n, w, r) / n; l.push(p); } out.push(l); }
+      lines = out; const fixed = out.filter((l) => l[l.length - 1] === 1).length, lost = out.filter((l) => l[l.length - 1] === 0).length;
+      // Kimura's diffusion formula for the chance of fixation, in its form for n gene copies: (1 − e^(−2nsp)) / (1 − e^(−2ns)).
+      const S = n * s.v, kim = Math.abs(S) < 1e-9 ? p0.v : (1 - Math.exp(-2 * S * p0.v)) / (1 - Math.exp(-2 * S));
+      stats({ "Took over": `${fixed} of ${L.v}`, "Died out": `${lost} of ${L.v}`, "Still mixed": `${L.v - fixed - lost} of ${L.v}`, "Kimura's predicted chance of taking over": Math.round(kim * 100) + "%" });
+      cv.draw();
+    }
+    run();
+  };
+
+  /* ---------- PID controller ---------- */
+  tools["pid"] = (ui) => {
+    const kp = ui.slider("Proportional, P", 0, 10, 0.1, 2, () => sim()), ki = ui.slider("Integral, I", 0, 5, 0.05, 0.5, () => sim()), kd = ui.slider("Derivative, D", 0, 5, 0.05, 1, () => sim());
+    const wind = ui.slider("Wind pushing down", 0, 3, 0.1, 1, () => sim()), noise = ui.slider("Sensor noise", 0, 0.3, 0.01, 0, () => sim());
+    const row = ui.row(); ui.button("P only", () => { kp.v = 3; ki.v = 0; kd.v = 0; sim(); }, { in: row }); ui.button("PD", () => { kp.v = 3; ki.v = 0; kd.v = 2; sim(); }, { in: row }); ui.button("Well tuned", () => { kp.v = 3.2; ki.v = 1.2; kd.v = 2.4; sim(); }, { in: row });
+    const stats = ui.stats(); let res = null;
+    const cv = ui.canvas("A drone's height over time as the controller steers it to the target, with the motor's effort below.", 0.62, (g, w, h, C) => {
+      if (!res) return; const top = h * 0.62, ax = axes(g, w, top, C, { x: [0, 20], y: [0, 2] }); g.strokeStyle = C.c[2]; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(ax.X(0), ax.Y(1)); g.lineTo(ax.X(20), ax.Y(1)); g.stroke(); g.setLineDash([]);
+      line(g, res.y.map((v, i) => [ax.X(i * res.dt), ax.Y(clamp(v, 0, 2))]), C.c[0], 2.2);
+      g.save(); g.translate(0, top); const bx = axes(g, w, h - top, C, { x: [0, 20], y: [0, 4] }); line(g, res.u.map((v, i) => [bx.X(i * res.dt), bx.Y(clamp(v, 0, 4))]), C.c[1], 1.6); g.restore();
+      g.fillStyle = C.mut; g.fillText("height (target dashed)", 52, 18); g.fillText("motor effort", 52, top + 16);
+    });
+    function sim() {
+      const dt = 0.01, n = 2000, r = rng(7), y = [], u = []; let x = 0, v = 0, I = 0, prev = 0, peak = 0, settle = 0;
+      for (let k = 0; k < n; k++) {
+        const meas = x + noise.v * r.n(), e = 1 - meas; I = clamp(I + e * dt, -5, 5); const d = k ? (e - prev) / dt : 0; prev = e;
+        const thrust = clamp(kp.v * e + ki.v * I + kd.v * d + 1, 0, 4); // the +1 roughly holds the drone up against gravity
+        const a = thrust - 1 - wind.v * 0.3 - 0.4 * v; v += a * dt; x = Math.max(0, x + v * dt); if (x === 0 && v < 0) v = 0;
+        y.push(x); u.push(thrust); peak = Math.max(peak, x); if (Math.abs(x - 1) > 0.05) settle = (k + 1) * dt;
+      }
+      res = { y, u, dt }; const end = y.slice(-200).reduce((s2, q) => s2 + q, 0) / 200;
+      stats({ Overshoot: Math.max(0, Math.round((peak - 1) * 100)) + "%", "Settles within 5% after": settle >= 19.9 ? "never, in 20 s" : settle.toFixed(1) + " s", "Final error": Math.round((1 - end) * 100) + "%" });
+      cv.draw();
+    }
+    sim();
+  };
+})();

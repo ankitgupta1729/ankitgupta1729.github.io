@@ -5,8 +5,8 @@ import { GROUPS, TOOLS, toolsIn } from "../../data/tools";
 import { existsSync } from "node:fs";
 const shot = (s: string) => existsSync(`public/play/shots/${s}.webp`);
 ---
-<BaseLayout title="AI playground" description={`${TOOLS.length} hands-on AI tools that run in your browser: object detection, image generation, GANs, autoencoders, language models, reinforcement learning and more.`}>
-  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">AI playground</h1><p class="mt-3 max-w-2xl text-lg">{TOOLS.length} working tools, from object detection to image generation. They run on your own device, so nothing you draw, type or upload is sent anywhere.</p>
+<BaseLayout title="AI and science playground" description={`${TOOLS.length} hands-on tools that run in your browser: object detection, image generation, language models and reinforcement learning, plus orbits, chaos, the Riemann zeros, evolution and control engineering.`}>
+  <section class="aurora"><div class="wrap py-12"><h1 class="font-serif text-4xl font-bold sm:text-[2.9rem]">AI and science playground</h1><p class="mt-3 max-w-2xl text-lg">{TOOLS.length} working tools, from object detection to image generation. They run on your own device, so nothing you draw, type or upload is sent anywhere.</p>
     <div class="mt-6 max-w-xl"><label for="tq" class="sr-only">Find a tool</label><input id="tq" type="search" class="field !min-h-12 !bg-white !text-gray-900" placeholder="Find a tool: GAN, sentiment, SQL…" autocomplete="off" /></div></div></section>
   <section class="wrap py-10">
     <nav class="mb-8 flex flex-wrap gap-2" aria-label="Kinds of tool">{GROUPS.map((g) => <a href={`#${g.id}`} class="filter-chip">{g.name}</a>)}</nav>

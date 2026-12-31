@@ -300,6 +300,8 @@ dialog::backdrop { background: rgb(13 17 48 / 0.6); }
 /* ---------- AI playground ---------- */
 .lab-grid { display: grid; gap: 1.5rem; align-items: start; }
 .lab-stage, .lab-side { min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
+/* The playground's stage grows with its content; the 3D lab's fixed-height stage below shares the class name. */
+.lab-grid > .lab-stage { height: auto; overflow: visible; }
 .lab-side { border: 1px solid var(--color-gray-200); border-radius: 0.875rem; padding: 1.25rem; background: #fff; }
 .dark .lab-side { border-color: rgb(255 255 255 / 0.12); background: rgb(255 255 255 / 0.035); }
 @media (min-width: 1024px) { .lab-grid { grid-template-columns: minmax(0, 1fr) 21rem; gap: 2rem; } }
