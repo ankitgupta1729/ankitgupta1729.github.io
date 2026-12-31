@@ -1178,6 +1178,95 @@
   ]
  },
  {
+  "group": "News and journalism",
+  "id": "news",
+  "channels": [
+   {
+    "h": "DDnews",
+    "n": "DD News",
+    "d": "Doordarshan's news channel, India's public broadcaster.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "SansadTV",
+    "n": "Sansad TV",
+    "d": "Parliament of India: debates, committees and explainers.",
+    "s": [
+     "politics",
+     "law"
+    ]
+   },
+   {
+    "h": "BBCHindi",
+    "n": "BBC News Hindi",
+    "d": "The BBC's news service in Hindi.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "NDTV",
+    "n": "NDTV",
+    "d": "National news, interviews and debates from NDTV.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "TheEconomicTimes",
+    "n": "The Economic Times",
+    "d": "Business, markets and the economy.",
+    "s": [
+     "economics",
+     "finance"
+    ]
+   },
+   {
+    "h": "TheLallantop",
+    "n": "The Lallantop",
+    "d": "News and explainers in Hindi.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "newslaundry",
+    "n": "Newslaundry",
+    "d": "Independent, reader-funded news and media criticism.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "thenewsminute",
+    "n": "The News Minute",
+    "d": "Independent news with a focus on South India.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "TheWireNews",
+    "n": "The Wire",
+    "d": "Independent news and long interviews.",
+    "s": [
+     "politics"
+    ]
+   },
+   {
+    "h": "AltNewsVideos",
+    "n": "Alt News",
+    "d": "Fact-checks of viral claims and videos.",
+    "s": [
+     "politics",
+     "technology"
+    ]
+   }
+  ]
+ },
+ {
   "group": "Exams in India",
   "id": "exams",
   "channels": [
@@ -1294,6 +1383,84 @@
     "d": "Lectures from the Institute of Mathematical Sciences, Chennai.",
     "x": [
      "imsc"
+    ]
+   },
+   {
+    "h": "GATEOverflowofficial",
+    "n": "GATE Overflow",
+    "d": "GATE computer science questions, solved and discussed.",
+    "s": [
+     "technology"
+    ],
+    "x": [
+     "gate"
+    ]
+   },
+   {
+    "h": "JennyslecturesCSIT",
+    "n": "Jenny's Lectures CS IT",
+    "d": "Clear lectures on data structures, DBMS and more.",
+    "s": [
+     "technology"
+    ],
+    "x": [
+     "gate",
+     "interview"
+    ]
+   },
+   {
+    "h": "KNOWLEDGEGATE_kg",
+    "n": "KnowledgeGate by Sanchit Sir",
+    "d": "GATE and university computer science, in Hindi and English.",
+    "s": [
+     "technology"
+    ],
+    "x": [
+     "gate"
+    ]
+   },
+   {
+    "h": "gate_academy",
+    "n": "GATE ACADEMY",
+    "d": "GATE lessons for engineering branches.",
+    "s": [
+     "technology"
+    ],
+    "x": [
+     "gate"
+    ]
+   },
+   {
+    "h": "DrishtiIASvideos",
+    "n": "Drishti IAS Hindi",
+    "d": "UPSC current affairs and lessons in Hindi.",
+    "s": [
+     "politics"
+    ],
+    "x": [
+     "upsc"
+    ]
+   },
+   {
+    "h": "TheMrunalPatel",
+    "n": "Mrunal Patel",
+    "d": "Economy and polity for UPSC, explained in depth.",
+    "s": [
+     "economics"
+    ],
+    "x": [
+     "upsc"
+    ]
+   },
+   {
+    "h": "AmitKhuranaSir",
+    "n": "Amit Khurana",
+    "d": "Discrete maths and theory of computation for GATE.",
+    "s": [
+     "mathematics"
+    ],
+    "x": [
+     "gate"
     ]
    }
   ]
