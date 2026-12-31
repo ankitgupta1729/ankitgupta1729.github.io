@@ -1,5 +1,276 @@
 [
  {
+  "date": "2026-12-31",
+  "at": "2026-12-31T10:38:17.202Z",
+  "totals": {
+   "w": 48,
+   "r": 184,
+   "s": 2,
+   "l": 7
+  },
+  "examItems": 27,
+  "headlines": 225,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 155,
+  "builds": 39,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "politics",
+    "n": 38,
+    "top": [
+     {
+      "t": "JNU Case LIVE Updates | JNU Engineering Student Murdered By Roommate Over Mental Harassment: Police",
+      "u": "https://www.youtube.com/watch?v=MNrCwTSpjDE",
+      "k": "w"
+     },
+     {
+      "t": "JNU Case | JNU Engineering Student Murdered By Roommate Over Mental Harassment: Police",
+      "u": "https://www.youtube.com/watch?v=Jb7XeBcyLW0",
+      "k": "w"
+     },
+     {
+      "t": "Hasin Jahan vs Mohammed Shami? LIVE: Hasin's Election Plan Ahead of UP Polls 2027 | UP Election News",
+      "u": "https://www.youtube.com/watch?v=87eVrl4onNA",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "technology",
+    "n": 33,
+    "top": [
+     {
+      "t": "✨GATE CS 2027 Crash Course | DBMS – Normalization | Live Class at 6:30 PM | KnowledgeGate",
+      "u": "https://www.youtube.com/watch?v=M2U14eZK8T0",
+      "k": "w"
+     },
+     {
+      "t": "Live 10: Algorithms | Asymptotic analysis • Recurrences and divide-and-conquer • Sorting",
+      "u": "https://www.youtube.com/watch?v=m7ZHfTlSKJw",
+      "k": "w"
+     },
+     {
+      "t": "Vercel's Skill Directory Just Got Hijacked",
+      "u": "https://www.youtube.com/watch?v=d27MxVdDF9c",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 20,
+    "top": [
+     {
+      "t": "Coming Up at NASA in 2027",
+      "u": "https://www.youtube.com/watch?v=aZEWgsQIHMI",
+      "k": "w"
+     },
+     {
+      "t": "This year at ESA | 2026",
+      "u": "https://www.youtube.com/watch?v=uuYGGychm28",
+      "k": "w"
+     },
+     {
+      "t": "Lunar phases | Earth and space science | Khan Academy",
+      "u": "https://www.youtube.com/watch?v=CKNXeln5LUc",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 19,
+    "top": [
+     {
+      "t": "How to prevent type 2 diabetes | Mayo Clinic Health Matters Podcast",
+      "u": "https://www.youtube.com/watch?v=2S8zETtPdmc",
+      "k": "w"
+     },
+     {
+      "t": "Leading up, down, and out: Optimizing your influence | Mayo Clinic On Human Optimization E76",
+      "u": "https://www.youtube.com/watch?v=Q8Qg8q4nCjM",
+      "k": "w"
+     },
+     {
+      "t": "Transformational leadership: Bold change and lasting impact | Mayo Clinic On Human Optimization E75",
+      "u": "https://www.youtube.com/watch?v=b085z-4sNZA",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 17,
+    "top": [
+     {
+      "t": "Nigerian billionaire Dangote’s ambitious refinery plan in Kenya faces land rights test",
+      "u": "https://news.mongabay.com/2026/12/nigerian-billionaire-dangotes-ambitious-refinery-plan-in-kenya-faces-land-rights-test/",
+      "k": "r"
+     },
+     {
+      "t": "Officially declared extinct in 2026: A look back at some of the species we lost",
+      "u": "https://news.mongabay.com/short-article/2026/12/officially-declared-extinct-in-2026-a-look-back-at-some-of-the-species-we-lost/",
+      "k": "r"
+     },
+     {
+      "t": "The local costs of mining in 2026",
+      "u": "https://news.mongabay.com/short-article/2026/12/the-local-costs-of-mining-in-2026/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 16,
+    "top": [
+     {
+      "t": "Preview iOS apps in Codex Cloud",
+      "u": "https://www.youtube.com/watch?v=jL8TOX4IxLQ",
+      "k": "w"
+     },
+     {
+      "t": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+      "u": "https://www.youtube.com/watch?v=RlczppXDDs8",
+      "k": "w"
+     },
+     {
+      "t": "Preserving Japanese woodworking with Claude",
+      "u": "https://www.youtube.com/watch?v=zr6kxzhLTU0",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 16,
+    "top": [
+     {
+      "t": "Is 2027 the End of the Trade Wars?",
+      "u": "https://www.youtube.com/watch?v=qEgIva8B2OA",
+      "k": "w"
+     },
+     {
+      "t": "FTSE 100 heads for 10% gain in 2026; Oil price jumps 5% as Trump ‘weighs fresh attacks on Iran’ - business live",
+      "u": "https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates",
+      "k": "r"
+     },
+     {
+      "t": "Household energy bills forecast to fall in spring - but by just 1%",
+      "u": "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 11,
+    "top": [
+     {
+      "t": "The Deadliest Radiation Problem No One Knows About",
+      "u": "https://www.youtube.com/watch?v=_lvztttSpS8",
+      "k": "w"
+     },
+     {
+      "t": "The Bizarre Worldwide Hum Only Some People Can Hear",
+      "u": "https://www.youtube.com/watch?v=n0xHyQh5eIo",
+      "k": "w"
+     },
+     {
+      "t": "The Year Reality Got Stranger | Best of Aperture 2026",
+      "u": "https://www.youtube.com/watch?v=8wT8BvHCZCY",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "data-science",
+    "n": 10,
+    "top": [
+     {
+      "t": "AI System Design Studio Launch For Community For FREE",
+      "u": "https://www.youtube.com/watch?v=ATWGlP211no",
+      "k": "w"
+     },
+     {
+      "t": "Cybersecurity Simply Explained",
+      "u": "https://www.youtube.com/watch?v=fwroGdpo7ew",
+      "k": "w"
+     },
+     {
+      "t": "Build an AI Invoice Reader with BharatGen Patram 1.5 | Hands-On Document AI",
+      "u": "https://www.youtube.com/watch?v=TUlAKemPJtU",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "finance",
+    "n": 8,
+    "top": [
+     {
+      "t": "Foreign Direct Investment – Digitisation and Retrieval of Old Records",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64295",
+      "k": "r"
+     },
+     {
+      "t": "Cross-border and FX services – Structured Customer Service interface mechanism with the Reserve Bank of India (RBI)",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64294",
+      "k": "r"
+     },
+     {
+      "t": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026",
+      "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64293",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "law",
+    "n": 8,
+    "top": [
+     {
+      "t": "Suprabhat | सुप्रभात | 31 December, 2026",
+      "u": "https://www.youtube.com/watch?v=lHwnb7KZqsM",
+      "k": "w"
+     },
+     {
+      "t": "Sansad TV extends warm Birthday wishes to Arvind Ganpat Sawant, MP, Lok Sabha | 31 December, 2026",
+      "u": "https://www.youtube.com/watch?v=1vXuEwr40nQ",
+      "k": "w"
+     },
+     {
+      "t": "Sansad TV extends warm Birthday wishes to Santosh Pandey, MP, Lok Sabha | 31 December, 2026",
+      "u": "https://www.youtube.com/watch?v=kkmttQ0U6Fc",
+      "k": "w"
+     }
+    ]
+   },
+   {
+    "slug": "biology",
+    "n": 7,
+    "top": [
+     {
+      "t": "Top Biochemistry Stories of 2026",
+      "u": "https://www.the-scientist.com/top-biochemistry-stories-of-2026-75401",
+      "k": "r"
+     },
+     {
+      "t": "Study identifies invasive plants that can intensify wildfires in Chile",
+      "u": "https://phys.org/news/2026-12-invasive-wildfires-chile.html",
+      "k": "r"
+     },
+     {
+      "t": "A simple model could explain why some plant roots grow in waves",
+      "u": "https://phys.org/news/2026-12-simple-roots.html",
+      "k": "r"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-30",
   "at": "2026-12-30T10:35:34.794Z",
   "totals": {
