@@ -103,9 +103,7 @@
  },
  "Harvard Law Review": {
   "ok": "2026-12-31",
-  "n": 10,
-  "bad": "2026-12-31",
-  "why": "HTTP 403"
+  "n": 10
  },
  "History Today": {
   "ok": "2026-12-31",
@@ -159,7 +157,7 @@
  },
  "Liberty Street Economics": {
   "ok": "2026-12-31",
-  "n": 71
+  "n": 100
  },
  "Lilian Weng": {
   "ok": "2026-12-31",
@@ -191,7 +189,9 @@
  },
  "Philosophy Now": {
   "ok": "2026-12-31",
-  "n": 27
+  "n": 27,
+  "bad": "2026-12-31",
+  "why": "fetch failed"
  },
  "Planetary Society": {
   "ok": "2026-12-31",
@@ -365,7 +365,7 @@
  },
  "Simon Willison": {
   "ok": "2026-12-31",
-  "n": 29
+  "n": 28
  },
  "Sky & Telescope": {
   "ok": "2026-12-31",
@@ -483,6 +483,6 @@
  },
  "eLife digests": {
   "ok": "2026-12-31",
-  "n": 28
+  "n": 99
  }
 }
