@@ -103,7 +103,9 @@
  },
  "Harvard Law Review": {
   "ok": "2026-12-31",
-  "n": 10
+  "n": 10,
+  "bad": "2026-12-31",
+  "why": "HTTP 403"
  },
  "History Today": {
   "ok": "2026-12-31",
