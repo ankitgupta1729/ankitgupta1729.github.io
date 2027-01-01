@@ -9,7 +9,10 @@ const raw = (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { updat
 export const UPDATED = raw.updated;
 export const TODAY = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
 export const JOBS = raw.jobs.filter((j) => !j.e || j.e >= TODAY).sort((a, b) => (b.p || "").localeCompare(a.p || "") || a.id.localeCompare(b.id));
-export const KINDS = [...new Map((RAW as [string, string, RegExp][]).map(([id, name]) => [id, { id, name }])).values(), { id: "other", name: "Other work" }];
+/** The order readers see. RAW's own order is the order in which titles are tested, so a kind missing here goes after these. */
+const ORDER = ["software-engineer", "qa", "security", "data-analyst", "data-scientist", "data-engineer", "ml-engineer", "ai-engineer", "mlops", "devops", "it-support", "hardware", "product", "design", "finance", "sales", "support", "people"];
+const place = (id: string) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
+export const KINDS = [...[...new Map((RAW as [string, string, RegExp][]).map(([id, name]) => [id, { id, name }])).values()].sort((a, b) => place(a.id) - place(b.id)), { id: "other", name: "Other work" }];
 export const kindName = (id: string) => KINDS.find((k) => k.id === id)?.name ?? "Other work";
 export const EMPLOYERS = new Set(JOBS.map((j) => j.o)).size;
 /** Hand-checked notices first, then the ones the two official feeds bring. Sorted by the day they close. */
