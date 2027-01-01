@@ -14,7 +14,6 @@ videos:
   - HdHlfiOAJyE | Finance Theory I, a full MIT course | MIT OpenCourseWare | PLUl4u3cNGP63B2lDhyKOsImI7FjCf6eDW
 refs:
   - Institute of Chartered Accountants of India, with free study material | https://www.icai.org/
-  - NSE Academy | https://www.nseindia.com/learn/nse-academy
   - SEBI's site for investors, with free lessons | https://investor.sebi.gov.in/
   - Reserve Bank of India, rules and reports | https://www.rbi.org.in/
   - Aswath Damodaran's free valuation material | https://pages.stern.nyu.edu/~adamodar/
