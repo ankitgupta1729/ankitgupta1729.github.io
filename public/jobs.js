@@ -139,7 +139,7 @@
   const v = store.get("jobsVisit", null); since = v ? (v.now === today ? v.before : v.now) : today; if (!v || v.now !== today) store.set("jobsVisit", { now: today, before: since });
   fromUrl(); drawSkills();
   fetch(url("jobs/data.json")).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
-    J = d.jobs.filter((j) => !j.e || j.e >= today).map(index); const turn = new Map(); J.forEach((j) => { const k = j.p + j.o, n = turn.get(k) || 0; turn.set(k, n + 1); j._r = n; }); // on one day, employers take turns byId = new Map(J.map((j) => [j.id, j])); ready = true; const n = J.filter((j) => j.f > since).length; $("nnew").textContent = n ? `(${n})` : "";
+    J = d.jobs.filter((j) => !j.e || j.e >= today).map(index); const turn = new Map(); J.forEach((j) => { const k = j.p + j.o, n = turn.get(k) || 0; turn.set(k, n + 1); j._r = n; }); /* on one day, employers take turns */ byId = new Map(J.map((j) => [j.id, j])); ready = true; const n = J.filter((j) => j.f > since).length; $("nnew").textContent = n ? `(${n})` : "";
     const h = hash(); if (h) { if (byId.has(h)) open = h; else toast("That job is no longer on the employer's board"); } draw(); if (open) { const li = refocus(open, ".jt"); li && li.scrollIntoView({ block: "start" }); }
   }).catch(() => { $("jhint").textContent = "The full list couldn't be loaded. These are the newest jobs. Check your connection and reload to search."; });
 })();
