@@ -1,4 +1,5 @@
 [
+ "FAIL biology Nature Biotechnology empty",
  "FAIL space NASA JPL HTTP 403",
  "ok   ai Ars Technica 14",
  "ok   ai Berkeley AI Research 10",
@@ -22,7 +23,6 @@
  "ok   ailabs OpenAI 1363",
  "ok   biology EMBL 10",
  "ok   biology MIT News 50",
- "ok   biology Nature Biotechnology 6",
  "ok   biology PLOS Biology 28",
  "ok   biology Phys.org 30",
  "ok   biology Quanta Magazine 5",
