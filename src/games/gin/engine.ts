@@ -47,7 +47,7 @@ function fits(m: number[], c: number): boolean {
   const lo = rank(m[0]), hi = rank(m[m.length - 1]); return suit(c) === suit(m[0]) && (rank(c) === lo - 1 || rank(c) === hi + 1);
 }
 
-export interface Layoff { defMelds: number[][]; defDead: number[]; laid: number[]; dw: number }
+export interface Layoff { defMelds: number[][]; defDead: number[]; laid: number[]; dw: number; knockerMelds: number[][] }
 // The defender arranges their cards and lays deadwood onto the knocker's melds in the way that leaves the least deadwood.
 export function layoff(knockerMelds: number[][], defender: number[]): Layoff {
   const melds = allMelds(defender), n = defender.length; let best: Layoff | null = null;
@@ -55,7 +55,7 @@ export function layoff(knockerMelds: number[][], defender: number[]): Layoff {
     const km = knockerMelds.map((m) => [...m]); let left = [...dead], laid: number[] = [], moved = true;
     while (moved) { moved = false; for (const c of [...left].sort((a, b) => Number(isRunFit(km, b)) - Number(isRunFit(km, a)))) { const m = km.find((x) => fits(x, c)); if (m) { m.push(c); m.sort((a, b) => rank(a) - rank(b)); left = left.filter((x) => x !== c); laid.push(c); moved = true; } } }
     const dw = left.reduce((s, c) => s + value(c), 0);
-    if (!best || dw < best.dw) best = { defMelds: chosen.map(sortMeld), defDead: sortCards(left), laid, dw };
+    if (!best || dw < best.dw) best = { defMelds: chosen.map(sortMeld), defDead: sortCards(left), laid, dw, knockerMelds: km };
   };
   const walk = (start: number, used: Set<number>, chosen: number[][]) => {
     tryDead(chosen, defender.filter((c) => !used.has(c)));
