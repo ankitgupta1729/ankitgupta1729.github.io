@@ -365,7 +365,7 @@
     const D = [[1, 0], [0, 1], [-1, 0], [0, -1]];
     const place = (ds) => { const p = [[0, 0]], seen = new Set(["0,0"]); let x = 0, y = 0, h = 0; for (const t of ds) { h = (h + t + 4) % 4; x += D[h][0]; y += D[h][1]; const k = x + "," + y; if (seen.has(k)) return null; seen.add(k); p.push([x, y]); } return p; };
     const energy = (p) => { const at = new Map(p.map((q, i) => [q[0] + "," + q[1], i])); let e = 0; p.forEach((q, i) => { if (seq[i] !== "H") return; for (const [dx, dy] of D) { const j = at.get(q[0] + dx + "," + (q[1] + dy)); if (j != null && j > i + 1 && seq[j] === "H") e--; } }); return e; };
-    function reset() { seq = SEQS[+pick.v][0]; dirs = Array(seq.length - 1).fill(0); cur = place(dirs); curE = bestE = energy(cur); best = cur; steps = 0; temp = T0.v; r = rng(seed++); lp.stop(); pb && pb.sync(); report(); cv.draw(); }
+    function reset() { seq = SEQS[+pick.v][0]; dirs = Array(seq.length - 1).fill(0); cur = place(dirs); curE = bestE = energy(cur); best = cur; steps = 0; temp = T0.v; r = rng(seed++); seen = []; lp.stop(); pb && pb.sync(); report(); cv.draw(); fv && fv.draw(); }
     const cv = ui.canvas("The best fold found so far on a square grid. Dark beads are H (they avoid water), light beads are P. Each dashed red link is an H–H contact, worth one point.", 0.8, (g, w, h, C) => {
       const p = best; if (!p.length) return; const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
       const s = Math.min((w - 40) / (maxx - minx + 1), (h - 40) / (maxy - miny + 1), 46), X = (q) => w / 2 + (q[0] - (minx + maxx) / 2) * s, Y = (q) => h / 2 - (q[1] - (miny + maxy) / 2) * s;
@@ -374,15 +374,23 @@
       g.setLineDash([]); g.strokeStyle = C.mut; g.lineWidth = 3; g.beginPath(); p.forEach((q, i) => (i ? g.lineTo(X(q), Y(q)) : g.moveTo(X(q), Y(q)))); g.stroke();
       p.forEach((q, i) => { g.beginPath(); g.arc(X(q), Y(q), s * 0.3, 0, 7); g.fillStyle = seq[i] === "H" ? C.ink : C.bg; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke(); });
     });
+    // The funnel: every fold the search keeps, plotted as energy against how many of the best fold's contacts it already has.
+    let seen = [];
+    const contacts = (p) => { const at = new Map(p.map((q, i) => [q[0] + "," + q[1], i])), out = new Set(); p.forEach((q, i) => { if (seq[i] !== "H") return; for (const [dx, dy] of D) { const j = at.get(q[0] + dx + "," + (q[1] + dy)); if (j != null && j > i + 1 && seq[j] === "H") out.add(i + "-" + j); } }); return out; };
+    const fv = ui.canvas("The folding funnel: each dot is a fold the search kept, with its energy (down is better) against the share of the best fold's contacts it has. A funnel shape means the search is steered towards the best fold rather than finding it by luck.", 0.55, (g, w, h, C) => {
+      const bc = contacts(best), lo = Math.min(-1, bestE), ax = axes(g, w, h, C, { x: [0, 1], y: [lo, 0], fx: (v) => Math.round(v * 100) + "%" });
+      if (!bc.size) { g.fillStyle = C.mut; g.fillText("Press Fold to fill this chart", 60, h / 2); return; }
+      g.fillStyle = C.c[0]; g.globalAlpha = 0.35; for (const f of seen) { let k = 0; for (const c of f.c) if (bc.has(c)) k++; g.fillRect(ax.X(k / bc.size) - 2, ax.Y(f.e) - 2, 4, 4); } g.globalAlpha = 1;
+    });
     // Simulated annealing over the chain's turns: change one turn (or two, for a crankshaft), keep the move if the chain still doesn't cross itself and the energy test passes.
     const lp = ui.loop(() => {
       for (let k = 0; k < speed.v; k++) {
         const nd = [...dirs], i = Math.floor(r() * nd.length); nd[i] = [-1, 0, 1][Math.floor(r() * 3)]; if (r() < 0.3 && i + 1 < nd.length) nd[i + 1] = [-1, 0, 1][Math.floor(r() * 3)];
         const p = place(nd); if (!p) continue; const e = energy(p);
-        if (e <= curE || r() < Math.exp((curE - e) / temp)) { dirs = nd; cur = p; curE = e; if (e < bestE) { bestE = e; best = p; } }
+        if (e <= curE || r() < Math.exp((curE - e) / temp)) { dirs = nd; cur = p; curE = e; if (e < bestE) { bestE = e; best = p; } if (r() < 0.02 && seen.length < 4000) seen.push({ e, c: contacts(p) }); }
         steps++; temp = Math.max(0.12, temp * 0.99995);
       }
-      report(); cv.draw();
+      report(); cv.draw(); fv.draw();
     });
     function report() { const S = SEQS[+pick.v]; stats({ "Contacts in the best fold": -bestE, ...(S[2] ? { "Best known for this chain": S[2] } : {}), "Contacts now": -curE, Temperature: temp.toFixed(2), "Moves tried": steps.toLocaleString(), "Possible shapes to check one by one": "about 3^" + (seq.length - 2) + " ≈ " + (3 ** (seq.length - 2)).toExponential(1) }); }
     pb = ui.play(lp, "Fold", "Pause"); ui.button("Start over", () => reset()); reset();
@@ -411,5 +419,32 @@
       cv.draw();
     }
     sim();
+  };
+  /* ---------- Matter and antimatter ---------- */
+  tools["antimatter"] = (ui) => {
+    const eps = ui.slider("Extra matter made per billion pairs", 0, 2000, 1, 1, () => reset(), { fmt: (v) => v + " per billion" });
+    const N = ui.slider("Pairs made (billions)", 1, 1000, 1, 10, () => reset());
+    const stats = ui.stats(); let pts = [], t = 0, m = 0, a = 0, M0 = 0, A0 = 0, seed = 3;
+    // The toy: N billion pairs are made, with a tiny surplus of matter. Matter and antimatter meet and annihilate until one side runs out. We draw a sample of 600 dots; the counts are exact.
+    const cv = ui.canvas("Blue dots are matter, orange are antimatter. When they meet, both vanish in a flash of light. What is left at the end is the universe we live in.", 0.6, (g, w, h, C) => {
+      for (const p of pts) { if (!p.alive) continue; g.fillStyle = p.anti ? "#f08c2e" : C.c[0]; g.beginPath(); g.arc(p.x * w, p.y * h, 3.2, 0, 7); g.fill(); }
+      g.fillStyle = C.mut; g.fillText(`time step ${t}`, 10, h - 10);
+    });
+    function reset() {
+      const r = rng(seed++); const pairs = N.v * 1e9; M0 = pairs + N.v * eps.v; A0 = pairs; m = M0; a = A0; t = 0;
+      pts = []; for (let i = 0; i < 600; i++) pts.push({ x: r(), y: r(), vx: (r() - 0.5) * 0.01, vy: (r() - 0.5) * 0.01, anti: i % 2 === 1, alive: true });
+      lp.stop(); pb && pb.sync(); report(); cv.draw();
+    }
+    const lp = ui.loop(() => {
+      t++; const frac = Math.exp(-t / 40); a = Math.round(A0 * frac); m = M0 - (A0 - a);
+      const aliveAnti = pts.filter((p) => p.alive && p.anti).length, want = Math.round(300 * frac);
+      for (const p of pts) { if (!p.alive) continue; p.x = (p.x + p.vx + 1) % 1; p.y = (p.y + p.vy + 1) % 1; }
+      let kill = aliveAnti - want; for (const p of pts) { if (kill <= 0) break; if (p.alive && p.anti) { const q = pts.find((o) => o.alive && !o.anti); if (q) { p.alive = false; q.alive = false; kill--; } } }
+      if (a < 1) { a = 0; m = M0 - A0; pts.forEach((p) => (p.alive = false)); lp.stop(); pb && pb.sync(); }
+      report(); cv.draw();
+    });
+    function report() { const left = M0 - A0, share = left / M0;
+      stats({ "Matter left now": m.toLocaleString(), "Antimatter left now": a.toLocaleString(), "Matter surviving at the end": left.toLocaleString() + (left ? ` (${(share * 100).toPrecision(2)}% of what was made)` : ", nothing: an empty universe"), "Our universe": "about 1 survivor per billion pairs" }); }
+    let pb = null; pb = ui.play(lp, "Let them meet", "Pause"); reset();
   };
 })();
