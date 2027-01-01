@@ -1,0 +1,4604 @@
+[
+{
+"exam": "isi-cmi",
+"code": "uga",
+"name": "ISI B.Stat/B.Math, UGA (objective)",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/BStat.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "ugb",
+"name": "ISI B.Stat/B.Math, UGB (descriptive)",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/BStat.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "pma",
+"name": "ISI M.Math, PMA (objective)",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MMath-PMA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MMath-PMA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MMath-PMA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MMath-PMA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MMath.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2021 are not on ISI's page (it lists 2020 next)."
+},
+{
+"exam": "isi-cmi",
+"code": "pmb",
+"name": "ISI M.Math, PMB (descriptive)",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MMath-PMB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MMath-PMB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MMath-PMB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MMath-PMB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MMath.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2021 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "psa",
+"name": "ISI M.Stat, PSA (objective)",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MStat.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "psb",
+"name": "ISI M.Stat, PSB (descriptive)",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MStat-PSB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MStat.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "pca",
+"name": "ISI M.Tech Computer Science / Cryptology & Security, PCA (objective)",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCA-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MTech-CS.html (same list on MTech-CrS.html). Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2022 and 2021 PCA are not on ISI's page. The 2023 PCA file is headed 'Sample Questions (PCA)' in search results, so it may be sample questions rather than the full paper."
+},
+{
+"exam": "isi-cmi",
+"code": "pcb",
+"name": "ISI M.Tech Computer Science / Cryptology & Security, PCB (descriptive)",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCB-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-CS-and-CrS-PCB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MTech-CS.html (same list on MTech-CrS.html). Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2023 PCB is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "pea",
+"name": "ISI M.S. (Quantitative Economics), PEA (objective)",
+"subject": "Economics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MSQE.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "peb",
+"name": "ISI M.S. (Quantitative Economics), PEB (descriptive)",
+"subject": "Economics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQE-PEB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MSQE.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "mma",
+"name": "ISI MMA (common objective test for M.Tech QROR, M.S. QMS, JRF QROR and JRF Physics)",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MCQ-Type-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MCQ-Type-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MCQ-Type-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MCQ-Type-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MTech-QROR.html, MSQMS.html, JRF-QROR.html, JRF-Physics.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2023 are not on ISI's pages."
+},
+{
+"exam": "isi-cmi",
+"code": "pqb",
+"name": "ISI M.Tech QROR, PQB (descriptive)",
+"subject": "Operations Research",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-QROR-PQB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-QROR-PQB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-QROR-PQB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MTech-QROR-PQB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MTech-QROR.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "qmb",
+"name": "ISI M.S. Quality Management Science, QMB (descriptive)",
+"subject": "Quality Management",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQMS-QMB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQMS-QMB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQMS-QMB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSQMS-QMB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MSQMS.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "pla",
+"name": "ISI M.S. Library and Information Science, PLA (objective)",
+"subject": "Library Science",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSLIS-PLA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSLIS-PLA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSLIS-PLA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSLIS-PLA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MSLIS.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "plb",
+"name": "ISI M.S. Library and Information Science, PLB (descriptive)",
+"subject": "Library Science",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSLIS-PLB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSLIS-PLB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSLIS-PLB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/MSLIS-PLB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/MSLIS.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-csa",
+"name": "ISI JRF Computer Science, CSA (model questions)",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2026-CSA.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2025-CSA.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2024-CSA.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2023-CSA.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2022-CSA.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-CS.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. ISI posts these as 'Model Questions' for each year, not necessarily the paper set; undated samples also at https://admission.isical.ac.in/PreviousQuestion/Sample-Questions-JRF-CS-CSA.pdf. Nothing for 2021."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-csb",
+"name": "ISI JRF Computer Science, CSB (model questions)",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2026-CSB.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2025-CSB.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2024-CSB.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2023-CSB.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/Model-Questions-JRF-CS-2022-CSB.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-CS.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. Posted as 'Model Questions'; undated samples at https://admission.isical.ac.in/PreviousQuestion/Sample-Questions-JRF-CS-CSB.pdf. Nothing for 2021."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-mta",
+"name": "ISI JRF Mathematics, MTA",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTA-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Math.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-mtb",
+"name": "ISI JRF Mathematics, MTB",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Math-MTB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Math.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-sta",
+"name": "ISI JRF Statistics, STA",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STA-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STA-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Stat.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-stb",
+"name": "ISI JRF Statistics, STB",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STB-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Stat-STB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Stat.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-qea",
+"name": "ISI JRF Quantitative Economics, QEA",
+"subject": "Economics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEA-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-QE.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-qeb",
+"name": "ISI JRF Quantitative Economics, QEB",
+"subject": "Economics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QE-QEB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-QE.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-qrb",
+"name": "ISI JRF QROR, QRB (descriptive; objective part is MMA)",
+"subject": "Operations Research",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QROR-QRB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QROR-QRB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-QROR-QRB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-QROR.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025, 2024 and 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-phb",
+"name": "ISI JRF Physics, PHB (descriptive; objective part is MMA)",
+"subject": "Physics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Physics-PHB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Physics-PHB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Physics-PHB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Physics-PHB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Physics.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-aea",
+"name": "ISI JRF Biology (Agricultural and Ecological Research), AEA",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEA-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Biology-AER.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-aeb",
+"name": "ISI JRF Biology (Agricultural and Ecological Research), AEB",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEB-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Agricultural-AEB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Biology-AER.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-hga",
+"name": "ISI JRF Biology (Human Genetics), HGA",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGA-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Biology-HG.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-hgb",
+"name": "ISI JRF Biology (Human Genetics), HGB",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGB-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGB-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Human-Genetics-HGB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Biology-HG.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-lia",
+"name": "ISI JRF Library and Information Science, LIA",
+"subject": "Library Science",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Library-LIA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Library-LIA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Library-LIA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-LIS.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 to 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-lib",
+"name": "ISI JRF Library and Information Science, LIB",
+"subject": "Library Science",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Library-LIB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Library-LIB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Library-LIB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-LIS.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 to 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-gea",
+"name": "ISI JRF Geology, GEA",
+"subject": "Geology",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Geology-GEA-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Geology-GEA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Geology-GEA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Geology-GEA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Geology.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "jrf-geb",
+"name": "ISI JRF Geology, GEB",
+"subject": "Geology",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Geology-GEB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Geology-GEB-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Geology-GEB-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/JRF-Geology-GEB-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/JRF-Geology.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 and 2023 are not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "dst",
+"name": "ISI PG Diploma in Statistical Methods and Analytics / Applied Statistics, DST",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DST-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DST-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DST-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DST-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DST-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/PGDSMA.html and PGDAS.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "dra",
+"name": "ISI PG Diploma in Agricultural and Rural Management with Statistical Methods and Analytics, DRA",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DRA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DRA-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DRA-2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DRA-2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/DRA-2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/PGDARSMA.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. 2025 is not on ISI's page."
+},
+{
+"exam": "isi-cmi",
+"code": "dga",
+"name": "ISI PG Diploma PGDSCG, DGA",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/PGDSCG-DGA-2026.pdf",
+"key": "https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf",
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/PGDSCG.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. Only 2026 is posted."
+},
+{
+"exam": "isi-cmi",
+"code": "dgb",
+"name": "ISI PG Diploma PGDSCG, DGB",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://admission.isical.ac.in/PreviousQuestion/PGDSCG-DGB-2026.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "Page: https://admission.isical.ac.in/Programs/PGDSCG.html. Listed on the programme page at admission.isical.ac.in/Programs/ (read Dec 2026). A year missing from the page is marked published:false. ISI's only public key seen is the 2026 MCQ final key (codes AEA, DRA, DST, DGA, HGA, LIA, MMA, PCA, PEA, PLA, PMA, PSA, UGA); no key seen for earlier years or for descriptive (B) papers. Only 2026 is posted."
+},
+{
+"exam": "cmi",
+"code": "bsc",
+"name": "CMI B.Sc. (Hons) / BS Mathematics (and Maths & CS) entrance",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": null,
+"key": "https://www.cmi.ac.in//admissions/2026/CMI-2026-BS-draft-solutions.pdf",
+"pub": null
+},
+"2025": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2025.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2025-solutions.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2024.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2024-solutions.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2023.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2023-solutions.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2022-22may.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2022-22may-partB-solutions.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2021.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/ugmath2021-solutions.pdf",
+"pub": true
+}
+},
+"note": "From https://www.cmi.ac.in/admissions/syllabus.php (read Jan 2027); 'key' is CMI's own solutions file. 2022 had two papers (22 and 23 May); both are listed (second in 'also'). 2026 is not on the syllabus page; an official 'draft solutions' PDF under /admissions/2026/ was found by search."
+},
+{
+"exam": "cmi",
+"code": "mcs",
+"name": "CMI M.Sc./Ph.D. Computer Science",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2026.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2026-solutions.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2025.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2025-solutions.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2024.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2024-solutions.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2023.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2023-solutions.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2022.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2022-solutions.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2021.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgcs2021-solutions.pdf",
+"pub": true
+}
+},
+"note": "From https://www.cmi.ac.in/admissions/syllabus.php (read Jan 2027); 'key' is CMI's own solutions file."
+},
+{
+"exam": "cmi",
+"code": "msc-maths",
+"name": "CMI M.Sc./Ph.D. Mathematics",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2026.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2026-solutions.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2025.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2025-solutions.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2024.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2024-solutions.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2023.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2023-solutions.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2022.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2022-solutions.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2021.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/pgmath2021-solutions.pdf",
+"pub": true
+}
+},
+"note": "From https://www.cmi.ac.in/admissions/syllabus.php (read Jan 2027); 'key' is CMI's own solutions file."
+},
+{
+"exam": "cmi",
+"code": "mscds",
+"name": "CMI M.Sc. Data Science",
+"subject": "Data Science",
+"years": {
+"2026": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/mscds2026.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/mscds2026-solutions.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/mscds2025.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/mscds2025-solutions.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/mscds2024.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/mscds2024-solutions.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/mscds2023.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/mscds2023-solutions.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/mscds2022.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/mscds2022-solutions.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://www.cmi.ac.in/admissions/sample-qp/mscds2021.pdf",
+"key": "https://www.cmi.ac.in/admissions/sample-qp/mscds2021-solutions.pdf",
+"pub": true
+}
+},
+"note": "From https://www.cmi.ac.in/admissions/syllabus.php (read Jan 2027); 'key' is CMI's own solutions file."
+},
+{
+"exam": "cmi",
+"code": "phd-physics",
+"name": "CMI Ph.D. Physics",
+"subject": "Physics",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From https://www.cmi.ac.in/admissions/syllabus.php (read Jan 2027); 'key' is CMI's own solutions file. CMI lists Physics papers only up to 2016 (plus undated sample questions at https://www.cmi.ac.in/admissions/sample-qp/pgphysics.pdf); nothing for 2021-2026."
+},
+{
+"exam": "gate",
+"code": "ae",
+"name": "GATE Aerospace Engineering (AE)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/AE.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/AE_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/AE2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/AE_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/AE24S5.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/AEFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ae_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/AE_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ae_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ae_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ae_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ae_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ag",
+"name": "GATE Agricultural Engineering (AG)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/AG.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/AG_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/AG2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/AG_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/AG24S5.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/AGFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ag_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/AG_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ag_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ag_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ag_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ag_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ar",
+"name": "GATE Architecture and Planning (AR)",
+"subject": "Architecture",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/AR.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/AR_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/AR2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/AR_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/AR24S1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/ARFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ar_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/AR_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ar_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ar_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ar_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ar_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "bm",
+"name": "GATE Biomedical Engineering (BM)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/BM.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/BM_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/BM2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/BM_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/BM24S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/BMFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/bm_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/BM_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/bm_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/bm_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/bm_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/bm_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "bt",
+"name": "GATE Biotechnology (BT)",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/BT.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/BT_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/BT2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/BT_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/BT24S5.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/BTFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/bt_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/BT_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/bt_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/bt_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/bt_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/bt_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ce",
+"name": "GATE Civil Engineering (CE)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ce_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ce_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ce_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ce_merged_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there. Single paper up to the year shown; split into numbered papers later."
+},
+{
+"exam": "gate",
+"code": "ce1",
+"name": "GATE Civil Engineering (CE1, set 1)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CE1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CE1_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/CE12025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CE1_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/CE124S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/CE1FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ce1_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/CE1_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ce2",
+"name": "GATE Civil Engineering (CE2, set 2)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CE2.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CE2_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/CE22025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CE2_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/CE224S4.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/CE2FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ce2_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/CE2_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ch",
+"name": "GATE Chemical Engineering (CH)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CH.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CH_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/CH2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CH_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/CH24S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/CHFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ch_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/CH_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ch_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ch_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ch_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ch_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "cs",
+"name": "GATE Computer Science and IT (CS)",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/cs_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/cs_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/cs_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/cs_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/cs_merged_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there. 2021 to 2023 have one CS entry on the page. For 2021 the page gives a single cs_2021.pdf with a merged key (cs_merged_2021.pdf) although the exam ran two sessions; the site's gate-2021-cs1/cs2 both use this file."
+},
+{
+"exam": "gate",
+"code": "cs1",
+"name": "GATE Computer Science and IT (CS1, set 1)",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CS1_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS12025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CS1_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS124S5.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS1FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there. Two sessions from 2024; 2021-2023 are under code 'cs'."
+},
+{
+"exam": "gate",
+"code": "cs2",
+"name": "GATE Computer Science and IT (CS2, set 2)",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CS2.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CS2_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/CS22025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CS2_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS224S6.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/CS2FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there. Two sessions from 2024; 2021-2023 are under code 'cs'."
+},
+{
+"exam": "gate",
+"code": "cy",
+"name": "GATE Chemistry (CY)",
+"subject": "Chemistry",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/CY.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/CY_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/CY2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/CY_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/CY24S1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/CYFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/cy_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/CY_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/cy_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/cy_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/cy_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/cy_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "da",
+"name": "GATE Data Science and Artificial Intelligence (DA)",
+"subject": "Data Science",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/DA.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/DA_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/DA2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/DA_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/DA24S1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/DAFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there. New paper from 2024."
+},
+{
+"exam": "gate",
+"code": "ec",
+"name": "GATE Electronics and Communication (EC)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/EC.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/EC_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/EC2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/EC_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/EC24S7.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/ECFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ec_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/EC_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ec_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ec_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ec_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ec_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ee",
+"name": "GATE Electrical Engineering (EE)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/EE.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/EE_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/EE2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/EE_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/EE24S8.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/EEFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ee_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/EE_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ee_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ee_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ee_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ee_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "es",
+"name": "GATE Environmental Science and Engineering (ES)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/ES.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/ES_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/ES2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/ES_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/ES24S1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/ESFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/es_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/ES_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/es_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/es_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/es_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/es_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ey",
+"name": "GATE Ecology and Evolution (EY)",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/EY.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/EY_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/EY2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/EY_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/EY24S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/EYFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ey_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/EY_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ey_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ey_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ey_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ey_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ge",
+"name": "GATE Geomatics Engineering (GE)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/GE.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/GE_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/GE2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/GE_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/GE24S2.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/GEFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ge_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/GE_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ge_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ge_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "gg",
+"name": "GATE Geology and Geophysics (GG)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/gg_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/gg-merged_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/gg_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/gg_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there. Single paper up to the year shown; split into numbered papers later."
+},
+{
+"exam": "gate",
+"code": "gg1",
+"name": "GATE Geology and Geophysics (GG1, Geology)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/GG1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/GG1_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/GG-1_2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/GG1_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/GG124S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/GG1FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/gg1_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/GG_G1_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "gg2",
+"name": "GATE Geology and Geophysics (GG2, Geophysics)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/GG2.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/GG2_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/GG-2_2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/GG2_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/GG224S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/GG2FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/gg2_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/GG_G2_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "in",
+"name": "GATE Instrumentation Engineering (IN)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/IN.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/IN_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/IN2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/IN_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/IN24S4.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/INFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/in_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/IN_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/in_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/in_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/in_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/in_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ma",
+"name": "GATE Mathematics (MA)",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/MA.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/MA_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/MA2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/MA_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/MA24S4.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/MAFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ma_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/MA_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ma_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ma_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ma_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ma_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "me",
+"name": "GATE Mechanical Engineering (ME)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/ME.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/ME_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/ME2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/ME_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/ME24S2.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/MEFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/me_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/ME_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/me_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/me-merged_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/me_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/me_merged_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "mn",
+"name": "GATE Mining Engineering (MN)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/MN.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/MN_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/MN2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/MN_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/MN24S4.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/MNFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/mn_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/MN_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/mn_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/mn_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/mn_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/mn_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "mt",
+"name": "GATE Metallurgical Engineering (MT)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/MT.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/MT_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/MT2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/MT_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/MT24S5.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/MTFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/mt_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/MT_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/mt_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/mt_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/mt_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/mt_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "nm",
+"name": "GATE Naval Architecture and Marine Engineering (NM)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/NM.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/NM_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/NM2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/NM_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/NM24S5.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/NMFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/nm_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/NM_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/nm_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/nm_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "pe",
+"name": "GATE Petroleum Engineering (PE)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/PE.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/PE_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/PE2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/PE_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/PE24S4.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/PEFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/pe_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/PE_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/pe_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/pe_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/pe_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/pe_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "ph",
+"name": "GATE Physics (PH)",
+"subject": "Physics",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/PH.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/PH_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/PH2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/PH_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/PH24S2.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/PHFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/ph_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/PH_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/ph_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/ph_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/ph_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/ph_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "pi",
+"name": "GATE Production and Industrial Engineering (PI)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/PI.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/PI_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/PI2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/PI_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/PI24S1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/PIFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/pi_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/PI_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/pi_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/pi_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/pi_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/pi_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "st",
+"name": "GATE Statistics (ST)",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/ST.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/ST_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/ST2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/ST_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/ST24S6.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/STFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/st_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/ST_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/st_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/st_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/st_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/st_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "tf",
+"name": "GATE Textile Engineering and Fibre Science (TF)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/TF.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/TF_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/TF2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/TF_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/TF24S5.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/TFFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/tf_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/TF_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/tf_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/tf_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/tf_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/tf_2021.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "xe",
+"name": "GATE Engineering Sciences (XE)",
+"subject": "Engineering",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/XE.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/XE_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/XE2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XE_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/XE24S6.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/XEFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/xe_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/XE_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/xe_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/xe_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/xe_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/xe_2021_merged.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "xl",
+"name": "GATE Life Sciences (XL)",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/XL.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/XL_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/XL2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XL_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/XL24S6.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/XLFinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/xl_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/XL_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/xl_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/xl_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/xl_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/xl-2021_merged.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "xh",
+"name": "GATE Humanities and Social Sciences (XH)",
+"subject": "Humanities",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2023/xh_2023.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/XH_ANS_GATE2023.pdf",
+"pub": true
+},
+"2022": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2022/xh_2022.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/xh_2022.pdf",
+"pub": true
+},
+"2021": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2021/xh_2021.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/xh-2021_merged.pdf",
+"pub": true
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there. Single paper up to the year shown; split into numbered papers later."
+},
+{
+"exam": "gate",
+"code": "xh-c1",
+"name": "GATE Humanities and Social Sciences (XH-C1, Economics)",
+"subject": "Humanities",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/XH-C1.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/XHC1_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/XH-C1-2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XHC1_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/XHC124S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/XH-C1FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "xh-c2",
+"name": "GATE Humanities and Social Sciences (XH-C2, English)",
+"subject": "Humanities",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/XH-C2.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/XHC2_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/XH-C2-2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XHC2_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/XHC224S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/XH-C2FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "xh-c3",
+"name": "GATE Humanities and Social Sciences (XH-C3, Linguistics)",
+"subject": "Humanities",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/XH-C3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/XHC3_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/XH-C3-2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XHC3_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/XHC324S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/XH-C3FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "xh-c4",
+"name": "GATE Humanities and Social Sciences (XH-C4, Philosophy)",
+"subject": "Humanities",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/XH-C4.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/XHC4_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/XH-C4-2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XHC4_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/XHC424S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/XH-C4FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "xh-c5",
+"name": "GATE Humanities and Social Sciences (XH-C5, Psychology)",
+"subject": "Humanities",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/XH-C5.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/XHC5_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/XH-C5-2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XHC5_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/XHC524S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/XH-C5FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "gate",
+"code": "xh-c6",
+"name": "GATE Humanities and Social Sciences (XH-C6, Sociology)",
+"subject": "Humanities",
+"years": {
+"2026": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2026/QPs/XH-C6.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2026/Keys/XHC6_Keys.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2025/XH-C6-2025.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XHC6_Keys.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://gate2027.iitm.ac.in/static/doc/download/2024/XHC624S3.pdf",
+"key": "https://gate2027.iitm.ac.in/static/doc/download/2024/XH-C6FinalAnswerKey.pdf",
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "From the GATE 2027 organiser's archive https://gate2027.iitm.ac.in/download (read Dec 2026); keys are the official final keys listed there."
+},
+{
+"exam": "iit-jam",
+"code": "bt",
+"name": "IIT JAM Biotechnology (BT)",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://jam2026.iitb.ac.in/files/BT_QP.pdf",
+"key": "https://jam2026.iitb.ac.in/files/BT_AK.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://jam2026.iitb.ac.in/files/BT2025.pdf",
+"key": "https://jam2025.iitd.ac.in/jam2025/BT_Finalkey.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://jam2026.iitb.ac.in/files/BT2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://jam2026.iitb.ac.in/files/BT2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jam2026.iitb.ac.in/files/BT2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jam2026.iitb.ac.in/files/BT2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Papers 2021-2025 from https://jam2026.iitb.ac.in/oldQP.html (papers only, no keys); 2026 paper and key from https://jam2026.iitb.ac.in/qpnkey26.html; 2025 final key from https://jam2025.iitd.ac.in/masterqp.php. Keys for other years were not found on a current official page (each year's organiser posted them on its own site)."
+},
+{
+"exam": "iit-jam",
+"code": "cy",
+"name": "IIT JAM Chemistry (CY)",
+"subject": "Chemistry",
+"years": {
+"2026": {
+"paper": "https://jam2026.iitb.ac.in/files/CY_QP.pdf",
+"key": "https://jam2026.iitb.ac.in/files/CY_AK.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://jam2026.iitb.ac.in/files/CY2025.pdf",
+"key": "https://jam2025.iitd.ac.in/jam2025/CY_FinalKey.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://jam2026.iitb.ac.in/files/CY2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://jam2026.iitb.ac.in/files/CY2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jam2026.iitb.ac.in/files/CY2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jam2026.iitb.ac.in/files/CY2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Papers 2021-2025 from https://jam2026.iitb.ac.in/oldQP.html (papers only, no keys); 2026 paper and key from https://jam2026.iitb.ac.in/qpnkey26.html; 2025 final key from https://jam2025.iitd.ac.in/masterqp.php. Keys for other years were not found on a current official page (each year's organiser posted them on its own site)."
+},
+{
+"exam": "iit-jam",
+"code": "en",
+"name": "IIT JAM Economics (EN)",
+"subject": "Economics",
+"years": {
+"2026": {
+"paper": "https://jam2026.iitb.ac.in/files/EN_QP.pdf",
+"key": "https://jam2026.iitb.ac.in/files/EN_AK.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://jam2026.iitb.ac.in/files/EN2025.pdf",
+"key": "https://jam2025.iitd.ac.in/jam2025/EN_FinalKey.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://jam2026.iitb.ac.in/files/EN2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://jam2026.iitb.ac.in/files/EN2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jam2026.iitb.ac.in/files/EN2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jam2026.iitb.ac.in/files/EN2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Papers 2021-2025 from https://jam2026.iitb.ac.in/oldQP.html (papers only, no keys); 2026 paper and key from https://jam2026.iitb.ac.in/qpnkey26.html; 2025 final key from https://jam2025.iitd.ac.in/masterqp.php. Keys for other years were not found on a current official page (each year's organiser posted them on its own site)."
+},
+{
+"exam": "iit-jam",
+"code": "gg",
+"name": "IIT JAM Geology (GG)",
+"subject": "Geology",
+"years": {
+"2026": {
+"paper": "https://jam2026.iitb.ac.in/files/GG_QP.pdf",
+"key": "https://jam2026.iitb.ac.in/files/GG_AK.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://jam2026.iitb.ac.in/files/GG2025.pdf",
+"key": "https://jam2025.iitd.ac.in/jam2025/GG_FinalKey.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://jam2026.iitb.ac.in/files/GG2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://jam2026.iitb.ac.in/files/GG2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jam2026.iitb.ac.in/files/GG2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jam2026.iitb.ac.in/files/GG2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Papers 2021-2025 from https://jam2026.iitb.ac.in/oldQP.html (papers only, no keys); 2026 paper and key from https://jam2026.iitb.ac.in/qpnkey26.html; 2025 final key from https://jam2025.iitd.ac.in/masterqp.php. Keys for other years were not found on a current official page (each year's organiser posted them on its own site)."
+},
+{
+"exam": "iit-jam",
+"code": "ma",
+"name": "IIT JAM Mathematics (MA)",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://jam2026.iitb.ac.in/files/MA_QP.pdf",
+"key": "https://jam2026.iitb.ac.in/files/MA_AK.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://jam2026.iitb.ac.in/files/MA2025.pdf",
+"key": "https://jam2025.iitd.ac.in/jam2025/MA_FinalKey.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://jam2026.iitb.ac.in/files/MA2024.pdf",
+"key": "https://jam.iitkgp.ac.in/docs/2024_MA_QP_AK.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://jam2026.iitb.ac.in/files/MA2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jam2026.iitb.ac.in/files/MA2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jam2026.iitb.ac.in/files/MA2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Papers 2021-2025 from https://jam2026.iitb.ac.in/oldQP.html (papers only, no keys); 2026 paper and key from https://jam2026.iitb.ac.in/qpnkey26.html; 2025 final key from https://jam2025.iitd.ac.in/masterqp.php. 2024 question-paper-with-key file on jam.iitkgp.ac.in/docs (MA seen in search; MS and PH taken from the site's own solved papers). Keys for other years were not found on a current official page (each year's organiser posted them on its own site)."
+},
+{
+"exam": "iit-jam",
+"code": "ms",
+"name": "IIT JAM Mathematical Statistics (MS)",
+"subject": "Statistics",
+"years": {
+"2026": {
+"paper": "https://jam2026.iitb.ac.in/files/MS_QP.pdf",
+"key": "https://jam2026.iitb.ac.in/files/MS_AK.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://jam2026.iitb.ac.in/files/MS2025.pdf",
+"key": "https://jam2025.iitd.ac.in/jam2025/MS_FinalKey.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://jam2026.iitb.ac.in/files/MS2024.pdf",
+"key": "https://jam.iitkgp.ac.in/docs/2024_MS_QP_AK.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://jam2026.iitb.ac.in/files/MS2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jam2026.iitb.ac.in/files/MS2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jam2026.iitb.ac.in/files/MS2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Papers 2021-2025 from https://jam2026.iitb.ac.in/oldQP.html (papers only, no keys); 2026 paper and key from https://jam2026.iitb.ac.in/qpnkey26.html; 2025 final key from https://jam2025.iitd.ac.in/masterqp.php. 2024 question-paper-with-key file on jam.iitkgp.ac.in/docs (MA seen in search; MS and PH taken from the site's own solved papers). Keys for other years were not found on a current official page (each year's organiser posted them on its own site)."
+},
+{
+"exam": "iit-jam",
+"code": "ph",
+"name": "IIT JAM Physics (PH)",
+"subject": "Physics",
+"years": {
+"2026": {
+"paper": "https://jam2026.iitb.ac.in/files/PH_QP.pdf",
+"key": "https://jam2026.iitb.ac.in/files/PH_AK.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://jam2026.iitb.ac.in/files/PH2025.pdf",
+"key": "https://jam2025.iitd.ac.in/jam2025/PH_FinalKey.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://jam2026.iitb.ac.in/files/PH2024.pdf",
+"key": "https://jam.iitkgp.ac.in/docs/2024_PH_QP_AK.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://jam2026.iitb.ac.in/files/PH2023.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jam2026.iitb.ac.in/files/PH2022.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jam2026.iitb.ac.in/files/PH2021.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "Papers 2021-2025 from https://jam2026.iitb.ac.in/oldQP.html (papers only, no keys); 2026 paper and key from https://jam2026.iitb.ac.in/qpnkey26.html; 2025 final key from https://jam2025.iitd.ac.in/masterqp.php. 2024 question-paper-with-key file on jam.iitkgp.ac.in/docs (MA seen in search; MS and PH taken from the site's own solved papers). Keys for other years were not found on a current official page (each year's organiser posted them on its own site)."
+},
+{
+"exam": "tifr",
+"code": "maths",
+"name": "TIFR GS Mathematics",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Mathematics.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Mathematics.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Maths.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_MTH.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_MTH.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2021_QP_MTH.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "maths-cam",
+"name": "TIFR GS Mathematics (Ph.D. at TIFR-CAM)",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Mathematics_PhD_CAM.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Mathematics_PhD_CAM.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "cs",
+"name": "TIFR GS Computer Science (Computer and Systems Sciences to 2023; CS and LIDS from 2025)",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_CS_LIDS.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_CS_LIDS.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_CS.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_CSS.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_CSS.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2021_QP_CSS.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "lids",
+"name": "TIFR GS Learning, Information and Data Sciences",
+"subject": "Data Science",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_LIDS.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "physics",
+"name": "TIFR GS Physics (single paper to 2023; Ph.D. paper from 2024)",
+"subject": "Physics",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Physics_PhD.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Physics_PhD.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Phys_PhD.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_PHY.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_PHY.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2021_QP_PHY.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "physics-iphd",
+"name": "TIFR GS Physics (Integrated Ph.D.)",
+"subject": "Physics",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Physics_I-PhD.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Physics_IPhd.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Phys_IPhD.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "chemistry",
+"name": "TIFR GS Chemistry",
+"subject": "Chemistry",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Chemistry.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Chemistry.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Chemistry.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_CHM.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_CHM.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2021_QP_CHM.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "biology",
+"name": "TIFR GS Biology",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Biology.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Biology.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_Bio_JGEEBILS.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_BIO.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_BIO.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2021_QP_BIO.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "wildlife",
+"name": "TIFR GS Wildlife Biology",
+"subject": "Biology",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_WL_Biology.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_WLBIO.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2022_QP_WLBIO.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "tifr",
+"code": "sci-ed",
+"name": "TIFR GS Science Education",
+"subject": "Science Education",
+"years": {
+"2026": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2026_QP_Science_Education.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2025_QP_Science_Education.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2024_QP_SE.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": "https://www.tifr.res.in/academics/docs/past_QP/GS2023_QP_SED.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "TIFR's page https://www.tifr.res.in/academics/past_question_papers.php refuses WebFetch (robots), so these file names are the repo's own list (pyq-archive.ts, read from that page in Dec 2026). The repo notes that recent papers mark the correct answers; no separate key files. Years absent were not on that list (marked false)."
+},
+{
+"exam": "jest",
+"code": "physics",
+"name": "JEST Physics",
+"subject": "Physics",
+"years": {
+"2026": {
+"paper": "https://www.jest.org.in/sites/default/files/2026-04/Updated-Answer-keys_Physics_JEST2026.pdf",
+"key": "https://www.jest.org.in/sites/default/files/2026-04/Updated-Answer-keys_Physics_JEST2026.pdf",
+"pub": null
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": "https://events.iist.ac.in/jest2024/JEST2024_Answer-Key_Final.pdf",
+"key": "https://events.iist.ac.in/jest2024/JEST2024_Answer-Key_Final.pdf",
+"pub": null
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "JEST's own FAQ (https://www.jest.org.in/faq, E.4): 'JEST question papers are not made available officially.' Only answer keys are posted for a while after each exam. 2024 final key from the organiser IIST (events.iist.ac.in, found by search; the repo says it reproduces the paper); 2026 updated key URL is the repo's own (jest.org.in, it reproduces the paper). 2025, 2023 to 2021: no official copy. Current sample: https://www.jest.org.in/sites/default/files/2026-12/Sample_Questions_JEST2027.pdf"
+},
+{
+"exam": "jest",
+"code": "tcs",
+"name": "JEST Theoretical Computer Science",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": "https://www.jest.org.in/sites/default/files/2026-04/sample-qp_tcs_jest2026.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "The only official TCS paper is JEST's 'Sample TCS Question Paper' on its home page, which the repo identifies as the 11 April 2021 paper. JEST publishes no TCS answer key. Other years: not published (FAQ E.4)."
+},
+{
+"exam": "imsc",
+"code": "nbhm",
+"name": "NBHM Doctoral (Ph.D.) Scholarship written test",
+"subject": "Mathematics",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": null
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": true
+}
+},
+"note": "NBHM's own pages (https://www.imsc.res.in/~nbhm/ and ST_2026/faq.html) say papers from October 2005 onward, with answer keys, are in its repository; the repository (https://www.imsc.res.in/~nbhm/qp/ per the repo) failed to load here (client error; earlier sessions met a bot check), so no file URLs were confirmed. 2026: not confirmed (project memory says the 2026 paper is kept off the site). NBHM also runs a Master's scholarship test (same repository)."
+},
+{
+"exam": "imsc",
+"code": "jest",
+"name": "IMSc Physics and TCS admissions (through JEST)",
+"subject": "Physics",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "IMSc admits Ph.D. physics and TCS students through JEST; see exam 'jest'. No separate IMSc paper."
+},
+{
+"exam": "upsc",
+"code": "gs1",
+"name": "UPSC Civil Services (Preliminary) General Studies Paper I",
+"subject": "General Studies",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://upsc.gov.in/sites/default/files/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": true
+}
+},
+"note": "UPSC posts each prelims paper on https://upsc.gov.in/examinations/previous-question-papers soon after the exam and the official key only after the whole exam cycle ends (2024's key came on 21 May 2025, per the repo). upsc.gov.in failed to load here (client error), so only the 2025 GS I file (from the repo) is a confirmed URL; key status by year not confirmed (2026's key cannot be out yet)."
+},
+{
+"exam": "upsc",
+"code": "csat",
+"name": "UPSC Civil Services (Preliminary) General Studies Paper II (CSAT)",
+"subject": "Aptitude",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": true
+}
+},
+"note": "As for GS I. No CSAT file URL confirmed here; upsc.gov.in failed to load."
+},
+{
+"exam": "iit-jee",
+"code": "adv-p1",
+"name": "JEE Advanced Paper 1",
+"subject": "Physics, Chemistry, Mathematics",
+"years": {
+"2026": {
+"paper": "https://jeeadv.ac.in/past_qps/2026_1_English.pdf",
+"key": "https://jeeadv.ac.in/past_qps/2026_1_English.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://jeeadv.ac.in/past_qps/2025_1_English.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://jeeadv.ac.in/past_qps/2024_1_English.pdf",
+"key": "https://jeeadv.ac.in/past_qps/2024_1_English.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://jeeadv.ac.in/past_qps/2023_1_English.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jeeadv.ac.in/past_qps/2022_1_English.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jeeadv.ac.in/past_qps/2021_1_English.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "jeeadv.ac.in/past_qps files seen in official search results (2025 from the repo). The 2026 file is titled 'Final Key Paper 1', and the repo says the 2024 file is the final-key version with the answer boxed under each question; other years may be the same but were not checked. Hindi versions also exist (e.g. 2022_1_Hindi.pdf)."
+},
+{
+"exam": "iit-jee",
+"code": "adv-p2",
+"name": "JEE Advanced Paper 2",
+"subject": "Physics, Chemistry, Mathematics",
+"years": {
+"2026": {
+"paper": "https://jeeadv.ac.in/documents/p2_english.pdf",
+"key": null,
+"pub": true
+},
+"2025": {
+"paper": "https://jeeadv.ac.in/past_qps/2025_2_English.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://jeeadv.ac.in/past_qps/2024_2_English.pdf",
+"key": "https://jeeadv.ac.in/past_qps/2024_2_English.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://jeeadv.ac.in/past_qps/2023_2_English.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://jeeadv.ac.in/past_qps/2022_2_English.pdf",
+"key": null,
+"pub": true
+},
+"2021": {
+"paper": "https://jeeadv.ac.in/past_qps/2021_2_English.pdf",
+"key": null,
+"pub": true
+}
+},
+"note": "As for Paper 1. 2026 Paper 2 is the repo's URL on jeeadv.ac.in/documents/ (the 2026 site also had p2_solutions_final.pdf and p2_provisional_keys.pdf there); a past_qps/2026_2_English.pdf was not seen."
+},
+{
+"exam": "iit-jee",
+"code": "adv-aat",
+"name": "JEE Advanced Architecture Aptitude Test (AAT)",
+"subject": "Architecture",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": null
+},
+"2025": {
+"paper": "https://jeeadv.ac.in/past_qps/AAT-2025.pdf",
+"key": null,
+"pub": true
+},
+"2024": {
+"paper": "https://jeeadv.ac.in/past_qps/AAT-2024.pdf",
+"key": null,
+"pub": true
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": null
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": null
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": null
+}
+},
+"note": "Seen in official search results; other years not checked."
+},
+{
+"exam": "iit-jee",
+"code": "main",
+"name": "JEE Main (NTA), Paper 1 B.E./B.Tech (all shifts)",
+"subject": "Physics, Chemistry, Mathematics",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "NTA shows each candidate's question paper and response sheet only after sign-in; it publishes final answer keys by question ID on jeemain.nta.nic.in (not usable without the paper). No public official paper archive found; not checked in detail."
+},
+{
+"exam": "neet",
+"code": "ug",
+"name": "NEET (UG)",
+"subject": "Biology, Physics, Chemistry",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "NTA publishes the final answer key (by test booklet code) on nta.ac.in / neet.nta.nic.in, but the question booklet reaches the public only through candidates and coaching copies; no official paper archive found. The repo's NEET papers use coaching copies checked against NTA's final key. Not checked page by page."
+},
+{
+"exam": "iiser-nest",
+"code": "iat",
+"name": "IISER Aptitude Test (IAT)",
+"subject": "Physics, Chemistry, Mathematics, Biology",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "IISER posts provisional and final keys on iiseradmission.in for a short time after each test; there is no official archive of papers. The repo's IAT papers use public copies. 2021-2026 keys existed but no current official URL was found."
+},
+{
+"exam": "iiser-nest",
+"code": "nest",
+"name": "NEST (National Entrance Screening Test, NISER and CEBS)",
+"subject": "Physics, Chemistry, Mathematics, Biology",
+"years": {
+"2026": {
+"paper": "https://www.nestexam.in/qnsans/NEST-26.pdf",
+"key": "https://www.nestexam.in/qnsans/NEST-26.pdf",
+"pub": true
+},
+"2025": {
+"paper": "https://www.nestexam.in/qnsans/NEST-25.pdf",
+"key": "https://www.nestexam.in/qnsans/NEST-25.pdf",
+"pub": true
+},
+"2024": {
+"paper": "https://www.nestexam.in/qnsans/NEST-2024-Session-1.pdf",
+"key": "https://www.nestexam.in/qnsans/NEST-2024-Session-1.pdf",
+"pub": true
+},
+"2023": {
+"paper": "https://www.nestexam.in/docs/23/NEST2023_Shift-Two.pdf",
+"key": null,
+"pub": true
+},
+"2022": {
+"paper": "https://www.nestexam.in/qnsans/NEST-2022-Session-1.pdf",
+"key": "https://www.nestexam.in/qnsans/NEST-2022-Session-1.pdf",
+"pub": true
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": null
+}
+},
+"note": "NEST's 'qnsans' files are questions with the correct answers marked. 2025/2026 URLs are the repo's; 2022 and 2024 sessions and 2023 shift two seen in search results on nestexam.in. 2023 shift one and 2021 not found."
+},
+{
+"exam": "cat",
+"code": "slot1",
+"name": "CAT slot 1",
+"subject": "Quant, DILR, VARC",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "The IIMs show each year's paper and key only to signed-in candidates; no public official archive (repo's own finding, not re-checked)."
+},
+{
+"exam": "cat",
+"code": "slot2",
+"name": "CAT slot 2",
+"subject": "Quant, DILR, VARC",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "The IIMs show each year's paper and key only to signed-in candidates; no public official archive (repo's own finding, not re-checked)."
+},
+{
+"exam": "cat",
+"code": "slot3",
+"name": "CAT slot 3",
+"subject": "Quant, DILR, VARC",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "The IIMs show each year's paper and key only to signed-in candidates; no public official archive (repo's own finding, not re-checked)."
+},
+{
+"exam": "iiith",
+"code": "pgee",
+"name": "IIIT Hyderabad PGEE",
+"subject": "Computer Science",
+"years": {
+"2026": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2025": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2024": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2023": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2022": {
+"paper": null,
+"key": null,
+"pub": false
+},
+"2021": {
+"paper": null,
+"key": null,
+"pub": false
+}
+},
+"note": "Listed as unpublished in the repo (UNPUBLISHED in pyq-plan.ts); not re-checked."
+}
+]

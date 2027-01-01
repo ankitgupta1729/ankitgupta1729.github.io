@@ -5,7 +5,7 @@ import Icon from "../../../components/Icon.astro";
 import { PAPERS } from "../../../lib/solutions";
 import { EXAMS } from "../../../consts";
 import { ARCHIVES } from "../../../data/pyq-archive";
-import { PLAN } from "../../../data/pyq-plan";
+import { PLAN, CATALOGUE, paperId } from "../../../data/pyq-plan";
 export function getStaticPaths() { return EXAMS.map((e) => ({ params: { exam: e.slug }, props: { e } })); }
 const { e } = Astro.props;
 const mine = PAPERS.filter((p) => p.exam === e.slug).sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
@@ -14,6 +14,10 @@ const solvedIds = new Set(PAPERS.map((p) => p.id));
 const todo = PLAN.filter((r) => r.exam === e.slug && !solvedIds.has(r.id));
 const nq = mine.reduce((a, p) => a + p.questions.length, 0);
 const archive = ARCHIVES[e.slug];
+const rows = CATALOGUE.filter((r) => r.exam === e.slug), CY = ["2026", "2025", "2024", "2023", "2022", "2021"];
+const subjects = [...new Set(rows.map((r) => r.subject))].sort((a, b) => { const o = ["Computer Science", "Mathematics", "Statistics", "Data Science"]; const x = o.indexOf(a), y = o.indexOf(b); return (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.localeCompare(b); });
+const cell = (r: (typeof rows)[number], y: string) => { const id = paperId(r.exam, r.code, y), v = r.years[y]; if (solvedIds.has(id)) return { k: "done", id, v }; if (v?.paper) return { k: "todo", id, v }; return { k: v?.pub === false ? "none" : "unknown", id, v }; };
+const pubCount = rows.reduce((a, r) => a + CY.filter((y) => r.years[y]?.paper).length, 0), doneCount = rows.reduce((a, r) => a + CY.filter((y) => r.years[y]?.paper && solvedIds.has(paperId(r.exam, r.code, y))).length, 0);
 ---
 <BaseLayout title={`${e.name} past papers, solved`} description={`Every solved ${e.name} past paper on Polymath, newest first: ${mine.length} papers and ${nq} questions, each solved step by step with sources.`}>
   <section class="aurora"><div class="wrap py-12">
@@ -29,6 +33,12 @@ const archive = ARCHIVES[e.slug];
           <li><a href={`/pyq/${p.id}`} class="card group flex h-full flex-col gap-2 p-6"><b class="font-serif text-xl text-gray-900 group-hover:underline dark:text-white">{p.title}</b><span>{p.questions.length} questions · every one solved</span>{p.questions.every((q) => q.verified) ? <span class="pyq-tag self-start">Checked against the official key</span> : <span class="pyq-tag pyq-unver self-start">{p.questions.some((q) => q.verified) ? `${p.questions.filter((q) => !q.verified).length} answers with an unofficial key` : "Unofficial key"}</span>}<span class="text-sm text-gray-600 dark:text-gray-300">{p.marking}</span><span class="mt-auto pt-2 font-semibold text-brand-700 dark:text-brand-300">Practise this paper <Icon name="arrow-right" /></span></a></li>))}</ul></div>))}
     {todo.length > 0 && <details class="card p-5"><summary class="cursor-pointer font-semibold text-gray-900 dark:text-white">Still to solve in this folder: {todo.length} {todo.length === 1 ? "paper" : "papers"}</summary>
       <ul class="mt-3 grid gap-1 text-sm text-gray-600 dark:text-gray-300">{todo.map((r) => <li>{r.name}</li>)}</ul></details>}
+    {rows.length > 0 && <section class="mt-12" aria-labelledby="every"><h2 id="every" class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Every paper {e.name} holds, 2021 to 2026</h2>
+      <p class="mt-2 max-w-3xl">Read from {e.name}'s own pages on 1 January 2027. {pubCount ? `${e.name} published ${pubCount} papers in these years, and ${doneCount} of them are solved here so far.` : `${e.name} doesn't publish its papers in a public official archive, so any solved ones here come from reliable public copies, marked Unofficial key.`} <b>Solved</b> opens our worked solutions, <b>Official file</b> opens the body's own paper (not solved here yet), and a dash means the body didn't publish that year's paper.</p>
+      {subjects.map((sub) => <div class="mt-6"><h3 class="font-serif text-xl font-bold">{sub}</h3><div class="mt-2 overflow-x-auto"><table class="w-full min-w-[40rem] text-left text-sm"><thead><tr><th class="py-2 pr-3">Paper</th>{CY.map((y) => <th class="px-2 py-2">{y}</th>)}</tr></thead><tbody>
+        {rows.filter((r) => r.subject === sub).map((r) => <tr class="border-t border-gray-200 dark:border-white/10"><th scope="row" class="py-2 pr-3 font-semibold" title={r.note || undefined}>{r.name}</th>{CY.map((y) => { const c = cell(r, y); return <td class="px-2 py-2">{c.k === "done" ? <a class="font-semibold text-green-700 underline dark:text-green-300" href={`/pyq/${c.id}`}>Solved</a> : c.k === "todo" ? <a class="underline" href={c.v!.paper!} rel="noopener" target="_blank">Official file</a> : c.k === "none" ? <span aria-label="Not published" class="text-gray-500">–</span> : <span class="text-gray-500" title="We couldn't confirm whether this was published">?</span>}</td>; })}</tr>)}
+      </tbody></table></div></div>)}
+    </section>}
     {e.slug === "tifr" && <p class="mt-6"><a class="link" href="/pyq#archive">Every TIFR GS paper since 2010, with links to the official files</a></p>}
   </section>
 </BaseLayout>
