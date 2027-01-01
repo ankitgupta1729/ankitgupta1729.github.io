@@ -18,7 +18,7 @@ import Icon from "./Icon.astro";
     </div>
   </div>
 </section>
-<section class="wrap py-10"><ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+<section class="wrap py-10"><ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {CREATOR.links.map((l) => <li><a class="card card-lift flex h-full flex-col p-5" href={l.href} target={l.key === "email" ? undefined : "_blank"} rel="noopener"><span class="text-brand-600 dark:text-brand-300"><BrandIcon name={l.key} size={26} /></span><b class="mt-3 text-gray-900 dark:text-white">{l.key === "email" ? "Email" : l.label}</b><span class="text-sm text-gray-600 dark:text-gray-300">{l.key === "email" ? l.handle.replace("@", "@\u200b") : l.note}</span></a></li>)}
 </ul></section>
 <script is:inline>document.getElementById("copy-mail").addEventListener("click", (e) => Poly.copy(e.currentTarget.dataset.m, "Email address copied"));</script>

@@ -78,6 +78,7 @@ export const CREATOR = {
   links: [
     { key: "linkedin", label: "LinkedIn", handle: "ankit-gupta-05aa6b87", href: "https://www.linkedin.com/in/ankit-gupta-05aa6b87", note: "Professional profile" },
     { key: "github", label: "GitHub", handle: "@ankitgupta1729", href: "https://github.com/ankitgupta1729", note: "Code, notebooks & learning repos" },
+    { key: "instagram", label: "Instagram", handle: "@ankit_gupta.1729", href: "https://www.instagram.com/ankit_gupta.1729/", note: "@ankit_gupta.1729" },
     { key: "gateoverflow", label: "GATE Overflow", handle: "ankitgupta.1729", href: "https://gateoverflow.in/user/ankitgupta.1729", note: "GATE CSE answers & discussions" },
     { key: "huggingface", label: "Hugging Face", handle: "ankitgupta1729", href: "https://huggingface.co/ankitgupta1729", note: "AI apps & Spaces" },
     { key: "email", label: "Gmail", handle: "ankitgupta1729@gmail.com", href: "mailto:ankitgupta1729@gmail.com", note: "Say hello" },
