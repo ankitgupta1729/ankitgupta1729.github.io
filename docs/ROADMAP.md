@@ -4,7 +4,7 @@ Updated 31 December 2026. Work happens in daily sections on free credit, so this
 
 ## Done
 - 137 syllabus lessons, 122 3D models (with the open-frontier mysteries), and a quote of the day on the home page.
-- 83 solved past papers (GATE CS 2021 both sets, JEST TCS 2021, TIFR maths 2022 and CMI M.Sc. maths 2024 added on 31 Dec), one folder per exam at /pyq, with answers hidden until you try.
+- 86 solved past papers (TIFR maths 2021 and CMI M.Sc. maths 2022 and 2023 added on 1 Jan; CMI 2022 questions 4 and 7 wait for a check against the printed paper), one folder per exam at /pyq, with answers hidden until you try.
 - Strategy games at /games: chess, Go and Gin Rummy (three computer levels, pass-the-device play for two), each against the computer, two players on one device, or computer against computer, with hints, undo and saved games. Chess has a game review; Go has a territory view and scoring.
 - Innovation Lab at /innovation: five open mysteries and four product ideas, each with sources, a business model, risks and the smallest version to build. The first build is live: a wrong answer in any past paper joins a Mistakes deck in Flashcards (steps 1 and 2 of 4).
 - AI and science playground at /playground: 40 AI tools, plus a decision-tree builder, an earthquake finder, a protein-folding toy, epidemic curves, orbits, the three-body problem, Riemann zeta zeros, genetic drift, self-making molecules, an honest Drake equation, a PID controller and a genetic algorithm.
