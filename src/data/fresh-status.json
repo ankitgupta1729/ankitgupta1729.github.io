@@ -103,9 +103,7 @@
  },
  "Harvard Law Review": {
   "ok": "2027-01-01",
-  "n": 10,
-  "bad": "2027-01-01",
-  "why": "HTTP 403"
+  "n": 10
  },
  "History Today": {
   "ok": "2027-01-01",
@@ -223,7 +221,7 @@
  },
  "Podcast: Freakonomics Radio": {
   "ok": "2027-01-01",
-  "n": 87
+  "n": 86
  },
  "Podcast: Hidden Brain": {
   "ok": "2027-01-01",
@@ -243,9 +241,7 @@
  },
  "Podcast: NASA's Curious Universe": {
   "ok": "2027-01-01",
-  "n": 98,
-  "bad": "2027-01-01",
-  "why": "HTTP 429"
+  "n": 98
  },
  "Podcast: Philosophy Bites": {
   "ok": "2027-01-01",
@@ -325,7 +321,7 @@
  },
  "Podcast: Volts": {
   "ok": "2027-01-01",
-  "n": 5
+  "n": 6
  },
  "PsyPost": {
   "ok": "2027-01-01",
@@ -343,11 +339,13 @@
   "ok": "2026-12-31",
   "n": 10,
   "bad": "2026-12-31",
-  "why": "HTTP 404"
+  "why": "Maximum nested tags exceeded"
  },
  "RealClimate": {
   "ok": "2027-01-01",
-  "n": 10
+  "n": 10,
+  "bad": "2027-01-01",
+  "why": "The operation was aborted due to timeout"
  },
  "SCOTUSblog": {
   "ok": "2027-01-01",
@@ -383,7 +381,9 @@
  },
  "Statistical Modeling": {
   "ok": "2027-01-01",
-  "n": 48
+  "n": 48,
+  "bad": "2027-01-01",
+  "why": "HTTP 504"
  },
  "Terence Tao": {
   "ok": "2027-01-01",
@@ -411,7 +411,7 @@
  },
  "The Scientist": {
   "ok": "2027-01-01",
-  "n": 97
+  "n": 93
  },
  "Universe Today": {
   "ok": "2027-01-01",
@@ -440,62 +440,44 @@
   "n": 12
  },
  "arXiv for astronomy": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "HTTP 429"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for chemistry": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "The operation was aborted due to timeout"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for cryptography": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "HTTP 429"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for data-science": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "The operation was aborted due to timeout"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for economics": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "HTTP 429"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for environment": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "HTTP 429"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for finance": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "HTTP 429"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for machine-learning": {
   "ok": "2027-01-01",
   "n": 12
  },
  "arXiv for mathematics": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "HTTP 429"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for physics": {
-  "ok": "2026-12-31",
-  "n": 12,
-  "bad": "2027-01-01",
-  "why": "HTTP 429"
+  "ok": "2027-01-01",
+  "n": 12
  },
  "arXiv for technology": {
   "ok": "2027-01-01",
@@ -503,6 +485,6 @@
  },
  "eLife digests": {
   "ok": "2027-01-01",
-  "n": 28
+  "n": 99
  }
 }
