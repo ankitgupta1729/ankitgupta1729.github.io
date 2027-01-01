@@ -1,5 +1,276 @@
 [
  {
+  "date": "2027-01-01",
+  "at": "2027-01-01T10:55:37.809Z",
+  "totals": {
+   "w": 9,
+   "r": 161,
+   "s": 6,
+   "l": 6
+  },
+  "examItems": 14,
+  "headlines": 191,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 127,
+  "builds": 48,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "technology",
+    "n": 26,
+    "top": [
+     {
+      "t": "LeaderboardCoup Campaign Hijacks skills.sh Rankings with 10,000 Malicious Agent Skills",
+      "u": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/",
+      "k": "r"
+     },
+     {
+      "t": "How SIM-binding will change the way India messages",
+      "u": "https://www.thehindu.com/sci-tech/technology/how-sim-binding-will-change-the-way-india-messages/article71813230.ece",
+      "k": "r"
+     },
+     {
+      "t": "‘SIM-binding’ rules: How does it impact WhatsApp, other messaging apps",
+      "u": "https://www.thehindu.com/sci-tech/technology/whatsapp-down-january-1-sim-binding-rules-explained-how-does-it-affect-users/article71786312.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "politics",
+    "n": 24,
+    "top": [
+     {
+      "t": "EPA head to serve as acting U.S. ambassador to the U.N.",
+      "u": "https://www.npr.org/2027/01/01/nx-s1-6098034/epa-head-to-serve-as-acting-u-s-ambassador-to-the-u-n",
+      "k": "r"
+     },
+     {
+      "t": "Author discusses what's next for Taiwan",
+      "u": "https://www.npr.org/2027/01/01/nx-s1-6097392/author-discusses-whats-next-for-taiwan",
+      "k": "r"
+     },
+     {
+      "t": "Taiwan pushes back against Trump's comments",
+      "u": "https://www.npr.org/2027/01/01/nx-s1-6096466/taiwan-pushes-back-against-trumps-comments",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 17,
+    "top": [
+     {
+      "t": "Storm Eric brings New Year's Day snow and wind warnings for parts of UK",
+      "u": "https://www.bbc.co.uk/weather/articles/crvgg8jelg1xo",
+      "k": "r"
+     },
+     {
+      "t": "Why saving South Asia’s pangolins requires cross-border action: Interview with Priyan Perera",
+      "u": "https://news.mongabay.com/2027/01/why-saving-south-asias-pangolins-requires-cross-border-action-interview-with-priyan-perera/",
+      "k": "r"
+     },
+     {
+      "t": "Eight-year-old Miss Little Environment Kenya Marren Akeyo’s 2027 New Year’s Wishes",
+      "u": "https://news.mongabay.com/2027/01/eight-year-old-miss-little-environment-kenya-marren-akeyos-2027-new-years-wishes/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 17,
+    "top": [
+     {
+      "t": "Coming soon, in collaboration with Oxford Lifelong Learning at the University of Oxford…",
+      "u": "https://www.youtube.com/watch?v=I_Ut_zPLQdM",
+      "k": "w"
+     },
+     {
+      "t": "China Built the Physical Silicon Valley",
+      "u": "https://www.youtube.com/watch?v=m3RxzUEGr-U",
+      "k": "w"
+     },
+     {
+      "t": "Energy bills rise for millions as higher prices kick in",
+      "u": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 16,
+    "top": [
+     {
+      "t": "Man-made viruses, weight-loss jabs and AI diagnostics – my health predictions for 2027 | Devi Sridhar",
+      "u": "https://www.theguardian.com/commentisfree/2027/jan/01/man-made-viruses-wight-loss-jabs-ai-diagnostics-health-predictions-2027",
+      "k": "r"
+     },
+     {
+      "t": "Black Box: The Chatbots | The Line | Ep 5 – podcast",
+      "u": "https://www.theguardian.com/news/audio/2027/jan/01/black-box-the-chatbots-the-line-ep-5-podcast",
+      "k": "r"
+     },
+     {
+      "t": "Quoting Ben Collins",
+      "u": "https://simonwillison.net/2027/Jan/1/ben-collins/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 14,
+    "top": [
+     {
+      "t": "NASA's Artemis III Short Stack Live Views from Kennedy Space Center",
+      "u": "https://www.youtube.com/watch?v=4IygmiR8-_w",
+      "k": "w"
+     },
+     {
+      "t": "January Podcast: Pretty Pleiades",
+      "u": "https://skyandtelescope.org/stargazing-and-observing/astronomy-podcasts/sky-tour-podcast-january-2027/",
+      "k": "r"
+     },
+     {
+      "t": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
+      "u": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 12,
+    "top": [
+     {
+      "t": "Competing in Miss Universe was 'life-changing'",
+      "u": "https://www.bbc.co.uk/news/articles/cmvgg80nzdwyo",
+      "k": "r"
+     },
+     {
+      "t": "Closed community hub premises could be sold",
+      "u": "https://www.bbc.co.uk/news/articles/ckx22wp10z0jo",
+      "k": "r"
+     },
+     {
+      "t": "What do teens think about UK plan for smoke-free generation",
+      "u": "https://www.bbc.co.uk/news/videos/c6vg22dqe8eyo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 7,
+    "top": [
+     {
+      "t": "90 Minutes of Fungi Being Weird | Compilation",
+      "u": "https://www.youtube.com/watch?v=mM6mrc3rYcA",
+      "k": "w"
+     },
+     {
+      "t": "ISRO invites proposals to study data from XPoSat mission",
+      "u": "https://www.thehindu.com/sci-tech/science/isro-invites-proposals-to-study-data-from-xposat-mission/article71879459.ece",
+      "k": "r"
+     },
+     {
+      "t": "First usable electricity from nuclear energy",
+      "u": "https://www.thehindu.com/sci-tech/science/first-usable-electricity-from-nuclear-energy/article71799183.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "literature",
+    "n": 7,
+    "top": [
+     {
+      "t": "Books to look out for in 2027 – nonfiction",
+      "u": "https://www.theguardian.com/culture/2027/jan/01/books-to-look-out-for-in-2027-nonfiction",
+      "k": "r"
+     },
+     {
+      "t": "Fleeting: Encounters on London Buses by Michèle Roberts review – a brilliant portrait of connection",
+      "u": "https://www.theguardian.com/books/2027/jan/01/fleeting-encounters-on-london-buses-by-michele-roberts-review-a-brilliant-portrait-of-connection",
+      "k": "r"
+     },
+     {
+      "t": "‘Big corporations suck the joy out of reading’: why book lovers are leaving Goodreads",
+      "u": "https://www.theguardian.com/books/2026/dec/31/why-book-lovers-leaving-goodreads-storygraph-fable",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "psychology",
+    "n": 6,
+    "top": [
+     {
+      "t": "Fear of rejection and pressure to “be a man” linked to deeper frustration over not finding a partner",
+      "u": "https://www.psypost.org/fear-of-rejection-and-pressure-to-be-a-man-linked-to-deeper-frustration-over-not-finding-a-partner/",
+      "k": "r"
+     },
+     {
+      "t": "Separation anxiety and parental accommodation are more tightly linked when attachment security is lower",
+      "u": "https://www.psypost.org/child-attachment-security-shapes-the-link-between-parental-accommodation-and-sep/",
+      "k": "r"
+     },
+     {
+      "t": "New study sheds light on how appreciating your body relates to sexual difficulties, for both you and your partner",
+      "u": "https://www.psypost.org/new-study-sheds-light-on-how-appreciating-your-body-relates-to-sexual-difficulties-for-both-you-and-your-partner/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "finance",
+    "n": 6,
+    "top": [
+     {
+      "t": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2018-19 Series-IV due on January 01, 2027",
+      "u": "http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64305",
+      "k": "r"
+     },
+     {
+      "t": "Reserve Bank of India imposes monetary penalty on Beed District Central Co-operative Bank Ltd., Maharashtra",
+      "u": "http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64304",
+      "k": "r"
+     },
+     {
+      "t": "Data on India’s Invisibles for Second Quarter (July-September) of 2026-27",
+      "u": "http://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64303",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "data-science",
+    "n": 4,
+    "top": [
+     {
+      "t": "Nvidia Creating Competing Open Models",
+      "u": "https://www.youtube.com/watch?v=DA8DzqORguo",
+      "k": "w"
+     },
+     {
+      "t": "Writing like a sportswriter",
+      "u": "https://statmodeling.stat.columbia.edu/2026/12/31/writing-like-a-sportswriter/",
+      "k": "r"
+     },
+     {
+      "t": "Claude Code, AI Engineering, and Python: The 10 Most-Read KDnuggets Articles of 2026",
+      "u": "https://www.kdnuggets.com/claude-code-ai-engineering-and-python-the-10-most-read-kdnuggets-articles-of-2026",
+      "k": "r"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-31",
   "at": "2026-12-31T10:38:17.202Z",
   "totals": {
