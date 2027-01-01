@@ -15,7 +15,8 @@ const INDIA = /\bindia\b|\bkarnataka\b|\bmaharashtra\b|\btamil nadu\b|\btelangan
 export function place(names) {
   const all = names.filter(Boolean).map(String), here = all.filter((n) => !/philippines|pakistan|sri lanka|indiana\b/i.test(n)).filter((n) => INDIA.test(n) || CITIES.some(([, re]) => re.test(n)));
   if (!here.length) return null;
-  const text = here.join(" | "); return { cities: CITIES.filter(([, re]) => re.test(text)).map(([c]) => c), remote: /\bremote\b|work from home|\bwfh\b/i.test(text) };
+  const text = here.join(" | "); const cities = CITIES.filter(([, re]) => re.test(text)).map(([c]) => c), town = here[0].split(/[,|(/]| - /)[0].replace(/\b(?:remote|hybrid|onsite|india|office)\b/gi, "").trim();
+  return { cities, town: cities.length || !/^[\p{L} .'-]{3,30}$/u.test(town) || INDIA.test(town) ? "" : town, remote: /\bremote\b|work from home|\bwfh\b/i.test(text) };
 }
 
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", bull: "•", middot: "·", hellip: "…" };
@@ -25,24 +26,25 @@ export const lines = (html) => unescapeHtml(String(html || "").replace(/<(script
 
 // The kinds of work, tried from top to bottom against the title. `prep` is the preparation page it links to.
 export const KINDS = [
-  ["qa", "Testing and QA", /\b(?:sdet|qa|q\.a\.|qe|quality (?:assurance|engineer\w*|analyst)|test(?:ing)? (?:engineer\w*|analyst|automation|lead|manager|architect|specialist)|tester|automation (?:test|tester|qa)|(?:engineer|developer|development engineer),? in test|test engineering)\b/i],
+  ["people", "HR and recruiting", /\b(?:hr|hrbp|human resources|recruit(?:er|ers|ment|ing)|talent (?:acqu?isition|admin|partner|management)|bgv|people (?:partner|operations|ops|business partner)|payroll|learning (?:and|&) development)\b/i],
+  ["product", "Product and programme", /\b(?:product (?:manager|owner|lead|management|operations|head)|(?:senior |group )?(?:program(?:me)?|project) (?:manager|management|lead)|pm|apm|tpm|scrum master|delivery manager|technical program)\b/i],
+  ["qa", "Testing and QA", /\b(?:sdet|qa|q\.a\.|qe|quality (?:assurance|engineer\w*|analyst)|test(?:ing)? (?:engineer\w*|analyst|automation|lead|manager|architect|specialist)|tester|(?:uat|liquidity|functional|manual|system|regression) testing|automation (?:test|tester|qa)|(?:engineer|developer|development engineer),? in test|test engineering)\b/i],
   ["security", "Cyber security", /\b(?:security|infosec|cyber ?security|cyber|soc analyst|penetration|pentest\w*|threat|vulnerability|appsec|devsecops|red team|blue team|iam engineer|incident response)\b/i],
   ["mlops", "MLOps", /\bml ?ops\b|\bllm ?ops\b|\b(?:ml|ai|machine learning) (?:platform|infra\w*)\b|\bplatform engineer\b.*\b(?:ml|ai)\b/i],
   ["ai-engineer", "AI engineering", /\b(?:gen ?ai|generative ai|llms?|ai agents?|agentic|prompt engineer|(?:applied |forward deployed )?ai(?:\/ml)? (?:\w+ )?(?:engineer|developer|architect)|ai software|conversational ai|artificial intelligence)\b/i],
   ["ml-engineer", "Machine learning", /\b(?:machine learning|ml engineer|ml|deep learning|computer vision|nlp engineer|applied scientist|research (?:scientist|engineer)|speech)\b/i],
   ["data-scientist", "Data science", /\b(?:data scien\w+|decision scien\w+|statistician|quantitative (?:research\w*|analyst)|quant)\b/i],
   ["data-engineer", "Data engineering", /\b(?:data (?:\w+ )?engineer\w*|big data|etl|data (?:platform|warehouse|architect|modell?er|ops)|analytics engineer|database|dba|snowflake|databricks (?:engineer|developer)|(?:engineer|developer)\b.*\bdata)\b/i],
-  ["data-analyst", "Data and business analysis", /\b(?:data analy\w+|business intelligence|bi (?:analyst|developer|engineer)|power bi|tableau|reporting analyst|(?:product|insights?|growth|revenue|marketing|web|risk|decision|operations) analy(?:st|tics)|analytics|business analyst|data visuali[sz]ation|data quality|mis)\b/i],
+  ["data-analyst", "Data and business analysis", /\b(?:data analy\w+|business intelligence|bi (?:analyst|developer|engineer)|power bi|tableau|reporting analyst|(?:product|insights?|growth|revenue|marketing|web|risk|decision|operations) analy(?:st|tics)|analytics|business analy(?:st|sis)|ba|data visuali[sz]ation|data quality|mis)\b/i],
   ["devops", "Cloud and DevOps", /\b(?:devops|site reliability|sre|cloud|kubernetes|infrastructure|platform engineer\w*|systems? engineer|linux|build (?:and|&) release|release engineer|production engineer|observability)\b/i],
   ["it-support", "IT support and networks", /\b(?:network\w*|it support|it (?:analyst|engineer|administrator|operations|specialist|manager)|desktop|help ?desk|service ?desk|systems? administrator|noc|technical support|support engineer|product support|application support|end user)\b/i],
-  ["hardware", "Hardware, chips and embedded", /\b(?:embedded|firmware|vlsi|rtl|asic|fpga|soc (?:design|verification)|silicon|hardware|design verification|physical design|electrical|electronics|mechanical|pcb|analog|robotics)\b/i],
-  ["product", "Product and programme", /\b(?:product (?:manager|owner|lead|management|operations)|apm|program(?:me)? manager|project manager|scrum|delivery manager|technical program|tpm|director,? product|product)\b/i],
+  ["hardware", "Hardware, chips and embedded", /\b(?:embedded|firmware|vlsi|rtl|asic|fpga|soc (?:design|verification)|silicon|hardware (?:engineer|intern|technician|design)|design verification|physical design|electrical|electronics|mechanical|pcb|analog|robotics (?:engineer|software))\b/i],
   ["design", "Design and content", /\b(?:designer|ux|ui\/ux|user research\w*|graphic|visual|motion|creative|content|copywriter|writer|editor|video)\b/i],
-  ["software-engineer", "Software development", /\b(?:software|developer|engineer(?:ing)?|sde|sde\d|sde-?\d|programmer|full ?-?stack|back ?-?end|front ?-?end|android|ios|java|python|react|node|golang|\.net|salesforce|sap|servicenow|architect|web|mobile|technologist|tech lead|member of technical staff|api)\b/i],
-  ["people", "HR and recruiting", /\b(?:hr|hrbp|human resources|recruit\w*|talent|people (?:partner|operations|ops)|payroll|learning (?:and|&) development)\b/i],
+  ["software-engineer", "Software development", /\b(?:software|developer|engineer(?:ing)?|sde|sde\d|sde-?\d|programmer|full ?-?stack|back ?-?end|front ?-?end|android|ios|java|python|react|node|golang|\.net|salesforce|sap|servicenow|architect|web|mobile|technologist|architecture|dynamics 365|tech lead|member of technical staff|api)\b/i],
   ["finance", "Finance, risk and legal", /\b(?:financ\w*|account(?:s|ing|ant)|audit\w*|tax|treasury|fp&a|controller|risk|compliance|legal|counsel|lawyer|credit|underwriting|collections|aml|kyc|trader|trading|investment|equity|actuar\w*|procurement|billing)\b/i],
-  ["sales", "Sales and marketing", /\b(?:sales|account (?:executive|manager|director)|business development|bd|marketing|seo|growth|brand|partnerships?|pre-?sales|solutions? (?:engineer|consultant|architect)|customer success|category|kam|key account|field|merchant|campaign|media|public relations|pr)\b/i],
-  ["support", "Customer support and operations", /\b(?:customer|support|operations|ops|logistics|supply chain|warehouse|call cent\w*|process|executive assistant|administrative|office|facilit\w+|coordinator|associate|analyst|consultant|specialist|executive|manager|lead)\b/i],
+  ["sales", "Sales and marketing", /\b(?:sales|product marketing|marketeer|deployment strategist|strategist|asm|sdr|bdr|state head|monetization|account planner|account management|client representative|team leader|account (?:executive|manager|director)|business development|bd|marketing|seo|growth|brand|partnerships?|pre-?sales|solutions? (?:engineer|consultant|architect)|customer success|collection manager|category|kam|key account|field|merchant|campaign|media|public relations|pr)\b/i],
+  ["product", "Product and programme", /\b(?:product|program(?:me)?|scrum)\b/i],
+  ["support", "Customer support and operations", /\b(?:evaluator|supervisor|investigat\w+|nodal officer|trainer|assistant|admin|inventory|transportation|field|cluster|collector|annotator|customer|support|operations|ops|logistics|supply chain|warehouse|call cent\w*|process|executive assistant|administrative|office|facilit\w+|coordinator|associate|analyst|consultant|specialist|executive|manager|lead)\b/i],
 ];
 export const kindOf = (title) => { const t = String(title).replace(/\((?:[^)]*\b(?:remote|hybrid|onsite|india|bengaluru|bangalore)\b[^)]*)\)/gi, " "); return (KINDS.find(([, , re]) => re.test(t)) || ["other"])[0]; };
 
@@ -57,7 +59,8 @@ export function years(title, body) {
 }
 /** "intern", "fresher" or "": only when the title or a plain sentence of the posting says so. */
 export function entry(title, body, y, type) {
-  if (/\b(?:intern|internship|apprentice\w*)\b/i.test(title) || /intern/i.test(type || "")) return "intern";
+  if (/\b(?:campus|university|graduate) (?:recruiter|hiring|recruitment (?:manager|lead))|recruiter\b/i.test(title) && !/\bintern/i.test(title)) return "";
+  if (/\b(?:intern|internship|apprentice\w*)\b/i.test(title) || /^Internship$/.test(type || "")) return "intern";
   if (/\b(?:fresher|freshers|graduate (?:engineer|trainee|program\w*|software|recruitment|analyst)|new grad\w*|campus|trainee|entry[- ]level|early career|university grad\w*)\b/i.test(title)) return "fresher";
   if (y && y[0] === 0) return "fresher";
   return !y && body.some((l) => /\bfreshers? (?:can|may|are|welcome|with|who|only)|\b(?:for|open to|hiring) freshers?\b|\brecent graduates? (?:are )?(?:welcome|encouraged|can)\b/i.test(l)) ? "fresher" : "";
@@ -75,6 +78,7 @@ export const SKILLS = [
   K("Selenium"), K("Playwright"), K("Cypress", /\bCypress\b/), K("Appium"), K("JMeter"), K("Postman"), K("TestNG"), K("JUnit"), K("Cucumber"), K("API testing", /\bapi (?:test|automation)\w*/i), K("Manual testing", /\bmanual test\w*/i), K("Performance testing", /\b(?:performance|load) test\w*/i), K("Test automation", /\btest automation\b|\bautomat(?:ed|ion) test\w*/i), K("Jira"),
   K("SIEM", /\bsiem\b|\bsplunk\b|\bqradar\b|\bsentinel\b/i), K("Penetration testing", /\bpen(?:etration)?[- ]?test\w*/i), K("OWASP"), K("Burp Suite", /\bburp\b/i), K("Vulnerability management", /\bvulnerability (?:management|assessment)\b/i), K("IAM", /\biam\b|identity and access/i), K("ISO 27001", /\biso ?27001\b/i), K("SOC 2", /\bsoc ?2\b/i), K("Incident response", /\bincident response\b/i), K("Firewalls", /\bfirewalls?\b/i), K("TCP/IP", /\btcp\/ip\b/i),
   K("Data structures and algorithms", /\bdata structures?\b|\balgorithms? and data\b/i), K("System design", /\bsystem design\b|\bdistributed systems?\b/i), K("Verilog", /\b(?:system)?verilog\b/i), K("Embedded C", /\bembedded c\b/i), K("RTOS"), K("MATLAB"), K("Salesforce"), K("SAP", /\bSAP\b/), K("ServiceNow"), K("Figma"), K("Agile", /\bagile\b|\bscrum\b/i), K("SEO", /\bSEO\b/), K("Google Analytics"), K("Tally", /\bTally\b/), K("GST", /\bGST\b/),
+  K("Field sales", /\bfield sales\b|\bcold call\w*|\bmerchant (?:acquisition|onboarding)\b/i), K("Lead generation", /\blead generation\b/i), K("Negotiation", /\bnegotiat\w+/i), K("CRM", /\bCRM\b/), K("Customer service", /\bcustomer (?:service|support)\b/i), K("Team management", /\b(?:team (?:management|handling)|managing (?:a |the )?teams?|handling (?:a )?team)\b/i), K("Stakeholder management", /\bstakeholder management\b|\bmanag\w+ stakeholders\b/i), K("Project management", /\bproject management\b/i), K("Accounting", /\baccounting\b|\bbookkeeping\b/i), K("Reconciliation", /\breconciliations?\b/i), K("Financial modelling", /\bfinancial model+ing\b/i), K("KYC and AML", /\bkyc\b|\baml\b/i), K("Recruitment", /\b(?:end[- ]to[- ]end recruitment|talent acquisition|sourcing candidates)\b/i), K("Digital marketing", /\bdigital marketing\b|\bperformance marketing\b/i), K("Content writing", /\bcontent writing\b|\bcopywriting\b/i), K("Supply chain", /\bsupply chain\b/i), K("PowerPoint", /\bpowerpoint\b/i), K("Hindi", /\bHindi\b/),
 ];
 export const skillsOf = (title, body) => { const t = title + "\n" + body.join("\n"); return SKILLS.map(([s, re], i) => { const all = t.match(new RegExp(re.source, re.flags + "g")) || []; return [s, all.length + (re.test(title) ? 20 : 0), i]; }).filter((x) => x[1]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 10).map((x) => x[0]); };
 
@@ -88,7 +92,7 @@ export function opening(body) {
 }
 const inr = (n) => (n >= 1e5 ? "₹" + +(n / 1e5).toFixed(1) + " lakh" : "₹" + Math.round(n).toLocaleString("en-IN"));
 export const pay = (min, max, currency, per) => (currency !== "INR" || !(min > 0) ? "" : inr(min) + (max > min ? " to " + inr(max) : "") + (/year|annual/i.test(per) ? " a year" : /month/i.test(per) ? " a month" : /hour/i.test(per) ? " an hour" : ""));
-const TYPE = [["Internship", /intern/i], ["Contract", /contract|temporary|fixed|freelance|consultant/i], ["Part time", /part/i], ["Full time", /full|permanent|regular|employee/i]];
+const TYPE = [["Internship", /\bintern(?:s|ship)?\b/i], ["Contract", /contract|temporary|fixed|freelance|consultant/i], ["Part time", /part/i], ["Full time", /full|permanent|regular|employee/i]];
 export const typeOf = (s) => (TYPE.find(([, re]) => re.test(String(s || ""))) || [""])[0];
 
 const iso = (d) => { const t = typeof d === "number" ? d : Date.parse(d || ""); return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : ""; };
@@ -110,11 +114,12 @@ export function read(ats, src, x) {
     html = x.descriptionHtml; url = x.jobUrl; posted = x.publishedAt; id = x.id; type = typeOf(x.employmentType); mode = x.workplaceType;
     const c = (x.compensation?.summaryComponents || []).find((k) => k.compensationType === "Salary"); if (c) salary = pay(c.minValue, c.maxValue, c.currencyCode, c.interval);
   }
-  title = unescapeHtml(title).replace(/\s+/g, " ").trim(); const p = place(names); if (!p || !title || !/^https:\/\//.test(url || "")) return null;
+  title = unescapeHtml(title).replace(/\s+/g, " ").trim(); if (/\b(?:dummy|do not apply|test job|refer and win|referral[- ]|general application|don.?t see|talent (?:pool|community)|future opportunit\w+|expression of interest)\b/i.test(title)) return null; // not a real opening
+  const p = place(names); if (!p || !title || !/^https:\/\//.test(url || "")) return null;
   const body = lines(html), y = years(title, body), lvl = entry(title, body, y, type);
   const where = p.remote || /^remote$/i.test(mode || "") ? "remote" : /hybrid/i.test(mode || "") || /\bhybrid\b/i.test(names.join(" ") + " " + title) ? "hybrid" : /on-?site/i.test(mode || "") ? "onsite" : "";
   const out = { id: `${ats[0]}-${src.id}-${id}`, t: title, o: src.name, c: p.cities, k: kindOf(title), u: url, p: iso(posted), s: skillsOf(title, body), x: opening(body) };
-  if (y) out.y = y; if (lvl) out.l = lvl; if (where) out.w = where; if (closes) out.e = closes; if (type || lvl === "intern") out.j = type || "Internship"; if (salary) out.m = salary;
+  if (p.town) out.a = p.town; if (y) out.y = y; if (lvl) out.l = lvl; if (where) out.w = where; if (closes) out.e = closes; if (type || lvl === "intern") out.j = type || "Internship"; if (salary) out.m = salary;
   return out;
 }
 

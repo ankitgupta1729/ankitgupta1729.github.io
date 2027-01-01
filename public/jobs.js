@@ -8,7 +8,7 @@
   const day = (d) => (d ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")) : "");
   const ago = (d) => { const n = Math.round((Date.parse(today) - Date.parse(d)) / DAY); return n <= 0 ? "today" : n === 1 ? "yesterday" : n < 31 ? n + " days ago" : day(d); };
   const years = (j) => (j.l === "intern" ? "Internship" : j.y ? (j.y[1] ? j.y[0] + " to " + j.y[1] + " years" : j.y[0] ? j.y[0] + "+ years" : "Freshers") : j.l === "fresher" ? "Freshers" : "");
-  const place = (j) => [j.c.join(", ") || (j.w === "remote" ? "" : "India"), j.w ? MODE[j.w] : ""].filter(Boolean).join(" · ") || "India";
+  const place = (j) => [j.c.join(", ") || j.a || (j.w === "remote" ? "" : "India"), j.w ? MODE[j.w] : ""].filter(Boolean).join(" · ") || "India";
   const has = (j) => skills.filter((s) => j.s.some((x) => x.toLowerCase() === s.toLowerCase()));
 
   // Other words for the same thing, so a search finds the job whichever one the employer used.
@@ -50,10 +50,10 @@
       if (s.exp) { const f = fits(j, s.exp); if (f === false) continue; if (f === null && !s.u) { unsaid++; continue; } }
       out.push([j, n, has(j).length]);
     }
-    const late = (j) => j.e || "9", by = { new: (a, b) => (b[0].p || "").localeCompare(a[0].p || ""), end: (a, b) => late(a[0]).localeCompare(late(b[0])) || (b[0].p || "").localeCompare(a[0].p || ""), match: (a, b) => b[2] * 4 + b[1] - (a[2] * 4 + a[1]) || (b[0].p || "").localeCompare(a[0].p || "") };
+    const late = (j) => j.e || "9", by = { new: (a, b) => (b[0].p || "").localeCompare(a[0].p || "") || a[0]._r - b[0]._r, end: (a, b) => late(a[0]).localeCompare(late(b[0])) || (b[0].p || "").localeCompare(a[0].p || ""), match: (a, b) => b[2] * 4 + b[1] - (a[2] * 4 + a[1]) || (b[0].p || "").localeCompare(a[0].p || "") };
     out.sort(tab === "mine" ? (a, b) => mine[b[0].id].at - mine[a[0].id].at : by[s.so]); return { jobs: out.map((x) => x[0]), unsaid };
   }
-  const index = (j) => { j._t = (j.t + " " + (KIND[j.k] || "")).toLowerCase(); j._o = j.o.toLowerCase(); j._s = [...j.s, ...j.c, j.w || "", j.l || "", j.j || ""].join(" | ").toLowerCase(); return j; };
+  const index = (j) => { j._t = (j.t + " " + (KIND[j.k] || "")).toLowerCase(); j._o = j.o.toLowerCase(); j._s = [...j.s, ...j.c, j.a || "", j.w || "", j.l || "", j.j || ""].join(" | ").toLowerCase(); return j; };
 
   const chip = (t, on) => `<span class="rounded-md px-2 py-0.5 text-sm ${on ? "bg-[#d8f3e5] text-[#0c4a2c] dark:bg-[#12553a] dark:text-white" : "bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-200"}">${esc(t)}${on ? '<span class="sr-only"> (one of your skills)</span>' : ""}</span>`;
   function card(j) {
@@ -139,7 +139,7 @@
   const v = store.get("jobsVisit", null); since = v ? (v.now === today ? v.before : v.now) : today; if (!v || v.now !== today) store.set("jobsVisit", { now: today, before: since });
   fromUrl(); drawSkills();
   fetch(url("jobs/data.json")).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
-    J = d.jobs.filter((j) => !j.e || j.e >= today).map(index); byId = new Map(J.map((j) => [j.id, j])); ready = true; const n = J.filter((j) => j.f > since).length; $("nnew").textContent = n ? `(${n})` : "";
+    J = d.jobs.filter((j) => !j.e || j.e >= today).map(index); const turn = new Map(); J.forEach((j) => { const k = j.p + j.o, n = turn.get(k) || 0; turn.set(k, n + 1); j._r = n; }); // on one day, employers take turns byId = new Map(J.map((j) => [j.id, j])); ready = true; const n = J.filter((j) => j.f > since).length; $("nnew").textContent = n ? `(${n})` : "";
     const h = hash(); if (h) { if (byId.has(h)) open = h; else toast("That job is no longer on the employer's board"); } draw(); if (open) { const li = refocus(open, ".jt"); li && li.scrollIntoView({ block: "start" }); }
   }).catch(() => { $("jhint").textContent = "The full list couldn't be loaded. These are the newest jobs. Check your connection and reload to search."; });
 })();

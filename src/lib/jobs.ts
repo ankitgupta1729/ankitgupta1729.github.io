@@ -2,14 +2,14 @@
 import { readFileSync, existsSync } from "node:fs";
 import { KINDS as RAW } from "../../scripts/jobs-lib.mjs";
 import hand from "../data/jobs-govt.json";
-export interface Job { id: string; t: string; o: string; c: string[]; k: string; u: string; p: string; f: string; s: string[]; x: string; y?: [number, number | null]; l?: "intern" | "fresher"; w?: "remote" | "hybrid" | "onsite"; e?: string; j?: string; m?: string }
+export interface Job { id: string; t: string; o: string; c: string[]; a?: string; k: string; u: string; p: string; f: string; s: string[]; x: string; y?: [number, number | null]; l?: "intern" | "fresher"; w?: "remote" | "hybrid" | "onsite"; e?: string; j?: string; m?: string }
 export interface Govt { org: string; post: string; n?: number; open: string; end: string; need?: string; age?: string; pay?: string; ref?: string; u: string; apply?: string; checked?: string; src?: string }
 const file = "src/data/jobs.json";
 const raw = (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { updated: "", jobs: [], govt: [] }) as { updated: string; jobs: Job[]; govt: Govt[] };
 export const UPDATED = raw.updated;
 export const TODAY = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
 export const JOBS = raw.jobs.filter((j) => !j.e || j.e >= TODAY).sort((a, b) => (b.p || "").localeCompare(a.p || "") || a.id.localeCompare(b.id));
-export const KINDS = [...(RAW as [string, string, RegExp][]).map(([id, name]) => ({ id, name })), { id: "other", name: "Other work" }];
+export const KINDS = [...new Map((RAW as [string, string, RegExp][]).map(([id, name]) => [id, { id, name }])).values(), { id: "other", name: "Other work" }];
 export const kindName = (id: string) => KINDS.find((k) => k.id === id)?.name ?? "Other work";
 export const EMPLOYERS = new Set(JOBS.map((j) => j.o)).size;
 /** Hand-checked notices first, then the ones the two official feeds bring. Sorted by the day they close. */
@@ -17,4 +17,4 @@ export const GOVT: Govt[] = [...(hand as Govt[]), ...raw.govt].filter((g) => !g.
 export const day = (d: string) => (d ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")) : "");
 export const yearsText = (j: Job) => (j.l === "intern" ? "Internship" : j.y ? (j.y[1] ? `${j.y[0]} to ${j.y[1]} years` : j.y[0] ? `${j.y[0]}+ years` : "Freshers") : j.l === "fresher" ? "Freshers" : "Experience not stated");
 export const MODE = { remote: "Remote", hybrid: "Hybrid", onsite: "On site" } as const;
-export const placeText = (j: Job) => [j.c.join(", ") || (j.w === "remote" ? "" : "India"), j.w ? MODE[j.w] : ""].filter(Boolean).join(" · ") || "India";
+export const placeText = (j: Job) => [j.c.join(", ") || j.a || (j.w === "remote" ? "" : "India"), j.w ? MODE[j.w] : ""].filter(Boolean).join(" · ") || "India";
