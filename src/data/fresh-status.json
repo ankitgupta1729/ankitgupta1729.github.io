@@ -61,7 +61,9 @@
  },
  "Epoch AI": {
   "ok": "2027-01-01",
-  "n": 20
+  "n": 20,
+  "bad": "2027-01-01",
+  "why": "HTTP 403"
  },
  "Europe PMC for biology": {
   "ok": "2027-01-01",
@@ -107,9 +109,7 @@
  },
  "History Today": {
   "ok": "2027-01-01",
-  "n": 10,
-  "bad": "2027-01-01",
-  "why": "HTTP 403"
+  "n": 10
  },
  "Hugging Face": {
   "ok": "2027-01-01",
@@ -121,7 +121,9 @@
  },
  "Import AI": {
   "ok": "2027-01-01",
-  "n": 20
+  "n": 20,
+  "bad": "2027-01-01",
+  "why": "HTTP 403"
  },
  "In the Pipeline": {
   "ok": "2027-01-01",
@@ -241,7 +243,9 @@
  },
  "Podcast: NASA's Curious Universe": {
   "ok": "2027-01-01",
-  "n": 98
+  "n": 98,
+  "bad": "2027-01-01",
+  "why": "HTTP 429"
  },
  "Podcast: Philosophy Bites": {
   "ok": "2027-01-01",
