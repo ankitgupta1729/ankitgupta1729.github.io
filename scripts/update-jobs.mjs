@@ -14,13 +14,15 @@ const UA = "PolymathJobs/1.0 (+https://ankitgupta1729.github.io/jobs/)", today =
 const ADDRESS = { greenhouse: (b) => `https://boards-api.greenhouse.io/v1/boards/${b}/jobs?content=true`, lever: (b) => `https://api.lever.co/v0/postings/${b}?mode=json`, ashby: (b) => `https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(b)}?includeCompensation=true` };
 async function get(url, name, json = true) {
   if (FX) { const f = `${FX}/${name}`; if (!existsSync(f)) throw new Error("no fixture"); const t = readFileSync(f, "utf8"); return json ? JSON.parse(t) : t; }
-  for (let k = 0; ; k++) try { const r = await fetch(url, { headers: { "User-Agent": UA, Accept: json ? "application/json" : "text/html" }, signal: AbortSignal.timeout(40e3) }); if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), { final: r.status < 500 && r.status !== 429 }); return json ? await r.json() : await r.text(); }
+  for (let k = 0; ; k++) try { const r = await fetch(url, { headers: { "User-Agent": UA, Accept: json ? "application/json" : "text/html" }, signal: AbortSignal.timeout(20e3) }); if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), { final: r.status < 500 && r.status !== 429 }); return json ? await r.json() : await r.text(); }
   catch (e) { if (e.final || k >= 1) throw e; await new Promise((ok) => setTimeout(ok, 3000)); }
 }
 const status = {}, seen = {}, jobs = new Map(), key = (s) => `${s.ats[0]}-${s.id}-`;
+const STOP = Date.now() + 5 * 60e3; // the whole round takes five minutes at most, so a slow day never holds up the news
 async function board(s) {
   const k = key(s);
   try {
+    if (Date.now() > STOP) throw new Error("out of time");
     const raw = await get(ADDRESS[s.ats](s.id), `${s.ats}-${s.id}.json`), list = Array.isArray(raw) ? raw : raw.jobs; if (!Array.isArray(list)) throw new Error("not a list of jobs");
     // A board that carries another employer's name isn't the one we chose.
     const by = s.say && list.find((x) => x.company_name && !new RegExp(s.say, "i").test(x.company_name)); if (by) throw new Error("the board now says " + by.company_name);

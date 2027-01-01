@@ -173,3 +173,9 @@ Then:
 ## Telling readers
 
 Publishing is silent. When a batch of lessons or papers is finished, add one entry for the whole batch at the top of `src/data/releases.json`, in plain words (see "App updates" in the README). Installed apps announce that entry once. Don't add one for work in progress or fixes.
+
+## Job preparation pages
+
+One file per role, `src/data/job-prep/<role>.md`, shown at `/jobs/prepare/<role>`. The front matter has `name`, `icon` (a Lucide name), `order`, `kinds` (ids from `KINDS` in `scripts/jobs-lib.mjs`, for the matching jobs), `line`, `titles`, `topics` (keys from `topics.json`, for courses and new articles), `tracks` (interview topics), `lessons` (syllabus lessons), `role`, then two lists: `videos:` as `id | title | channel | playlist (optional)` and `refs:` as `title | https://…`.
+
+The body says what the work is like, what to learn in order, one worked example, a path for freshers, a path for experienced people, and how hiring usually goes. After `=== questions` come groups (`## Basics`) of `Q:` and `A:`; after `=== quiz` come questions in the interview format (`? question`, `- wrong`, `+ right`, `= why`). Check that each video exists and belongs to the channel named. Give a source for any claim about pay or demand, or leave it out.

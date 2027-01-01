@@ -38,9 +38,10 @@ jobs:
           node scripts/update-videos.mjs || echo "::warning::The videos failed to update, so the last ones stay."
           node scripts/update-fresh.mjs || echo "::warning::The subject pages failed to update, so the last items stay."
           node scripts/update-learn.mjs || echo "::warning::The courses failed to update, so the last ones stay."
+          node scripts/update-jobs.mjs || echo "::warning::The jobs failed to update, so the last ones stay."
           git config user.name "polymath-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/news src/data/daily src/data/fresh.json src/data/fresh-status.json src/data/archive.json src/data/learn.json src/data/worldbank.json || git add src/data/news src/data/daily
+          git add src/data/news src/data/daily src/data/fresh.json src/data/fresh-status.json src/data/archive.json src/data/learn.json src/data/worldbank.json src/data/jobs.json src/data/jobs-status.json || git add src/data/news src/data/daily
           if ! git diff --cached --quiet; then
             git commit -m "News and digest, $(TZ=Asia/Kolkata date '+%d %b %Y %H:%M IST')"
             # If a newer push changed the same files, give up saving this refresh and build from it anyway; a failed rebase would leave conflict marks in the data.

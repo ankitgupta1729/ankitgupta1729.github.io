@@ -15,6 +15,7 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Periodic table, timeline, look it up | [/elements](https://ankitgupta1729.github.io/elements/), [/timeline](https://ankitgupta1729.github.io/timeline/), [/explore](https://ankitgupta1729.github.io/explore/) | The last searches Wikipedia in 12 languages |
 | 25 simulations | [/labs](https://ankitgupta1729.github.io/labs/) | Epidemics, elections, genetics, markets, music and more |
 | 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
+| Jobs in India | [/jobs](https://ankitgupta1729.github.io/jobs/) | Openings from employers' own boards, government notices, and a preparation page for each kind of job |
 | Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 191 lessons, 415 questions with answers, 382 quiz questions, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
 | PDF notes | [/library](https://ankitgupta1729.github.io/library/) | 102 sets of revision notes with a reader: contents, search, highlights, bookmarks, notes, night mode and spaced revision |
 | Notebook | [/notebook](https://ankitgupta1729.github.io/notebook/) | Markdown notes with maths, checklists, tags, templates and export; pictures and videos kept in the browser, YouTube from a chosen moment |
@@ -171,6 +172,18 @@ Reports from the rest of the site, and the button that deletes an account, need 
 `/3d` has 122 models in `src/lab3d`. Each file in `sims` exports one function that receives a stage and the control values, and returns `frame`, `read` and, if needed, `change` and `press`. Names, controls and explanations are in `meta.ts` and `meta-more.ts`. The pictures in `public/3d` are screenshots of the models.
 
 Every model gets the same tools from `Lab.tsx` and `tools.ts`: Run / Stop, Step, Speed (0.25× to 4×, done in small steps so the physics stays accurate), Reset view, Reset all, Full screen; Front, Side and Top views, Turn by itself, Wireframe, Grid and Model facts (frame rate, parts, triangles, size); a photo (PNG), an 8-second video (WebM) and a 3D file: STL (50 mm, Z up, for slicers), GLB with colours, or OBJ. Copy link puts the settings in the address (`#s=…`). Keys on the model: Space, `.`, R, 1 2 3, A, W, G, F and the arrows. `/3d/viewer` opens a visitor's own STL, OBJ, GLB, glTF, PLY or 3MF file in the browser, and `/3d/guide` is the guide to 3D models and printers.
+
+## Jobs in India
+
+`/jobs` lists openings in India, `/jobs/government` lists government notices, and `/jobs/prepare/<role>` has a preparation page for each kind of job.
+
+- **Where jobs come from:** `src/data/jobs-sources.json` names employers' own public job boards on Greenhouse, Lever and Ashby, the three systems whose public feeds need no key. `scripts/update-jobs.mjs` reads them during a publish, twice a day at most, keeps the openings in India, and writes `src/data/jobs.json`. `src/data/jobs-status.json` shows which boards answered. `scripts/jobs-lib.mjs` picks out the place, kind of work, experience and skills; a fact that isn't stated stays empty. Only these facts, at most 260 letters of the opening lines, and the link are stored. The full description is loaded from the employer's board when a visitor opens a job.
+- **Closed jobs** leave at the next check. A board that doesn't answer keeps its jobs for three days. Openings over a year old are left out.
+- **Add an employer:** add `{"ats": "greenhouse", "id": "<last part of the board's address>", "name": "...", "say": "word the board must carry in its company name"}`. For Lever and Ashby leave out `say`, and check the address by eye, because they don't send a name.
+- **Hide one job** (after a report): add its `id` or address to `src/data/jobs-hidden.json`.
+- **Government notices:** ISRO's table and IBPS's list are read by the same script. Others are in `src/data/jobs-govt.json`, added by hand from the official notice; each leaves the page after its last date.
+- **Saved jobs, notes and skills** stay in the visitor's browser (`jobsMine`, `jobsSkills`, `jobsVisit`). Feeds: `/jobs/feed/all.xml`, `freshers.xml` and one per kind of work.
+- **Preparation pages** are `src/data/job-prep/<role>.md`; see `docs/CONTENT.md`.
 
 ## Ask Poly
 
