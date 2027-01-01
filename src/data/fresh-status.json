@@ -66,19 +66,19 @@
   "why": "HTTP 403"
  },
  "Europe PMC for biology": {
-  "ok": "2026-12-31",
+  "ok": "2027-01-01",
   "n": 20
  },
  "Europe PMC for medicine": {
-  "ok": "2026-12-31",
+  "ok": "2027-01-01",
   "n": 20
  },
  "Europe PMC for psychology": {
-  "ok": "2026-12-31",
+  "ok": "2027-01-01",
   "n": 20
  },
  "Europe PMC for science": {
-  "ok": "2026-12-31",
+  "ok": "2027-01-01",
   "n": 20
  },
  "FRED Blog": {
@@ -407,7 +407,7 @@
  },
  "The Scientist": {
   "ok": "2027-01-01",
-  "n": 100
+  "n": 97
  },
  "Universe Today": {
   "ok": "2027-01-01",
@@ -432,55 +432,73 @@
   "n": 100
  },
  "arXiv for ai": {
-  "ok": "2026-12-31",
+  "ok": "2027-01-01",
   "n": 12
  },
  "arXiv for astronomy": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "HTTP 429"
  },
  "arXiv for chemistry": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "The operation was aborted due to timeout"
  },
  "arXiv for cryptography": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "HTTP 429"
  },
  "arXiv for data-science": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "The operation was aborted due to timeout"
  },
  "arXiv for economics": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "HTTP 429"
  },
  "arXiv for environment": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "HTTP 429"
  },
  "arXiv for finance": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "HTTP 429"
  },
  "arXiv for machine-learning": {
-  "ok": "2026-12-31",
+  "ok": "2027-01-01",
   "n": 12
  },
  "arXiv for mathematics": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "HTTP 429"
  },
  "arXiv for physics": {
   "ok": "2026-12-31",
-  "n": 12
+  "n": 12,
+  "bad": "2027-01-01",
+  "why": "HTTP 429"
  },
  "arXiv for technology": {
-  "ok": "2026-12-31",
+  "ok": "2027-01-01",
   "n": 12
  },
  "eLife digests": {
   "ok": "2027-01-01",
-  "n": 99
+  "n": 28
  }
 }
