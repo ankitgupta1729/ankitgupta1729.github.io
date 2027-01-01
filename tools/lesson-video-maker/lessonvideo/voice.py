@@ -109,6 +109,15 @@ def hear(x, say=print):
             else:
                 words[-1][0] += tok
                 words[-1][2] = s + 0.12
+    db = np.convolve(level(x), np.ones(5) / 5, "same")
+    line = quiet_line(db)
+    for k, v in enumerate(words):  # the first word after a silence is reported early, so move it to where the sound starts
+        i, stop = max(0, int(v[1] * 100)), int((words[k + 1][1] - 0.04 if k + 1 < len(words) else v[1] + 1.5) * 100)
+        while i < min(stop, len(db) - 4) and db[i:i + 4].min() <= line:
+            i += 1
+        if i < stop or k + 1 < len(words):
+            v[1] = max(v[1], i / 100)
+            v[2] = max(v[2], v[1] + 0.06)
     out = []
     for w, s, e, _ in words:
         w = re.sub(r"[^a-z']", "", w.lower())
@@ -153,21 +162,23 @@ def sayable(sentence):
     return out
 
 
-def align(script, heard):
+def align(script, heard, ends=()):
     """For each script word, the number of the heard word it matches, or None.
 
     Works like a spelling checker over words. Skipping a run of heard words is cheap, because people repeat themselves and start again,
-    and a later take of the same words wins over an earlier one."""
+    and a later take of the same words wins over an earlier one. Skipping in the middle of a sentence costs more (`ends` holds the number of
+    script words up to the end of each sentence), so that a sentence isn't patched together from two takes."""
     n, m = len(script), len(heard)
     if not n or not m:
         return [None] * n
-    OPEN, EXT_, SKIP, NEG = -0.9, -0.04, -0.7, -1e9
+    EXT_, SKIP, NEG = -0.02, -0.7, -1e9
+    ends = set(ends)
     M = np.full((n + 1, m + 1), NEG)   # best score that ends with a match, or with a script word nobody said
     G = np.full((n + 1, m + 1), NEG)   # best score that ends while skipping heard words
     back = np.zeros((n + 1, m + 1), np.int8)
     gb = np.zeros((n + 1, m + 1), np.int8)
     M[0, 0] = 0
-    G[0, 1:] = -0.04 * np.arange(1, m + 1)
+    G[0, 1:] = -0.02 * np.arange(1, m + 1)
     gb[0, 1:] = 1
     gb[0, 1] = 0
     sims = {}
@@ -184,6 +195,7 @@ def align(script, heard):
         M[i] = np.maximum(diag, up)
         back[i] = np.where(diag >= up, 1, 2)
         g, row = NEG, M[i]
+        OPEN = -0.6 if i in ends else -3.5
         for j in range(1, m + 1):
             a, b = row[j - 1] + OPEN, g + EXT_
             if a >= b:
@@ -191,7 +203,7 @@ def align(script, heard):
             else:
                 g, gb[i, j] = b, 1
             G[i, j] = g
-    tail = np.maximum(M[n], G[n]) - 0.04 * np.arange(m, -1, -1)
+    tail = np.maximum(M[n], G[n]) - 0.02 * np.arange(m, -1, -1)
     i, j = n, int(np.argmax(tail))
     gap = G[n, j] > M[n, j]
     out = [None] * n
@@ -246,6 +258,11 @@ def word_times(sentence, pairs, hit, heard, a, b):
         out.append((s, e))
         last = s
     return out
+
+
+def match(pairs, heard):
+    """Aligns several sentences at once. Gives one list for all their words."""
+    return align([w for p in pairs for _, w in p], [h[0] for h in heard], np.cumsum([len(p) for p in pairs]).tolist())
 
 
 # ---------------------------------------------------------------- joining
@@ -439,11 +456,36 @@ def cut(x, sents, pairs, hit, heard, warn, where):
             p = fill_pause(tone, g)
             parts.append(p)
             at += len(p) / RATE
-        seg = soft(x[int(a * RATE):int(b * RATE)], 300)
         tm = word_times(s, pairs[i], found[i][0], heard, a, b)
-        times.append([(u - a + at, v - a + at) for u, v in tm])
-        parts.append(seg)
-        at += len(seg) / RATE
+        # a false start inside the sentence: words that were said but are not in the script
+        drop, last, lastk = [], None, 0
+        for k, h in enumerate(found[i][0]):
+            if h is None:
+                continue
+            if last is not None and (h - last - 1) - (k - lastk - 1) >= 3:
+                u = min(heard[last][2] + 0.04, heard[last + 1][1])
+                v = heard[h][1] - 0.04
+                if v - u > 0.5:
+                    drop.append((u, v))
+            last, lastk = h, k
+        pos, mv = a, []
+        for u, v in drop + [(b, b)]:
+            seg = soft(x[int(pos * RATE):int(u * RATE)], 300)
+            mv.append((pos, u, at - pos))
+            parts.append(seg)
+            at += len(seg) / RATE
+            if v < b:
+                g = fill_pause(tone, 0.14)
+                parts.append(g)
+                at += len(g) / RATE
+            pos = v
+
+        def moved(t):
+            for p0, p1, d in mv:
+                if t <= p1:
+                    return max(t, p0) + d
+            return t + mv[-1][2]
+        times.append([(moved(u), max(moved(v), moved(u) + 0.02)) for u, v in tm])
         prev_end, prev_h = b, sp[3]
     if missing:
         if len(missing) == len(sents):
@@ -490,7 +532,7 @@ def recorded(script, folder, cache, say=print, warn=print, progress=None):
             if english:
                 pairs = [sayable(s) for s in sc.sentences]
                 heard = hear(x, say)
-                hit = align([w for p in pairs for _, w in p], [h[0] for h in heard])
+                hit = match(pairs, heard)
                 out.append(cut(x, sc.sentences, pairs, hit, heard, warn, f"Scene {i + 1}, {sc.name}"))
             else:
                 out.append(by_pauses(x, sc.sentences))
@@ -505,7 +547,7 @@ def recorded(script, folder, cache, say=print, warn=print, progress=None):
         progress(0.6)
     sents = [s for sc in script.scenes for s in sc.sentences]
     pairs = [sayable(s) for s in sents]
-    hit = align([w for p in pairs for _, w in p], [h[0] for h in heard])
+    hit = match(pairs, heard)
     k = a = 0
     for i, sc in enumerate(script.scenes):
         m = len(sc.sentences)
