@@ -18,16 +18,16 @@ window.PolySafety = (function () {
       document.body.appendChild(d); d.showModal();
     });
   }
-  const WHY = { person: ["Spam or advertising", "Rude, hateful or threatening", "Sexual, or unsafe for young people", "A child may be at risk", "Shares someone's private details", "Leaked paper or cheating", "Copied without permission", "Something else"], ai: ["Wrong or misleading", "Offensive or hateful", "Sexual, or unsafe for young people", "Could cause harm", "Something else"] };
+  const WHY = { person: ["Spam or advertising", "Rude, hateful or threatening", "Sexual, or unsafe for young people", "A child may be at risk", "Shares someone's private details", "Leaked paper or cheating", "Copied without permission", "Something else"], ai: ["Wrong or misleading", "Offensive or hateful", "Sexual, or unsafe for young people", "Could cause harm", "Something else"], job: ["It is closed", "It asks for money", "It looks fake or misleading", "The details here are wrong", "Something else"] };
   /** what: { kind, id, text, name, author } */
   async function report(what) {
-    const ai = what.kind === "ai", list = WHY[ai ? "ai" : "person"];
-    const r = await sheet(ai ? "Report this answer" : "Report this", '<fieldset class="mt-3 grid gap-1"><legend class="mb-1">What is wrong with it?</legend>' + list.map((w, i) => '<label class="flex min-h-10 items-center gap-3"><input type="radio" name="why" value="' + esc(w) + '"' + (i ? "" : " checked") + ">" + esc(w) + "</label>").join("") + '</fieldset><label class="mt-3 block"><span class="mb-1 block font-semibold">Anything to add? (optional)</span><textarea name="more" class="field" rows="2" maxlength="300"></textarea></label><p class="mt-3 text-sm">' + (ai ? "The question and this answer are sent to the person who runs Polymath." : "They won't be told who reported them.") + "</p>", "Send report", "Cancel");
+    const ai = what.kind === "ai", job = what.kind === "job", list = WHY[ai ? "ai" : job ? "job" : "person"];
+    const r = await sheet(ai ? "Report this answer" : job ? "Report this job" : "Report this", '<fieldset class="mt-3 grid gap-1"><legend class="mb-1">What is wrong with it?</legend>' + list.map((w, i) => '<label class="flex min-h-10 items-center gap-3"><input type="radio" name="why" value="' + esc(w) + '"' + (i ? "" : " checked") + ">" + esc(w) + "</label>").join("") + '</fieldset><label class="mt-3 block"><span class="mb-1 block font-semibold">Anything to add? (optional)</span><textarea name="more" class="field" rows="2" maxlength="300"></textarea></label><p class="mt-3 text-sm">' + (ai ? "The question and this answer are sent to the person who runs Polymath." : job ? "The report goes to the person who runs Polymath, not to the employer." : "They won't be told who reported them.") + "</p>", "Send report", "Cancel");
     if (!r) return false;
     const reason = r.why + (r.more && r.more.trim() ? ": " + r.more.trim() : ""), copy = String(what.text || "").slice(0, 4000);
     try {
       const sb = await window.polyDB(); if (!sb) throw 0;
-      const { error } = await sb.rpc("site_report", { kind: what.kind, target: String(what.id || "").slice(0, 200), page: location.pathname + location.search, reason, copy });
+      const { error } = await sb.rpc("site_report", { kind: job ? "post" : what.kind, target: ((job ? "job:" : "") + (what.id || "")).slice(0, 200), page: location.pathname + location.search, reason, copy });
       if (error) throw error; toast("Reported. Thank you.");
     } catch (e) { // the shared database is out of reach: send it by email instead
       if (!(await sheet("Send it by email", '<p class="mt-2">The report couldn\'t be sent from here just now. You can send it by email instead.</p>', "Open email", "Cancel"))) return false;

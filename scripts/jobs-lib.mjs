@@ -1,0 +1,146 @@
+// Reading job postings: where a job is, which kind of work it is, the experience and skills it asks for.
+// Only what the employer's own posting says. A fact that isn't stated stays empty; nothing is guessed.
+
+/** [city shown on the site, words that mean it] */
+export const CITIES = [
+  ["Bengaluru", /\b(?:bengaluru|bangalore|blr)\b/i], ["Hyderabad", /\b(?:hyderabad|secunderabad)\b/i], ["Pune", /\bpune\b/i], ["Chennai", /\b(?:chennai|madras)\b/i],
+  ["Mumbai", /\b(?:navi mumbai|mumbai|bombay|thane)\b/i], ["Gurugram", /\b(?:gurugram|gurgaon)\b/i], ["Noida", /\b(?:greater noida|noida)\b/i], ["Delhi", /\b(?:new delhi|delhi)\b/i],
+  ["Kolkata", /\b(?:kolkata|calcutta)\b/i], ["Ahmedabad", /\b(?:ahmedabad|gandhinagar|gift city)\b/i], ["Kochi", /\b(?:kochi|cochin)\b/i], ["Thiruvananthapuram", /\b(?:thiruvananthapuram|trivandrum)\b/i],
+  ["Coimbatore", /\bcoimbatore\b/i], ["Jaipur", /\bjaipur\b/i], ["Indore", /\bindore\b/i], ["Bhubaneswar", /\bbhubaneswar\b/i], ["Chandigarh", /\b(?:chandigarh|mohali|panchkula)\b/i], ["Lucknow", /\blucknow\b/i],
+  ["Nagpur", /\bnagpur\b/i], ["Visakhapatnam", /\b(?:visakhapatnam|vizag)\b/i], ["Vadodara", /\b(?:vadodara|baroda)\b/i], ["Surat", /\bsurat\b/i], ["Bhopal", /\bbhopal\b/i], ["Patna", /\bpatna\b/i],
+  ["Mysuru", /\b(?:mysuru|mysore)\b/i], ["Mangaluru", /\b(?:mangaluru|mangalore)\b/i], ["Madurai", /\bmadurai\b/i], ["Nashik", /\bnashik\b/i], ["Goa", /\bgoa\b/i], ["Guwahati", /\bguwahati\b/i], ["Dehradun", /\bdehradun\b/i], ["Ranchi", /\branchi\b/i], ["Raipur", /\braipur\b/i],
+];
+const INDIA = /\bindia\b|\bkarnataka\b|\bmaharashtra\b|\btamil nadu\b|\btelangana\b|\bharyana\b|\buttar pradesh\b|\bwest bengal\b|\bkerala\b|\bgujarat\b/i;
+/** Takes the places a posting names; answers null if none of them is in India. */
+export function place(names) {
+  const all = names.filter(Boolean).map(String), here = all.filter((n) => !/philippines|pakistan|sri lanka|indiana\b/i.test(n)).filter((n) => INDIA.test(n) || CITIES.some(([, re]) => re.test(n)));
+  if (!here.length) return null;
+  const text = here.join(" | "); return { cities: CITIES.filter(([, re]) => re.test(text)).map(([c]) => c), remote: /\bremote\b|work from home|\bwfh\b/i.test(text) };
+}
+
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", bull: "•", middot: "·", hellip: "…" };
+export const unescapeHtml = (s) => String(s || "").replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => { if (e[0] !== "#") return ENT[e.toLowerCase()] ?? m; const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ""; });
+/** HTML to lines of plain text, so a heading stays on a line of its own. */
+export const lines = (html) => unescapeHtml(String(html || "").replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/<(?:br|\/?(?:p|div|li|ul|ol|h\d|tr|table|section))\b[^>]*>/gi, "\n").replace(/<[^>]+>/g, "")).replace(/[ \t\u00a0\u200b]+/g, " ").split("\n").map((l) => l.trim()).filter(Boolean);
+
+// The kinds of work, tried from top to bottom against the title. `prep` is the preparation page it links to.
+export const KINDS = [
+  ["qa", "Testing and QA", /\b(?:sdet|qa|q\.a\.|qe|quality (?:assurance|engineer\w*|analyst)|test(?:ing)? (?:engineer\w*|analyst|automation|lead|manager|architect|specialist)|tester|automation (?:test|tester|qa)|(?:engineer|developer|development engineer),? in test|test engineering)\b/i],
+  ["security", "Cyber security", /\b(?:security|infosec|cyber ?security|cyber|soc analyst|penetration|pentest\w*|threat|vulnerability|appsec|devsecops|red team|blue team|iam engineer|incident response)\b/i],
+  ["mlops", "MLOps", /\bml ?ops\b|\bllm ?ops\b|\b(?:ml|ai|machine learning) (?:platform|infra\w*)\b|\bplatform engineer\b.*\b(?:ml|ai)\b/i],
+  ["ai-engineer", "AI engineering", /\b(?:gen ?ai|generative ai|llms?|ai agents?|agentic|prompt engineer|(?:applied |forward deployed )?ai(?:\/ml)? (?:\w+ )?(?:engineer|developer|architect)|ai software|conversational ai|artificial intelligence)\b/i],
+  ["ml-engineer", "Machine learning", /\b(?:machine learning|ml engineer|ml|deep learning|computer vision|nlp engineer|applied scientist|research (?:scientist|engineer)|speech)\b/i],
+  ["data-scientist", "Data science", /\b(?:data scien\w+|decision scien\w+|statistician|quantitative (?:research\w*|analyst)|quant)\b/i],
+  ["data-engineer", "Data engineering", /\b(?:data (?:\w+ )?engineer\w*|big data|etl|data (?:platform|warehouse|architect|modell?er|ops)|analytics engineer|database|dba|snowflake|databricks (?:engineer|developer)|(?:engineer|developer)\b.*\bdata)\b/i],
+  ["data-analyst", "Data and business analysis", /\b(?:data analy\w+|business intelligence|bi (?:analyst|developer|engineer)|power bi|tableau|reporting analyst|(?:product|insights?|growth|revenue|marketing|web|risk|decision|operations) analy(?:st|tics)|analytics|business analyst|data visuali[sz]ation|data quality|mis)\b/i],
+  ["devops", "Cloud and DevOps", /\b(?:devops|site reliability|sre|cloud|kubernetes|infrastructure|platform engineer\w*|systems? engineer|linux|build (?:and|&) release|release engineer|production engineer|observability)\b/i],
+  ["it-support", "IT support and networks", /\b(?:network\w*|it support|it (?:analyst|engineer|administrator|operations|specialist|manager)|desktop|help ?desk|service ?desk|systems? administrator|noc|technical support|support engineer|product support|application support|end user)\b/i],
+  ["hardware", "Hardware, chips and embedded", /\b(?:embedded|firmware|vlsi|rtl|asic|fpga|soc (?:design|verification)|silicon|hardware|design verification|physical design|electrical|electronics|mechanical|pcb|analog|robotics)\b/i],
+  ["product", "Product and programme", /\b(?:product (?:manager|owner|lead|management|operations)|apm|program(?:me)? manager|project manager|scrum|delivery manager|technical program|tpm|director,? product|product)\b/i],
+  ["design", "Design and content", /\b(?:designer|ux|ui\/ux|user research\w*|graphic|visual|motion|creative|content|copywriter|writer|editor|video)\b/i],
+  ["software-engineer", "Software development", /\b(?:software|developer|engineer(?:ing)?|sde|sde\d|sde-?\d|programmer|full ?-?stack|back ?-?end|front ?-?end|android|ios|java|python|react|node|golang|\.net|salesforce|sap|servicenow|architect|web|mobile|technologist|tech lead|member of technical staff|api)\b/i],
+  ["people", "HR and recruiting", /\b(?:hr|hrbp|human resources|recruit\w*|talent|people (?:partner|operations|ops)|payroll|learning (?:and|&) development)\b/i],
+  ["finance", "Finance, risk and legal", /\b(?:financ\w*|account(?:s|ing|ant)|audit\w*|tax|treasury|fp&a|controller|risk|compliance|legal|counsel|lawyer|credit|underwriting|collections|aml|kyc|trader|trading|investment|equity|actuar\w*|procurement|billing)\b/i],
+  ["sales", "Sales and marketing", /\b(?:sales|account (?:executive|manager|director)|business development|bd|marketing|seo|growth|brand|partnerships?|pre-?sales|solutions? (?:engineer|consultant|architect)|customer success|category|kam|key account|field|merchant|campaign|media|public relations|pr)\b/i],
+  ["support", "Customer support and operations", /\b(?:customer|support|operations|ops|logistics|supply chain|warehouse|call cent\w*|process|executive assistant|administrative|office|facilit\w+|coordinator|associate|analyst|consultant|specialist|executive|manager|lead)\b/i],
+];
+export const kindOf = (title) => { const t = String(title).replace(/\((?:[^)]*\b(?:remote|hybrid|onsite|india|bengaluru|bangalore)\b[^)]*)\)/gi, " "); return (KINDS.find(([, , re]) => re.test(t)) || ["other"])[0]; };
+
+/** Experience in years as [least, most], most null for "5+ years"; null when the posting doesn't say. */
+export function years(title, body) {
+  const N = "(\\d{1,2})(?:\\.\\d)?", Y = "\\s*(?:years?|yrs?|yoe)\\b", range = new RegExp(`${N}\\s*(?:\\+\\s*)?(?:-|–|—|to)\\s*${N}\\s*\\+?${Y}`, "i"), plus = new RegExp(`${N}\\s*(?:\\+|plus|or more)${Y}|(?:minimum|at least|min\\.?|over|more than)\\s*(?:of\\s*)?${N}${Y}`, "i"), bare = new RegExp(`${N}${Y}(?:['’]?\\s*(?:of\\s+)?(?:\\w+\\s+){0,4}experience)`, "i");
+  const ok = (a, b) => a <= 25 && (b == null || (b > a && b <= 30));
+  const read = (s) => { let m = range.exec(s); if (m && ok(+m[1], +m[2])) return [+m[1], +m[2]]; m = plus.exec(s); if (m && ok(+(m[1] ?? m[2]))) return [+(m[1] ?? m[2]), null]; m = bare.exec(s); return m && ok(+m[1]) ? [+m[1], null] : null; };
+  const t = read(title); if (t) return t;
+  for (const l of body) if (/\bexp(?:erience)?\b|\byrs?\b|\byoe\b|track record|\bworking\b|\bworked\b|background/i.test(l) && !/\b(?:our|we|company|founded|history|anniversary|combined|collective\w*|last|past|over the|vest\w*|warranty|notice)\b[^.]{0,40}\d{1,2}\s*\+?\s*years|years? (?:ago|old|in a row)|fixed[- ]term|contract (?:of|for)/i.test(l)) { const r = read(l); if (r) return r; }
+  return null;
+}
+/** "intern", "fresher" or "": only when the title or a plain sentence of the posting says so. */
+export function entry(title, body, y, type) {
+  if (/\b(?:intern|internship|apprentice\w*)\b/i.test(title) || /intern/i.test(type || "")) return "intern";
+  if (/\b(?:fresher|freshers|graduate (?:engineer|trainee|program\w*|software|recruitment|analyst)|new grad\w*|campus|trainee|entry[- ]level|early career|university grad\w*)\b/i.test(title)) return "fresher";
+  if (y && y[0] === 0) return "fresher";
+  return !y && body.some((l) => /\bfreshers? (?:can|may|are|welcome|with|who|only)|\b(?:for|open to|hiring) freshers?\b|\brecent graduates? (?:are )?(?:welcome|encouraged|can)\b/i.test(l)) ? "fresher" : "";
+}
+
+// Skills by the names job seekers search for.
+const K = (s, re) => [s, re || new RegExp(`(?<![\\w+#.])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w+#])`, "i")];
+export const SKILLS = [
+  K("Python"), K("Java", /(?<![\w.])java(?!\s*script|script)\b/i), K("JavaScript", /\bjavascript\b|\bES6\b/i), K("TypeScript"), K("C++", /(?<!\w)c\+\+/i), K("C#", /(?<!\w)c#/i), K("Go", /\bgolang\b|(?<=[,/(] ?)Go(?=[,/)]| or | and )/), K("Rust", /\bRust\b/), K("Kotlin"), K("Swift", /\bSwift\b/), K("Scala", /\bScala\b/), K("Ruby", /\bRuby\b/), K("PHP"), K("R", /(?<=[,/(] ?)R(?=[,/)]| or | and )/), K("SQL", /\b(?:sql|t-sql|pl\/sql)\b/i), K("Bash", /\b(?:bash|shell script\w*)\b/i),
+  K("React", /\breact(?:\.?js)?\b/i), K("React Native", /\breact native\b/i), K("Angular"), K("Vue", /\bvue(?:\.?js)?\b/i), K("Next.js", /\bnext\.?js\b/i), K("Node.js", /\bnode(?:\.?js)\b/i), K("HTML and CSS", /\bhtml5?\b|\bcss3?\b/i), K("Spring Boot", /\bspring(?: ?boot)?\b(?= ?(?:boot|framework|mvc|,|\/|\)|and))/i), K("Django"), K("Flask"), K("FastAPI"), K(".NET", /(?<!\w)\.net\b|\basp\.net\b/i), K("Android"), K("iOS", /\biOS\b/), K("Flutter"), K("GraphQL"), K("REST APIs", /\brest(?:ful)?[ -]?(?:api|service)s?\b/i), K("Microservices", /\bmicro-?services?\b/i), K("gRPC"),
+  K("PostgreSQL", /\bpostgres(?:ql)?\b/i), K("MySQL"), K("MongoDB"), K("Redis"), K("Cassandra"), K("Elasticsearch", /\belastic ?search\b/i), K("DynamoDB"), K("Oracle", /\bOracle\b/), K("Kafka"), K("RabbitMQ"),
+  K("AWS", /\baws\b|amazon web services/i), K("Azure"), K("Google Cloud", /\bgcp\b|google cloud/i), K("Docker"), K("Kubernetes", /\bkubernetes\b|\bk8s\b/i), K("Terraform"), K("Ansible"), K("Jenkins"), K("CI/CD", /\bci ?\/ ?cd\b/i), K("Git", /\bgit(?:hub|lab)?\b/i), K("Linux"), K("Prometheus"), K("Grafana"), K("Datadog"),
+  K("Spark", /\b(?:apache )?spark\b|\bpyspark\b/i), K("Hadoop"), K("Airflow"), K("dbt", /\bdbt\b/), K("Snowflake"), K("Databricks"), K("BigQuery"), K("Redshift"), K("ETL", /\betl\b|\belt\b/i), K("Data modelling", /\bdata model+ing\b/i), K("Power BI"), K("Tableau"), K("Looker"), K("Excel", /\b(?:ms |microsoft |advanced )?excel\b(?! (?:in|at|as))/i), K("Statistics", /\bstatistic(?:s|al)\b/i), K("A/B testing", /\ba\/b test\w*/i),
+  K("Machine learning", /\bmachine learning\b/i), K("Deep learning", /\bdeep learning\b/i), K("PyTorch"), K("TensorFlow"), K("scikit-learn", /\bscikit-?learn\b|\bsklearn\b/i), K("NLP", /\bnlp\b|natural language processing/i), K("Computer vision", /\bcomputer vision\b/i), K("LLMs", /\bllms?\b|large language model/i), K("RAG", /\bRAG\b|retrieval[- ]augmented/), K("AI agents", /\bagentic\b|\bai agents?\b/i), K("LangChain", /\blang(?:chain|graph)\b/i), K("Prompt engineering", /\bprompt engineering\b/i), K("MLflow"), K("Kubeflow"), K("SageMaker"), K("Vector databases", /\bvector (?:database|db|store)s?\b|\bpinecone\b|\bweaviate\b/i),
+  K("Selenium"), K("Playwright"), K("Cypress", /\bCypress\b/), K("Appium"), K("JMeter"), K("Postman"), K("TestNG"), K("JUnit"), K("Cucumber"), K("API testing", /\bapi (?:test|automation)\w*/i), K("Manual testing", /\bmanual test\w*/i), K("Performance testing", /\b(?:performance|load) test\w*/i), K("Test automation", /\btest automation\b|\bautomat(?:ed|ion) test\w*/i), K("Jira"),
+  K("SIEM", /\bsiem\b|\bsplunk\b|\bqradar\b|\bsentinel\b/i), K("Penetration testing", /\bpen(?:etration)?[- ]?test\w*/i), K("OWASP"), K("Burp Suite", /\bburp\b/i), K("Vulnerability management", /\bvulnerability (?:management|assessment)\b/i), K("IAM", /\biam\b|identity and access/i), K("ISO 27001", /\biso ?27001\b/i), K("SOC 2", /\bsoc ?2\b/i), K("Incident response", /\bincident response\b/i), K("Firewalls", /\bfirewalls?\b/i), K("TCP/IP", /\btcp\/ip\b/i),
+  K("Data structures and algorithms", /\bdata structures?\b|\balgorithms? and data\b/i), K("System design", /\bsystem design\b|\bdistributed systems?\b/i), K("Verilog", /\b(?:system)?verilog\b/i), K("Embedded C", /\bembedded c\b/i), K("RTOS"), K("MATLAB"), K("Salesforce"), K("SAP", /\bSAP\b/), K("ServiceNow"), K("Figma"), K("Agile", /\bagile\b|\bscrum\b/i), K("SEO", /\bSEO\b/), K("Google Analytics"), K("Tally", /\bTally\b/), K("GST", /\bGST\b/),
+];
+export const skillsOf = (title, body) => { const t = title + "\n" + body.join("\n"); return SKILLS.map(([s, re], i) => { const all = t.match(new RegExp(re.source, re.flags + "g")) || []; return [s, all.length + (re.test(title) ? 20 : 0), i]; }).filter((x) => x[1]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 10).map((x) => x[0]); };
+
+/** Two or three opening lines about the work itself, at most 260 letters, in the employer's words and shown as such. */
+export function opening(body) {
+  const head = /^(?:about the (?:role|job|position|opportunity)|the (?:role|opportunity|job)|role (?:overview|summary|description)|(?:job|position) (?:summary|overview|description|purpose)|overview|summary|what you(?:['’]ll| will)(?: be)? do\w*|your (?:role|responsibilities|mission)|(?:key |core |primary )?responsibilities|what will you do|the work)\b.{0,30}$/i;
+  const i = body.findIndex((l) => l.length < 60 && head.test(l.replace(/[:*•?]+$/g, "").trim())); if (i < 0) return "";
+  let s = ""; for (const l of body.slice(i + 1, i + 6)) { if (l.length < 25) { if (s) break; continue; } s += (s ? " " : "") + l.replace(/^[•·*–-]\s*/, "") + (/[.!?;:]$/.test(l) ? "" : "."); if (s.length > 200) break; }
+  if (s.length < 40) return ""; if (s.length <= 260) return s;
+  const cut = s.slice(0, 260), stop = cut.lastIndexOf(". "); return stop > 120 ? cut.slice(0, stop + 1) : cut.replace(/\s+\S*$/, "") + "…";
+}
+const inr = (n) => (n >= 1e5 ? "₹" + +(n / 1e5).toFixed(1) + " lakh" : "₹" + Math.round(n).toLocaleString("en-IN"));
+export const pay = (min, max, currency, per) => (currency !== "INR" || !(min > 0) ? "" : inr(min) + (max > min ? " to " + inr(max) : "") + (/year|annual/i.test(per) ? " a year" : /month/i.test(per) ? " a month" : /hour/i.test(per) ? " an hour" : ""));
+const TYPE = [["Internship", /intern/i], ["Contract", /contract|temporary|fixed|freelance|consultant/i], ["Part time", /part/i], ["Full time", /full|permanent|regular|employee/i]];
+export const typeOf = (s) => (TYPE.find(([, re]) => re.test(String(s || ""))) || [""])[0];
+
+const iso = (d) => { const t = typeof d === "number" ? d : Date.parse(d || ""); return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : ""; };
+/** One posting from any of the three systems, in one shape; null if it isn't in India. */
+export function read(ats, src, x) {
+  let title, names, html, url, posted, closes = "", type = "", salary = "", mode = "", id;
+  if (ats === "greenhouse") {
+    title = x.title; names = [x.location?.name]; if (!place(names) && /remote|hybrid|multiple|various/i.test(x.location?.name || "")) names = [...names, ...(x.offices || []).flatMap((o) => [o.name, o.location?.name ?? o.location])];
+    html = unescapeHtml(x.content); url = x.absolute_url; posted = x.first_published || x.updated_at; closes = iso(x.application_deadline); id = x.id;
+    const meta = (x.metadata || []).find?.((m) => /employment type|job type|time type/i.test(m.name || "")); type = typeOf(Array.isArray(meta?.value) ? meta.value[0] : meta?.value);
+  } else if (ats === "lever") {
+    title = x.text; names = x.categories?.allLocations?.length ? x.categories.allLocations : [x.categories?.location]; if (x.country === "IN") names = names.map((n) => `${n || ""}, India`);
+    html = [x.descriptionBody || x.description, ...(x.lists || []).map((l) => `<h3>${l.text}</h3>${l.content}`), x.additional].join("\n"); url = x.hostedUrl; posted = x.createdAt; id = x.id; type = typeOf(x.categories?.commitment); mode = x.workplaceType;
+    const s = x.salaryRange; if (s) salary = pay(s.min, s.max, s.currency, s.interval);
+  } else {
+    if (x.isListed === false) return null;
+    const at = (a) => [a?.addressLocality, a?.addressRegion, a?.addressCountry].filter(Boolean).join(", ");
+    title = x.title; names = [`${x.location || ""} ${at(x.address?.postalAddress)}`, ...(x.secondaryLocations || []).map((l) => `${l.location || ""} ${at(l.address?.postalAddress ?? l.address)}`)];
+    html = x.descriptionHtml; url = x.jobUrl; posted = x.publishedAt; id = x.id; type = typeOf(x.employmentType); mode = x.workplaceType;
+    const c = (x.compensation?.summaryComponents || []).find((k) => k.compensationType === "Salary"); if (c) salary = pay(c.minValue, c.maxValue, c.currencyCode, c.interval);
+  }
+  title = unescapeHtml(title).replace(/\s+/g, " ").trim(); const p = place(names); if (!p || !title || !/^https:\/\//.test(url || "")) return null;
+  const body = lines(html), y = years(title, body), lvl = entry(title, body, y, type);
+  const where = p.remote || /^remote$/i.test(mode || "") ? "remote" : /hybrid/i.test(mode || "") || /\bhybrid\b/i.test(names.join(" ") + " " + title) ? "hybrid" : /on-?site/i.test(mode || "") ? "onsite" : "";
+  const out = { id: `${ats[0]}-${src.id}-${id}`, t: title, o: src.name, c: p.cities, k: kindOf(title), u: url, p: iso(posted), s: skillsOf(title, body), x: opening(body) };
+  if (y) out.y = y; if (lvl) out.l = lvl; if (where) out.w = where; if (closes) out.e = closes; if (type || lvl === "intern") out.j = type || "Internship"; if (salary) out.m = salary;
+  return out;
+}
+
+/** ISRO's own table of openings: centre, post, advertisement number, opening and last date. Only notices still open on `today`. */
+export function isro(html, today) {
+  const MON = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+  const day = (s) => { s = s.replace(/(\d)(st|nd|rd|th)\b/gi, "$1"); let m = /([a-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(20\d\d)/i.exec(s), d, mo, y; if (m) { mo = MON.indexOf(m[1].toLowerCase()); d = +m[2]; y = +m[3]; } else if ((m = /(\d{1,2})[\s./-]+([a-z]{3})[a-z]*[\s.,/-]+(20\d\d)/i.exec(s))) { d = +m[1]; mo = MON.indexOf(m[2].toLowerCase()); y = +m[3]; } else if ((m = /(\d{1,2})[./-](\d{1,2})[./-](20\d\d)/.exec(s))) { d = +m[1]; mo = +m[2] - 1; y = +m[3]; } else return ""; return mo < 0 || mo > 11 || d > 31 ? "" : new Date(Date.UTC(y, mo, d)).toISOString().slice(0, 10); };
+  const out = []; for (const [, row] of String(html).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]), txt = cells.map((c) => lines(c).join(" ")); if (cells.length < 5) continue;
+    const dates = txt.map(day), i = dates.findIndex(Boolean); if (i < 0) continue; const open = dates[i], end = dates.slice(i + 1).find(Boolean) || "";
+    if (!end || end < today || !txt[1] || txt[1].length < 4) continue;
+    const href = [...row.matchAll(/href="([^"]+)"/gi)].map((m) => m[1]).find((h) => !/^(?:#|javascript|mailto)/i.test(h)); let u = "https://www.isro.gov.in/CurrentOpportunities.html"; try { const a = new URL(href, "https://www.isro.gov.in/"); if (href && a.protocol === "https:" && a.hostname.endsWith(".gov.in")) u = a.href; } catch {}
+    out.push({ org: "ISRO" + (txt[0] ? ", " + txt[0] : ""), post: txt[1].slice(0, 220), ref: txt[2] && !dates[2] ? txt[2].slice(0, 60) : "", open, end, u, src: "feed" });
+  }
+  return out;
+}
+
+/** IBPS runs the online forms for many public banks, insurers and boards. Its home page lists them with the day registration opened; the closing day is only in each notice. */
+export function ibps(html, today) {
+  const MON = "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), out = new Map(), from = new Date(Date.parse(today) - 24 * 864e5).toISOString().slice(0, 10);
+  for (const [, u, inner] of String(html).matchAll(/<a\b[^>]*href="(https:\/\/ibpsreg\.ibps\.in\/[\w-]+\/?)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const t = lines(inner).join(" "), m = /^(.*?)[\s:,-]*registration\s+from\s*:?\s*(\d{1,2})[-\s/]([a-z]{3})[a-z]*[-\s/](20\d\d|\d\d)\b/i.exec(t); if (!m) continue;
+    const mo = MON.indexOf(m[3].toLowerCase()); if (mo < 0) continue; const open = new Date(Date.UTC(m[4].length === 2 ? 2000 + +m[4] : +m[4], mo, +m[2])).toISOString().slice(0, 10);
+    const post = m[1].replace(/\s+/g, " ").trim(), org = /^([A-Z][A-Za-z]{2,}(?: Bank)?)\s+/.exec(post)?.[1] || ""; if (post.length < 8 || open < from || open > new Date(Date.parse(today) + 30 * 864e5).toISOString().slice(0, 10)) continue;
+    out.set(u, { org: ORG[org] || org || "Through IBPS", post: (org ? post.slice(org.length).trim() : post).slice(0, 200), ref: "", open, end: "", u, src: "ibps" });
+  }
+  return [...out.values()];
+}
+const ORG = { NABFID: "NaBFID (infrastructure bank)", OICL: "Oriental Insurance", UIICL: "United India Insurance", NIACL: "New India Assurance", NICL: "National Insurance", RCF: "Rashtriya Chemicals and Fertilizers", NABARD: "NABARD", IPPBL: "India Post Payments Bank", BOM: "Bank of Maharashtra", DPA: "Deendayal Port Authority", SBI: "State Bank of India", RBI: "Reserve Bank of India", BOB: "Bank of Baroda", BOI: "Bank of India", PNB: "Punjab National Bank", IOB: "Indian Overseas Bank", CBI: "Central Bank of India", LIC: "Life Insurance Corporation" };

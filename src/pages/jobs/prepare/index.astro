@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Icon from "../../../components/Icon.astro";
+import JobsNav from "../../../components/JobsNav.astro";
+import { PREP } from "../../../lib/job-prep";
+import { JOBS } from "../../../lib/jobs";
+const qs = PREP.reduce((n, p) => n + p.qa.length, 0);
+---
+<BaseLayout title="Prepare for a job" description={`What each job is, what to learn and in which order, and ${qs} interview questions with answers: ${PREP.map((p) => p.name.toLowerCase()).slice(0, 8).join(", ")} and more.`} image="/og/jobs.png">
+  <JobsNav at="jobs/prepare" />
+  <section class="aurora"><div class="wrap py-12"><h1 class="max-w-3xl font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">Choose the job, then follow its path</h1><p class="mt-3 max-w-2xl text-lg">Each page says what the work is like, what to learn and in which order, for freshers and for experienced people. Then come the lessons, videos, interview questions with answers, and a quiz.</p></div></section>
+  <section class="wrap py-10"><ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{PREP.map((p) => { const n = JOBS.filter((j) => p.kinds.includes(j.k)).length; return <li><a href={`/jobs/prepare/${p.slug}`} class="card card-lift flex h-full flex-col p-6"><Icon name={p.icon} size="1.75rem" class="text-brand-600 dark:text-brand-300" /><span class="mt-3 font-serif text-xl font-bold text-gray-900 dark:text-white">{p.name}</span><span class="mt-1 text-gray-600 dark:text-gray-300">{p.line}</span><span class="mt-auto pt-4 text-sm text-gray-600 dark:text-gray-300">{[`${p.qa.length} interview questions`, `${p.quiz.length} quiz questions`, n ? `${n} open jobs here` : ""].filter(Boolean).join(" · ")}</span></a></li>; })}</ul>
+    <div class="panel mt-12 flex flex-wrap items-center gap-6 p-7 sm:p-9"><div class="min-w-0 flex-1 basis-80"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Practise the interview itself</h2><p class="mt-2">The interview section has lessons, timed tests, a mock interview that asks you questions one by one, and a coding lab for Python and SQL.</p></div><div class="flex flex-wrap gap-3"><a class="btn btn-primary" href="/interview">Interview prep</a><a class="btn btn-line" href="/interview/mock">Mock interview</a></div></div>
+  </section>
+</BaseLayout>
