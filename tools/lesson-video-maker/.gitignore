@@ -1,0 +1,9 @@
+.cache/
+looks/
+*.mp4
+*.srt
+* - description.txt
+__pycache__/
+.venv/
+videos/
+recordings/

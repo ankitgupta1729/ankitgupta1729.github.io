@@ -63,6 +63,8 @@ SYMBOLS = {"=": "equals", "+": "plus", "×": "times", "÷": "divided by", "≈":
            "≤": "is at most", "≥": "is at least", "→": "to", "−": "minus", "%": "percent", "&": "and", "√": "the square root of", "π": "pi", "∞": "infinity",
            "°": "degrees", "·": "times", "λ": "lambda", "θ": "theta", "α": "alpha", "β": "beta", "σ": "sigma", "μ": "mu", "Δ": "delta", "ε": "epsilon", "φ": "phi", "ω": "omega",
            "²": "squared", "³": "cubed", "₹": "rupees"}
+UNITS = {"m/s²": "metres per second squared", "m/s squared": "metres per second squared", "m/s": "metres per second", "km/h": "kilometres an hour", "kg": "kilograms", "km": "kilometres",
+         "cm": "centimetres", "mm": "millimetres", "nm": "nanometres", "ml": "millilitres", "MB": "megabytes", "GB": "gigabytes", "Hz": "hertz", "kJ": "kilojoules", "ms": "milliseconds"}
 _N = r"\d[\d,]*(?:\.\d+)?"
 
 
@@ -83,6 +85,7 @@ def spoken(text, say=None):
     s = re.sub(_N, lambda m: number(m[0].rstrip(",")) + ("," if m[0].endswith(",") else ""), s)
     for k, v in SYMBOLS.items():
         s = s.replace(k, f" {v} ")
+    s = re.sub(r"(?<=[a-z]) ?(" + "|".join(map(re.escape, UNITS)) + r")(?![\w/])", lambda m: " " + UNITS[m[1]], s) if re.search(r"\d\s*(?:" + "|".join(map(re.escape, UNITS)) + r")(?![\w/])", text) else s
     return re.sub(r"\s+([,.;:?!])", r"\1", re.sub(r"\s+", " ", s)).strip()
 
 

@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 THEMES = {
     "paper": dict(bg="#fbfbfe", bg2="#f1f3fd", ink="#0d1130", muted="#5a5e7e", line="#d9ddf0", card="#ffffff",
-                  neutral="#c5cbe2", blue="#2a3bd1", coral="#e8553a", green="#0f7a3d", gold="#b7791f",
+                  neutral="#c5cbe2", blue="#2a3bd1", coral="#e8553a", green="#0f7a3d", gold="#c98a12",
                   violet="#7c3aed", teal="#0e7c86", caption_bg="#0d1130", caption_ink="#ffffff"),
     "night": dict(bg="#0b0f2a", bg2="#121842", ink="#f3f4ff", muted="#a9aed0", line="#2a3166", card="#141a45",
                   neutral="#414a86", blue="#8b9bff", coral="#ff8a70", green="#6fd49a", gold="#f0c05a",
@@ -419,7 +419,15 @@ _TOK = re.compile(r"(\$[^$]+\$|\*\*.+?\*\*|`[^`]+`)")
 class Rich:
     """Wrapped text with words, maths and accents. Each piece can fade in on its own."""
 
-    def __init__(self, text, size, width, theme, font="sans", color="ink", accent="coral", align="left", leading=1.36, max_lines=None):
+    def __init__(self, text, size, width, theme, font="sans", color="ink", accent="coral", align="left", leading=1.36, balance=False):
+        if balance:  # the narrowest width with the same number of lines, so that no word is left alone
+            n = len(Rich(text, size, width, theme, font, color, accent, align, leading).lines)
+            lo, hi = width * 0.4, width
+            while n > 1 and hi - lo > 12:
+                mid = (lo + hi) / 2
+                r = Rich(text, size, mid, theme, font, color, accent, align, leading)
+                lo, hi = (lo, mid) if len(r.lines) <= n and r.w <= mid else (mid, hi)
+            wide, width = width, hi
         self.items, self.lines = [], []
         base = theme[color]
         toks = []  # (box, space_before, colour)

@@ -7,7 +7,7 @@ import re
 
 import numpy as np
 
-from . import models
+from . import models, pronounce
 from .media import RATE, read_audio, run, write_wav
 from .speak import spoken
 
@@ -283,25 +283,34 @@ def synthetic(script, cache, say=print, progress=None):
     british = sid >= 20
     os.makedirs(cache, exist_ok=True)
     use_ears = models.have("listen")
+    P = functools.partial(os.path.join, models.get("voice", say))
+    lex = P("lexicon-gb-en.txt" if british else "lexicon-us-en.txt")
+    words = pronounce.wordlist(lex)
+    ready, extra = {}, {}
+    for sc in script.scenes:
+        for s in sc.sentences:
+            if not speakable(s.text):
+                raise VoiceError(f"The synthetic voice reads English only, so it cannot read: {s.text[:60]}. Record this script in your own voice instead.")
+            tx, ex = pronounce.prepare(s.spoken(), words, british)
+            ready[id(s)] = (tx, ex)
+            extra.update(ex)
+    mine = os.path.join(cache, "words.txt")
+    pronounce.write_list(mine, extra)
     tts = None
     total, done, out = sum(len(s.sentences) for s in script.scenes), 0, []
     for sc in script.scenes:
         parts, times, at = [], [], 0.0
         for i, s in enumerate(sc.sentences):
-            text = s.spoken()
-            if not speakable(text):
-                raise VoiceError(f"The synthetic voice reads English only, so it cannot read: {s.text[:60]}. Record this script in your own voice instead.")
+            text, ex = ready[id(s)]
             sp = float(script.meta["speed"]) * (0.985 + 0.025 * np.sin(done * 1.7 + len(text))) * (0.97 if s.words[-1][-1] == "?" else 1)
-            key = hashlib.sha1(f"v3|{name}|{sp:.4f}|{text}".encode()).hexdigest()[:20]
+            key = hashlib.sha1(f"v4|{name}|{sp:.4f}|{text}|{sorted(ex.items())}".encode()).hexdigest()[:20]
             f = os.path.join(cache, key + ".wav")
             if not os.path.exists(f):
                 if tts is None:
-                    d = models.get("voice", say)
-                    P = functools.partial(os.path.join, d)
                     tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
                         kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
                             model=P("model.onnx"), voices=P("voices.bin"), tokens=P("tokens.txt"), data_dir=P("espeak-ng-data"), dict_dir=P("dict"),
-                            lexicon=P("lexicon-gb-en.txt" if british else "lexicon-us-en.txt") + "," + P("lexicon-zh.txt")),
+                            lexicon=",".join([mine, lex, P("lexicon-zh.txt")])),
                         num_threads=max(1, min(6, os.cpu_count() or 2)))))
                 a = tts.generate(text, sid=sid, speed=sp)
                 x = np.array(a.samples, np.float32)

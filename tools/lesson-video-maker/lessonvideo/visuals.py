@@ -40,7 +40,7 @@ class Visual:
         x, y, w, h = area
         self.head = None
         if spec.get("heading"):
-            self.head = Rich(spec["heading"], self.heading_size, w, theme, font="title", accent="coral", leading=1.2)
+            self.head = Rich(spec["heading"], self.heading_size, w, theme, font="title", accent="coral", leading=1.2, balance=True)
             self.hx, self.hy = x, y
             y += self.head.h + 40
             h -= self.head.h + 40
@@ -76,7 +76,7 @@ class Visual:
 class Title(Visual):
     def setup(self):
         w = min(self.w, 1500)
-        self.t, _ = fit_rich(self.need("title", "the words to show"), 104, w, self.h * 0.62, self.theme, font="title", leading=1.16)
+        self.t, _ = fit_rich(self.need("title", "the words to show"), 104, w, self.h * 0.62, self.theme, font="title", leading=1.16, balance=True)
         self.s = Rich(self.spec["subtitle"], 46, w, self.theme, color="muted") if self.spec.get("subtitle") else None
         self.k = Rich(self.spec["kicker"], 34, w, self.theme, font="bold", color="blue") if self.spec.get("kicker") else None
 
@@ -103,7 +103,7 @@ class Statement(Visual):
         self.steps = len(lines)
         size = 84
         while True:
-            self.r = [Rich(s, size, min(self.w, 1560), self.theme, font="title", leading=1.24) for s in lines]
+            self.r = [Rich(s, size, min(self.w, 1560), self.theme, font="title", leading=1.24, balance=True) for s in lines]
             gap = size * 0.7
             tot = sum(r.h for r in self.r) + gap * (len(lines) - 1)
             if tot <= self.h or size < 30:
@@ -124,7 +124,7 @@ class Points(Visual):
     def setup(self):
         items = self.need("items", "a list of short points")
         self.steps = len(items)
-        size = 56
+        size = 62
         while True:
             self.r = [Rich(s, size, self.w - 90, self.theme) for s in items]
             gap = size * 0.85
@@ -135,7 +135,7 @@ class Points(Visual):
         self.size, self.gap, self.tot = size, gap, tot
 
     def paint(self, c, t, tm):
-        y = self.y + max(0, (self.h - self.tot) * (0.35 if self.head else 0.5))
+        y = self.y + max(0, (self.h - self.tot) * (0.4 if self.head else 0.5))
         for i, r in enumerate(self.r):
             p = self.p(tm, t, i + 1, 0.9)
             if p > 0:
@@ -182,41 +182,96 @@ class Number(Visual):
 
 # ---------------------------------------------------------------- maths
 
+_RELS = re.compile(r"=|\\approx(?![a-z])|\\leq?(?![a-zA-Z])|\\geq?(?![a-zA-Z])|\\equiv(?![a-z])|<|>|\\Rightarrow(?![a-z])|\\to(?![a-z])")
+
+
+def at_relation(s):
+    """Where the first = or similar stands outside any brackets, or None."""
+    for m in _RELS.finditer(s):
+        h = s[:m.start()]
+        if h.count("{") - h.count("\\{") == h.count("}") - h.count("\\}") and h.count("(") == h.count(")") and "\\begin" not in h:
+            return m.start()
+    return None
+
+
+def big_fractions(s):
+    """Sets fractions large, except inside other fractions, powers and roots."""
+    out, stack = [], []
+    for m in re.finditer(r"\\color\{[#\w]+\}\s*\{|\\frac(?![a-z])|\\[a-zA-Z]+|\\.|[{}]|[^\\{}]", s):
+        t = m[0]
+        if t.startswith("\\color"):
+            stack.append(False)  # inside a colour is still the top level
+        elif t == "{":
+            stack.append(True)
+        elif t == "}" and stack:
+            stack.pop()
+        elif t == "\\frac" and not any(stack):
+            t = "\\dfrac"
+        out.append(t)
+    return "".join(out)
+
+
 class Equation(Visual):
-    """Lines of maths, written on one at a time, with an optional remark under each."""
+    """Lines of maths, written on one at a time and lined up at their = signs, with an optional remark under each."""
 
     def setup(self):
         lines = self.need("lines", "a list of LaTeX formulas")
         notes = self.spec.get("notes") or []
         self.steps = len(lines)
-        size = float(self.spec.get("size", 78))
+        size = float(self.spec.get("size", 84))
+        cuts = [at_relation(s) for s in lines]
+        line_up = len(lines) > 1 and self.spec.get("align", True) and sum(c is not None for c in cuts) > 1
         while True:
-            self.m = []
-            for s in lines:
+            self.m = []  # for each line: (left part or None, right part, width of the left part)
+            for s, k in zip(lines, cuts):
                 try:
-                    self.m.append(MathBox(s, size, self.theme["ink"], self.theme))
+                    if line_up and k:
+                        parts = (MathBox(big_fractions(s[:k]), size, self.theme["ink"], self.theme), MathBox(big_fractions(s[k:]), size, self.theme["ink"], self.theme))
+                    else:
+                        parts = (None, MathBox(big_fractions(s), size, self.theme["ink"], self.theme))
+                    self.m.append(parts)
                 except Exception as e:
                     raise SpecError(f"This formula could not be read: {s}\n  ({str(e).strip().splitlines()[-1]})")
+            g = size * 0.26
+            lw = [(a.w + g if a else 0) for a, _ in self.m]
+            if line_up:
+                L = max(lw)
+                R = max(b.w for (_, b), k in zip(self.m, cuts) if k is not None)
+                free = [b.w for (_, b), k in zip(self.m, cuts) if k is None]
+                width = max([L + R] + free)
+                x0 = (self.w - (L + R)) / 2
+                self.at = [x0 + L - v if k is not None else (self.w - b.w) / 2 for (_, b), v, k in zip(self.m, lw, cuts)]
+            else:
+                width = max(b.w for _, b in self.m)
+                self.at = [(self.w - b.w) / 2 for _, b in self.m]
+            self.lw = lw
+            self.asc = [max(b.asc, a.asc if a else 0) for a, b in self.m]
+            self.desc = [max(b.desc, a.desc if a else 0) for a, b in self.m]
             self.n = [Rich(notes[i], 38, self.w, self.theme, color="muted", align="center") if i < len(notes) and notes[i] else None for i in range(len(lines))]
-            self.gap = size * (0.75 if len(lines) < 5 else 0.5)
-            tot = sum(m.asc + m.desc for m in self.m) + sum(n.h + 22 for n in self.n if n) + self.gap * (len(lines) - 1)
-            if (tot <= self.h and max(m.w for m in self.m) <= self.w) or size < 24:
+            self.gap = size * (0.7 if len(lines) < 5 else 0.45)
+            tot = sum(self.asc) + sum(self.desc) + sum(n.h + 22 for n in self.n if n) + self.gap * (len(lines) - 1)
+            if (tot <= self.h and width <= self.w) or size < 24:
                 break
             size *= 0.94
         self.tot, self.size = tot, size
 
     def paint(self, c, t, tm):
         y = self.y + max(0, (self.h - self.tot) / 2)
-        cx = self.x + self.w / 2
-        for i, m in enumerate(self.m):
-            p = self.p(tm, t, i + 1, 0.5 + min(1.1, m.w / 900))
+        for i, (l, r) in enumerate(self.m):
+            w, h = self.lw[i] + r.w, self.asc[i] + self.desc[i]
+            p = self.p(tm, t, i + 1, 0.5 + min(1.1, w / 900))
             if p > 0:
-                x = cx - m.w / 2
+                x = self.x + self.at[i]
                 if self.spec.get("box") and i == len(self.m) - 1:
                     q = ease(self.p(tm, t, i + 1, 0.7, 0.9))
-                    card(c, skia.Rect.MakeLTRB(x - 44, y - 26, x + m.w + 44, y + m.asc + m.desc + 26), self.theme, q, border="coral", width=4)
-                wipe(c, x - 10, y - 30, m.w + 20, m.asc + m.desc + 60, ease(p), lambda: m.draw(c, x, y + m.asc))
-            y += m.asc + m.desc
+                    card(c, skia.Rect.MakeLTRB(x - 40, y - 26, x + w + 44, y + h + 26), self.theme, q, border="coral", width=4)
+
+                def both():
+                    if l:
+                        l.draw(c, x, y + self.asc[i])
+                    r.draw(c, x + self.lw[i], y + self.asc[i])
+                wipe(c, x - 10, y - 30, w + 20, h + 60, ease(p), both)
+            y += h
             if self.n[i]:
                 self.n[i].draw(c, self.x, y + 22, self.p(tm, t, i + 1, 0.9, 0.7))
                 y += self.n[i].h + 22
@@ -390,8 +445,24 @@ class Plot(Visual):
             c.drawCircle(x, y, 12 * e, fill(col))
             if d.get("label"):
                 r = Rich(d["label"], 36, 560, th, font="bold", color=d.get("color") or "coral")
-                right = x + 30 + r.w < self.px + self.pw
-                r.draw(c, x + 30 if right else x - 30 - r.w, y - r.h - 14 if y - r.h - 14 > self.py else y + 20, self.p(tm, t, nc + nd + na + i + 1, 0.6, 0.2))
+                lx, ly = self.beside(float(d["x"]), x, y, r, kw)
+                r.draw(c, lx, ly, self.p(tm, t, nc + nd + na + i + 1, 0.6, 0.2))
+
+    def beside(self, vx, x, y, r, kw):
+        """The corner next to a point where its label crosses the curves least."""
+        best = None
+        for k, (lx, ly) in enumerate(((x + 30, y + 16), (x + 30, y - r.h - 16), (x - 30 - r.w, y - r.h - 16), (x - 30 - r.w, y + 16))):
+            bad = 0.1 * k
+            if lx < self.px + 6 or lx + r.w > self.px + self.pw or ly < self.py or ly + r.h > self.py + self.ph:
+                bad += 30
+            xs = np.linspace(lx - 8, lx + r.w + 8, 24)
+            vs = self.xr[0] + (xs - self.px) / self.pw * (self.xr[1] - self.xr[0])
+            for d in self.curves:
+                ys = self.py + self.ph - (np.nan_to_num(d["fn"](vs, **kw)) - self.yr[0]) / (self.yr[1] - self.yr[0]) * self.ph
+                bad += int(np.sum((ys > ly - 8) & (ys < ly + r.h + 8)))
+            if best is None or bad < best[0]:
+                best = (bad, lx, ly)
+        return best[1], best[2]
 
     def curve(self, fn, kw):
         xs = np.linspace(*self.xr, 700)
