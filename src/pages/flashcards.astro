@@ -17,6 +17,10 @@ const cards = [
   <section class="wrap grid gap-8 py-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
     <div><label for="deck" class="font-semibold">Deck</label><select id="deck" class="field mt-1"></select>
       <details class="card mt-5 p-4"><summary class="min-h-8 font-semibold">Add your own card</summary><form id="add" class="mt-3 grid gap-3"><label>Front<input id="nq" class="field mt-1" maxlength="300" required /></label><div><label for="na">Back (Markdown, $maths$, pictures and YouTube links work)</label><textarea id="na" class="field mt-1" rows="3" maxlength="1500" required data-md="compact" data-md-upload="local"></textarea></div><button class="btn btn-primary">Add card</button></form></details>
+      <details class="card mt-5 p-4"><summary class="min-h-8 font-semibold">Move your cards to another device</summary>
+        <p class="mt-2 text-sm">Your cards, your Mistakes deck, your review schedule and your weak-topics record live only in this browser. Save them to a file, then load the file on your other phone or computer. Loading adds to what's there; nothing is deleted.</p>
+        <div class="mt-3 grid gap-2"><button id="exp" type="button" class="btn btn-line py-2">Save to a file</button><label class="btn btn-line cursor-pointer py-2">Load a file<input id="imp" type="file" accept=".json,application/json" class="sr-only" /></label></div>
+        <p id="xfer" class="mt-2 text-sm" role="status" aria-live="polite"></p></details>
       <button id="reset" type="button" class="link mt-4 min-h-11">Reset this deck's progress</button></div>
     <div>
       <div id="card" class="card flex min-h-[23rem] flex-col p-6 sm:p-9" aria-live="polite">
@@ -55,6 +59,31 @@ const cards = [
       $("reset").addEventListener("click", async () => { if (!(await Poly.ask("Reset progress?", "Every card in this deck becomes new again.", "Reset"))) return; pool.forEach((c) => delete st[c.id]); Poly.store.set("srs", st); cur = null; pick(); });
       if (/[?&]deck=mistakes/.test(location.search)) Poly.store.set("deck", MIST);
       decks(); sel(); pick();
+      // Innovation Lab step 4: move everything to another device as one JSON file.
+      const KEYS = ["myCards", "pyqMistakes", "srs", "formulaStars", "pyqAttempts", "pyqWeeks"];
+      $("exp").onclick = () => {
+        const data = { app: "polymath", kind: "study-backup", v: 1, saved: new Date().toISOString(), data: {} };
+        KEYS.forEach((k) => (data.data[k] = Poly.store.get(k, null))); for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("pyq:") && k !== "pyq:mistakes") data.data[k] = Poly.store.get(k, null); }
+        const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" })), a = document.createElement("a");
+        a.href = url; a.download = "polymath-study-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+        $("xfer").textContent = "Saved. Keep the file somewhere you can reach from your other device.";
+      };
+      $("imp").onchange = async (ev) => {
+        const f = ev.target.files && ev.target.files[0]; if (!f) return;
+        try {
+          const j = JSON.parse(await f.text()); if (!j || j.app !== "polymath" || j.kind !== "study-backup" || typeof j.data !== "object") throw new Error("not ours");
+          const D = j.data, byId = (a, b, pickNewer) => { const m = new Map((a || []).map((c) => [c.id, c])); for (const c of b || []) { if (!c || typeof c !== "object" || typeof c.id !== "string") continue; const o = m.get(c.id); if (!o || (pickNewer && (c.t || 0) > (o.t || 0))) m.set(c.id, c); } return [...m.values()]; };
+          let n = 0;
+          for (const k of ["myCards", "pyqMistakes", "pyqAttempts"]) if (Array.isArray(D[k])) { const before = Poly.store.get(k, []).length, v = byId(Poly.store.get(k, []), D[k], k !== "myCards"); Poly.store.set(k, v); n += v.length - before; }
+          if (D.srs && typeof D.srs === "object") { const cur = Poly.store.get("srs", {}); for (const [id, r] of Object.entries(D.srs)) if (!cur[id] || ((r && r.due) || 0) > ((cur[id] && cur[id].due) || 0)) cur[id] = r; Poly.store.set("srs", cur); }
+          if (Array.isArray(D.formulaStars)) Poly.store.set("formulaStars", [...new Set(Poly.store.get("formulaStars", []).concat(D.formulaStars))]);
+          if (D.pyqWeeks && typeof D.pyqWeeks === "object") { const cur = Poly.store.get("pyqWeeks", {}); for (const [w, t] of Object.entries(D.pyqWeeks)) { cur[w] = cur[w] || {}; for (const [tp, v] of Object.entries(t || {})) { const c = cur[w][tp] || [0, 0]; cur[w][tp] = [Math.max(c[0], +v[0] || 0), Math.max(c[1], +v[1] || 0)]; } } Poly.store.set("pyqWeeks", cur); }
+          for (const [k, v] of Object.entries(D)) if (k.startsWith("pyq:") && v && typeof v === "object") Poly.store.set(k, Object.assign({}, v, Poly.store.get(k, {})));
+          own = Poly.store.get("myCards", []); st = S(); decks(); sel(); pick();
+          $("xfer").textContent = `Loaded. ${n} new cards and answers were added.`;
+        } catch (e) { $("xfer").textContent = "That file isn't a Polymath study file, so nothing was changed."; }
+        ev.target.value = "";
+      };
     })();
   </script>
 </BaseLayout>

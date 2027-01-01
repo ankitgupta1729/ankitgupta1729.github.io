@@ -12,7 +12,7 @@ Updated 31 December 2026. Work happens in daily sections on free credit, so this
 
 ## Still to do, in order
 1. Past papers: about 114 left on the list in src/data/pyq-plan.ts, computer science and maths first. Next: TIFR CS 2021, GATE MA 2022 to 2024, CMI M.Sc. CS 2021 and 2022, CMI B.Sc. 2021 to 2023.
-2. Innovation Lab: revision deck step 4 (save the deck to a file and load it on another device; step 3, Your weak topics at /pyq/progress, is live), then the self-making molecules and galaxy rotation pieces.
+2. Innovation Lab: the revision deck is finished (all 4 steps live); next, then the self-making molecules and galaxy rotation pieces.
 3. Games: Gin Rummy is live; next, more games (for example Connect Four, Othello, Nim with its maths explained).
 4. Playground: more tools in engineering, earth science and AI (for example a transformer sampler, a climate energy-balance model, a bridge truss solver).
 5. A full test of every page on phone and desktop, then a summary of the whole site with its link.

@@ -2,7 +2,7 @@
 export interface Source { name: string; url: string }
 export interface Idea {
   slug: string; title: string; field: string; line: string; kind: "mystery" | "product";
-  status: "Building" | "Researching" | "Idea";
+  status: "Live" | "Building" | "Researching" | "Idea";
   problem: string; who: string; exists: string; isNew: string; money: string; risks: string; smallest: string;
   steps?: { t: string; done?: boolean }[];
   log: { d: string; t: string }[];
@@ -77,7 +77,7 @@ export const IDEAS: Idea[] = [
     sources: [{ name: "Anderson (2019): BOINC, a platform for volunteer computing", url: "https://arxiv.org/abs/1903.01699" }],
   },
   {
-    slug: "learn-from-mistakes", kind: "product", title: "A revision deck made from your own wrong answers", field: "Education", status: "Building",
+    slug: "learn-from-mistakes", kind: "product", title: "A revision deck made from your own wrong answers", field: "Education", status: "Live",
     line: "Every question you get wrong in a past paper comes back to you later, at the right time, until you get it right.",
     problem: "Students solve past papers, check the answers and move on. The questions they got wrong are the most useful ones to see again, but they rarely come back to them.",
     who: "Anyone preparing for GATE, JEE, NEET, JAM, CAT, UPSC or the other exams on this site, especially those studying alone with no teacher to set revision.",
@@ -90,9 +90,9 @@ export const IDEAS: Idea[] = [
       { t: "Save each wrong answer from a past paper on your device", done: true },
       { t: "Show them in a Mistakes deck in Flashcards, spaced out over days", done: true },
       { t: "Show which topics you miss most, week by week", done: true },
-      { t: "Let you save the deck to a file and load it on another device" },
+      { t: "Let you save the deck to a file and load it on another device", done: true },
     ],
-    log: [{ d: "2027-01-01", t: "Step 3 is live: a Your weak topics page shows which past-paper topics you miss most, week by week, with the lesson to revise and the questions to retry." }, { d: "2026-12-31", t: "Steps 1 and 2 are live: a wrong answer in any solved paper now joins a Mistakes deck in Flashcards, and answering it right later takes it out. Try it from the Review my mistakes button on any paper." }, { d: "2026-12-31", t: "Chosen as the first idea to build. Plan written in four steps." }],
+    log: [{ d: "2027-01-01", t: "Step 4 is live, so the first version is finished: Flashcards can save your cards, Mistakes deck, review schedule and weak-topics record to a file and load it on another device. Next ideas: a weekly mistakes quiz and sharing a deck with a study partner." }, { d: "2027-01-01", t: "Step 3 is live: a Your weak topics page shows which past-paper topics you miss most, week by week, with the lesson to revise and the questions to retry." }, { d: "2026-12-31", t: "Steps 1 and 2 are live: a wrong answer in any solved paper now joins a Mistakes deck in Flashcards, and answering it right later takes it out. Try it from the Review my mistakes button on any paper." }, { d: "2026-12-31", t: "Chosen as the first idea to build. Plan written in four steps." }],
     sources: [{ name: "Learning Scientists: summary of Adesope, Trevisan and Sundararajan (2017), 217 retrieval practice studies", url: "https://www.learningscientists.org/blog/2017/2/9-1" }],
   },
   {
