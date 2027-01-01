@@ -1,0 +1,61 @@
+---
+// Innovation Lab build, step 3: which past-paper topics you miss most, week by week. Everything is read from this device's storage.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+---
+<BaseLayout title="Your weak topics" description="See which past-paper topics you miss most, week by week, with the lesson to revise for each. Built from the questions you answer on this device; nothing leaves it.">
+  <section class="aurora"><div class="wrap py-10">
+    <nav class="text-sm" aria-label="Breadcrumb"><a class="font-semibold text-[#dbe0ff] hover:underline" href="/pyq">Past papers</a></nav>
+    <h1 class="mt-2 font-serif text-4xl font-bold sm:text-[2.9rem]">Your weak topics</h1>
+    <p class="mt-3 max-w-2xl text-lg">Built from the past-paper questions you answer on this device, so you can spend revision time where it counts. Nothing leaves your device.</p>
+  </div></section>
+  <section class="wrap py-10">
+    <div id="empty" class="card p-6" hidden><p class="font-serif text-xl font-bold">Nothing to show yet</p><p class="mt-2">Answer a few questions in any <a class="underline" href="/pyq">solved past paper</a>. Each answer is noted here by topic, and wrong ones also join your <a class="underline" href="/flashcards?deck=mistakes">Mistakes deck</a>.</p></div>
+    <div id="full" hidden>
+      <dl id="sum" class="grid gap-4 sm:grid-cols-3"></dl>
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <section class="card min-w-0 p-5 sm:p-6"><h2 class="font-serif text-2xl font-bold">Topics you miss most</h2>
+          <p class="mt-1 text-gray-600 dark:text-gray-300">Sorted by how often your latest answer was wrong. Open a topic for the questions and the lesson to revise.</p>
+          <ul id="topics" class="mt-4 grid gap-3"></ul>
+        </section>
+        <section class="card min-w-0 p-5 sm:p-6"><h2 class="font-serif text-2xl font-bold">Week by week</h2>
+          <p class="mt-1 text-gray-600 dark:text-gray-300">Every answer you gave, right or wrong, over the last eight weeks.</p>
+          <div id="weeks" class="mt-4 grid gap-2"></div>
+          <label class="mt-5 grid gap-1"><span class="font-semibold">Show one topic</span><select id="wtopic" class="field"><option value="">All topics</option></select></label>
+        </section>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-primary" href="/flashcards?deck=mistakes"><Icon name="layers" />Review my mistakes</a><a class="btn btn-line" href="/pyq">Open a past paper</a><button type="button" id="clear" class="btn btn-line">Clear this history</button></div>
+    </div>
+    <p class="mt-10 max-w-2xl text-sm text-gray-600 dark:text-gray-300">This page is the third step of an idea in the <a class="underline" href="/innovation/learn-from-mistakes">Innovation Lab</a>: learning from your own mistakes, spaced out over time. Written answers that you mark yourself aren't counted.</p>
+  </section>
+  <script is:inline>
+    (() => {
+      const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch (e) { return d; } };
+      const A = get("pyqAttempts", []), W = get("pyqWeeks", {}), M = get("pyqMistakes", []);
+      const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      if (!A.length) { $("empty").hidden = false; return; }
+      $("full").hidden = false;
+      const right = A.filter((a) => a.ok).length;
+      $("sum").innerHTML = [[A.length, "Questions answered"], [Math.round((100 * right) / A.length) + "%", "Right on your latest try"], [M.length, "Cards in your Mistakes deck"]].map(([n, t]) => `<div class="card p-5"><dt class="text-gray-600 dark:text-gray-300">${t}</dt><dd class="mt-1 font-serif text-3xl font-bold text-gray-900 dark:text-white">${n}</dd></div>`).join("");
+      const by = {}; for (const a of A) (by[a.topic] = by[a.topic] || []).push(a);
+      const rows = Object.entries(by).map(([t, L]) => { const w = L.filter((a) => !a.ok); return { t, L, w, rate: w.length / L.length }; }).sort((x, y) => y.rate - x.rate || y.w.length - x.w.length || y.L.length - x.L.length);
+      const lessonOf = (L) => { const c = {}; for (const a of L) if (a.lesson) c[a.lesson] = [(c[a.lesson] || [0])[0] + 1, a.ln]; const e = Object.entries(c).sort((x, y) => y[1][0] - x[1][0])[0]; return e ? { href: e[0], name: e[1][1] } : null; };
+      $("topics").innerHTML = rows.map((r) => { const pct = Math.round(r.rate * 100), les = lessonOf(r.w.length ? r.w : r.L);
+        return `<li><details class="rounded-xl border border-gray-200 p-3 dark:border-white/15"><summary class="cursor-pointer"><span class="font-semibold">${esc(r.t)}</span> <span class="text-gray-600 dark:text-gray-300">· missed ${r.w.length} of ${r.L.length}</span>
+          <span class="mt-2 block h-2.5 overflow-hidden rounded-full bg-gray-200 dark:bg-white/15" role="img" aria-label="${pct}% missed"><span class="block h-full rounded-full" style="width:${Math.max(pct, 2)}%;background:${pct >= 50 ? "#d9480f" : pct >= 25 ? "#f59f00" : "#2f9e44"}"></span></span></summary>
+          ${les ? `<p class="mt-3">Revise: <a class="underline" href="${esc(les.href)}">${esc(les.name || "the lesson")}</a></p>` : ""}
+          ${r.w.length ? `<ul class="mt-2 grid gap-1 text-sm">${r.w.slice(-12).reverse().map((a) => { const [p, q] = a.id.split("#"); return `<li><a class="underline" href="/pyq/${esc(p)}#${esc(q)}">${esc(a.paper || p)}, ${esc(q.toUpperCase())}</a>${a.sub ? ` <span class="text-gray-600 dark:text-gray-300">(${esc(a.sub)})</span>` : ""}</li>`; }).join("")}</ul>` : `<p class="mt-2 text-sm">No misses in this topic on your latest tries.</p>`}
+        </details></li>`; }).join("");
+      const sel = $("wtopic"); sel.innerHTML += rows.map((r) => `<option>${esc(r.t)}</option>`).join("");
+      const monday = (d) => { d = new Date(d); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
+      const key = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const drawWeeks = () => { const t = sel.value, m = monday(Date.now()), out = [];
+        for (let i = 7; i >= 0; i--) { const d = new Date(m); d.setDate(d.getDate() - 7 * i); const w = W[key(d)] || {}; let ok = 0, no = 0; for (const [tp, v] of Object.entries(w)) if (!t || tp === t) { ok += v[0]; no += v[1]; } out.push({ d, ok, no }); }
+        const mx = Math.max(1, ...out.map((o) => o.ok + o.no));
+        $("weeks").innerHTML = out.map((o) => `<div class="grid grid-cols-[4.5rem_1fr_auto] items-center gap-2 text-sm"><span>${o.d.toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span><span class="flex h-4 overflow-hidden rounded bg-gray-100 dark:bg-white/10" role="img" aria-label="${o.ok} right, ${o.no} wrong"><span style="width:${(100 * o.ok) / mx}%;background:#2f9e44"></span><span style="width:${(100 * o.no) / mx}%;background:#d9480f"></span></span><span class="tabular-nums">${o.ok + o.no ? `${o.ok} right, ${o.no} wrong` : "none"}</span></div>`).join("");
+      };
+      sel.onchange = drawWeeks; drawWeeks();
+      $("clear").onclick = () => { if (confirm("Clear the record of your past-paper answers on this device? Your Mistakes deck stays.")) { localStorage.removeItem("pyqAttempts"); localStorage.removeItem("pyqWeeks"); location.reload(); } };
+    })();
+  </script>
+</BaseLayout>
