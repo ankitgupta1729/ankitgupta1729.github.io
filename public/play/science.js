@@ -1,4 +1,4 @@
-/* Science tools for the playground: orbits, the three-body problem, the Riemann zeta function, genetic drift and a PID controller. No dependencies. */
+/* Science tools for the playground: orbits, the three-body problem, the Riemann zeta function, genetic drift, a PID controller, a decision tree, an earthquake locator, a protein-folding toy and an epidemic model. No dependencies. */
 (function () {
   const { tools, axes, line, clamp, rng } = Lab;
   const f2 = (v, d = 2) => (Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-3 && v) ? v.toExponential(2) : v.toFixed(d));
@@ -277,5 +277,139 @@
     });
     const lp = ui.loop(() => { for (let k = 0; k < sp.v; k++) step(); if (hist.length > 3000) hist = hist.filter((_, i) => i % 2 === 0); stats({ Generation: gen, "Best route": best[1].toFixed(3), "Nearest-neighbour route": greedy.toFixed(3), "Better than nearest neighbour by": Math.round((1 - best[1] / greedy) * 100) + "%" }); cv.draw(); ch.draw(); });
     const play = ui.play(lp, "Evolve", "Pause"); ui.button("New cities", () => reset()); reset(); stats({ Generation: 0, "Nearest-neighbour route": greedy.toFixed(3) });
+  };
+  /* ---------- Decision tree ---------- */
+  tools["decision-tree"] = (ui) => {
+    const shape = ui.select("Data", [["moons", "Two moons"], ["xor", "Four corners (XOR)"], ["rings", "Ring inside a ring"], ["blank", "Empty: draw your own"]], "moons", () => make());
+    const add = ui.select("A tap adds a point of", [["0", "class A (blue)"], ["1", "class B (orange)"]], "0");
+    const depth = ui.slider("Deepest question chain (max depth)", 1, 10, 1, 3, () => grow()), leaf = ui.slider("Fewest points in a leaf", 1, 15, 1, 2, () => grow());
+    const noise = ui.slider("Noise in the data", 0, 0.3, 0.01, 0.12, () => make());
+    const stats = ui.stats(); let train = [], test = [], tree = null, seed = 3;
+    const gini = (a, b) => { const n = a + b; return n ? 1 - (a / n) ** 2 - (b / n) ** 2 : 0; };
+    function build(pts, d) {
+      const n1 = pts.filter((p) => p[2]).length, n0 = pts.length - n1, node = { cls: n1 > n0 ? 1 : 0, n: pts.length, n0, n1 };
+      if (d >= depth.v || pts.length < 2 * leaf.v || !n0 || !n1) return node;
+      let best = null;
+      for (const k of [0, 1]) { const s = [...pts].sort((a, b) => a[k] - b[k]); let a0 = 0, a1 = 0;
+        for (let i = 0; i < s.length - 1; i++) { s[i][2] ? a1++ : a0++; if (s[i][k] === s[i + 1][k] || i + 1 < leaf.v || s.length - i - 1 < leaf.v) continue;
+          const l = i + 1, r = s.length - l, g = (l * gini(a0, a1) + r * gini(n0 - a0, n1 - a1)) / s.length; if (!best || g < best.g) best = { g, k, t: (s[i][k] + s[i + 1][k]) / 2 }; } }
+      if (!best || best.g >= gini(n0, n1) - 1e-9) return node;
+      node.k = best.k; node.t = best.t; node.gain = gini(n0, n1) - best.g;
+      node.lo = build(pts.filter((p) => p[best.k] < best.t), d + 1); node.hi = build(pts.filter((p) => p[best.k] >= best.t), d + 1); return node;
+    }
+    const predict = (nd, x, y) => { while (nd.k != null) nd = (nd.k ? y : x) < nd.t ? nd.lo : nd.hi; return nd.cls; };
+    const count = (nd) => (nd.k == null ? [1, 0] : ((a, b) => [a[0] + b[0], 1 + Math.max(a[1], b[1])])(count(nd.lo), count(nd.hi)));
+    const cv = ui.canvas("Shaded regions are the tree's answers. Filled dots train the tree; hollow dots are held back to test it. Lines are the questions it asks.", 0.8, (g, w, h, C) => {
+      if (!tree) return; const cell = 6;
+      for (let x = 0; x < w; x += cell) for (let y = 0; y < h; y += cell) { g.fillStyle = predict(tree, (x + 3) / w, 1 - (y + 3) / h) ? "rgba(255,140,60,.18)" : "rgba(80,110,255,.16)"; g.fillRect(x, y, cell, cell); }
+      const lines = (nd, x0, x1, y0, y1) => { if (nd.k == null) return; g.strokeStyle = C.ink; g.lineWidth = 1.4; g.beginPath();
+        if (nd.k === 0) { const X = nd.t * w; g.moveTo(X, (1 - y0) * h); g.lineTo(X, (1 - y1) * h); g.stroke(); lines(nd.lo, x0, nd.t, y0, y1); lines(nd.hi, nd.t, x1, y0, y1); }
+        else { const Y = (1 - nd.t) * h; g.moveTo(x0 * w, Y); g.lineTo(x1 * w, Y); g.stroke(); lines(nd.lo, x0, x1, y0, nd.t); lines(nd.hi, x0, x1, nd.t, y1); } };
+      lines(tree, 0, 1, 0, 1);
+      for (const [pts, hollow] of [[train, false], [test, true]]) for (const p of pts) { g.beginPath(); g.arc(p[0] * w, (1 - p[1]) * h, 4.5, 0, 7); const c = p[2] ? "#f08c2e" : "#3b5bdb"; if (hollow) { g.strokeStyle = c; g.lineWidth = 2; g.stroke(); } else { g.fillStyle = c; g.fill(); } }
+    });
+    cv.drag((x, y, phase) => { if (phase !== "down") return; train.push([x / cv.w, 1 - y / cv.h, +add.v]); grow(); });
+    function make() {
+      const r = rng(seed++), pts = [], n = shape.v === "blank" ? 0 : 160;
+      for (let i = 0; i < n; i++) { let x, y, c;
+        if (shape.v === "moons") { c = i % 2; const a = Math.PI * r(); x = c ? 0.62 - 0.3 * Math.cos(a) : 0.38 + 0.3 * Math.cos(a); y = c ? 0.55 - 0.28 * Math.sin(a) : 0.45 + 0.28 * Math.sin(a); }
+        else if (shape.v === "xor") { x = r(); y = r(); c = (x < 0.5) !== (y < 0.5) ? 1 : 0; }
+        else { c = i % 2; const a = 2 * Math.PI * r(), rad = c ? 0.36 : 0.15; x = 0.5 + rad * Math.cos(a); y = 0.5 + rad * Math.sin(a); }
+        pts.push([clamp(x + noise.v * 0.5 * r.n(), 0.01, 0.99), clamp(y + noise.v * 0.5 * r.n(), 0.01, 0.99), c]); }
+      train = pts.filter((_, i) => i % 10 >= 3); test = pts.filter((_, i) => i % 10 < 3); grow();
+    }
+    function grow() {
+      tree = train.length ? build(train, 0) : null; cv.draw(); if (!tree) return stats({ Points: 0, Tip: "Tap the picture to add points" });
+      const acc = (pts) => (pts.length ? Math.round((100 * pts.filter((p) => predict(tree, p[0], p[1]) === p[2]).length) / pts.length) + "%" : "none held back");
+      const [leaves, d] = count(tree);
+      stats({ "First question": tree.k == null ? "none yet" : `Is ${tree.k ? "y" : "x"} < ${tree.t.toFixed(2)}?`, "Depth used": d, Leaves: leaves, "Right on training dots": acc(train), "Right on held-back dots": acc(test) });
+    }
+    make();
+  };
+
+  /* ---------- Earthquake locator ---------- */
+  tools["earthquake"] = (ui) => {
+    const VP = 6, VS = 3.5, SIZE = 600, ST = [[110, 480, "Alpha"], [470, 430, "Bravo"], [300, 110, "Charlie"]];
+    const circles = ui.check("Draw each station's distance circle", false, () => { report(); cv.draw(); });
+    const row = ui.row(); ui.button("New earthquake", () => quake(), { in: row, primary: true }); ui.button("Reveal the epicentre", () => { shown = true; report(); cv.draw(); }, { in: row });
+    const stats = ui.stats(); let E = null, guess = null, shown = false, seed = 11;
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const cv = ui.canvas("Top: the map, 600 km across, with three stations. Tap to place your guess. Below: each station's record. P waves arrive first and small; S waves later and bigger.", 1.8, (g, w, h, C) => {
+      if (!E) return; const mh = w, k = w / SIZE, px = (p) => [p[0] * k, mh - p[1] * k];
+      g.strokeStyle = C.line; for (let i = 0; i <= 6; i++) { g.beginPath(); g.moveTo(i * 100 * k, 0); g.lineTo(i * 100 * k, mh); g.moveTo(0, mh - i * 100 * k); g.lineTo(w, mh - i * 100 * k); g.stroke(); }
+      ST.forEach((s, i) => { const [x, y] = px(s); if (circles.v) { g.strokeStyle = C.c[i + 1]; g.lineWidth = 1.6; g.setLineDash([6, 4]); g.beginPath(); g.arc(x, y, dist(s, E) * k, 0, 7); g.stroke(); g.setLineDash([]); }
+        g.fillStyle = C.c[i + 1]; g.beginPath(); g.moveTo(x, y - 9); g.lineTo(x + 8, y + 6); g.lineTo(x - 8, y + 6); g.fill(); g.fillStyle = C.ink; g.fillText(s[2], x + 10, y + 4); });
+      if (guess) { const [x, y] = px(guess); g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 8, y - 8); g.lineTo(x + 8, y + 8); g.moveTo(x + 8, y - 8); g.lineTo(x - 8, y + 8); g.stroke(); }
+      if (shown) { const [x, y] = px(E); g.fillStyle = "#e03131"; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.strokeStyle = "#e03131"; for (const r of [14, 22]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } }
+      const top = mh + 10, each = (h - top - 22) / 3, tmax = 140, T = (t) => 60 + (t / tmax) * (w - 72);
+      g.fillStyle = C.mut; for (let t = 0; t <= tmax; t += 20) g.fillText(t + " s", T(t) - 8, h - 6);
+      ST.forEach((s, i) => { const d = dist(s, E), tp = d / VP, ts = d / VS, y0 = top + each * (i + 0.5), r = rng(seed * 31 + i);
+        g.fillStyle = C.c[i + 1]; g.fillText(s[2], 4, y0 + 4); g.strokeStyle = C.ink; g.lineWidth = 1; g.beginPath();
+        for (let t = 0; t <= tmax; t += 0.25) { let a = 0.6 * r.n(); if (t > tp) a += 5 * Math.exp(-(t - tp) / 6) * Math.sin(t * 9) * (1 + 0.3 * r.n()); if (t > ts) a += 13 * Math.exp(-(t - ts) / 9) * Math.sin(t * 4.3) * (1 + 0.3 * r.n()); const Y = y0 - clamp(a, -each / 2.2, each / 2.2); t ? g.lineTo(T(t), Y) : g.moveTo(T(t), Y); } g.stroke();
+        g.strokeStyle = C.c[0]; g.setLineDash([3, 3]); for (const t of [tp, ts]) { g.beginPath(); g.moveTo(T(t), y0 - each / 2.3); g.lineTo(T(t), y0 + each / 2.3); g.stroke(); } g.setLineDash([]);
+        g.fillStyle = C.mut; g.fillText(`S−P ${(ts - tp).toFixed(1)} s`, 4, y0 + 18); });
+    });
+    cv.drag((x, y, phase) => { if (phase !== "down" || y > cv.w) return; guess = [(x / cv.w) * SIZE, ((cv.w - y) / cv.w) * SIZE]; report(); cv.draw(); });
+    function report() { const o = {}; ST.forEach((s) => (o[`${s[2]}: S − P gap`] = `${(dist(s, E) / VS - dist(s, E) / VP).toFixed(1)} s` + (shown || circles.v ? ` → ${Math.round(dist(s, E))} km` : "")));
+      if (guess) o["Your guess is off by"] = shown ? Math.round(dist(guess, E)) + " km" : "press Reveal to see"; stats(o); }
+    function quake() { const r = rng(seed++ * 97); E = [60 + r() * 480, 60 + r() * 480]; guess = null; shown = false; report(); cv.draw(); }
+    quake();
+  };
+
+  /* ---------- Protein folding toy ---------- */
+  tools["protein-fold"] = (ui) => {
+    const SEQS = [["HPHPPHHPHPPHPHHPPHPH", "20 beads (best known: 9 contacts)", 9], ["HHPPHPPHPPHPPHPPHPPHPPHH", "24 beads (best known: 9 contacts)", 9], ["PPHPPHHPPPPHHPPPPHHPPPPHH", "25 beads (best known: 8 contacts)", 8], ["HHHPPHPHPHPPHPHPHPPH", "20 beads, greasy start"]];
+    const pick = ui.select("Chain", SEQS.map((s, i) => [String(i), s[1]]), "0", () => reset());
+    const T0 = ui.slider("Starting temperature", 0.3, 3, 0.1, 1.6), speed = ui.slider("Steps a frame", 50, 5000, 50, 800);
+    const stats = ui.stats(); let seq = "", dirs = [], cur = [], best = [], bestE = 0, curE = 0, steps = 0, temp = 1, seed = 5, r = rng(5), pb = null;
+    const D = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    const place = (ds) => { const p = [[0, 0]], seen = new Set(["0,0"]); let x = 0, y = 0, h = 0; for (const t of ds) { h = (h + t + 4) % 4; x += D[h][0]; y += D[h][1]; const k = x + "," + y; if (seen.has(k)) return null; seen.add(k); p.push([x, y]); } return p; };
+    const energy = (p) => { const at = new Map(p.map((q, i) => [q[0] + "," + q[1], i])); let e = 0; p.forEach((q, i) => { if (seq[i] !== "H") return; for (const [dx, dy] of D) { const j = at.get(q[0] + dx + "," + (q[1] + dy)); if (j != null && j > i + 1 && seq[j] === "H") e--; } }); return e; };
+    function reset() { seq = SEQS[+pick.v][0]; dirs = Array(seq.length - 1).fill(0); cur = place(dirs); curE = bestE = energy(cur); best = cur; steps = 0; temp = T0.v; r = rng(seed++); lp.stop(); pb && pb.sync(); report(); cv.draw(); }
+    const cv = ui.canvas("The best fold found so far on a square grid. Dark beads are H (they avoid water), light beads are P. Each dashed red link is an H–H contact, worth one point.", 0.8, (g, w, h, C) => {
+      const p = best; if (!p.length) return; const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+      const s = Math.min((w - 40) / (maxx - minx + 1), (h - 40) / (maxy - miny + 1), 46), X = (q) => w / 2 + (q[0] - (minx + maxx) / 2) * s, Y = (q) => h / 2 - (q[1] - (miny + maxy) / 2) * s;
+      const at = new Map(p.map((q, i) => [q[0] + "," + q[1], i])); g.strokeStyle = "#e03131"; g.setLineDash([4, 4]); g.lineWidth = 2;
+      p.forEach((q, i) => { if (seq[i] !== "H") return; for (const [dx, dy] of D) { const j = at.get(q[0] + dx + "," + (q[1] + dy)); if (j != null && j > i + 1 && seq[j] === "H") { g.beginPath(); g.moveTo(X(q), Y(q)); g.lineTo(X(p[j]), Y(p[j])); g.stroke(); } } });
+      g.setLineDash([]); g.strokeStyle = C.mut; g.lineWidth = 3; g.beginPath(); p.forEach((q, i) => (i ? g.lineTo(X(q), Y(q)) : g.moveTo(X(q), Y(q)))); g.stroke();
+      p.forEach((q, i) => { g.beginPath(); g.arc(X(q), Y(q), s * 0.3, 0, 7); g.fillStyle = seq[i] === "H" ? C.ink : C.bg; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke(); });
+    });
+    // Simulated annealing over the chain's turns: change one turn (or two, for a crankshaft), keep the move if the chain still doesn't cross itself and the energy test passes.
+    const lp = ui.loop(() => {
+      for (let k = 0; k < speed.v; k++) {
+        const nd = [...dirs], i = Math.floor(r() * nd.length); nd[i] = [-1, 0, 1][Math.floor(r() * 3)]; if (r() < 0.3 && i + 1 < nd.length) nd[i + 1] = [-1, 0, 1][Math.floor(r() * 3)];
+        const p = place(nd); if (!p) continue; const e = energy(p);
+        if (e <= curE || r() < Math.exp((curE - e) / temp)) { dirs = nd; cur = p; curE = e; if (e < bestE) { bestE = e; best = p; } }
+        steps++; temp = Math.max(0.12, temp * 0.99995);
+      }
+      report(); cv.draw();
+    });
+    function report() { const S = SEQS[+pick.v]; stats({ "Contacts in the best fold": -bestE, ...(S[2] ? { "Best known for this chain": S[2] } : {}), "Contacts now": -curE, Temperature: temp.toFixed(2), "Moves tried": steps.toLocaleString(), "Possible shapes to check one by one": "about 3^" + (seq.length - 2) + " ≈ " + (3 ** (seq.length - 2)).toExponential(1) }); }
+    pb = ui.play(lp, "Fold", "Pause"); ui.button("Start over", () => reset()); reset();
+  };
+
+  /* ---------- Epidemic model ---------- */
+  tools["epidemic"] = (ui) => {
+    const R0 = ui.slider("R₀: people one case infects in a fully susceptible group", 0.5, 8, 0.1, 2.5, () => sim());
+    const days = ui.slider("Days a person stays infectious", 2, 20, 1, 7, () => sim());
+    const vax = ui.slider("Share immune at the start (vaccinated)", 0, 0.95, 0.01, 0, () => sim(), { fmt: (v) => Math.round(v * 100) + "%" });
+    const cut = ui.slider("Contacts cut by distancing", 0, 0.8, 0.05, 0, () => sim(), { fmt: (v) => Math.round(v * 100) + "%" });
+    const from = ui.slider("Distancing starts on day", 0, 200, 5, 30, () => sim());
+    const stats = ui.stats(); let out = null;
+    const cv = ui.canvas("Share of the population that is susceptible (blue), infected now (orange) and recovered or immune (green), day by day.", 0.6, (g, w, h, C) => {
+      if (!out) return; const ax = axes(g, w, h, C, { x: [0, 365], y: [0, 1], fy: (v) => Math.round(v * 100) + "%" });
+      if (cut.v > 0) { g.fillStyle = C.line; g.fillRect(ax.X(from.v), 12, ax.X(365) - ax.X(from.v), h - 40); }
+      const hi = 1 - 1 / Math.max(1, R0.v); if (R0.v > 1) { g.strokeStyle = C.mut; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(ax.X(0), ax.Y(hi)); g.lineTo(ax.X(365), ax.Y(hi)); g.stroke(); g.setLineDash([]); g.fillStyle = C.mut; g.fillText("herd immunity line", ax.X(250), ax.Y(hi) - 5); }
+      line(g, out.S.map((v, i) => [ax.X(i), ax.Y(v)]), C.c[0], 2); line(g, out.I.map((v, i) => [ax.X(i), ax.Y(v)]), C.c[1], 2.4); line(g, out.R.map((v, i) => [ax.X(i), ax.Y(v)]), C.c[2], 2);
+    });
+    function sim() {
+      // The SIR model: dS = −βSI, dI = βSI − γI, dR = γI, with γ = 1 / days and β = R₀γ. Small steps of a tenth of a day.
+      const gam = 1 / days.v, dt = 0.1; let S = 1 - vax.v - 1e-4, I = 1e-4, R = vax.v, peak = 0, pday = 0; const o = { S: [S], I: [I], R: [R] };
+      for (let d = 1; d <= 365; d++) { for (let k = 0; k < 10; k++) { const b = R0.v * gam * (d >= from.v ? 1 - cut.v : 1), inf = b * S * I * dt, rec = gam * I * dt; S -= inf; I += inf - rec; R += rec; } o.S.push(S); o.I.push(I); o.R.push(R); if (I > peak) { peak = I; pday = d; } }
+      out = o; const ever = 1 - S - vax.v, hit = R0.v > 1 ? 1 - 1 / R0.v : 0;
+      stats({ "Most infected at once": (peak * 100).toFixed(1) + "% on day " + pday, "Ever infected in a year": Math.max(0, ever * 100).toFixed(1) + "%", "Herd immunity share, 1 − 1/R₀": Math.round(hit * 100) + "%", "Effective R at the start": (R0.v * (1 - vax.v)).toFixed(2) });
+      cv.draw();
+    }
+    sim();
   };
 })();
