@@ -10,6 +10,7 @@ tracks: interview-craft
 lessons: verbal-ability-grammar, reading-comprehension
 role:
 videos:
+  - zzhSFobLkYw | Figma Design for beginners, the official course | Figma | PLXDU_eVOJTx5IuSrbtanZHnDuPB3Hx0hq
 refs:
   - Figma's own learning site | https://help.figma.com/
   - Laws of UX, the psychology behind good screens | https://lawsofux.com/

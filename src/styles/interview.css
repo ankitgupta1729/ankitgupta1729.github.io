@@ -132,3 +132,6 @@ html:not(.dark) .astro-code span[style*="#E36209"] { color: #a84300 !important; 
 .dim { opacity: 0.85; } .dark .sim-wait { color: #b9bedd; }
 .ed .cm-editor { height: 100%; }
 .code, .astro-code { font-variant-ligatures: none; }
+
+/* Operators such as |= and <= must look the way they are typed. */
+.prose code { font-variant-ligatures: none; }
