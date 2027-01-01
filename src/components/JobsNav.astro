@@ -1,6 +1,6 @@
 ---
 import "../styles/interview.css";
 const { at } = Astro.props as { at: string };
-const items = [["jobs", "Find a job"], ["jobs/government", "Government jobs"], ["jobs/prepare", "Prepare for a role"], ["interview", "Interview prep"], ["interview/mock", "Mock interview"], ["interview/lab", "Coding lab"]];
+const items = [["jobs", "Find a job"], ["jobs/freshers", "Freshers"], ["jobs/government", "Government jobs"], ["jobs/prepare", "Prepare for a role"], ["interview", "Interview prep"], ["interview/mock", "Mock interview"], ["interview/lab", "Coding lab"]];
 ---
 <nav class="ivnav" aria-label="Jobs"><div class="wrap"><ul>{items.map(([h, n]) => <li><a href={"/" + h} aria-current={h === at ? "page" : undefined}>{n}</a></li>)}</ul></div></nav>

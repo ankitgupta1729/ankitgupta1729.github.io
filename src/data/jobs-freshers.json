@@ -1,0 +1,57 @@
+{
+  "employers": [
+    ["Software and IT services", [
+      ["TCS", "https://www.tcs.com/careers/india", "Freshers are usually chosen through the National Qualifier Test, in yearly drives"],
+      ["Infosys", "https://career.infosys.com/joblist?countrycode=IN&companyhiringtype=IL", "All open jobs in India, for graduates and experienced people"],
+      ["Wipro", "https://careers.wipro.com/content/Early-Careers/?locale=en_US", "Elite, for new engineers, and the learning programme for BCA and B.Sc. graduates"],
+      ["HCLTech", "https://hcltech.com/careers/campus-hiring", "Engineering, MBA, arts, commerce and science graduates"],
+      ["Cognizant", "https://careers.cognizant.com/india-en/pathways-and-programs/genc-program/", "GenC, the programme for new graduates, on campus and off it"],
+      ["Accenture", "https://accenture.com/in-en/careers/students-graduates", "Entry jobs for graduates with less than two years of experience"],
+      ["Capgemini", "https://www.capgemini.com/in-en/careers/", "Jobs in India, with a part for students and graduates"],
+      ["IBM", "https://www.ibm.com/in-en/careers/career-opportunities", "Entry jobs, internships and free courses"]
+    ]],
+    ["Product and technology companies", [
+      ["Amazon", "https://www.amazon.jobs/content/en/career-programs/university?country%5B%5D=IN", "Internships and first jobs for students and graduates in India"],
+      ["Microsoft", "https://careers.microsoft.com/v2/global/en/locations/india.html", "Jobs and internships at its offices in India"],
+      ["Oracle", "https://www.oracle.com/in/careers/students-grads/", "Graduate programmes in engineering, consulting and sales, and internships"],
+      ["SAP", "https://jobs.sap.com/en/students-and-graduates/", "Internships and graduate programmes, in many countries. Choose India"],
+      ["Zoho", "https://careers.zohocorp.com/jobs/careers", "Open jobs at a company that says it looks beyond degrees"],
+      ["Flipkart", "https://www.flipkartcareers.com/jobslist", "All open jobs"],
+      ["Swiggy", "https://careers.swiggy.com/", "All open jobs"],
+      ["Qualcomm", "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/india", "Internships of 3, 6 and 11 months in chips and software"],
+      ["AMD", "https://careers.amd.com/student-programs-india", "Student programmes in chip design and software"]
+    ]],
+    ["Engineering and industry", [
+      ["Bosch", "https://www.bosch.in/careers/students-and-graduates/", "Trainee programmes, apprenticeships and internships"],
+      ["Tata Motors", "https://joinus.tatamotors.com/student-programmes/", "Student programmes, and apprenticeships on the same site"],
+      ["Reliance", "https://careers.ril.com/rilcareers/", "Graduate programmes and open jobs across the group"]
+    ]],
+    ["Consulting, accounts and banking", [
+      ["Deloitte", "https://careersindia.deloitte.com", "Jobs in India, students and graduates included"],
+      ["EY", "https://www.ey.com/en_in/careers/student-entry-level-programs", "Internships, articleship and entry programmes"],
+      ["PwC", "https://www.pwc.in/careers/campus-careers.html", "Campus hiring, and what to do if it didn't visit yours"],
+      ["ICICI Bank", "https://careers.icici.bank.in/", "Open jobs and graduate programmes"]
+    ]]
+  ],
+  "official": [
+    ["National Internship Portal", "https://internship.aicte-india.org/", "Run by AICTE, for students of every kind of college, with a filter for remote internships. Free."],
+    ["Apprenticeships for graduates and diploma holders (NATS)", "https://nats.education.gov.in/", "Six months to a year of training in a company, with a monthly stipend, from the Ministry of Education."],
+    ["National Apprenticeship Promotion Scheme", "https://www.apprenticeshipindia.gov.in/", "Apprenticeships in trades and services, also after 10th, 12th or ITI, with a stipend."],
+    ["Prime Minister's Internship Scheme", "https://pminternship.mca.gov.in/", "Paid internships in large companies for people of 18 to 25 who have no full-time job. Rules on income and courses change with each round, so read them on the site."],
+    ["Digital India Internship", "https://www.myscheme.gov.in/schemes/mdiis", "Two to three months in the IT ministry for students of computer science, electronics and some other subjects, with a stipend."],
+    ["National Career Service", "https://www.ncs.gov.in/", "The labour ministry's free portal, with private and government jobs, job fairs and career advice."]
+  ],
+  "naukri": [
+    ["Freshers, all of India", "https://www.naukri.com/fresher-jobs"],
+    ["Freshers in IT", "https://www.naukri.com/it-fresher-jobs"],
+    ["Software testing", "https://www.naukri.com/fresher-software-testing-jobs"],
+    ["Data analyst, Bengaluru", "https://www.naukri.com/data-analyst-fresher-jobs-in-bangalore"],
+    ["Software engineering, Bengaluru", "https://www.naukri.com/fresher-software-engineering-jobs-in-bangalore"],
+    ["Python, Bengaluru", "https://www.naukri.com/python-fresher-jobs-in-bangalore"],
+    ["Cyber security internships", "https://www.naukri.com/cyber-security-internship-jobs-in-india"],
+    ["DevOps internships", "https://www.naukri.com/devops-intern-jobs"],
+    ["Pune", "https://www.naukri.com/fresher-jobs-in-pune"],
+    ["Delhi", "https://www.naukri.com/fresher-jobs-in-new-delhi-and-delhi"],
+    ["Work from home", "https://www.naukri.com/freshers-work-from-home-jobs"]
+  ]
+}

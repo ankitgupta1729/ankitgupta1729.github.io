@@ -15,7 +15,7 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | Periodic table, timeline, look it up | [/elements](https://ankitgupta1729.github.io/elements/), [/timeline](https://ankitgupta1729.github.io/timeline/), [/explore](https://ankitgupta1729.github.io/explore/) | The last searches Wikipedia in 12 languages |
 | 25 simulations | [/labs](https://ankitgupta1729.github.io/labs/) | Epidemics, elections, genetics, markets, music and more |
 | 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
-| Jobs in India | [/jobs](https://ankitgupta1729.github.io/jobs/) | Openings from employers' own boards, government notices, and a preparation page for each kind of job |
+| Jobs in India | [/jobs](https://ankitgupta1729.github.io/jobs/) | Openings from employers' own boards, a page for freshers, government notices, and a preparation page for each kind of job |
 | Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 191 lessons, 415 questions with answers, 382 quiz questions, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
 | PDF notes | [/library](https://ankitgupta1729.github.io/library/) | 102 sets of revision notes with a reader: contents, search, highlights, bookmarks, notes, night mode and spaced revision |
 | Notebook | [/notebook](https://ankitgupta1729.github.io/notebook/) | Markdown notes with maths, checklists, tags, templates and export; pictures and videos kept in the browser, YouTube from a chosen moment |
@@ -184,6 +184,8 @@ Every model gets the same tools from `Lab.tsx` and `tools.ts`: Run / Stop, Step,
 - **Government notices:** ISRO's table and IBPS's list are read by the same script. Others are in `src/data/jobs-govt.json`, added by hand from the official notice; each leaves the page after its last date.
 - **Saved jobs, notes and skills** stay in the visitor's browser (`jobsMine`, `jobsSkills`, `jobsVisit`). Feeds: `/jobs/feed/all.xml`, `freshers.xml` and one per kind of work.
 - **Preparation pages** are `src/data/job-prep/<role>.md`; see `docs/CONTENT.md`.
+
+**For freshers.** `/jobs/freshers` shows the openings that ask for no experience, and the links in `src/data/jobs-freshers.json`: large employers' own career pages, official internship portals and searches on Naukri. Add only an organisation's own address. Naukri is linked, never read or copied: the button under the job list (`naukri()` in `public/jobs.js`) opens the visitor's search on Naukri itself.
 
 ## Ask Poly
 

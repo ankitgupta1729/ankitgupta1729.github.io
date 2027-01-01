@@ -98,7 +98,14 @@
     list.innerHTML = last.slice(0, shown).map(card).join("") || `<li class="card p-6"><p class="text-lg font-semibold text-gray-900 dark:text-white">${tab === "mine" ? "Nothing saved yet" : tab === "new" ? "Nothing new since your last visit" : "No job fits all of that"}</p><p class="mt-1">${tab === "mine" ? "Press Save on a job to keep it here, then note when you applied and what happened." : tab === "new" ? "New openings arrive twice a day." : "Try fewer filters, another city, or a broader word such as engineer or analyst."}</p></li>`;
     $("jn").textContent = last.length.toLocaleString("en-IN") + (last.length === 1 ? " job" : " jobs"); $("jhint").textContent = r.unsaid ? `${r.unsaid} more would fit, but ${r.unsaid === 1 ? "doesn't" : "don't"} state the experience. Tick the last filter to see ${r.unsaid === 1 ? "it" : "them"}.` : "";
     $("more").hidden = last.length <= shown; const n = s.k.length + s.w.length + [s.d, s.j, s.o, s.u].filter(Boolean).length; $("fcount").textContent = n ? `(${n})` : "";
-    const c = Object.keys(mine).length; $("nmine").textContent = c ? `(${c})` : ""; if (open) { const j = byId.get(open); if (j) fill(j); }
+    naukri(s); const c = Object.keys(mine).length; $("nmine").textContent = c ? `(${c})` : ""; if (open) { const j = byId.get(open); if (j) fill(j); }
+  }
+  /** The same search on Naukri, as a plain link to its own results page. */
+  function naukri(s) {
+    const slug = (t) => t.toLowerCase().replace(/c\+\+/g, "c-plus-plus").replace(/c#/g, "c-sharp").replace(/\.net\b/g, "dot-net").replace(/\bjobs?\b/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""), what = s.q || (s.k.length === 1 && s.k[0] !== "other" ? KIND[s.k[0]] : ""), far = s.city === "remote", fresh = s.exp === "0";
+    const parts = [far && "remote", fresh && "fresher", slug(what)].filter(Boolean), city = far ? "" : slug(s.city); if (!parts.length && !city) parts.push("fresher");
+    $("nk").href = "https://www.naukri.com/" + [...parts, "jobs"].join("-") + (city ? "-in-" + city : "");
+    $("nk").textContent = "Search Naukri: " + ([far && "remote", fresh || (!what && !s.city) ? "freshers" : "", slug(what) && what].filter(Boolean).join(", ") || "all jobs") + (city ? " in " + s.city : "");
   }
   const snap = (j) => { const o = {}; for (const k in j) if (k[0] !== "_" && k !== "x" && k !== "gone") o[k] = j[k]; return o; };
   const keepMine = () => { if (!store.set("jobsMine", mine)) toast("This browser isn't letting the page save. Check its privacy settings."); };

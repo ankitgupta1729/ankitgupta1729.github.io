@@ -175,6 +175,7 @@ export const MENU = [
   ] },
   { name: "Jobs", items: [
     { name: "Jobs in India", href: "/jobs", icon: "briefcase-business", desc: "Openings for freshers and experienced" },
+    { name: "Freshers and internships", href: "/jobs/freshers", icon: "graduation-cap", desc: "First jobs, large employers, internships" },
     { name: "Government jobs", href: "/jobs/government", icon: "landmark", desc: "Notices open now, from official sites" },
     { name: "Prepare for a role", href: "/jobs/prepare", icon: "route", desc: "Study path, questions and videos for each job" },
     { name: "Interview prep", href: "/interview", icon: "briefcase", desc: "191 lessons for data, ML and AI roles" },

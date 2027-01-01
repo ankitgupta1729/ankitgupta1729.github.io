@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JobsNav from "../../components/JobsNav.astro";
+import { JOBS, EMPLOYERS, placeText, yearsText, day, kindName } from "../../lib/jobs";
+import raw from "../../data/jobs-freshers.json";
+// Every address here was found as the organisation's own page. Check them now and then, because career sites move.
+const data = raw as unknown as { employers: [string, [string, string, string][]][]; official: [string, string, string][]; naukri: [string, string][] };
+const open = JOBS.filter((j) => j.l || j.y?.[0] === 0);
+// One each from every employer, then the second from each, so that one company doesn't fill the list.
+const turn = new Map<string, number>(), list = open.map((j) => { const n = turn.get(j.o) ?? 0; turn.set(j.o, n + 1); return { j, n }; }).sort((a, b) => a.n - b.n).map((x) => x.j).slice(0, 18);
+const H2 = "font-serif text-3xl font-bold text-gray-900 dark:text-white";
+---
+<BaseLayout title="Jobs and internships for freshers in India" description={`${open.length} openings for freshers and interns, the career pages of ${data.employers.reduce((n, [, l]) => n + l.length, 0)} large employers, and the official internship and apprenticeship portals.`} image="/og/jobs.png">
+  <JobsNav at="jobs/freshers" />
+  <section class="aurora"><div class="wrap py-12"><h1 class="max-w-3xl font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">Your first job or internship</h1><p class="mt-3 max-w-2xl text-lg">Openings for freshers, the pages where India's large employers take new graduates, and the official internship and apprenticeship portals. All free.</p>
+    <p class="mt-6 flex flex-wrap gap-3"><a class="btn btn-coral" href="/jobs/?exp=0">Search {open.length} fresher openings</a><a class="btn btn-line" href="#employers">Large employers</a><a class="btn btn-line" href="#official">Internships</a></p></div></section>
+  <section class="wrap py-10"><h2 class={H2}>How freshers are usually hired</h2>
+    <div class="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-3">{[
+      ["On campus", "Companies visit colleges, mostly from the start of the final year. Ask your placement office for the dates and the rules, and have your CV ready before the first visit."],
+      ["Off campus", "Large IT companies open a drive a few times a year: you register, take an online test, then have one or two interviews. They close within weeks, so look at the pages below every week."],
+      ["Through an internship", "Many smaller companies give the job to someone who has already worked with them for a few months. A good internship with a small team often beats a hundred applications."],
+    ].map(([a, b]) => <div><h3 class="font-serif text-xl font-bold text-gray-900 dark:text-white">{a}</h3><p class="mt-1.5">{b}</p></div>)}</div>
+    <p class="mt-6 max-w-3xl">Most tests ask for arithmetic, reasoning, English and some code. Practise with the <a class="link" href="/interview/test">timed tests</a> and the <a class="link" href="/interview/lab">coding lab</a>, then choose your role in <a class="link" href="/jobs/prepare">Prepare for a role</a>.</p></section>
+  {list.length > 0 && <section class="border-t border-gray-200 py-12 dark:border-white/10"><div class="wrap"><h2 class={H2}>Open now for freshers</h2><p class="mt-2 max-w-2xl">From the job boards of the {EMPLOYERS} employers that Polymath reads twice a day.</p>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map((j) => <li><a class="card card-lift flex h-full flex-col p-5" href={`/jobs/?exp=0#job=${encodeURIComponent(j.id)}`}><span class="font-serif text-lg font-bold leading-snug text-gray-900 dark:text-white">{j.t}</span><span class="mt-0.5 font-semibold text-gray-700 dark:text-gray-200">{j.o}</span><span class="mt-1 text-gray-600 dark:text-gray-300">{placeText(j)} · {yearsText(j)}</span><span class="mt-auto pt-3 text-sm text-gray-600 dark:text-gray-300">{kindName(j.k)}{j.p && ` · Posted ${day(j.p)}`}</span></a></li>)}</ul>
+    <p class="mt-6"><a class="btn btn-primary" href="/jobs/?exp=0">See all {open.length}</a></p></div></section>}
+  <section id="employers" class="scroll-mt-24 border-t border-gray-200 py-12 dark:border-white/10"><div class="wrap"><h2 class={H2}>Large employers' own career pages</h2><p class="mt-2 max-w-2xl">These companies take many freshers, but don't offer a list that other sites may read. So look and apply on their own pages.</p>
+    <div class="mt-6 grid gap-x-12 gap-y-9 md:grid-cols-2">{data.employers.map(([h, l]) => <div><h3 class="font-serif text-xl font-bold text-gray-900 dark:text-white">{h}</h3><ul class="mt-2">{l.map(([n, u, d]) => <li class="border-t border-gray-200 py-3 dark:border-white/15"><a class="link font-semibold" href={u} target="_blank" rel="noopener">{n}</a><span class="block text-gray-600 dark:text-gray-300">{d}</span></li>)}</ul></div>)}</div></div></section>
+  <section id="official" class="scroll-mt-24 border-t border-gray-200 py-12 dark:border-white/10"><div class="wrap"><h2 class={H2}>Internships and apprenticeships from the government</h2>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.official.map(([n, u, d]) => <li class="card p-5"><a class="link font-serif text-lg font-bold" href={u} target="_blank" rel="noopener">{n}</a><p class="mt-1.5">{d}</p></li>)}</ul></div></section>
+  <section id="naukri" class="scroll-mt-24 border-t border-gray-200 py-12 dark:border-white/10"><div class="wrap"><h2 class={H2}>More openings on Naukri</h2><p class="mt-2 max-w-2xl">Naukri is one of India's largest job sites. These links open its own search in a new tab. Polymath isn't connected with Naukri and doesn't check its listings.</p>
+    <p class="mt-5 flex flex-wrap gap-2">{data.naukri.map(([n, u]) => <a class="btn btn-line !min-h-10 !py-1" href={u} target="_blank" rel="noopener">{n}</a>)}</p></div></section>
+  <section class="border-t border-gray-200 py-12 dark:border-white/10"><div class="wrap"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Before you apply anywhere</h2><ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5"><li>No real employer takes money for a job, a test, an offer letter, training or a laptop.</li><li>Check that the address in your browser is the company's own. Offers that come only over WhatsApp or Telegram are almost always false.</li><li>If a job asks you to sign a bond, read how long it lasts and what leaving costs before you agree.</li></ul></div></section>
+</BaseLayout>

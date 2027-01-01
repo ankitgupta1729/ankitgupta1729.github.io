@@ -51,6 +51,7 @@ const when = UPDATED ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month:
         <ul id="jl" class="mt-4 space-y-3">{JOBS.slice(0, 12).map((j) => <li class="card p-5"><a class="link font-serif text-lg font-bold" href={j.u} target="_blank" rel="noopener">{j.t}</a><p class="mt-1">{j.o} · {placeText(j)} · {yearsText(j)}{j.p && ` · Posted ${day(j.p)}`}</p></li>)}</ul>
         {!JOBS.length && <p class="card p-6">The list is being collected from the employers now. Please come back in a little while.</p>}
         <p class="mt-5 text-center"><button type="button" id="more" class="btn btn-line" hidden>Show more jobs</button></p>
+        <div class="card mt-6 p-5"><p class="font-semibold text-gray-900 dark:text-white">Looking for more?</p><p class="mt-1">Large employers such as TCS, Infosys and Accenture keep their openings on <a class="link" href="/jobs/freshers#employers">their own career pages</a>. You can also try the same search on Naukri, which opens in a new tab.</p><p class="mt-3"><a id="nk" class="btn btn-line max-w-full [overflow-wrap:anywhere]" href="https://www.naukri.com/fresher-jobs" target="_blank" rel="noopener">Freshers on Naukri</a></p></div>
       </div>
     </div>
   </section>
