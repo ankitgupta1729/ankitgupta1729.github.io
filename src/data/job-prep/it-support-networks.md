@@ -10,6 +10,8 @@ tracks: cs-fundamentals, interview-craft
 lessons: computer-networks, ipv4-arp-dhcp-icmp-nat, ip-subnetting, switching-and-delays, data-link-layer
 role:
 videos:
+  - k7IOn3TiUc8 | CompTIA Network+ course: networks from the beginning | Professor Messer | PLG49S3nxzAnl_tQe3kvnmeMid0mjF8Le8
+  - AIfIA7hEgrw | CompTIA A+ course: computers, devices and faults | Professor Messer | PLG49S3nxzAnnes8ZGI-OBlKEukHCX46N8
 refs:
   - Professor Messer, free CompTIA A+ and Network+ courses | https://www.professormesser.com/
   - Cisco Networking Academy, free introductory courses | https://www.netacad.com/

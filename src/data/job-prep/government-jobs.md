@@ -5,11 +5,13 @@ order: 12
 kinds:
 line: Choose the right exam, prepare with its own past papers, and never miss a notice or a closing date.
 titles: civil services, SSC posts, bank officer and clerk, railway posts, public sector engineer, scientist, teacher, police and state government posts
-topics: mathematics/probability, mathematics/number-theory
-tracks: probability
-lessons:
+topics: politics/indian-politics, history/indian-history, economics/macroeconomics
+tracks:
+lessons: number-systems, ratios-mixtures-averages, simple-and-compound-interest, time-and-work, time-speed-distance, data-interpretation, arrangements-and-puzzles, verbal-ability-grammar, modern-indian-history, indian-geography, indian-economy, fundamental-rights-and-dpsp, how-a-bill-becomes-law, science-and-technology-upsc
 role:
 videos:
+  - 7mzmDLmSWjM | How to start UPSC preparation: a strategy for beginners | Drishti IAS : English
+  - etHy8ybLrbI | How to choose an optional subject for UPSC | Drishti IAS : English
 refs:
   - UPSC: notices, past papers and results | https://upsc.gov.in/
   - Staff Selection Commission | https://ssc.gov.in/
