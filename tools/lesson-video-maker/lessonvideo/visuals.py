@@ -379,7 +379,7 @@ class Plot(Visual):
             c.drawLine(self.px, y, self.px + self.pw * a, y, stroke(th["line"], 2, a * 0.8))
             b = TextBox(num(v), 28, "sans", rgba(th["muted"], a))
             b.draw(c, self.px - 20 - b.w, y + 9)
-        for v in nice_ticks(*self.xr, 8):
+        for v in nice_ticks(*self.xr, max(3, min(8, self.pw / 170))):
             b = TextBox(num(v), 28, "sans", rgba(th["muted"], a))
             b.draw(c, self.X(v) - b.w / 2, self.py + self.ph + 42)
         c.drawLine(self.px, y0, self.px + self.pw * a, y0, stroke(th["muted"], 3, a))
@@ -1191,7 +1191,7 @@ class _Media(Visual):
         if self.src == "ai":
             bits.insert(0, "Made with AI")
         if bits:
-            b = Rich(" · ".join(bits), 26, r.width() - 40, self.theme, color="muted")
+            b = Rich(" · ".join(bits), 30, r.width() - 40, self.theme, color="muted")
             b.draw(c, r.left() + 4, r.bottom() + 12, clamp((t - 0.4) / 0.6), stagger=False)
 
     def picture(self, c, img, r, z=1.0, a=1.0):

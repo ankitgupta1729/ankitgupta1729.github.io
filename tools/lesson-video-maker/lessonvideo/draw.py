@@ -314,9 +314,9 @@ class MathBox:
                 x += box.w + 2 * pad + (size * 0.06 if kind == "color" else 0)
             else:
                 box = _Env(body, extra, size, color, theme)
-                x += size * 0.06 if x else 0
+                x += size * 0.1 if x else 0
                 self.parts.append((box, x, 0, None))
-                x += box.w + size * 0.06
+                x += box.w + size * 0.08
             asc, desc = max(asc, box.asc), max(desc, box.desc)
         self.w, self.asc, self.desc = x, asc, desc
         if not self.parts:

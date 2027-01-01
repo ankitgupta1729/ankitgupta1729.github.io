@@ -1,0 +1,8 @@
+numpy>=1.26
+skia-python==144.1
+matplotlib>=3.8
+PyYAML>=6
+sherpa-onnx==2.0.4
+espeakng-loader==0.2.4
+imageio-ffmpeg>=0.6
+certifi

@@ -1,5 +1,6 @@
 """Commands: python -m lessonvideo app | make SCRIPT | check SCRIPT | look SCRIPT | draft LESSON"""
 import argparse
+import json
 import os
 import sys
 
@@ -24,6 +25,8 @@ def main():
     a.add_argument("--theme")
     a.add_argument("--workers", type=int)
     a.add_argument("--encoder", choices=["auto", "cpu"], default="auto")
+    a.add_argument("--json", action="store_true", help=argparse.SUPPRESS)
+    a.add_argument("--stop-file", help=argparse.SUPPRESS)
     a = sub.add_parser("check", help="look for mistakes in a script")
     a.add_argument("script")
     a = sub.add_parser("look", help="save a still picture of every scene")
@@ -69,12 +72,16 @@ def main():
                         s.meta[k] = getattr(o, k)
                 out = o.out or os.path.join(s.folder, "".join(c if c.isalnum() or c in " -_" else "" for c in s.meta["title"]).strip()[:80] + ".mp4")
                 last = [-1]
+                tell = lambda **k: print(json.dumps(k, ensure_ascii=False))
 
                 def prog(f):
-                    if int(f * 20) != last[0]:
-                        last[0] = int(f * 20)
-                        print(f"  {int(f * 100)}%")
-                render.make_video(s, out, progress=prog, workers=o.workers, want=o.encoder)
+                    if int(f * (200 if o.json else 20)) != last[0]:
+                        last[0] = int(f * (200 if o.json else 20))
+                        tell(progress=round(f, 3)) if o.json else print(f"  {int(f * 100)}%")
+                kw = dict(progress=prog, workers=o.workers, want=o.encoder)
+                if o.json:
+                    kw.update(say=lambda m: tell(say=m), warn=lambda m: tell(warn=m), stopped=lambda: bool(o.stop_file) and os.path.exists(o.stop_file))
+                render.make_video(s, out, **kw)
                 print(out)
     except (ScriptError, SpecError, VoiceError, RuntimeError, FileNotFoundError) as e:
         print(f"\nStopped: {e}", file=sys.stderr)
