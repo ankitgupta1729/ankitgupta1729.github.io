@@ -6,7 +6,7 @@
 // A posting that has left the employer's board leaves the site on the next run. A board that doesn't answer keeps its last jobs for three days, then they go too.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { read, isro, ibps } from "./jobs-lib.mjs";
-const RULES = 2; // raise this when the reading rules in jobs-lib.mjs change, so the next publish reads every board again
+const RULES = 3; // raise this when the reading rules in jobs-lib.mjs change, so the next publish reads every board again
 const DIR = process.env.OUT || "src/data", now = process.env.NOW ? Date.parse(process.env.NOW) : Date.now(), HOUR = 36e5, DAY = 24 * HOUR, FX = process.env.FIXTURES;
 const load = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return d; } };
 const sources = load(process.env.SOURCES || "src/data/jobs-sources.json", []), old = load(DIR + "/jobs.json", { updated: "", jobs: [], govt: [], seen: {} }), hidden = new Set(load("src/data/jobs-hidden.json", []));
