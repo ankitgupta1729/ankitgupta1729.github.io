@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lesson Video Maker: guide</title><style>:root{color-scheme:light dark;--bg:#fbfbfe;--ink:#0d1130;--muted:#5a5e7e;--line:#dfe2f0;--soft:#eef1fe;--blue:#2a3bd1}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0f2a;--ink:#f3f4ff;--muted:#a9aed0;--line:#2a3166;--soft:#141a45;--blue:#8b9bff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:44rem;margin:auto;padding:2.5rem 1.25rem 5rem}h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.25;text-wrap:balance}h1{font-size:2.1rem}h2{margin-top:2.6rem;font-size:1.5rem}h3{margin-top:1.8rem}
+a{color:var(--blue)}code{background:var(--soft);padding:.1em .35em;border-radius:4px;font-size:.9em}pre{background:var(--soft);padding:1rem;border-radius:10px;overflow:auto}pre code{padding:0;background:none}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}li{margin:.3rem 0}</style></head><body><main>
+<h1 id="lesson-video-maker">Lesson Video Maker</h1>
+<p>Turns a lesson or a script into a finished explainer video, in your own voice, on your own computer. It is free, needs no account, and works without a graphics card.</p>
+<p>You write what to say. You record it scene by scene in your browser. The program cuts out the coughs, long waits and repeated sentences, draws the animated pictures, brings each one in on the right word, adds captions and saves an MP4.</p>
+<h2 id="start-it">Start it</h2>
+<p>You need about 2 GB of free space and an internet connection for the first run.</p>
+<h3 id="windows">Windows</h3>
+<ol>
+<li>Install Python from <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a>. Any version from 3.10 to 3.14 works. In the installer, tick <strong>Add python.exe to PATH</strong>.</li>
+<li>Right-click the zip, choose <strong>Extract All</strong>, and open the new folder.</li>
+<li>Double-click <strong>start.bat</strong>. If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>. It says this about any small program it has not seen before.</li>
+</ol>
+<h3 id="mac">Mac</h3>
+<ol>
+<li>Install Python from <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a>.</li>
+<li>Double-click the zip to open it.</li>
+<li>Open <strong>Terminal</strong>, type <code>bash</code> and a space, drag the file <strong>start.sh</strong> into the window, and press Enter. (Double-clicking <strong>start.command</strong> works too, if your Mac lets you open it.)</li>
+</ol>
+<h3 id="linux">Linux</h3>
+<ol>
+<li>Open a terminal in the folder.</li>
+<li>Run <code>bash start.sh</code>. On Ubuntu or Debian, if it asks for something, run <code>sudo apt install python3-venv libegl1 libgl1</code>.</li>
+</ol>
+<p>The first start takes a few minutes, because it downloads the parts it needs into the folder itself. After that it opens in seconds, as a page in your browser. Keep the black window open while you use it, and close it to quit.</p>
+<p>To remove everything, delete the folder, and the folder <code>.lesson-video-maker</code> in your home folder, which holds the speech models. Your videos are in <strong>Lesson videos</strong> in your home folder.</p>
+<h2 id="make-your-first-video">Make your first video</h2>
+<ol>
+<li><strong>Script.</strong> Press <strong>The 99% test</strong> to open a finished example, or give the address of a Polymath lesson to get a first draft. Pictures of each scene appear beside the words as you type.</li>
+<li><strong>Your voice.</strong> Press <strong>Record</strong>, wait a moment, and read the words on the screen. If you stumble, stay quiet for a second and say the whole sentence again. Only the last good take is kept.</li>
+<li><strong>Make the video.</strong> Choose the shape and press <strong>Make the video</strong>. You get the MP4, a captions file, and text to paste under the video on YouTube, with chapters.</li>
+</ol>
+<p>The first time you use your own voice it downloads a 107 MB listening model, and the first time you use a synthetic voice it downloads a 334 MB voice. Both then work offline, and your recordings never leave your computer.</p>
+<h2 id="what-makes-people-enjoy-it">What makes people enjoy it</h2>
+<ul>
+<li><strong>Use your own voice.</strong> It is the main reason a video feels made by a person. An ordinary phone headset in a quiet room is enough. Keep the microphone a hand's width away, and smile while you read.</li>
+<li><strong>Rewrite the draft.</strong> A draft from a lesson is written to be read. Say each sentence aloud and change whatever you would not say to a friend.</li>
+<li><strong>Start with a puzzle</strong>, not with a definition. Say what it means before you name it.</li>
+<li><strong>One idea to a scene</strong>, and 15 to 40 seconds for each.</li>
+<li><strong>Bring things in one at a time.</strong> Put the mark just before the word it belongs to.</li>
+<li><strong>Two to five minutes</strong> is plenty for one idea.</li>
+</ul>
+<h2 id="how-a-script-works">How a script works</h2>
+<p>A script is plain text. Settings come first, then the scenes.</p>
+<pre><code>---
+title: Why the sky is blue
+voice: me
+theme: paper
+---
+
+# The question
+Look up on a clear day. {1} Sunlight is white, {2} so why is the sky blue?
+
+```show
+type: points
+items:
+  - &quot;Sunlight is **white**&quot;
+  - &quot;The sky is **blue**&quot;
+```
+</code></pre>
+<ul>
+<li><code># Name</code> starts a scene. The name becomes a chapter.</li>
+<li><code>{1}</code>, <code>{2}</code> in the words bring in steps 1, 2 of the picture at that moment. Leave them all out and the steps are spread evenly.</li>
+<li><code>{pause}</code> waits a little, and <code>{pause 1.5}</code> waits a second and a half.</li>
+<li>In the pictures, <code>**words**</code> are coloured, and <code>$x^2$</code> is a formula.</li>
+<li>Text with a colon, a <code>#</code> or a <code>$</code> needs quotes around it.</li>
+</ul>
+<h3 id="settings">Settings</h3>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code>, <code>subtitle</code>, <code>author</code></td>
+<td>The title names the file and the end card</td>
+</tr>
+<tr>
+<td><code>site</code></td>
+<td>A small name in the corner, such as Polymath</td>
+</tr>
+<tr>
+<td><code>voice</code></td>
+<td><code>me</code> for your recording, or a synthetic voice: heart, bella, nicole, michael, fenrir, puck, emma, isabella, george, fable</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>paper</code> (light) or <code>night</code> (dark)</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>1080p</code>, <code>720p</code>, <code>4k</code>, <code>tall</code> for Shorts, or <code>square</code></td>
+</tr>
+<tr>
+<td><code>captions</code></td>
+<td><code>true</code> or <code>false</code>, for captions in the picture. The captions file is always made</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>For a synthetic voice, such as <code>0.95</code></td>
+</tr>
+<tr>
+<td><code>say</code></td>
+<td>How a synthetic voice should say a word: <code>say: {Euler: Oiler}</code></td>
+</tr>
+<tr>
+<td><code>music</code></td>
+<td>A sound file next to the script. It plays softly and dips while you talk. It needs a line in <code>credits</code></td>
+</tr>
+<tr>
+<td><code>credits</code></td>
+<td>A list of lines for the end card</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pictures">Pictures</h3>
+<p>Open <strong>Every picture</strong> in the program to see most of these working, and copy from it.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th><code>type:</code></th>
+<th>Shows</th>
+<th>Settings</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>A title card</td>
+<td><code>title</code>, <code>subtitle</code>, <code>kicker</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>statement</code></td>
+<td>One or more big sentences</td>
+<td><code>text</code>, or <code>lines</code></td>
+<td>one a line</td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td>A numbered list</td>
+<td><code>items</code></td>
+<td>one an item</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>A number that counts</td>
+<td><code>values</code>, <code>labels</code>, <code>suffix</code>, <code>prefix</code></td>
+<td>one a value</td>
+</tr>
+<tr>
+<td><code>equation</code></td>
+<td>Formulas, written on</td>
+<td><code>lines</code>, <code>notes</code>, <code>box: true</code></td>
+<td>one a line</td>
+</tr>
+<tr>
+<td><code>plot</code></td>
+<td>Curves, areas and points</td>
+<td><code>x</code>, <code>y</code>, <code>curves</code>, <code>areas</code>, <code>points</code>, <code>data</code>, <code>xlabel</code>, <code>ylabel</code></td>
+<td>one each, in that order</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>What a 2 by 2 matrix does</td>
+<td><code>matrix</code>, <code>vectors</code>, <code>span</code></td>
+<td>1 shows it, 2 moves it</td>
+</tr>
+<tr>
+<td><code>dots</code></td>
+<td>A crowd, recoloured and regrouped</td>
+<td><code>groups</code>, <code>changes</code></td>
+<td>one a change</td>
+</tr>
+<tr>
+<td><code>bars</code></td>
+<td>Bars that grow</td>
+<td><code>bars</code>, <code>max</code>, <code>unit</code></td>
+<td>one a bar</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td>A table</td>
+<td><code>head</code>, <code>rows</code></td>
+<td>one a row</td>
+</tr>
+<tr>
+<td><code>diagram</code></td>
+<td>Boxes joined by arrows</td>
+<td><code>nodes</code>, <code>edges</code></td>
+<td>one a node</td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>A probability tree</td>
+<td><code>root</code>, <code>branches</code></td>
+<td>branches, twigs, results</td>
+</tr>
+<tr>
+<td><code>figure</code></td>
+<td>A lesson's own drawing, drawn on</td>
+<td><code>file</code> (an SVG), <code>caption</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>A program, with lines picked out</td>
+<td><code>code</code>, <code>highlight</code>, <code>output</code></td>
+<td>one a highlight, then the output</td>
+</tr>
+<tr>
+<td><code>picture</code></td>
+<td>A photo or drawing</td>
+<td><code>file</code>, <code>source</code>, <code>credit</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>clip</code></td>
+<td>A piece of video</td>
+<td><code>file</code>, <code>source</code>, <code>credit</code>, <code>loop</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td>Two pictures side by side</td>
+<td><code>left</code>, <code>right</code>, <code>ratio</code></td>
+<td>the left's, then the right's</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every picture can also have a <code>heading</code>. Colours are blue, coral, green, gold, violet, teal, ink and muted, or <code>#rrggbb</code>. A formula can colour a part: <code>\color{coral}{x^2} + 1</code>.</p>
+<p>A <code>picture</code> or <code>clip</code> must say where it comes from: <code>source: mine</code>, <code>source: open</code> with a <code>credit</code>, or <code>source: ai</code>.</p>
+<h3 id="ask-a-chatbot-for-a-draft">Ask a chatbot for a draft</h3>
+<p>Any free chatbot can write a first script. Paste it the <strong>99% test</strong> script as a pattern, name your topic, and ask for the same format. Then check every fact and number yourself, because chatbots get them wrong, and rewrite it in your words.</p>
+<h2 id="other-languages">Other languages</h2>
+<p>Your own voice works in any language, recorded scene by scene. The fonts cover English and other European languages in Latin letters, and Hindi and other languages in Devanagari. Outside English the program finds sentences by your pauses and not by your words, so stop for half a second after each one. It can't cut out repeated sentences there. The synthetic voices read English only.</p>
+<h2 id="being-honest-with-viewers">Being honest with viewers</h2>
+<ul>
+<li><strong>Your own voice with drawn pictures:</strong> the program adds no note, because nobody is being told anything untrue.</li>
+<li><strong>A synthetic voice:</strong> the video says "Narration: synthetic voice" for its first seconds and again at the end.</li>
+<li><strong>A clip or picture made with AI:</strong> it says "Made with AI" under it, and the end card says so too.</li>
+</ul>
+<p>YouTube has its own rule. When you upload, it asks whether you used AI. Its help page says you must answer yes for realistic content that AI made or changed, such as a real person seeming to say something they didn't, or a realistic scene that never happened. It says you don't need to for content that is clearly not realistic, such as animation, for help with scripts and captions, or for a copy of your own voice. It does not speak directly about ordinary synthetic narration, so saying so, as this program does, is the safe choice. YouTube can add a label itself, and says that ignoring the rule again and again can lead to removal. This was read on 1 January 2027; read it again before you upload, because it changes: <a href="https://support.google.com/youtube/answer/14328491">https://support.google.com/youtube/answer/14328491</a></p>
+<h2 id="what-this-program-does-not-do">What this program does not do</h2>
+<ul>
+<li>It does not train on other people's YouTube videos. Downloading them in bulk goes against YouTube's terms, and the work belongs to its makers.</li>
+<li>It does not try to pass AI video off as filmed by a person, and it does not copy voices. Your real voice does that job better.</li>
+<li>It does not train a video model. That takes racks of expensive graphics chips, not a home computer.</li>
+</ul>
+<h2 id="if-you-have-a-good-graphics-card">If you have a good graphics card</h2>
+<ul>
+<li><strong>Faster saving.</strong> The program looks for the video chip of an NVIDIA, Intel, AMD or Apple graphics card and uses it if it works. Nothing to set.</li>
+<li><strong>Generated clips.</strong> With an NVIDIA card that has more than 8 GB of memory, you can make short background clips with an open model and add them as a <code>clip</code> with <code>source: ai</code>. One example is Wan 2.1, in its small 1.3B size. Its makers give it an Apache 2.0 licence, and say that it needs 8.19 GB of graphics memory and about 4 minutes for a 5 second clip on an RTX 4090: <a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B">https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B</a>. It is a separate program, and this one has not been tested with it.</li>
+</ul>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python is needed</td>
+<td>Install it from python.org, then open the start file again</td>
+</tr>
+<tr>
+<td>The parts could not be downloaded</td>
+<td>Check the internet. Some office and college networks block it</td>
+</tr>
+<tr>
+<td>The browser can't use the microphone</td>
+<td>Press the microphone or padlock in the address bar, choose Allow, and try again</td>
+</tr>
+<tr>
+<td>"Not heard clearly, so left out"</td>
+<td>Record that scene again, a little slower and closer</td>
+</tr>
+<tr>
+<td>It names a scene and a line</td>
+<td>Fix that line in the script. Quotes around the text solve most of them</td>
+</tr>
+<tr>
+<td>It is slow, or runs out of memory</td>
+<td>Choose <strong>Wide, smaller file</strong></td>
+</tr>
+<tr>
+<td>A synthetic voice says a word wrongly</td>
+<td>Add <code>say:</code> to the settings, as above</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 2 and a half minute video took about a minute to draw on a computer with 4 processor cores. An older laptop may take several times that.</p>
+<h2 id="for-people-who-like-the-command-line">For people who like the command line</h2>
+<pre><code>bash start.sh draft eigenvalues-eigenvectors      (on Windows: start.bat draft ...)
+bash start.sh check eigenvalues-eigenvectors/script.md
+bash start.sh make eigenvalues-eigenvectors/script.md
+</code></pre>
+<p><code>look</code> saves a still of every scene, and <code>make</code> takes <code>--voice</code>, <code>--size</code>, <code>--theme</code> and <code>--encoder cpu</code>.</p>
+<h2 id="licence">Licence</h2>
+<p>The program is under the MIT licence: use it, change it and share it. THIRD-PARTY.md lists what it is built on. The videos you make are yours. Lesson text and figures come from Polymath, so credit it.</p>
+</main></body></html>

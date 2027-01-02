@@ -116,7 +116,7 @@ def talk(sec, limit):
 
 
 def draft(where, limit=70, most=9):
-    """Returns (short name, script text)."""
+    """Returns (short name, script text, {file name: SVG of a figure})."""
     text = fetch(where)
     head, secs = lessons_parts(text)
     title = re.sub(r"[*`$]", "", head.get("title", "Lesson"))
@@ -127,7 +127,7 @@ def draft(where, limit=70, most=9):
     out = ["---", yaml.safe_dump(top, allow_unicode=True, sort_keys=False, width=1000).strip(), "---", "",
            "<!-- A first draft made from the lesson. Read it aloud, cut what sounds written, and say it your way. -->", "",
            "# Opening", first, "", block(dict(type="title", title=title, subtitle=head.get("subject", ""))), ""]
-    made = 0
+    made, files = 0, {}
     for s in secs:
         if made >= most:
             break
@@ -145,7 +145,8 @@ def draft(where, limit=70, most=9):
                 Figure(dict(svg=svg), (0, 0, 1600, 800), Theme())
             except Exception:
                 continue
-            show = dict(type="figure", heading=s["name"], svg=svg.strip() + "\n")
+            files[f"figure-{len(files) + 1}.svg"] = svg.strip() + "\n"
+            show = dict(type="figure", heading=s["name"], file=list(files)[-1])
             break
         if not show and eqs:
             show = dict(type="equation", heading=s["name"], lines=eqs[:3])
@@ -160,4 +161,4 @@ def draft(where, limit=70, most=9):
         made += 1
     if not made:
         raise RuntimeError("No sections that work out loud were found in this lesson. Write the script by hand, starting from examples/bayes.")
-    return slug, "\n".join(out)
+    return slug, "\n".join(out), files

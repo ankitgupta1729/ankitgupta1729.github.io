@@ -899,7 +899,15 @@ class Figure(Visual):
     """A hand-made SVG figure, the kind Polymath lessons use, drawn on piece by piece."""
 
     def setup(self):
-        svg = self.need("svg", "the SVG of the figure")
+        svg = self.spec.get("svg")
+        if self.spec.get("file"):
+            f = os.path.join(self.folder, str(self.spec["file"]))
+            if not os.path.exists(f):
+                raise SpecError(f"The file '{self.spec['file']}' was not found next to the script.")
+            with open(f, encoding="utf-8") as h:
+                svg = h.read()
+        if not svg:
+            raise SpecError("A 'figure' visual needs 'file', the name of an SVG file next to the script, or 'svg', the SVG itself.")
         try:
             root = ET.fromstring(re.sub(r"<(?=[^a-zA-Z/!?])", "&lt;", svg.strip()))
         except ET.ParseError as e:

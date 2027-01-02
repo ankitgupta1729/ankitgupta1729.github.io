@@ -11,7 +11,7 @@ credits: ["From the Polymath lesson Conditional probability and Bayes' theorem"]
 ---
 
 # The puzzle
-{1} Here is a question that catches almost everyone. A disease affects one person in a hundred. {2} There is a test for it, and it's a good one: it finds 99% of the people who are ill. {3} It makes one kind of mistake. Of the people who are healthy, it wrongly flags 5%.
+Here is a question that catches almost everyone. {1} A disease affects one person in a hundred. {2} There is a test for it, and it's a good one: it finds 99% of the people who are ill. {3} It makes one kind of mistake. Of the people who are healthy, it wrongly flags 5%.
 
 You take the test, and it comes back positive. {4} How worried should you be?
 

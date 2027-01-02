@@ -311,7 +311,7 @@ def synthetic(script, cache, say=print, progress=None):
             tx, ex = pronounce.prepare(s.spoken(), words, british)
             ready[id(s)] = (tx, ex)
             extra.update(ex)
-    mine = os.path.join(cache, "words.txt")
+    mine = os.path.join(cache, f"words-{name}.txt")
     pronounce.write_list(mine, extra)
     tts = None
     total, done, out = sum(len(s.sentences) for s in script.scenes), 0, []

@@ -29,6 +29,7 @@ def _espeak():
     import espeakng_loader
     lib = ctypes.CDLL(espeakng_loader.get_library_path())
     lib.espeak_TextToPhonemes.restype = ctypes.c_char_p
+    lib.espeak_TextToPhonemes.argtypes = [ctypes.POINTER(ctypes.c_char_p), ctypes.c_int, ctypes.c_int]
     d = espeakng_loader.get_data_path()
     for p in (os.path.dirname(d), d):
         if lib.espeak_Initialize(2, 0, os.fsencode(p), 0x8000) > 0:
@@ -44,7 +45,8 @@ def guess(word, british=False):
         lib = None
     if not lib:
         return None
-    lib.espeak_SetVoiceByName(b"en-gb" if british else b"en-us")
+    if lib.espeak_SetVoiceByName(b"en-gb-x-rp" if british else b"en-us") != 0:
+        return None  # eSpeak crashes when asked to read with no voice set
     s = ctypes.c_char_p(word.encode("utf-8"))
     r = lib.espeak_TextToPhonemes(ctypes.byref(s), 1, 0x02)
     p = (r or b"").decode("utf-8", "ignore").strip()

@@ -46,11 +46,14 @@ def main():
             serve(o.port, o.projects, not o.no_browser)
         elif o.cmd == "draft":
             from .lesson import draft
-            name, text = draft(o.lesson)
+            name, text, files = draft(o.lesson)
             out = o.out or os.path.join(name, "script.md")
             os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
             with open(out, "w", encoding="utf-8") as f:
                 f.write(text)
+            for k, v in files.items():
+                with open(os.path.join(os.path.dirname(os.path.abspath(out)), k), "w", encoding="utf-8") as f:
+                    f.write(v)
             print(f"Wrote {out}. Read it, make it sound like you, then record it.")
         else:
             with open(o.script, encoding="utf-8") as f:

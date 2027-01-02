@@ -230,7 +230,7 @@ class App(BaseHTTPRequestHandler):
                 raise Problem("There is no such scene.")
             key = hashlib.sha1(json.dumps([s.scenes[i].visual, s.meta["theme"], s.meta["size"], s.meta["site"]], default=str).encode()).hexdigest()[:16]
             p = os.path.join(d, ".cache", "looks", key + ".png")
-            if not os.path.exists(p) or s.scenes[i].visual.get("type") in ("picture", "clip", "split"):
+            if not os.path.exists(p) or s.scenes[i].visual.get("type") in ("picture", "clip", "split", "figure"):
                 os.makedirs(os.path.dirname(p), exist_ok=True)
                 with LOCK:
                     render.poster(s, p, i, 720 if render.SIZES[str(s.meta["size"])][0] >= render.SIZES[str(s.meta["size"])][1] else 400)
@@ -348,9 +348,9 @@ class App(BaseHTTPRequestHandler):
 
     def new(self, o):
         kind, v = o.get("kind"), str(o.get("value", "")).strip()
-        src = None
+        src, files = None, {}
         if kind == "lesson":
-            name, text = draft(v)
+            name, text, files = draft(v)
         elif kind == "example":
             src = os.path.join(TOOL, "examples", "gallery" if v == "gallery" else "bayes")
             name = "every-kind-of-picture" if v == "gallery" else "bayes-example"
@@ -371,6 +371,9 @@ class App(BaseHTTPRequestHandler):
                     shutil.copy(p, d)
         with open(os.path.join(d, "script.md"), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
+        for k, v in files.items():
+            with open(os.path.join(d, k), "w", encoding="utf-8", newline="\n") as f:
+                f.write(v)
         self.send(200, dict(name=name))
 
 

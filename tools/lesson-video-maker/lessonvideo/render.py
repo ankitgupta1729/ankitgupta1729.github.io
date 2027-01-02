@@ -39,18 +39,9 @@ class Stage:
         self.area = (mx, top, self.w - 2 * mx, self.h - top - cap - (110 if self.h > self.w else 0))
         self.cap_y = self.h - cap + (20 if self.h <= self.w else -70)
         self.surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(self.W, self.H, skia.ColorType.kBGRA_8888_ColorType, skia.AlphaType.kPremul_AlphaType))
-        self.back = None
 
     def background(self, c):
-        if self.back is None:
-            s = skia.Surface.MakeRaster(self.surface.imageInfo())
-            b = s.getCanvas()
-            b.clear(self.theme["bg"])
-            for x, y, r, col in ((0.92, 0.02, 0.75, "blue"), (0.02, 1.0, 0.6, "coral")):
-                sh = skia.GradientShader.MakeRadial(skia.Point(x * self.W, y * self.H), r * self.H, [rgba(self.theme[col], 0.065), rgba(self.theme[col], 0)])
-                b.drawRect(skia.Rect.MakeWH(self.W, self.H), skia.Paint(Shader=sh, Dither=True))
-            self.back = s.makeImageSnapshot()
-        c.drawImage(self.back, 0, 0)
+        c.clear(self.theme["bg"])  # one flat colour: a soft gradient turns into visible rings once a video is compressed
 
     def pixels(self):
         return self.surface.toarray(colorType=skia.ColorType.kBGRA_8888_ColorType)
@@ -276,7 +267,7 @@ class Painter:
     def end(self, c, u, s):
         st, m = self.st, self.plan["meta"]
         x, y, w, h = st.area
-        lines = [Rich(m["title"], 64, w, st.theme, font="title", align="center", leading=1.2)]
+        lines = [Rich(m["title"], 64, w, st.theme, font="title", align="center", leading=1.2, balance=True)]
         if m["site"]:
             lines.append(Rich(str(m["site"]), 42, w, st.theme, font="bold", color="blue", align="center"))
         small = ([f"By {m['author']}"] if m["author"] else []) + s["notes"] + [" · ".join(s["credits"])] * bool(s["credits"])
@@ -450,7 +441,11 @@ def make_video(script, out, say=print, warn=None, progress=None, stopped=None, w
     _, steps = check(script)
     synth = str(script.meta["voice"]).lower() != "me"
     say("Making the narration" if synth else "Cleaning and timing your recording")
-    pv = lambda f: progress(0.2 * f)
+
+    def pv(f):
+        if stopped and stopped():
+            raise Stopped("Stopped.")
+        progress(0.2 * f)
     sp = voice.synthetic(script, os.path.join(cache, "voice"), say, pv) if synth else voice.recorded(script, folder, os.path.join(cache, "voice"), say, warn, pv)
     if stopped and stopped():
         raise Stopped("Stopped.")
