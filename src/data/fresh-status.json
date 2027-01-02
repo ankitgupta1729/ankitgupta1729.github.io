@@ -61,9 +61,7 @@
  },
  "Epoch AI": {
   "ok": "2027-01-02",
-  "n": 20,
-  "bad": "2027-01-02",
-  "why": "HTTP 403"
+  "n": 20
  },
  "Europe PMC for biology": {
   "ok": "2027-01-02",
@@ -103,11 +101,15 @@
  },
  "Harvard Law Review": {
   "ok": "2027-01-02",
-  "n": 10
+  "n": 10,
+  "bad": "2027-01-02",
+  "why": "HTTP 403"
  },
  "History Today": {
   "ok": "2027-01-02",
-  "n": 10
+  "n": 10,
+  "bad": "2027-01-02",
+  "why": "HTTP 403"
  },
  "Hugging Face": {
   "ok": "2027-01-02",
@@ -119,9 +121,7 @@
  },
  "Import AI": {
   "ok": "2027-01-02",
-  "n": 20,
-  "bad": "2027-01-02",
-  "why": "HTTP 403"
+  "n": 20
  },
  "In the Pipeline": {
   "ok": "2027-01-02",
@@ -339,13 +339,11 @@
   "ok": "2026-12-31",
   "n": 10,
   "bad": "2026-12-31",
-  "why": "no dated items"
+  "why": "Maximum nested tags exceeded"
  },
  "RealClimate": {
   "ok": "2027-01-02",
-  "n": 10,
-  "bad": "2027-01-02",
-  "why": "The operation was aborted due to timeout"
+  "n": 10
  },
  "SCOTUSblog": {
   "ok": "2027-01-02",
@@ -483,6 +481,6 @@
  },
  "eLife digests": {
   "ok": "2027-01-02",
-  "n": 50
+  "n": 99
  }
 }
