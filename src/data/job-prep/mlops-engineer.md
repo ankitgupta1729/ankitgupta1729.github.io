@@ -8,7 +8,7 @@ titles: ML platform engineer, ML infrastructure engineer, LLMOps engineer and AI
 topics: machine-learning/machine-learning-in-practice, technology/software-engineering
 tracks: mlops, python, cs-fundamentals, ml-foundations, system-design, data-engineering, genai-apps, interview-craft
 lessons: processes-and-threads, application-layer
-role: ml-engineer
+role: mlops-engineer
 videos:
   - -dJPoLm_gtE | MLOps course: build machine learning production grade projects | freeCodeCamp.org
 refs:

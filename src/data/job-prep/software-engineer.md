@@ -8,7 +8,7 @@ titles: software developer, SDE, programmer, backend, frontend or full-stack dev
 topics: technology/algorithms, technology/operating-systems, technology/databases, technology/software-engineering
 tracks: dsa, cs-fundamentals, python, sql, system-design, interview-craft
 lessons: arrays-stacks-queues-lists, hashing, trees-bst-heaps, graph-traversals, greedy-divide-dp, processes-and-threads, transactions-and-concurrency
-role:
+role: software-engineer
 videos:
 refs:
   - roadmap.sh, paths for backend, frontend and full stack | https://roadmap.sh/

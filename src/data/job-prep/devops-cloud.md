@@ -8,7 +8,7 @@ titles: DevOps engineer, cloud engineer, site reliability engineer (SRE), platfo
 topics: technology/operating-systems, technology/computer-networks, technology/software-engineering
 tracks: cs-fundamentals, python, system-design, interview-craft
 lessons: processes-and-threads, computer-networks, ip-subnetting, application-layer
-role:
+role: devops-engineer
 videos:
   - G_nVMUtaqCk | From zero to DevOps engineer: a roadmap for your background | TechWorld with Nana
 refs:
