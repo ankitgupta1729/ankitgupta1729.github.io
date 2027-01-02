@@ -7,10 +7,10 @@ line: Data structures, clean code, databases, system design and ownership, for b
 
 === fresher
 > Problem solving in one language that you know well, and a project you can defend line by line.
-- Online test | two or three coding problems, aptitude | /interview/dsa
+- Online test | two or three coding problems, aptitude | /interview/aptitude
 - Technical round | coding live, object-oriented ideas, databases | /interview/cs-fundamentals
 - HR or managerial | projects, place, learning | /interview/hr-round
-~ dsa/hashing, dsa/arrays-two-pointers, dsa/trees, cs-fundamentals/oop-solid, sql/joins
+~ aptitude/apt-numbers, dsa/hashing, dsa/arrays-two-pointers, dsa/trees, cs-fundamentals/oop-solid, sql/joins
 ## concepts
 Q: What happens between typing a web address and seeing the page?
 A: The browser looks for the address of the name, in its cache and then by DNS. It opens a TCP connection, agrees on encryption through TLS, and sends an HTTP request. A load balancer may pass it to a server, which runs code, asks a database or cache and answers with HTML. The browser reads it, fetches styles, scripts and pictures, builds the page and paints it. I'd go deeper where you like: this question exists so that you can choose.

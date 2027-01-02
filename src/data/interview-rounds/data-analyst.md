@@ -7,10 +7,10 @@ line: SQL, metrics, dashboards, experiments and explaining numbers to people who
 
 === fresher
 > SQL without hesitation, careful thinking about a number, and a clear sentence at the end.
-- Online test | SQL, aptitude, reading charts | /interview/lab
+- Online test | SQL, aptitude, reading charts | /interview/aptitude
 - Technical round | SQL live, Excel or Power BI, a small case | /interview/sql
 - HR or managerial | communication, curiosity | /interview/hr-round
-~ sql/select-order, sql/joins, sql/group-null-case, probability/correlation, interview-craft/explaining-simply
+~ aptitude/apt-numbers, sql/select-order, sql/joins, sql/group-null-case, probability/correlation, interview-craft/explaining-simply
 ## concepts
 Q: Here is a chart where sales jump by 50%. What do you ask before you believe it?
 A: Does the axis start at zero? Are the periods the same length, and is the last one complete? Did anything change in how it's counted, such as a new source? Is it one large order or many? What was it last year at this time? Most sensational jumps turn out to be a half-filled month, a festival or a changed definition. An analyst who asks this before sending the chart saves everyone a meeting.

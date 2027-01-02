@@ -7,10 +7,10 @@ line: Test design, bug reports, web, API and data checks, for people who test by
 
 === fresher
 > They look for curiosity, order in your thinking and clear writing. Tools can be taught.
-- Online test | aptitude, English, basic code | /interview/test
+- Online test | aptitude, English, basic code | /interview/aptitude
 - Technical round | test something aloud, SQL, basics | /interview/testing
 - Managerial and HR | shifts, teamwork, learning | /interview/hr-round
-~ testing/testing-foundations, testing/test-design, testing/bug-reports, sql/joins, hr-round/hr-introduce-yourself
+~ aptitude/apt-numbers, testing/testing-foundations, testing/test-design, testing/bug-reports, sql/joins, hr-round/hr-introduce-yourself
 ## concepts
 Q: Why do you want to be a tester and not a developer?
 A: Say what draws you, without calling it the easier door. "I like finding out how things break. In our college project I was the one who tried the odd cases, and I found that two people could book the same seat. I also like talking with users. I want to write code too, for tests." Panels hear "I couldn't get a development job" between the lines very quickly.

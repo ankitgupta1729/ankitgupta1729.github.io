@@ -10,7 +10,7 @@ line: SQL, Python, Spark, modelling and pipelines that can be trusted at six in 
 - Online test | SQL, Python, basics | /interview/lab
 - Technical round | SQL live, Python, warehouse ideas | /interview/data-engineering
 - HR or managerial | learning, shifts, place | /interview/hr-round
-~ sql/joins, sql/window-functions, data-engineering/etl-elt, python/pandas-basics, cs-fundamentals/linux-shell
+~ aptitude/apt-numbers, sql/joins, sql/window-functions, data-engineering/etl-elt, python/pandas-basics, cs-fundamentals/linux-shell
 ## concepts
 Q: What is the difference between a database for an app and a data warehouse?
 A: The app's database handles many tiny reads and writes at once: find this order, change that address. It stores by row and avoids repeating data. A warehouse handles few but large questions: sales by month for five years. It stores by column, holds history and repeats data so that joins are few. Running the large question on the app's database can slow the shop, which is why we copy the data.

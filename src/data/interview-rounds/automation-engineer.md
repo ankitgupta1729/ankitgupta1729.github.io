@@ -7,10 +7,10 @@ line: Code, Selenium and Playwright, API tests, frameworks and pipelines, up to 
 
 === fresher
 > Coding at an easy level, test design, and one small project on GitHub put you ahead.
-- Online test | two coding problems, aptitude, questions on basics | /interview/dsa
+- Online test | two coding problems, aptitude, questions on basics | /interview/aptitude
 - Technical round | language basics, test design, Selenium or Playwright | /interview/test-automation
 - HR | learning, location, shifts | /interview/hr-round
-~ test-automation/locators-waits, test-automation/sdet-coding, testing/test-design, cs-fundamentals/oop-solid, cs-fundamentals/git
+~ aptitude/apt-numbers, test-automation/locators-waits, test-automation/sdet-coding, testing/test-design, cs-fundamentals/oop-solid, cs-fundamentals/git
 ## concepts
 Q: findElement and findElements: what is the difference when nothing matches?
 A: `findElement` throws a NoSuchElementException. `findElements` returns an empty list. So to check that something is **absent**, I use the second and compare the size with zero, rather than catch an error. With an implicit wait set, both look for the full time before giving up, which makes checks for absence slow.

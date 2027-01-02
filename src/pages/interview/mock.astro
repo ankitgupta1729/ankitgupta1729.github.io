@@ -31,7 +31,7 @@ const files = Object.fromEntries(ROUND_ROLES.map((r) => [r.role || r.slug, r.slu
       function build() {
         const w = roles[$("role").value], n = +$("len").value, lv = $("level").value, rd = $("round").value, file = files[$("role").value], all = IV.shuffle(D.qa), out = [], add = (q) => { if (q && out.length < n && !out.includes(q)) out.push(q); return !!q; };
         const own = all.filter((q) => tr(q) === "rounds" && (q[0].split("/")[1] === file || q[0].split("/")[1] === "everyone") && (!lv || part(q)[0] === lv)), from = (...r) => own.filter((q) => r.includes(part(q)[1]) && !out.includes(q));
-        const g = {}; all.forEach((q) => { const k = tr(q); if (w[k] && !["interview-craft", "hr-round", "leading", "system-design"].includes(k)) (g[k] = g[k] || []).push(q); });
+        const g = {}; all.forEach((q) => { const k = tr(q); if (w[k] && !["interview-craft", "hr-round", "leading", "system-design", "aptitude"].includes(k)) (g[k] = g[k] || []).push(q); });
         const used = {}, topic = () => { const ks = Object.keys(g).filter((k) => g[k].length), s = (k) => w[k] / (1 + 1.5 * (used[k] || 0)); if (!ks.length) return; let r = Math.random() * ks.reduce((a, k) => a + s(k), 0), k = ks[0]; for (const z of ks) { r -= s(z); if (r <= 0) { k = z; break; } } used[k] = (used[k] || 0) + 1; return g[k].pop(); };
         if (rd) { from(rd).forEach(add); if (TOPICS[rd]) all.filter((q) => TOPICS[rd].test(q[0]) && (rd === "manager" || rd === "hr" || w[tr(q)])).forEach(add); else while (out.length < n && add(topic())); return IV.shuffle(out); }
         add(Math.random() < 0.5 ? from("hr")[0] : all.find((q) => /^(hr-round\/hr-introduce|interview-craft\/tell-your-project)/.test(q[0]))); add(from("project")[0]);
