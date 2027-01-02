@@ -33,7 +33,7 @@ export const IDEAS: Idea[] = [
     sources: [{ name: "Hordijk and Steel (2018), Autocatalytic networks at the basis of life's origin and organization, Life", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6315399" }],
   },
   {
-    slug: "weigh-a-galaxy", kind: "mystery", title: "Weigh a galaxy and look for the missing mass", field: "Space and dark matter", status: "Idea",
+    slug: "weigh-a-galaxy", kind: "mystery", title: "Weigh a galaxy and look for the missing mass", field: "Space and dark matter", status: "Building",
     line: "Fit real rotation curves of galaxies with visible matter alone, with dark matter, and with modified gravity, and judge for yourself.",
     problem: "Stars in the outer parts of spiral galaxies move faster than the visible stars and gas can explain. Most astronomers think an unseen dark matter supplies the extra pull; a minority think gravity itself behaves differently at low accelerations. What dark matter is, if it exists, is unknown.",
     who: "Physics and astronomy students, teachers, planetariums and anyone who has heard of dark matter and wondered what the evidence looks like.",
@@ -42,7 +42,9 @@ export const IDEAS: Idea[] = [
     money: "Free for learners. Universities and online courses might pay for a teaching version with assignments and marking, and planetariums for a show mode. A science grant is the likeliest first funding. All are guesses.",
     risks: "The data's terms of use must be checked before any of it is bundled into the site, and the fits are simplified, so the tool says what it leaves out, such as uncertain distances and inclinations.",
     smallest: "One galaxy's curve drawn by hand from the published table, with sliders for the stars' mass-to-light ratio and a dark halo, and the fit quality shown as you move them.",
-    log: [{ d: "2026-12-31", t: "Found the SPARC database and what it contains; checking its terms of use comes next." }],
+    tryIt: [{ name: "Galaxy rotation and dark matter, in the playground", href: "/playground/galaxy-rotation" }],
+    code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
+    log: [{ d: "2027-01-02", t: "First version live in the playground, with simulated data shaped like a typical spiral galaxy: fit it with stars alone, add a dark halo, or try MOND. Real SPARC galaxies come next, once their terms of use are checked." }, { d: "2026-12-31", t: "Found the SPARC database and what it contains; checking its terms of use comes next." }],
     sources: [{ name: "SPARC: Spitzer photometry and accurate rotation curves, 175 galaxies", url: "https://astroweb.case.edu/SPARC/" }],
   },
   {

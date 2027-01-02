@@ -447,4 +447,45 @@
       stats({ "Matter left now": m.toLocaleString(), "Antimatter left now": a.toLocaleString(), "Matter surviving at the end": left.toLocaleString() + (left ? ` (${(share * 100).toPrecision(2)}% of what was made)` : ", nothing: an empty universe"), "Our universe": "about 1 survivor per billion pairs" }); }
     let pb = null; pb = ui.play(lp, "Let them meet", "Pause"); reset();
   };
+  /* ---------- Galaxy rotation and dark matter ---------- */
+  tools["galaxy-rotation"] = (ui) => {
+    // Units: kiloparsecs, km/s and solar masses. G in those units:
+    const G = 4.30091e-6, Rd = 3, Lum = 3e10, BUL = 5e9, A_B = 0.6;
+    // Modified Bessel functions, polynomial fits from Abramowitz and Stegun (9.8.1 to 9.8.8).
+    const I0 = (x) => { const t = x / 3.75; if (x < 3.75) { const y = t * t; return 1 + y * (3.5156229 + y * (3.0899424 + y * (1.2067492 + y * (0.2659732 + y * (0.0360768 + y * 0.0045813))))); } const y = 1 / t; return (Math.exp(x) / Math.sqrt(x)) * (0.39894228 + y * (0.01328592 + y * (0.00225319 + y * (-0.00157565 + y * (0.00916281 + y * (-0.02057706 + y * (0.02635537 + y * (-0.01647633 + y * 0.00392377)))))))); };
+    const I1 = (x) => { const t = x / 3.75; if (x < 3.75) { const y = t * t; return x * (0.5 + y * (0.87890594 + y * (0.51498869 + y * (0.15084934 + y * (0.02658733 + y * (0.00301532 + y * 0.00032411)))))); } const y = 1 / t; return (Math.exp(x) / Math.sqrt(x)) * (0.39894228 + y * (-0.03988024 + y * (-0.00362018 + y * (0.00163801 + y * (-0.01031555 + y * (0.02282967 + y * (-0.02895312 + y * (0.01787654 - y * 0.00420059)))))))); };
+    const K0 = (x) => { if (x <= 2) { const y = (x * x) / 4; return -Math.log(x / 2) * I0(x) + (-0.57721566 + y * (0.4227842 + y * (0.23069756 + y * (0.0348859 + y * (0.00262698 + y * (0.0001075 + y * 0.0000074)))))); } const y = 2 / x; return (Math.exp(-x) / Math.sqrt(x)) * (1.25331414 + y * (-0.07832358 + y * (0.02189568 + y * (-0.01062446 + y * (0.00587872 + y * (-0.0025154 + y * 0.00053208)))))); };
+    const K1 = (x) => { if (x <= 2) { const y = (x * x) / 4; return Math.log(x / 2) * I1(x) + (1 / x) * (1 + y * (0.15443144 + y * (-0.67278579 + y * (-0.18156897 + y * (-0.01919402 + y * (-0.00110404 - y * 0.00004686)))))); } const y = 2 / x; return (Math.exp(-x) / Math.sqrt(x)) * (1.25331414 + y * (0.23498619 + y * (-0.0365562 + y * (0.01504268 + y * (-0.00780353 + y * (0.00325614 - y * 0.00068245)))))); };
+    // Circular speed squared from each part: a thin exponential disc of stars (Freeman 1970), a small central bulge, and a dark halo with a soft core.
+    const vDisk2 = (r, ml) => { const M = ml * Lum, S0 = M / (2 * Math.PI * Rd * Rd), y = r / (2 * Rd); return 4 * Math.PI * G * S0 * Rd * y * y * (I0(y) * K0(y) - I1(y) * K1(y)); };
+    const vBul2 = (r) => (G * BUL * r) / ((r + A_B) * (r + A_B));
+    const vHalo2 = (r, rho, rc) => 4 * Math.PI * G * rho * rc * rc * (1 - (rc / r) * Math.atan(r / rc));
+    // MOND (Milgrom 1983) with the "simple" interpolation: below a0 = 1.2e-10 m/s², about 3,700 (km/s)² per kpc, gravity falls off more slowly.
+    const mondV2 = (r, v2N) => { const gN = v2N / r, a0 = 3703; return r * (gN / 2 + Math.sqrt((gN * gN) / 4 + gN * a0)); };
+    const ml = ui.slider("Stars' mass for each unit of light (mass-to-light ratio)", 0.1, 2, 0.05, 0.5, () => draw());
+    const halo = ui.check("Add a dark matter halo", false, () => draw());
+    const rho = ui.slider("Halo's central density (million suns per cubic kiloparsec)", 1, 60, 1, 15, () => draw()), rc = ui.slider("Halo's core radius (kiloparsecs)", 0.5, 15, 0.5, 4, () => draw());
+    const mond = ui.check("Try MOND instead: change gravity's law, no dark matter", false, () => draw());
+    const stats = ui.stats();
+    // The data: a simulated galaxy, built from a known disc and halo with 5 km/s of noise, so you can check your fit against the truth.
+    const R = rng(12), data = []; for (let r = 1.5; r <= 30; r += 1.5) { const v = Math.sqrt(vDisk2(r, 0.5) + vBul2(r) + vHalo2(r, 1.5e7, 4)); data.push([r, v + 5 * R.n()]); }
+    const model = (r) => { const vis = vDisk2(r, ml.v) + vBul2(r); if (mond.v) return Math.sqrt(mondV2(r, vis)); return Math.sqrt(vis + (halo.v ? vHalo2(r, rho.v * 1e6, rc.v) : 0)); };
+    const cv = ui.canvas("Speed of stars and gas around the galaxy's centre against distance. Dots are the simulated measurements; the thick line is your model; thin lines show the stars, the bulge and the halo separately.", 0.62, (g, w, h, C) => {
+      const ax = axes(g, w, h, C, { x: [0, 32], y: [0, 260], fx: (v) => v + " kpc" });
+      const rs = []; for (let r = 0.3; r <= 32; r += 0.3) rs.push(r);
+      line(g, rs.map((r) => [ax.X(r), ax.Y(Math.sqrt(vDisk2(r, ml.v)))]), C.c[3], 1.4, [5, 4]);
+      line(g, rs.map((r) => [ax.X(r), ax.Y(Math.sqrt(vBul2(r)))]), C.c[4], 1.4, [2, 3]);
+      if (halo.v && !mond.v) line(g, rs.map((r) => [ax.X(r), ax.Y(Math.sqrt(vHalo2(r, rho.v * 1e6, rc.v)))]), C.c[2], 1.4, [8, 4]);
+      line(g, rs.map((r) => [ax.X(r), ax.Y(model(r))]), C.c[0], 2.6);
+      g.fillStyle = C.c[1]; for (const [r, v] of data) { g.beginPath(); g.arc(ax.X(r), ax.Y(v), 3.5, 0, 7); g.fill(); g.strokeStyle = C.c[1]; g.beginPath(); g.moveTo(ax.X(r), ax.Y(v - 5)); g.lineTo(ax.X(r), ax.Y(v + 5)); g.stroke(); }
+      g.fillStyle = C.mut; g.fillText("speed (km/s)", 50, 20);
+    });
+    function draw() {
+      const chi = data.reduce((a, [r, v]) => a + ((v - model(r)) / 5) ** 2, 0) / data.length, r30 = 30;
+      const vis30 = vDisk2(r30, ml.v) + vBul2(r30), tot30 = data[data.length - 1][1] ** 2;
+      stats({ "Fit (1 is as good as the noise allows)": chi.toFixed(1), "Visible matter alone at 30 kpc": Math.round(Math.sqrt(vis30)) + " km/s", "Measured at 30 kpc": Math.round(Math.sqrt(tot30)) + " km/s", "Share of mass inside 30 kpc that is unseen": Math.max(0, Math.round(100 * (1 - vis30 / tot30))) + "%" });
+      cv.draw();
+    }
+    draw();
+  };
 })();
