@@ -1,5 +1,276 @@
 [
  {
+  "date": "2027-01-02",
+  "at": "2027-01-02T10:12:12.639Z",
+  "totals": {
+   "w": 12,
+   "r": 108,
+   "s": 0,
+   "l": 7
+  },
+  "examItems": 10,
+  "headlines": 120,
+  "sections": 20,
+  "digest": true,
+  "channelVideos": 97,
+  "builds": 32,
+  "posts": [],
+  "subjects": [
+   {
+    "slug": "technology",
+    "n": 24,
+    "top": [
+     {
+      "t": "Complete Data Structures & Algorithms + Aptitude for Tech Placements | DSA Nitro",
+      "u": "https://www.youtube.com/watch?v=032dUsZJgk4",
+      "k": "w"
+     },
+     {
+      "t": "MPPSC Assistant Professor Recruitment 2027 | 282 Computer Science Vacancies | ₹57,700 Salary",
+      "u": "https://www.youtube.com/watch?v=m2Uj2-qWEw0",
+      "k": "w"
+     },
+     {
+      "t": "Plaud informs users about hack, confirms some files were affected",
+      "u": "https://www.thehindu.com/sci-tech/technology/plaud-informs-users-about-hack-confirms-some-files-were-affected/article71882810.ece",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "politics",
+    "n": 24,
+    "top": [
+     {
+      "t": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+      "u": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o",
+      "k": "r"
+     },
+     {
+      "t": "Burnham urged Trump to consider ‘alternatives’ to Iran attacks in call",
+      "u": "https://www.theguardian.com/politics/2027/jan/02/burnham-urged-trump-to-consider-alternatives-to-iran-attacks-in-call",
+      "k": "r"
+     },
+     {
+      "t": "Police must talk to people labelled ‘extremist’, says West Midlands chief constable",
+      "u": "https://www.theguardian.com/uk-news/2027/jan/02/west-midlands-police-must-talk-to-extremists-scott-green",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "ai",
+    "n": 11,
+    "top": [
+     {
+      "t": "Why Vision and Language Models Converge on One Reality — Phillip Isola",
+      "u": "https://www.youtube.com/watch?v=4WIcjTNSbVw",
+      "k": "w"
+     },
+     {
+      "t": "AI mob bosses and the first kill by a robot: 2027’s most troubling tech predictions",
+      "u": "https://www.theguardian.com/news/2027/jan/02/ai-mob-bosses-first-kill-by-robot-technology-predictions-2027",
+      "k": "r"
+     },
+     {
+      "t": "Black Box: The Chatbots | What I Saw at the Double Six Ranch | Ep 6 – podcast",
+      "u": "https://www.theguardian.com/news/audio/2027/jan/02/black-box-the-chatbots-what-i-saw-at-the-double-six-ranch-ep-6-podcast",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "economics",
+    "n": 11,
+    "top": [
+     {
+      "t": "Why is the GI amendment Bill in focus amid EU trade talks | Explained",
+      "u": "https://www.thehindu.com/business/why-is-the-gi-amendment-bill-in-focus-amid-eu-trade-talks/article71882646.ece",
+      "k": "r"
+     },
+     {
+      "t": "In the Fed’s mind: What monetary policy surprises reveal",
+      "u": "https://cepr.org/voxeu/columns/feds-mind-what-monetary-policy-surprises-reveal",
+      "k": "r"
+     },
+     {
+      "t": "AI at work: Perceived productivity gains and expectations in the euro area",
+      "u": "https://cepr.org/voxeu/columns/ai-work-perceived-productivity-gains-and-expectations-euro-area",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "medicine",
+    "n": 9,
+    "top": [
+     {
+      "t": "Deep Brain Stimulation: Past, Present & Future | Dr. Jill Ostrom",
+      "u": "https://www.youtube.com/watch?v=f9R4HBcwP5Q",
+      "k": "w"
+     },
+     {
+      "t": "A natural molecule could help you lose weight without losing the joy of eating",
+      "u": "https://www.sciencedaily.com/releases/2026/12/261218221253.htm",
+      "k": "r"
+     },
+     {
+      "t": "My best friend tried to be my surrogate three times after cancer left me infertile",
+      "u": "https://www.bbc.co.uk/news/articles/cqe9kepynk38o",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "environment",
+    "n": 9,
+    "top": [
+     {
+      "t": "The Rock That Causes Volcanoes to Explode",
+      "u": "https://www.youtube.com/watch?v=iFDR1elPL6k",
+      "k": "w"
+     },
+     {
+      "t": "Turbulent times for farming and environment - but what's ahead?",
+      "u": "https://www.bbc.co.uk/news/articles/c6d011gn00njo",
+      "k": "r"
+     },
+     {
+      "t": "Storm Eric brings snow and ice for parts of the UK",
+      "u": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "psychology",
+    "n": 6,
+    "top": [
+     {
+      "t": "People naturally time their breathing to sense both heartbeats and light touch",
+      "u": "https://www.psypost.org/people-naturally-time-their-breathing-to-sense-both-heartbeats-and-light-touch/",
+      "k": "r"
+     },
+     {
+      "t": "Principals at U.S. schools with all-day phone bans report better student mood, more socializing, and less cyberbullying",
+      "u": "https://www.psypost.org/principals-at-u-s-schools-with-all-day-phone-bans-report-better-student-mood-more-socializing-and-less-cyberbullying/",
+      "k": "r"
+     },
+     {
+      "t": "Study challenges the longstanding belief that women lack a post-orgasmic refractory period",
+      "u": "https://www.psypost.org/study-challenges-the-longstanding-belief-that-women-lack-a-post-orgasmic-refractory-period/",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "science",
+    "n": 6,
+    "top": [
+     {
+      "t": "The Rock That Causes Volcanoes to Explode",
+      "u": "https://www.youtube.com/watch?v=iFDR1elPL6k",
+      "k": "w"
+     },
+     {
+      "t": "2026 Year in Review: Cosmic, Quantum and Everything In Between",
+      "u": "https://researchmatters.in/news/2026-year-in-review-cosmic-quantum-and-everything-in-between",
+      "k": "r"
+     },
+     {
+      "t": "Emperor penguin bone found in Antwerp dock may trace back to 1890s Belgian Antarctic expedition",
+      "u": "https://phys.org/news/2026-12-emperor-penguin-bone-antwerp-dock.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "astronomy",
+    "n": 5,
+    "top": [
+     {
+      "t": "Solar and lunar eclipses | Earth and space science | Khan Academy",
+      "u": "https://www.youtube.com/watch?v=Mm6YCkZhroE",
+      "k": "w"
+     },
+     {
+      "t": "APOD: 2027 January 2 – Galaxies in Space",
+      "u": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
+      "k": "r"
+     },
+     {
+      "t": "5 Survival Strategies for Life on Mars",
+      "u": "https://www.universetoday.com/articles/5-survival-strategies-for-life-on-mars",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "arts",
+    "n": 5,
+    "top": [
+     {
+      "t": "From Werwulf to The Pitt: your complete entertainment guide to the week ahead",
+      "u": "https://www.theguardian.com/culture/2027/jan/02/going-out-staying-in-werwulf-beethoven-complete-entertainment-guide-week-ahead",
+      "k": "r"
+     },
+     {
+      "t": "Luciana Arrighi obituary",
+      "u": "https://www.theguardian.com/film/2027/jan/01/luciana-arrighi-obituary",
+      "k": "r"
+     },
+     {
+      "t": "Carl Sagan’s “Cosmic Calendar” Packs the History of the Universe into One Year: New Year’s Day Begins with the Big Bang",
+      "u": "https://www.openculture.com/2027/01/carl-sagans-cosmic-calendar-packs-the-history-of-the-universe-into-one-year.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "biology",
+    "n": 4,
+    "top": [
+     {
+      "t": "Postdoc Portrait: Lauren Ward Studies How Chemical Exposures Affect Health",
+      "u": "https://www.the-scientist.com/postdoc-portrait-lauren-ward-studies-how-chemical-exposures-affect-health-75436",
+      "k": "r"
+     },
+     {
+      "t": "Common bacteria can mess with the timing of biological clocks, new study finds",
+      "u": "https://phys.org/news/2026-12-common-bacteria-mess-biological-clocks.html",
+      "k": "r"
+     },
+     {
+      "t": "New imaging technology spots genes that shape soybean roots",
+      "u": "https://phys.org/news/2026-12-imaging-technology-genes-soybean-roots.html",
+      "k": "r"
+     }
+    ]
+   },
+   {
+    "slug": "machine-learning",
+    "n": 3,
+    "top": [
+     {
+      "t": "Why Vision and Language Models Converge on One Reality — Phillip Isola",
+      "u": "https://www.youtube.com/watch?v=4WIcjTNSbVw",
+      "k": "w"
+     },
+     {
+      "t": "My AI Predictions for 2027",
+      "u": "https://magazine.sebastianraschka.com/p/my-ai-predictions-for-2027-283a4756",
+      "k": "r"
+     },
+     {
+      "t": "Why Vision and Language Models Converge on One Reality — Phillip Isola",
+      "u": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk/episodes/Why-Vision-and-Language-Models-Converge-on-One-Reality--Phillip-Isola-e3vihh1",
+      "k": "l"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2027-01-01",
   "at": "2027-01-01T10:55:37.809Z",
   "totals": {
