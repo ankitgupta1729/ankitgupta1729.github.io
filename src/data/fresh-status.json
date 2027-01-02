@@ -339,7 +339,7 @@
   "ok": "2026-12-31",
   "n": 10,
   "bad": "2026-12-31",
-  "why": "Maximum nested tags exceeded"
+  "why": "no dated items"
  },
  "RealClimate": {
   "ok": "2027-01-02",
@@ -483,6 +483,6 @@
  },
  "eLife digests": {
   "ok": "2027-01-02",
-  "n": 99
+  "n": 50
  }
 }
