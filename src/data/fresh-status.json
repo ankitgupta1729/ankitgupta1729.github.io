@@ -345,7 +345,7 @@
   "ok": "2027-01-02",
   "n": 10,
   "bad": "2027-01-02",
-  "why": "The operation was aborted due to timeout"
+  "why": "HTTP 502"
  },
  "SCOTUSblog": {
   "ok": "2027-01-02",
@@ -483,6 +483,6 @@
  },
  "eLife digests": {
   "ok": "2027-01-02",
-  "n": 99
+  "n": 28
  }
 }
