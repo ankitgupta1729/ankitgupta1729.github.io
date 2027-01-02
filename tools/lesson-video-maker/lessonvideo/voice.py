@@ -403,8 +403,13 @@ def find_recordings(folder, n):
 
 
 def clean(path, out):
-    """Takes out rumble and steady background noise. The timing stays the same."""
-    run(["-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", RATE, "-af", "highpass=f=75,afftdn=nr=12:nt=w:tn=1", out])
+    """Takes out rumble and, where there is any, steady background noise. The timing stays the same.
+
+    Many phones and websites already take the noise out while recording. Doing it twice makes a real voice sound like a machine, so a
+    recording whose gaps are already silent is left as it is."""
+    raw = read_audio(path)
+    done = np.mean(level(raw) < -75) > 0.04
+    run(["-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", RATE, "-af", "highpass=f=60" + ("" if done else ",afftdn=nr=8:nt=w:tn=1"), out])
     return read_audio(out)
 
 
@@ -480,7 +485,8 @@ def cut(x, sents, pairs, hit, heard, warn, where):
             junk = sp[2] - prev_h > 1
             want = pause_after(sents[i - 1], i)
             real = a - prev_end
-            g = want if junk or real > want * 1.9 or real < 0 else max(real, 0.12 + sents[i - 1].pause)
+            # the speaker's own pause is part of how they talk, so it stays unless something had to be cut out of it
+            g = want if junk or real > 1.8 or real < 0 else max(real, 0.12 + sents[i - 1].pause)
             p = fill_pause(tone, g)
             parts.append(p)
             at += len(p) / RATE

@@ -379,7 +379,16 @@ def sound(track, plan, folder, work):
     """Evens out the voice, sets a comfortable loudness, and lays music under it if there is any."""
     raw = os.path.join(work, "voice.wav")
     write_wav(raw, track * (0.9 / max(0.05, float(np.abs(track).max()))))
-    chain = "acompressor=threshold=-22dB:ratio=2.2:attack=8:release=160:makeup=1.5" + ("" if plan["synth"] else ",deesser=i=0.25")
+    if plan["synth"]:
+        chain = "acompressor=threshold=-22dB:ratio=2.2:attack=8:release=160:makeup=1.5"
+    else:  # a real voice: only tame the loudest moments, and lay a whisper of room under it so the gaps are not dead
+        chain = "acompressor=threshold=-14dB:ratio=1.6:attack=15:release=250"
+        rng = np.random.default_rng(3)
+        f = np.fft.rfft(rng.normal(size=len(track)))
+        hz = np.fft.rfftfreq(len(track), 1 / RATE)
+        air = np.fft.irfft(f / np.sqrt(np.maximum(hz, 60)) * (hz < 9000), len(track))
+        x = track * (0.9 / max(0.05, float(np.abs(track).max())))
+        write_wav(raw, x + (air * (10 ** (-58 / 20) / air.std())).astype(np.float32))
     mid = os.path.join(work, "even.wav")
     run(["-v", "error", "-i", raw, "-af", chain, "-ar", RATE, mid])
     music = plan["meta"].get("music")
