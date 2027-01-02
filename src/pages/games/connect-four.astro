@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { C4_LEVELS } from "../../games/connect4/engine";
+const lv = C4_LEVELS.map((l, i) => ({ v: i, n: `${i + 1}. ${l.name}` }));
+---
+<BaseLayout title="Connect Four" description="Play Connect Four free in your browser: against the computer at four levels, with a friend on one device, or watch two computers. Hints explain each move.">
+  <section class="wrap pb-14 pt-8">
+    <nav class="text-sm" aria-label="Breadcrumb"><a class="font-semibold text-brand-700 hover:underline dark:text-brand-200" href="/games">Strategy games</a></nav>
+    <h1 class="mt-2 font-serif text-4xl font-bold text-gray-900 dark:text-white">Connect Four</h1>
+    <p class="mt-2 max-w-2xl text-lg">Drop discs into a standing grid and be first to get four in a row. Easy to learn, and mathematically solved: the first player can always win with perfect play. Everything runs on your own device, free, with no account.</p>
+    <div class="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
+      <div class="min-w-0">
+        <svg id="c4" class="c4-board" role="application" tabindex="0"></svg>
+        <p id="status" class="mt-3 text-lg font-semibold text-gray-900 dark:text-white" role="status" aria-live="polite"></p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" id="hint" class="btn btn-primary"><Icon name="lightbulb" />Hint</button>
+          <button type="button" id="undo" class="btn btn-line"><Icon name="undo-2" />Undo</button>
+          <button type="button" id="pause" class="btn btn-line" hidden>Pause</button>
+          <button type="button" id="again" class="btn btn-primary" hidden>Play again</button>
+        </div>
+        <div id="hint-box" class="card mt-4 p-4" hidden><p class="font-semibold">Hint</p><p id="hint-text" class="mt-1" aria-live="polite"></p></div>
+      </div>
+      <div class="grid min-w-0 gap-6">
+        <form id="c4setup" class="card grid gap-4 p-5">
+          <h2 class="font-serif text-xl font-bold">New game</h2>
+          <fieldset><legend class="font-semibold">How to play</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-3">
+              <label class="choice"><input type="radio" name="mode" value="ai" checked /> Against the computer</label>
+              <label class="choice"><input type="radio" name="mode" value="friends" /> Two players, one device</label>
+              <label class="choice"><input type="radio" name="mode" value="watch" /> Computer against computer</label>
+            </div>
+          </fieldset>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label data-for="ai" class="grid gap-1"><span class="font-semibold">You play</span><select name="you" class="field"><option value="1">Red (you go first)</option><option value="2">Yellow</option><option value="r">Either, at random</option></select></label>
+            <label data-for="ai" class="grid gap-1"><span class="font-semibold">Computer level</span><select name="level" class="field">{lv.map((l) => <option value={l.v} selected={l.v === 1}>{l.n}</option>)}</select></label>
+            <label data-for="watch" class="grid gap-1" hidden><span class="font-semibold">Red's level</span><select name="l1" class="field">{lv.map((l) => <option value={l.v} selected={l.v === 2}>{l.n}</option>)}</select></label>
+            <label data-for="watch" class="grid gap-1" hidden><span class="font-semibold">Yellow's level</span><select name="l2" class="field">{lv.map((l) => <option value={l.v} selected={l.v === 1}>{l.n}</option>)}</select></label>
+            <label data-for="watch" class="grid gap-1" hidden><span class="font-semibold">Speed</span><select name="speed" class="field"><option value="0">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select></label>
+          </div>
+          <div><button class="btn btn-primary" type="submit">Start a new game</button></div>
+        </form>
+        <div class="card p-5"><h2 class="font-serif text-xl font-bold">Moves</h2><div class="mt-3 max-h-64 overflow-y-auto"><ol id="moves" class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3"></ol></div></div>
+      </div>
+    </div>
+    <div class="mt-14 grid gap-8 lg:grid-cols-2">
+      <section class="card p-6"><h2 class="font-serif text-2xl font-bold">How to play</h2>
+        <ul class="mt-3 grid gap-1.5">
+          <li><b>The board:</b> 7 columns and 6 rows, standing upright. Red goes first, then players take turns.</li>
+          <li><b>A move:</b> choose a column and your disc falls to the lowest empty space in it. A full column can't take more.</li>
+          <li><b>Winning:</b> the first to line up four of their discs in a row, across, up or diagonally, wins.</li>
+          <li><b>A draw:</b> if all 42 spaces fill with no four in a row, the game is drawn.</li>
+        </ul>
+      </section>
+      <section class="card p-6"><h2 class="font-serif text-2xl font-bold">Getting better</h2>
+        <ul class="mt-3 grid gap-1.5">
+          <li><b>Take the middle:</b> the centre column is part of more possible lines of four than any other.</li>
+          <li><b>Look one move ahead:</b> before you drop a disc, check whether it lets your opponent play on top of it and win.</li>
+          <li><b>Make two threats:</b> a position where you could win in two different places can't be stopped.</li>
+          <li><b>Odd and even rows:</b> strong players plan which player will be forced to fill each row, a rule of thumb from Victor Allis's study of the game.</li>
+        </ul>
+        <h3 class="mt-4 font-semibold">Using a keyboard</h3>
+        <p class="mt-1.5">Tab to the board, pick a column with the left and right arrows or the keys 1 to 7, and press Enter.</p>
+        <h3 class="mt-4 font-semibold">About the computer</h3>
+        <p class="mt-1.5">The computer searches ahead with minimax and alpha-beta pruning, the classic method for two-player games, and scores unfinished positions by the places where each side could still make four. It was written for this site and runs in your browser. Connect Four was solved in 1988 by James Allen and, separately, Victor Allis: with perfect play the first player wins by starting in the middle. The Expert level searches as deep as it can in a couple of seconds, so it is very strong but not perfect.</p>
+      </section>
+    </div>
+  </section>
+  <style is:global>
+    .c4-board { display: block; width: 100%; max-width: 34rem; touch-action: manipulation; outline-offset: 4px; border-radius: 14px; cursor: pointer; }
+    .c4-board:focus:not(:focus-visible) { outline: none; }
+    .c4-frame { fill: #2a3bd1; } .dark .c4-frame { fill: #2e3aa8; }
+    .c4-hole { fill: #fff; } .dark .c4-hole { fill: #141a45; }
+    .c4-red { fill: #e03131; } .c4-yel { fill: #fcc419; }
+    .c4-win { fill: #fff; opacity: 0.9; } .c4-last { fill: #fff; opacity: 0.75; }
+    .c4-label { font: 600 13px system-ui, sans-serif; text-anchor: middle; fill: #5a5e7e; } .dark .c4-label { fill: #a9aed0; }
+    .c4-hint { fill: rgb(255 212 59 / 0.25); stroke: #ffd43b; stroke-width: 3; }
+    .c4-cursor { fill: none; stroke: #ff922b; stroke-width: 3; }
+    .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; border-radius: 0.75rem; border: 1.5px solid var(--color-gray-300); padding: 0.4rem 0.75rem; font-weight: 600; cursor: pointer; }
+    .choice:has(input:checked) { border-color: #2a3bd1; background: rgb(42 59 209 / 0.07); }
+    .dark .choice { border-color: rgb(255 255 255 / 0.25); } .dark .choice:has(input:checked) { border-color: #9aa5ff; background: rgb(154 165 255 / 0.12); }
+  </style>
+  <script>import "../../games/connect4/app.ts";</script>
+</BaseLayout>
