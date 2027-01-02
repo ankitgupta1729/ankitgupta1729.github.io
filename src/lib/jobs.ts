@@ -15,8 +15,11 @@ const place = (id: string) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.le
 export const KINDS = [...[...new Map((RAW as [string, string, RegExp][]).map(([id, name]) => [id, { id, name }])).values()].sort((a, b) => place(a.id) - place(b.id)), { id: "other", name: "Other work" }];
 export const kindName = (id: string) => KINDS.find((k) => k.id === id)?.name ?? "Other work";
 export const EMPLOYERS = new Set(JOBS.map((j) => j.o)).size;
-/** Hand-checked notices first, then the ones the two official feeds bring. Sorted by the day they close. */
-export const GOVT: Govt[] = [...(hand as Govt[]), ...raw.govt].filter((g) => !g.end || g.end >= TODAY).sort((a, b) => (a.end || "9").localeCompare(b.end || "9") || b.open.localeCompare(a.open));
+/** Hand-checked notices first, then the ones the official pages bring. Sorted by the day they close. */
+const words = (t: string) => new Set(t.toLowerCase().match(/[a-z]{4,}/g) || []);
+/** The same notice typed by hand, with more detail: same reference, or same employer and last day with three words in common. */
+const typed = (g: Govt) => (hand as Govt[]).some((h) => (g.ref && h.ref === g.ref) || (h.org === g.org && h.end && h.end === g.end && [...words(h.post)].filter((w) => words(g.post).has(w)).length >= 3));
+export const GOVT: Govt[] = [...(hand as Govt[]), ...raw.govt.filter((g) => !typed(g))].filter((g) => !g.end || g.end >= TODAY).sort((a, b) => (a.end || "9").localeCompare(b.end || "9") || b.open.localeCompare(a.open));
 export const day = (d: string) => (d ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")) : "");
 export const yearsText = (j: Job) => (j.l === "intern" ? "Internship" : j.y ? (j.y[1] ? `${j.y[0]} to ${j.y[1]} years` : j.y[0] ? `${j.y[0]}+ years` : "Freshers") : j.l === "fresher" ? "Freshers" : "Experience not stated");
 export const MODE = { remote: "Remote", hybrid: "Hybrid", onsite: "On site" } as const;

@@ -179,3 +179,19 @@ Publishing is silent. When a batch of lessons or papers is finished, add one ent
 One file per role, `src/data/job-prep/<role>.md`, shown at `/jobs/prepare/<role>`. The front matter has `name`, `icon` (a Lucide name), `order`, `kinds` (ids from `KINDS` in `scripts/jobs-lib.mjs`, for the matching jobs), `line`, `titles`, `topics` (keys from `topics.json`, for courses and new articles), `tracks` (interview topics), `lessons` (syllabus lessons), `role`, then two lists: `videos:` as `id | title | channel | playlist (optional)` and `refs:` as `title | https://…`.
 
 The body says what the work is like, what to learn in order, one worked example, a path for freshers, a path for experienced people, and how hiring usually goes. After `=== questions` come groups (`## Basics`) of `Q:` and `A:`; after `=== quiz` come questions in the interview format (`? question`, `- wrong`, `+ right`, `= why`). Check that each video exists and belongs to the channel named. Give a source for any claim about pay or demand, or leave it out.
+
+## Interview questions by role, level and round
+
+One file per role, `src/data/interview-rounds/<role>.md`, shown at `/interview/rounds/<role>`. `everyone.md` holds the HR and managerial questions that every role's page shows too. The file starts with `name`, `icon`, `role` (a slug in `src/data/interview-roles.ts`), `prep` (a file in `src/data/job-prep`), `order` and `line`. Then come the levels:
+
+```text
+=== senior                        fresher, mid, senior, lead or manager
+> What interviewers look for at this level.
+- Round | what it tests | /interview/page-to-prepare-with
+~ track/lesson, track/lesson     what to revise first
+## design                         concepts, code, design, project, manager or hr
+Q: The question?
+A: The answer, in Markdown, with $maths$ and code.
+```
+
+A wrong lesson, role or round stops the build. Run the code in an answer before publishing it. Say that a company asked something only with a link to the source, and mark it as reported. Sample stories are examples, never claims about real people. The mock interview uses these questions by itself, with the ids `rounds/<role>/<level>-<round>-<number>`, so add new questions at the end of a round: the number is also the address of the question and of a reader's revision card.

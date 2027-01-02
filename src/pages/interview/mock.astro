@@ -35,7 +35,7 @@ const files = Object.fromEntries(ROUND_ROLES.filter((r) => r.role).map((r) => [r
         const used = {}, topic = () => { const ks = Object.keys(g).filter((k) => g[k].length), s = (k) => w[k] / (1 + 1.5 * (used[k] || 0)); if (!ks.length) return; let r = Math.random() * ks.reduce((a, k) => a + s(k), 0), k = ks[0]; for (const z of ks) { r -= s(z); if (r <= 0) { k = z; break; } } used[k] = (used[k] || 0) + 1; return g[k].pop(); };
         if (rd) { from(rd).forEach(add); if (TOPICS[rd]) all.filter((q) => TOPICS[rd].test(q[0]) && (rd === "manager" || rd === "hr" || w[tr(q)])).forEach(add); else while (out.length < n && add(topic())); return IV.shuffle(out); }
         add(Math.random() < 0.5 ? from("hr")[0] : all.find((q) => /^(hr-round\/hr-introduce|interview-craft\/tell-your-project)/.test(q[0]))); add(from("project")[0]);
-        const end = [from("design")[0] || all.find((q) => (w["system-design"] >= 2 ? /^system-design/ : /^(interview-craft\/case|experiments\/metrics|testing\/test-design)/).test(q[0])), from("manager")[0]].filter(Boolean), room = n - end.length;
+        const end = [from("design")[0] || all.find((q) => (w["system-design"] >= 2 ? /^system-design/ : w.testing ? /^testing\/test-design/ : /^(interview-craft\/case|experiments\/metrics)/).test(q[0])), from("manager")[0]].filter(Boolean), room = n - end.length;
         const mid = from("concepts", "code"); while (out.length < room) { const q = mid.length && out.length % 2 ? mid.pop() : topic() || mid.pop(); if (!q) break; if (!out.includes(q)) out.push(q); }
         end.forEach(add); return out;
       }

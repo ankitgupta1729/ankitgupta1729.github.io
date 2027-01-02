@@ -16,7 +16,7 @@ A free home for curious people. Clear explainers across 22 subjects, from mathem
 | 25 simulations | [/labs](https://ankitgupta1729.github.io/labs/) | Epidemics, elections, genetics, markets, music and more |
 | 40 AI tools | [/playground](https://ankitgupta1729.github.io/playground/) | They run in the browser |
 | Jobs in India | [/jobs](https://ankitgupta1729.github.io/jobs/) | Openings from employers' own boards, a page for freshers, government notices, and a preparation page for each kind of job |
-| Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 191 lessons, 415 questions with answers, 382 quiz questions, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
+| Interview prep | [/interview](https://ankitgupta1729.github.io/interview/) | 218 lessons, questions with model answers by topic and [by role, level and round](https://ankitgupta1729.github.io/interview/rounds/), quizzes, 31 simulations, tests, mock interviews, study plans and a Python and SQL lab. The syllabus follows [AI-ML-DS](https://github.com/ankitgupta1729/AI-ML-DS) |
 | PDF notes | [/library](https://ankitgupta1729.github.io/library/) | 102 sets of revision notes with a reader: contents, search, highlights, bookmarks, notes, night mode and spaced revision |
 | Notebook | [/notebook](https://ankitgupta1729.github.io/notebook/) | Markdown notes with maths, checklists, tags, templates and export; pictures and videos kept in the browser, YouTube from a chosen moment |
 | Writing editor | everywhere you write | One Markdown and maths editor for posts, answers, comments, the board, chat, feedback and quick notes. See below |
@@ -123,6 +123,8 @@ node scripts/update-news.mjs   # fetch headlines now
 | Practice questions, formulas, glossary, timeline, elements, countries | `src/data/` |
 | Interview lessons and questions | `src/data/interview/*.md`, one file per topic (format below) |
 | Interview roles, coding problems, coverage map | `src/data/interview-roles.ts`, `interview-lab.ts`, `interview-coverage.ts` |
+| Questions by role, level and round | `src/data/interview-rounds/<role>.md` (format in `docs/CONTENT.md`) |
+| What kinds of employer ask, and published reports | `src/data/interview-companies.ts` |
 | Interview diagrams and simulations | `src/lib/figs.ts`, `public/interview-sims.js` |
 | Mock tests and quizzes | `src/lib/quizzes.ts` |
 | Channels, feeds and single picks for the subjects | `src/data/channels.json`, `sources.json`, `picks.json` |
@@ -181,7 +183,7 @@ Every model gets the same tools from `Lab.tsx` and `tools.ts`: Run / Stop, Step,
 - **Closed jobs** leave at the next check. A board that doesn't answer keeps its jobs for three days. Openings over a year old are left out.
 - **Add an employer:** add `{"ats": "greenhouse", "id": "<last part of the board's address>", "name": "...", "say": "word the board must carry in its company name"}`. For Lever and Ashby leave out `say`, and check the address by eye, because they don't send a name.
 - **Hide one job** (after a report): add its `id` or address to `src/data/jobs-hidden.json`.
-- **Government notices:** ISRO's table and IBPS's list are read by the same script. Others are in `src/data/jobs-govt.json`, added by hand from the official notice; each leaves the page after its last date.
+- **Government notices:** the same script reads ISRO's table, IBPS's list, UPSC's RSS feed of advertisements, BARC's table and BEL's list (`isro`, `ibps`, `upsc`, `barc` and `bel` in `scripts/jobs-lib.mjs`). Only the number, title, dates and link are kept, because UPSC and BARC allow links freely but ask for permission before their text is copied. `jobs-status.json` shows whether each page answered. Notices typed by hand, with more detail, are in `src/data/jobs-govt.json`, added by hand from the official notice; each leaves the page after its last date.
 - **Saved jobs, notes and skills** stay in the visitor's browser (`jobsMine`, `jobsSkills`, `jobsVisit`). Feeds: `/jobs/feed/all.xml`, `freshers.xml` and one per kind of work.
 - **Preparation pages** are `src/data/job-prep/<role>.md`; see `docs/CONTENT.md`.
 

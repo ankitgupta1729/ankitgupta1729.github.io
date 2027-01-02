@@ -149,3 +149,46 @@ export function ibps(html, today) {
   return [...out.values()];
 }
 const ORG = { NABFID: "NaBFID (infrastructure bank)", OICL: "Oriental Insurance", UIICL: "United India Insurance", NIACL: "New India Assurance", NICL: "National Insurance", RCF: "Rashtriya Chemicals and Fertilizers", NABARD: "NABARD", IPPBL: "India Post Payments Bank", BOM: "Bank of Maharashtra", DPA: "Deendayal Port Authority", SBI: "State Bank of India", RBI: "Reserve Bank of India", BOB: "Bank of Baroda", BOI: "Bank of India", PNB: "Punjab National Bank", IOB: "Indian Overseas Bank", CBI: "Central Bank of India", LIC: "Life Insurance Corporation" };
+
+// A day written as 24/12/2026, 06-01-2027, 12-Jan-2027 or 24 Dec 2026, as 2026-12-24. India writes the day first.
+const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+export function indianDay(s) {
+  let m = /(\d{1,2})(?:st|nd|rd|th)?[\s./-]+([a-z]{3})[a-z]*[\s.,/-]+(20\d\d)/i.exec(s), d, mo, y;
+  if (m) { d = +m[1]; mo = MONTHS.indexOf(m[2].toLowerCase()); y = +m[3]; } else if ((m = /(\d{1,2})[./-](\d{1,2})[./-](20\d\d)/.exec(s))) { d = +m[1]; mo = +m[2] - 1; y = +m[3]; } else return "";
+  return mo < 0 || mo > 11 || d < 1 || d > 31 ? "" : new Date(Date.UTC(y, mo, d)).toISOString().slice(0, 10);
+}
+const ago = (today, n) => new Date(Date.parse(today) - n * 864e5).toISOString().slice(0, 10), short = (t, n = 170) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t);
+// Only links on the notice's own site, over https, and only number, title, dates and link are kept: the notice itself stays where it is.
+const onSite = (href, base, host) => { try { const u = new URL(href, base); if (u.hostname.replace(/^www\./, "") !== host) return ""; u.protocol = "https:"; return u.href; } catch { return ""; } };
+
+/** UPSC's own RSS feed of recruitment advertisements. It gives the number, the day and the notice, not the closing day. */
+export function upsc(xml, today) {
+  const out = new Map(); for (const [, item] of String(xml).matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
+    const get = (t) => unescapeHtml((new RegExp(`<${t}\\b[^>]*>([\\s\\S]*?)</${t}>`, "i").exec(item)?.[1] || "").replace(/<!\[CDATA\[|\]\]>/g, "")).trim();
+    const m = /advertisement\s*no\.?\s*-?\s*(\d{1,3})\s*[-/]\s*(20\d\d)/i.exec(get("guid") + " " + get("description") + " " + get("title")), u = onSite(get("link"), "https://www.upsc.gov.in/", "upsc.gov.in"), t = Date.parse(get("pubDate"));
+    if (!m || !u || !(t > 0)) continue; const open = new Date(t + 5.5 * 36e5).toISOString().slice(0, 10); if (open < ago(today, 45)) continue;
+    const ref = `Advertisement ${+m[1]}/${m[2]}`; if (!out.has(ref)) out.set(ref, { org: "UPSC", post: "Direct recruitment to several posts; the notice lists them", ref, open, end: "", u, apply: "https://upsconline.nic.in", src: "upsc" });
+  }
+  return [...out.values()];
+}
+/** BARC's table of openings: number, title, last date, details. */
+export function barc(html, today) {
+  const out = []; for (const [, row] of String(html).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]); if (cells.length < 3) continue;
+    const txt = cells.map((c) => lines(c).join(" ")), i = txt.findIndex((t, k) => k > 1 && t.length < 60 && indianDay(t)); if (i < 0) continue;
+    const end = indianDay(txt[i]), post = short(txt[1].replace(/\s*(?:click here|apply online|online application)[\s\S]*$/i, "").trim()); if (end < today || post.length < 12) continue;
+    const u = [...row.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map((m) => onSite(m[1], "https://www.barc.gov.in/careers/", "barc.gov.in")).find((h) => /\.pdf$/i.test(h)) || "https://www.barc.gov.in/careers/recruitment.html";
+    out.push({ org: "BARC, Department of Atomic Energy", post, ref: txt[0] && txt[0].length < 40 ? txt[0] : "", open: "", end, u, src: "barc" });
+  }
+  return out;
+}
+/** BEL's page of notices: a heading, its files, the place and "Last Date to Apply". A notice with no last date isn't listed, because nothing shows when it ends. */
+export function bel(html, today) {
+  const page = String(html).replace(/<(script|style)[\s\S]*?<\/\1>/gi, ""), heads = [...page.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map((m) => ({ at: m.index, t: lines(m[1]).join(" ") })).filter((h) => h.t.length > 20 && !/last date/i.test(h.t) && /recruit|engage|selection|walk-?in|apprentice|trainee|engineer|officer|manager/i.test(h.t));
+  const out = []; heads.forEach((h, k) => {
+    const part = page.slice(h.at, heads[k + 1]?.at ?? page.length), text = lines(part).join(" "), m = /last date[^0-9]{0,40}(\d{1,2}[\s./-]+(?:\d{1,2}|[a-z]{3,9})[\s.,/-]+20\d\d)/i.exec(text), end = m ? indianDay(m[1]) : ""; if (!end || end < today) return;
+    const u = [...part.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map((x) => onSite(x[1], "https://bel-india.in/", "bel-india.in")).find((x) => /\.pdf$/i.test(x)) || "https://bel-india.in/job-notifications/";
+    const post = short(h.t.replace(/^(?:recruitment|selection|engagement)\s+(?:for|of)\s+(?:the\s+)?/i, "").replace(/[.\s]+$/, "")); out.push({ org: "Bharat Electronics (BEL)", post: post[0].toUpperCase() + post.slice(1), ref: "", open: "", end, u, src: "bel" });
+  });
+  return out;
+}
