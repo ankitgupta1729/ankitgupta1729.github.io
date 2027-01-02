@@ -19,7 +19,7 @@ const fields = [...new Set(IDEAS.map((i) => i.field))];
     {[["mysteries", "Open mysteries", "Questions science hasn't answered yet, and a way to explore each one.", mysteries], ["products", "Product ideas", "Problems people have today, and the smallest useful thing that could solve them.", products]].map(([id, h, sub, list]) => <div id={id as string} class="mb-14 scroll-mt-24">
       <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">{h}</h2><p class="mt-1 text-gray-600 dark:text-gray-300">{sub}</p>
       <ul class="mt-6 grid gap-6 md:grid-cols-2">{(list as Idea[]).map((i) => <li class="card card-lift flex min-w-0 flex-col p-6" data-field={i.field}>
-        <div class="flex flex-wrap items-center gap-2 text-sm"><span class:list={["rounded-full px-2.5 py-0.5 font-semibold", tone[i.status]]}>{i.status}</span><span class="text-gray-600 dark:text-gray-300">{i.field}</span></div>
+        <div class="flex flex-wrap items-center gap-2 text-sm"><span class:list={["rounded-full px-2.5 py-0.5 font-semibold", tone[i.status]]}>{i.status}</span>{i.demo && <span class="rounded-full bg-gray-100 px-2.5 py-0.5 font-semibold text-gray-700 dark:bg-white/10 dark:text-gray-200">Demo video</span>}<span class="text-gray-600 dark:text-gray-300">{i.field}</span></div>
         <h3 class="mt-3 font-serif text-2xl font-bold leading-snug"><a class="text-gray-900 hover:underline dark:text-white" href={`/innovation/${i.slug}`}>{i.title}</a></h3>
         <p class="mt-2 flex-1">{i.line}</p>
         <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Latest: {i.log[0].t}</p>
@@ -29,6 +29,7 @@ const fields = [...new Set(IDEAS.map((i) => i.field))];
       <h2 class="font-serif text-2xl font-bold">How this works</h2>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2">
         <li class="flex gap-3"><Icon name="search" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>Every idea starts from research, says what already exists, and lists its sources.</span></li>
+        <li class="flex gap-3"><Icon name="eye" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>Everything is public: each idea's research, plan and progress log, a demo video once something works, and the code, open on <a class="underline" href="https://github.com/ankitgupta1729/ankitgupta1729.github.io">GitHub</a> for anyone to read, use and improve.</span></li>
         <li class="flex gap-3"><Icon name="flask-conical" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>What has been tested is kept apart from what is still a guess. There are no promised earnings and no medical claims.</span></li>
         <li class="flex gap-3"><Icon name="coins" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>Each idea has a business model that keeps learning free: sponsors, licences for schools and museums, or paid help for companies.</span></li>
         <li class="flex gap-3"><Icon name="users" class="mt-1 shrink-0 text-brand-600 dark:text-brand-300" /><span>You can help: suggest an idea, point out a flaw or offer a skill on the <a class="underline" href="/feedback">feedback page</a>, or send code to the <a class="underline" href="https://github.com/ankitgupta1729/ankitgupta1729.github.io" target="_blank" rel="noopener">site's GitHub</a>.</span></li>

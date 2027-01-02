@@ -16,6 +16,13 @@ const fmt = (d: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", mo
   </div></section>
   <section class="wrap grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div class="min-w-0">
+      {idea.demo && <figure class="mb-10"><video class="w-full rounded-xl border border-gray-200 bg-black dark:border-white/15" src={idea.demo.video} controls muted playsinline preload="metadata" poster={idea.demo.poster}></video><figcaption class="mt-2 text-gray-600 dark:text-gray-300">{idea.demo.caption}</figcaption></figure>}
+      {(idea.tryIt || idea.code || idea.guide) && <div class="card mb-10 grid gap-5 p-5 sm:p-6">
+        {idea.tryIt && <div><h2 class="font-serif text-xl font-bold">Try it yourself</h2><ul class="mt-2 grid gap-1.5">{idea.tryIt.map((t) => <li><a class="font-semibold underline" href={t.href}>{t.name}</a></li>)}</ul></div>}
+        {idea.guide && <div><h2 class="font-serif text-xl font-bold">How to use it</h2><ol class="mt-2 grid list-decimal gap-1.5 pl-5">{idea.guide.map((g) => <li>{g}</li>)}</ol></div>}
+        {idea.code && <div><h2 class="font-serif text-xl font-bold">The code, open to everyone</h2><ul class="mt-2 grid gap-1.5 [overflow-wrap:anywhere]">{idea.code.map((c) => <li><a class="underline" href={c.href} rel="noopener">{c.name}</a></li>)}</ul></div>}
+      </div>}
+      {!idea.demo && !idea.tryIt && !idea.code && <p class="mb-10 rounded-xl bg-amber-50 p-4 text-amber-950 dark:bg-amber-400/10 dark:text-amber-100">Nothing is built for this idea yet, so there is no demo. The first step is in the plan below: {idea.smallest}</p>}
       <dl class="grid gap-6">{rows.map(([k, v]) => <div><dt class="font-serif text-xl font-bold text-gray-900 dark:text-white">{k}</dt><dd class="mt-1.5 text-[1.05rem] leading-relaxed">{v}</dd></div>)}</dl>
       {idea.sources.length > 0 && <div class="mt-10"><h2 class="font-serif text-xl font-bold">Sources</h2><ul class="mt-2 grid gap-1.5 [overflow-wrap:anywhere]">{idea.sources.map((s) => <li><a class="text-brand-700 underline dark:text-brand-200" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul></div>}
     </div>

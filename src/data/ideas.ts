@@ -5,13 +5,18 @@ export interface Idea {
   status: "Live" | "Building" | "Researching" | "Idea";
   problem: string; who: string; exists: string; isNew: string; money: string; risks: string; smallest: string;
   steps?: { t: string; done?: boolean }[];
+  /** What a visitor can see and use: a short screen recording (a file in /public), pages to try, and for a finished product its open code and a guide. */
+  demo?: { video: string; poster?: string; caption: string };
+  tryIt?: { name: string; href: string }[];
+  code?: { name: string; href: string }[];
+  guide?: string[];
   log: { d: string; t: string }[];
   sources: Source[];
 }
 
 export const IDEAS: Idea[] = [
   {
-    slug: "origin-of-life", kind: "mystery", title: "How did chemistry come alive? A lab for self-making molecules", field: "Origin of life", status: "Researching",
+    slug: "origin-of-life", kind: "mystery", title: "How did chemistry come alive? A lab for self-making molecules", field: "Origin of life", status: "Live",
     line: "Build networks of reactions in your browser and watch for the moment a set of molecules starts making itself.",
     problem: "Nobody knows how lifeless chemistry on the early Earth became the first living system. One leading idea is that some mixtures of molecules started to speed up each other's formation, so the whole set kept itself going before genes existed.",
     who: "Students and curious readers, teachers of biology and chemistry, and researchers who want a quick way to explore reaction networks.",
@@ -21,6 +26,9 @@ export const IDEAS: Idea[] = [
     risks: "A simulation of abstract molecules is not real chemistry, so the page says plainly that it explores one hypothesis among several, alongside ideas such as an RNA world and metabolism first.",
     smallest: "A playground tool that makes random binary polymers, assigns catalysis at random, finds the largest RAF set with the standard algorithm, and shows how its size changes as catalysis becomes more common.",
     steps: [{ t: "Write the RAF-finding algorithm and test it on small hand-made networks" }, { t: "Build the playground tool with the network drawn live" }, { t: "Add a chart of how often self-making sets appear as catalysis rises" }, { t: "Explain the competing origin-of-life ideas, with sources" }],
+    demo: { video: "/innovation/demos/origin-of-life.mp4", caption: "The self-making molecules tool: as catalysis gets more common, a self-sustaining set of reactions suddenly appears." },
+    tryIt: [{ name: "Self-making molecules, in the playground", href: "/playground/autocatalytic" }],
+    code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
     log: [{ d: "2026-12-31", t: "Read Hordijk and Steel's review of autocatalytic networks; plan written." }],
     sources: [{ name: "Hordijk and Steel (2018), Autocatalytic networks at the basis of life's origin and organization, Life", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6315399" }],
   },
@@ -51,7 +59,7 @@ export const IDEAS: Idea[] = [
     sources: [{ name: "Anthropic (2023): Towards monosemanticity, decomposing language models with dictionary learning", url: "https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning" }],
   },
   {
-    slug: "are-we-alone", kind: "mystery", title: "Are we alone? An honest Drake equation", field: "Space and life", status: "Idea",
+    slug: "are-we-alone", kind: "mystery", title: "Are we alone? An honest Drake equation", field: "Space and life", status: "Live",
     line: "Put real uncertainty into the famous equation and see why the answer could be almost anything, including no one.",
     problem: "The galaxy is old and huge, yet we see no sign of other civilisations. This puzzle, the Fermi paradox, has dozens of proposed answers and no agreed one.",
     who: "Students, astronomy fans, teachers of statistics who want a vivid example of uncertainty.",
@@ -60,6 +68,9 @@ export const IDEAS: Idea[] = [
     money: "Free. It is a strong teaching piece for statistics and astronomy courses, which might license a classroom version; planetariums might use it in shows. Guesses to test.",
     risks: "The result depends on the ranges chosen, so the tool shows the authors' ranges as a starting point and lets visitors set their own, and says that it estimates uncertainty, not the true answer.",
     smallest: "A playground tool with seven range sliders on a log scale, a histogram of the number of civilisations, and the share of draws below one.",
+    demo: { video: "/innovation/demos/are-we-alone.mp4", caption: "The honest Drake equation: every factor is a range, and the chart shows how wide the answer really is." },
+    tryIt: [{ name: "The honest Drake equation, in the playground", href: "/playground/drake" }],
+    code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
     log: [{ d: "2026-12-31", t: "Read Sandberg, Drexler and Ord's paper; idea written up." }],
     sources: [{ name: "Sandberg, Drexler and Ord (2018): Dissolving the Fermi paradox", url: "https://arxiv.org/abs/1806.02404" }],
   },
@@ -92,6 +103,10 @@ export const IDEAS: Idea[] = [
       { t: "Show which topics you miss most, week by week", done: true },
       { t: "Let you save the deck to a file and load it on another device", done: true },
     ],
+    demo: { video: "/innovation/demos/learn-from-mistakes.mp4", caption: "A wrong answer in a past paper joins the Mistakes deck, then shows up in Flashcards and on Your weak topics." },
+    tryIt: [{ name: "Answer questions in any past paper", href: "/pyq" }, { name: "Your Mistakes deck in Flashcards", href: "/flashcards?deck=mistakes" }, { name: "Your weak topics", href: "/pyq/progress" }],
+    code: [{ name: "Saving wrong answers (src/pages/pyq/[paper].astro)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/src/pages/pyq/%5Bpaper%5D.astro" }, { name: "The Mistakes deck and file save (src/pages/flashcards.astro)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/src/pages/flashcards.astro" }, { name: "Your weak topics (src/pages/pyq/progress.astro)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/src/pages/pyq/progress.astro" }],
+    guide: ["Open any solved paper and answer a question. A wrong answer is saved on your device; nothing is sent anywhere.", "Press Review my mistakes, or open Flashcards and pick the Mistakes from past papers deck. Cards you miss come back sooner.", "Answer the question right in the paper later, and its card leaves the deck.", "Press My weak topics to see which topics you miss most, week by week, with the lesson to revise.", "To move everything to another phone or computer, open Flashcards, then Move your cards to another device, and save to a file."],
     log: [{ d: "2027-01-01", t: "Step 4 is live, so the first version is finished: Flashcards can save your cards, Mistakes deck, review schedule and weak-topics record to a file and load it on another device. Next ideas: a weekly mistakes quiz and sharing a deck with a study partner." }, { d: "2027-01-01", t: "Step 3 is live: a Your weak topics page shows which past-paper topics you miss most, week by week, with the lesson to revise and the questions to retry." }, { d: "2026-12-31", t: "Steps 1 and 2 are live: a wrong answer in any solved paper now joins a Mistakes deck in Flashcards, and answering it right later takes it out. Try it from the Review my mistakes button on any paper." }, { d: "2026-12-31", t: "Chosen as the first idea to build. Plan written in four steps." }],
     sources: [{ name: "Learning Scientists: summary of Adesope, Trevisan and Sundararajan (2017), 217 retrieval practice studies", url: "https://www.learningscientists.org/blog/2017/2/9-1" }],
   },
@@ -106,6 +121,9 @@ export const IDEAS: Idea[] = [
     risks: "The drafts it writes from a lesson still need a person to rewrite them. It has been tested on Linux only so far, and the synthetic voices read English only. Clips made with other AI tools must be marked, and the program marks them.",
     smallest: "A free program for Windows, Mac and Linux, with its code open under the MIT licence. Get it from the site's GitHub repository, in the folder tools/lesson-video-maker.",
     steps: [{ t: "Write, record and make a video on your own computer", done: true }, { t: "Try it on Windows and Mac" }, { t: "Make the first video in a real voice" }, { t: "Add clickable lessons to videos on the site" }],
+    demo: { video: "/innovation/demos/honest-ai-video.mp4", caption: "A sample made by the program from the Bayes' theorem lesson. It uses a synthetic voice, and says so." },
+    code: [{ name: "The program (tools/lesson-video-maker, MIT licence)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/tree/main/tools/lesson-video-maker" }, { name: "The full guide (GUIDE.md)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/tools/lesson-video-maker/GUIDE.md" }],
+    guide: ["Install Python (version 3.10 to 3.14) from python.org. On Windows, tick Add python.exe to PATH. You need about 2 GB of free space and internet for the first run.", "Download the site's code from GitHub (Code, then Download ZIP), unzip it and open the folder tools/lesson-video-maker.", "Start it: double-click start.bat on Windows; on a Mac or Linux, run bash start.sh in a terminal. The first start takes a few minutes while it downloads what it needs; then it opens as a page in your browser.", "Write a script, open the finished example, or give the address of a Polymath lesson to get a first draft.", "Press Record and read the words on the screen in your own voice, or choose a synthetic voice, which the video then names.", "Press Make the video. You get the MP4, a captions file and chapter text, saved on your own computer. Your recordings never leave it."],
     log: [{ d: "2027-01-02", t: "The first version works: a program you run yourself, which made a two and a half minute sample video from the Bayes' theorem lesson." }, { d: "2026-12-31", t: "Idea written up from the owner's suggestion, reworked to use permitted video and clear labels." }],
     sources: [
       { name: "Get the program: tools/lesson-video-maker on GitHub", url: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/tree/main/tools/lesson-video-maker" },
@@ -152,6 +170,9 @@ export const IDEAS: Idea[] = [
     money: "Free. It is a teaching and curiosity tool; no earnings are expected.",
     risks: "A square-grid model is far simpler than a real protein, so the page must say what it can and can't show.",
     smallest: "Add a second chart to the folding toy: energy against similarity to the best fold, for every fold visited.",
+    demo: { video: "/innovation/demos/fast-folding.mp4", caption: "The protein folding toy finds the best known fold, and the funnel chart below shows the search being steered towards it." },
+    tryIt: [{ name: "Protein folding toy, in the playground", href: "/playground/protein-fold" }],
+    code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
     log: [{ d: "2027-01-01", t: "First step live: the protein folding toy now draws the funnel, energy against the share of the best fold's contacts, for the folds the search keeps." }, { d: "2027-01-01", t: "Idea written up. The folding toy it builds on is live in the playground." }],
     sources: [
       { name: "Bryngelson, Onuchic, Socci and Wolynes (1994): funnels, pathways and the energy landscape of protein folding", url: "https://arxiv.org/abs/chem-ph/9411008" },
@@ -172,7 +193,7 @@ export const IDEAS: Idea[] = [
     sources: [{ name: "Bonhomme and others (2019): General anesthesia, a probe to explore consciousness", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6703193/" }],
   },
   {
-    slug: "antimatter", kind: "mystery", title: "Why is there something rather than nothing?", field: "Space and physics", status: "Idea",
+    slug: "antimatter", kind: "mystery", title: "Why is there something rather than nothing?", field: "Space and physics", status: "Live",
     line: "The Big Bang should have made matter and antimatter in equal amounts, which would have wiped each other out. They didn't.",
     problem: "Matter and antimatter destroy each other on contact. If the early universe had made equal amounts, almost nothing would be left. Yet here we are. CERN explains that the laws of nature do treat matter and antimatter slightly differently, but the differences measured so far are far too small to explain the universe we see.",
     who: "Anyone who has wondered why the universe has stuff in it, and physics students meeting symmetry for the first time.",
@@ -181,6 +202,9 @@ export const IDEAS: Idea[] = [
     money: "Free. No earnings are expected.",
     risks: "A toy model can mislead if it looks like real physics, so the page must say what it simplifies.",
     smallest: "A simulation of particles and antiparticles that annihilate, with a slider for the imbalance and a count of what survives.",
+    demo: { video: "/innovation/demos/antimatter.mp4", caption: "Matter and antimatter annihilate. With one extra particle of matter per billion pairs, a few survivors are left: our universe." },
+    tryIt: [{ name: "Why is there any matter?, in the playground", href: "/playground/antimatter" }],
+    code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
     log: [{ d: "2027-01-01", t: "The smallest version is live: the playground's Why is there any matter? tool." }, { d: "2027-01-01", t: "Idea written up." }],
     sources: [{ name: "CERN: the matter-antimatter asymmetry problem", url: "https://home.cern/about/physics/search-antimatter" }],
   },
