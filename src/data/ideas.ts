@@ -6,7 +6,7 @@ export interface Idea {
   problem: string; who: string; exists: string; isNew: string; money: string; risks: string; smallest: string;
   steps?: { t: string; done?: boolean }[];
   /** What a visitor can see and use: a short screen recording (a file in /public), pages to try, and for a finished product its open code and a guide. */
-  demo?: { video: string; poster?: string; caption: string };
+  demo?: { video: string; poster?: string; caption: string; silent?: boolean };
   tryIt?: { name: string; href: string }[];
   code?: { name: string; href: string }[];
   guide?: string[];
@@ -26,7 +26,7 @@ export const IDEAS: Idea[] = [
     risks: "A simulation of abstract molecules is not real chemistry, so the page says plainly that it explores one hypothesis among several, alongside ideas such as an RNA world and metabolism first.",
     smallest: "A playground tool that makes random binary polymers, assigns catalysis at random, finds the largest RAF set with the standard algorithm, and shows how its size changes as catalysis becomes more common.",
     steps: [{ t: "Write the RAF-finding algorithm and test it on small hand-made networks" }, { t: "Build the playground tool with the network drawn live" }, { t: "Add a chart of how often self-making sets appear as catalysis rises" }, { t: "Explain the competing origin-of-life ideas, with sources" }],
-    demo: { video: "/innovation/demos/origin-of-life.mp4", caption: "The self-making molecules tool: as catalysis gets more common, a self-sustaining set of reactions suddenly appears." },
+    demo: { video: "/innovation/demos/origin-of-life.mp4", silent: true, caption: "The self-making molecules tool: as catalysis gets more common, a self-sustaining set of reactions suddenly appears." },
     tryIt: [{ name: "Self-making molecules, in the playground", href: "/playground/autocatalytic" }],
     code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
     log: [{ d: "2026-12-31", t: "Read Hordijk and Steel's review of autocatalytic networks; plan written." }],
@@ -68,7 +68,7 @@ export const IDEAS: Idea[] = [
     money: "Free. It is a strong teaching piece for statistics and astronomy courses, which might license a classroom version; planetariums might use it in shows. Guesses to test.",
     risks: "The result depends on the ranges chosen, so the tool shows the authors' ranges as a starting point and lets visitors set their own, and says that it estimates uncertainty, not the true answer.",
     smallest: "A playground tool with seven range sliders on a log scale, a histogram of the number of civilisations, and the share of draws below one.",
-    demo: { video: "/innovation/demos/are-we-alone.mp4", caption: "The honest Drake equation: every factor is a range, and the chart shows how wide the answer really is." },
+    demo: { video: "/innovation/demos/are-we-alone.mp4", silent: true, caption: "The honest Drake equation: every factor is a range, and the chart shows how wide the answer really is." },
     tryIt: [{ name: "The honest Drake equation, in the playground", href: "/playground/drake" }],
     code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
     log: [{ d: "2026-12-31", t: "Read Sandberg, Drexler and Ord's paper; idea written up." }],
@@ -103,7 +103,7 @@ export const IDEAS: Idea[] = [
       { t: "Show which topics you miss most, week by week", done: true },
       { t: "Let you save the deck to a file and load it on another device", done: true },
     ],
-    demo: { video: "/innovation/demos/learn-from-mistakes.mp4", caption: "A wrong answer in a past paper joins the Mistakes deck, then shows up in Flashcards and on Your weak topics." },
+    demo: { video: "/innovation/demos/learn-from-mistakes.mp4", silent: true, caption: "A wrong answer in a past paper joins the Mistakes deck, then shows up in Flashcards and on Your weak topics." },
     tryIt: [{ name: "Answer questions in any past paper", href: "/pyq" }, { name: "Your Mistakes deck in Flashcards", href: "/flashcards?deck=mistakes" }, { name: "Your weak topics", href: "/pyq/progress" }],
     code: [{ name: "Saving wrong answers (src/pages/pyq/[paper].astro)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/src/pages/pyq/%5Bpaper%5D.astro" }, { name: "The Mistakes deck and file save (src/pages/flashcards.astro)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/src/pages/flashcards.astro" }, { name: "Your weak topics (src/pages/pyq/progress.astro)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/src/pages/pyq/progress.astro" }],
     guide: ["Open any solved paper and answer a question. A wrong answer is saved on your device; nothing is sent anywhere.", "Press Review my mistakes, or open Flashcards and pick the Mistakes from past papers deck. Cards you miss come back sooner.", "Answer the question right in the paper later, and its card leaves the deck.", "Press My weak topics to see which topics you miss most, week by week, with the lesson to revise.", "To move everything to another phone or computer, open Flashcards, then Move your cards to another device, and save to a file."],
@@ -170,7 +170,7 @@ export const IDEAS: Idea[] = [
     money: "Free. It is a teaching and curiosity tool; no earnings are expected.",
     risks: "A square-grid model is far simpler than a real protein, so the page must say what it can and can't show.",
     smallest: "Add a second chart to the folding toy: energy against similarity to the best fold, for every fold visited.",
-    demo: { video: "/innovation/demos/fast-folding.mp4", caption: "The protein folding toy finds the best known fold, and the funnel chart below shows the search being steered towards it." },
+    demo: { video: "/innovation/demos/fast-folding.mp4", silent: true, caption: "The protein folding toy finds the best known fold, and the funnel chart below shows the search being steered towards it." },
     tryIt: [{ name: "Protein folding toy, in the playground", href: "/playground/protein-fold" }],
     code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
     log: [{ d: "2027-01-01", t: "First step live: the protein folding toy now draws the funnel, energy against the share of the best fold's contacts, for the folds the search keeps." }, { d: "2027-01-01", t: "Idea written up. The folding toy it builds on is live in the playground." }],
@@ -202,7 +202,7 @@ export const IDEAS: Idea[] = [
     money: "Free. No earnings are expected.",
     risks: "A toy model can mislead if it looks like real physics, so the page must say what it simplifies.",
     smallest: "A simulation of particles and antiparticles that annihilate, with a slider for the imbalance and a count of what survives.",
-    demo: { video: "/innovation/demos/antimatter.mp4", caption: "Matter and antimatter annihilate. With one extra particle of matter per billion pairs, a few survivors are left: our universe." },
+    demo: { video: "/innovation/demos/antimatter.mp4", silent: true, caption: "Matter and antimatter annihilate. With one extra particle of matter per billion pairs, a few survivors are left: our universe." },
     tryIt: [{ name: "Why is there any matter?, in the playground", href: "/playground/antimatter" }],
     code: [{ name: "The tool's code (public/play/science.js)", href: "https://github.com/ankitgupta1729/ankitgupta1729.github.io/blob/main/public/play/science.js" }],
     log: [{ d: "2027-01-01", t: "The smallest version is live: the playground's Why is there any matter? tool." }, { d: "2027-01-01", t: "Idea written up." }],
