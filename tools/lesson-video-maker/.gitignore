@@ -1,0 +1,10 @@
+.cache/
+looks/
+*.mp4
+!examples/gallery/moving-night.mp4
+*.srt
+* - description.txt
+__pycache__/
+.venv/
+videos/
+recordings/
