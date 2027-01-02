@@ -157,26 +157,16 @@ export function indianDay(s) {
   if (m) { d = +m[1]; mo = MONTHS.indexOf(m[2].toLowerCase()); y = +m[3]; } else if ((m = /(\d{1,2})[./-](\d{1,2})[./-](20\d\d)/.exec(s))) { d = +m[1]; mo = +m[2] - 1; y = +m[3]; } else return "";
   return mo < 0 || mo > 11 || d < 1 || d > 31 ? "" : new Date(Date.UTC(y, mo, d)).toISOString().slice(0, 10);
 }
-const ago = (today, n) => new Date(Date.parse(today) - n * 864e5).toISOString().slice(0, 10), short = (t, n = 170) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t);
+const short = (t, n = 170) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t);
 // Only links on the notice's own site, over https, and only number, title, dates and link are kept: the notice itself stays where it is.
 const onSite = (href, base, host) => { try { const u = new URL(href, base); if (u.hostname.replace(/^www\./, "") !== host) return ""; u.protocol = "https:"; return u.href; } catch { return ""; } };
 
-/** UPSC's own RSS feed of recruitment advertisements. It gives the number, the day and the notice, not the closing day. */
-export function upsc(xml, today) {
-  const out = new Map(); for (const [, item] of String(xml).matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
-    const get = (t) => unescapeHtml((new RegExp(`<${t}\\b[^>]*>([\\s\\S]*?)</${t}>`, "i").exec(item)?.[1] || "").replace(/<!\[CDATA\[|\]\]>/g, "")).trim();
-    const m = /advertisement\s*no\.?\s*-?\s*(\d{1,3})\s*[-/]\s*(20\d\d)/i.exec(get("guid") + " " + get("description") + " " + get("title")), u = onSite(get("link"), "https://www.upsc.gov.in/", "upsc.gov.in"), t = Date.parse(get("pubDate"));
-    if (!m || !u || !(t > 0)) continue; const open = new Date(t + 5.5 * 36e5).toISOString().slice(0, 10); if (open < ago(today, 45)) continue;
-    const ref = `Advertisement ${+m[1]}/${m[2]}`; if (!out.has(ref)) out.set(ref, { org: "UPSC", post: "Direct recruitment to several posts; the notice lists them", ref, open, end: "", u, apply: "https://upsconline.nic.in", src: "upsc" });
-  }
-  return [...out.values()];
-}
 /** BARC's table of openings: number, title, last date, details. */
 export function barc(html, today) {
   const out = []; for (const [, row] of String(html).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]); if (cells.length < 3) continue;
     const txt = cells.map((c) => lines(c).join(" ")), i = txt.findIndex((t, k) => k > 1 && t.length < 60 && indianDay(t)); if (i < 0) continue;
-    const end = indianDay(txt[i]), post = short(txt[1].replace(/\s*(?:click here|apply online|online application)[\s\S]*$/i, "").trim()); if (end < today || post.length < 12) continue;
+    const end = indianDay(txt[i]), post = short(txt[1].replace(/\s*(?:click here|apply online|online application)[\s\S]*$/i, "").replace(/^applications? (?:are|is) invited (?:from|for)\s+/i, "").trim(), 260); if (end < today || post.length < 12) continue;
     const u = [...row.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map((m) => onSite(m[1], "https://www.barc.gov.in/careers/", "barc.gov.in")).find((h) => /\.pdf$/i.test(h)) || "https://www.barc.gov.in/careers/recruitment.html";
     out.push({ org: "BARC, Department of Atomic Energy", post, ref: txt[0] && txt[0].length < 40 ? txt[0] : "", open: "", end, u, src: "barc" });
   }

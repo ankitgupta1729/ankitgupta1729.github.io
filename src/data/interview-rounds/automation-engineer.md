@@ -96,7 +96,7 @@ A: I look first. If the evidence shows a false alarm, I take the test out of the
 === senior
 > Senior SDET. You design test systems, write real code and influence how developers build.
 - Coding | medium problems | /interview/dsa
-- System design | a product, and how to test it at scale | /interview/system-design
+- System design | a product, and how to test it at scale | /interview/software-design
 - Test architecture | platform, data, speed, trust | /interview/test-automation/test-strategy
 - Leadership | ownership, disagreement, mentoring | /interview/leading
 ~ test-automation/test-strategy, test-automation/pipelines-flaky, dsa/graphs, cs-fundamentals/docker-kubernetes, leading/tech-lead

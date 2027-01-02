@@ -50,10 +50,10 @@ A: "Because I knew MySQL" is honest and not enough. Add what fits: "The data is 
 === mid
 > Two to four years. Clean code under time pressure, low-level design, and things you've run in production.
 - Coding | one or two medium problems | /interview/dsa
-- Low-level design or machine coding | classes, or a small working app | /interview/cs-fundamentals/oop-solid
-- System design, lighter | a service and its data | /interview/rounds/software-engineer
+- Low-level design or machine coding | classes, or a small working app | /interview/software-design/class-design
+- System design, lighter | a service and its data | /interview/software-design
 - Hiring manager | ownership, conflicts | /interview/leading/managerial-round
-~ dsa/graphs, dsa/dynamic-programming, cs-fundamentals/oop-solid, sql/indexes-optimisation, sql/transactions
+~ software-design/class-design, software-design/caching-cdn, dsa/graphs, dsa/dynamic-programming, sql/indexes-optimisation
 ## concepts
 Q: Your API is slow for some users only. How do you find the reason?
 A: I find what those users share: region, size of account, app version, time. I take one slow request and follow it through the services with its id. Often it's a customer with a hundred times more rows, and a query without a fitting index, or one query per row (the "N plus one" problem). I compare p50 and p99, because an average hides this. After the repair I add a limit, such as paging, so the next large customer doesn't meet it again.
@@ -103,10 +103,10 @@ A: Tell it without bitterness. "I built an export in three formats. After two mo
 === senior
 > System design decides. They want numbers, trade-offs and honesty about what fails.
 - Coding | still asked, medium to hard | /interview/dsa
-- High-level design | millions of users | /interview/rounds/software-engineer
+- High-level design | millions of users | /interview/software-design
 - Deep dive | your system, your decisions | /interview/interview-craft/tell-your-project
 - Leadership | direction, mentoring, disagreement | /interview/leading
-~ sql/nosql-cap, sql/transactions, cs-fundamentals/networking-apis, cs-fundamentals/docker-kubernetes, leading/tech-lead
+~ software-design/design-steps, software-design/scaling-databases, software-design/queues-async, software-design/failing-well, leading/tech-lead
 ## concepts
 Q: An order service and a payment service have separate databases. How do you keep them in agreement?
 A: One transaction can't cover both, so I use steps with a way back, a saga. Order: saved as pending. Payment: charged. Order: confirmed. If payment fails, the order is cancelled. To be sure that the event goes out, I write it to an outbox table in the same local transaction, and a separate worker sends it. Each step can be repeated without harm because it carries a key. Customers see "pending" for a moment, and a job looks for orders that have been pending too long.
@@ -139,7 +139,7 @@ A: I follow one change from finished code to users and write down each wait. Usu
 === manager
 > Engineering manager. People first, with enough depth to challenge a design.
 - People | growth, feedback, hiring | /interview/leading/people-manager
-- System design | often a full round, even for managers | /interview/rounds/software-engineer
+- System design | often a full round, even for managers | /interview/software-design
 - Delivery | plans, risk, stakeholders | /interview/leading/planning-delivery
 - Values | failure, conflict, integrity | /interview/interview-craft/star-behavioural
 ~ leading/people-manager, leading/planning-delivery, leading/incidents-decisions, hr-round/hr-introduce-yourself

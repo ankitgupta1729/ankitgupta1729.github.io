@@ -178,7 +178,7 @@ export const MENU = [
     { name: "Freshers and internships", href: "/jobs/freshers", icon: "graduation-cap", desc: "First jobs, large employers, internships" },
     { name: "Government jobs", href: "/jobs/government", icon: "landmark", desc: "Notices open now, from official sites" },
     { name: "Prepare for a role", href: "/jobs/prepare", icon: "route", desc: "Study path, questions and videos for each job" },
-    { name: "Interview prep", href: "/interview", icon: "briefcase", desc: "218 lessons for data, AI and testing roles" },
+    { name: "Interview prep", href: "/interview", icon: "briefcase", desc: "224 lessons for data, AI, software and testing" },
     { name: "Interviews by role and level", href: "/interview/rounds", icon: "users", desc: "From fresher to manager, round by round" },
     { name: "Questions", href: "/interview/questions", icon: "messages-square", desc: "Model answers by topic" },
     { name: "Revise", href: "/interview/revise", icon: "layers", desc: "Cards that return in time" },

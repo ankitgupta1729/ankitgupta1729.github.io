@@ -60,7 +60,7 @@ A: I accept the alarm so that others know it's handled, read the runbook and loo
 
 === senior
 > Reliability as a design question, cost, and influence on how others build.
-- Design | many regions, failure, data | /interview/rounds/software-engineer
+- Design | many regions, failure, data | /interview/software-design
 - Depth | a hard incident, root causes | /interview/leading/incidents-decisions
 - Leadership | standards, mentoring | /interview/leading/tech-lead
 ~ leading/incidents-decisions, cs-fundamentals/docker-kubernetes, mlops/cloud, leading/tech-lead

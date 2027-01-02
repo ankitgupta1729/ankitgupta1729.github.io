@@ -182,7 +182,7 @@ The body says what the work is like, what to learn in order, one worked example,
 
 ## Interview questions by role, level and round
 
-One file per role, `src/data/interview-rounds/<role>.md`, shown at `/interview/rounds/<role>`. `everyone.md` holds the HR and managerial questions that every role's page shows too. The file starts with `name`, `icon`, `role` (a slug in `src/data/interview-roles.ts`), `prep` (a file in `src/data/job-prep`), `order` and `line`. Then come the levels:
+One file per role, `src/data/interview-rounds/<role>.md`, shown at `/interview/rounds/<role>`. `everyone.md` holds the HR and managerial questions that every role's page shows too. The file starts with `name`, `icon`, `role` (a slug in `src/data/interview-roles.ts`), `prep` (a file in `src/data/job-prep`), `order` and `line`; name it in `GROUPS` in `src/lib/interview-rounds.ts`. Leave `role` empty for jobs without lesson tracks of their own. Then come the levels:
 
 ```text
 === senior                        fresher, mid, senior, lead or manager

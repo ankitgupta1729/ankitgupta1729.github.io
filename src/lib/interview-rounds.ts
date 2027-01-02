@@ -21,6 +21,13 @@ export const ROUNDS = [
   { id: "manager", name: "Managerial round", icon: "users" },
   { id: "hr", name: "HR round", icon: "handshake" },
 ] as const;
+/** How the jobs are grouped on the overview. A file that isn't named here stops the build. */
+export const GROUPS: [string, string[]][] = [
+  ["Data and AI", ["data-scientist", "ml-engineer", "ai-engineer", "data-analyst", "data-engineer", "mlops-engineer"]],
+  ["Software, testing and systems", ["software-engineer", "automation-engineer", "software-tester", "devops-engineer", "cyber-security", "it-support", "embedded-hardware"]],
+  ["Business, people and design", ["product-manager", "finance-accounts", "sales-marketing", "customer-support", "human-resources", "design-content"]],
+  ["Every job", ["everyone"]],
+];
 export interface RQ { id: string; level: string; round: string; q: string; a: string; qh: string; ah: string }
 export interface Stage { name: string; what: string; href: string }
 export interface Level { id: string; about: string; stages: Stage[]; learn: { id: string; title: string }[]; qa: RQ[] }
@@ -53,6 +60,7 @@ function parse(src: string, file: string): Role {
   return { slug, name: meta.name, icon: meta.icon, role: meta.role || "", prep: meta.prep || "", order: +meta.order, line: meta.line, levels };
 }
 export const ROUND_ROLES = Object.entries(files).map(([f, s]) => parse(s, f)).sort((a, b) => a.order - b.order);
+for (const r of ROUND_ROLES) if (!GROUPS.some(([, l]) => l.includes(r.slug))) throw new Error(`interview-rounds/${r.slug}: add it to GROUPS`);
 export const ROUND_COUNT = ROUND_ROLES.reduce((n, r) => n + r.levels.reduce((a, l) => a + l.qa.length, 0), 0);
 /** Everybody is asked these, so every role's page shows them too. */
 export const EVERYONE = ROUND_ROLES.find((r) => r.slug === "everyone")!;

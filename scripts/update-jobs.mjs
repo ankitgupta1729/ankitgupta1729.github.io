@@ -1,11 +1,11 @@
-// Collects today's openings in India from employers' own public job boards, and government notices from ISRO, IBPS, UPSC, BARC and BEL.
+// Collects today's openings in India from employers' own public job boards, and government notices from ISRO, IBPS, BARC and BEL. UPSC's server refuses programs (HTTP 403), so it isn't asked.
 // Run by .github/workflows/deploy.yml with the news. It works twice a day at most: if the last good run is under 11 hours old it stops at once.
 //   node scripts/update-jobs.mjs              -> live boards
 //   FORCE=1 node scripts/update-jobs.mjs      -> even if the last run is recent
 //   FIXTURES=dir OUT=dir node scripts/update-jobs.mjs -> reads dir/<system>-<board>.json instead (for tests)
 // A posting that has left the employer's board leaves the site on the next run. A board that doesn't answer keeps its last jobs for three days, then they go too.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { read, isro, ibps, upsc, barc, bel } from "./jobs-lib.mjs";
+import { read, isro, ibps, barc, bel } from "./jobs-lib.mjs";
 const RULES = 5; // raise this when the reading rules in jobs-lib.mjs change, so the next publish reads every board again
 const DIR = process.env.OUT || "src/data", now = process.env.NOW ? Date.parse(process.env.NOW) : Date.now(), HOUR = 36e5, DAY = 24 * HOUR, FX = process.env.FIXTURES;
 const load = (f, d) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return d; } };
@@ -37,14 +37,14 @@ async function board(s) {
 const queue = [...sources]; await Promise.all(Array.from({ length: 6 }, async () => { for (let s; (s = queue.shift()); ) await board(s); }));
 const govt = [];
 for (const [name, src, url, parse] of [["ISRO", "feed", "https://www.isro.gov.in/CurrentOpportunities.html", isro], ["IBPS", "ibps", "https://www.ibps.in/", ibps],
-  ["UPSC", "upsc", "https://www.upsc.gov.in/rss-feed/", upsc], ["BARC", "barc", "https://www.barc.gov.in/careers/recruitment.html", barc], ["BEL", "bel", "https://bel-india.in/job-notifications/", bel]]) {
+  ["BARC", "barc", "https://www.barc.gov.in/careers/recruitment.html", barc], ["BEL", "bel", "https://bel-india.in/job-notifications/", bel]]) {
   try { const got = parse(await get(url, src + ".html", false), today); govt.push(...got); status[name] = `${got.length} open`; }
-  catch (e) { const keep = (old.govt || []).filter((g) => g.src === src && (g.end ? g.end >= today : Date.parse(today) - Date.parse(g.open) < (src === "upsc" ? 45 : 24) * DAY)); govt.push(...keep); status[name] = `no answer (${String(e.message).slice(0, 80)}), kept ${keep.length}`; }
+  catch (e) { if (e.cause?.code) e.message += " " + e.cause.code; const keep = (old.govt || []).filter((g) => g.src === src && (g.end ? g.end >= today : Date.parse(today) - Date.parse(g.open) < 24 * DAY)); govt.push(...keep); status[name] = `no answer (${String(e.message).slice(0, 80)}), kept ${keep.length}`; }
 }
 // The same opening posted twice by one employer in the same places is shown once: the newest stays.
 const once = new Map(); for (const j of [...jobs.values()].sort((a, b) => (b.p || "").localeCompare(a.p || "") || a.id.localeCompare(b.id))) { const k = [j.o, j.t.toLowerCase(), j.c.join(), j.w || ""].join("|"); if (!once.has(k)) once.set(k, j); }
 const list = [...once.values()], answered = Object.values(status).filter((s) => !/^no answer/.test(s)).length;
-console.log(Object.entries(status).map(([a, b]) => `${a}: ${b}`).join("\n")); console.log(`jobs: ${list.length} from ${new Set(list.map((j) => j.o)).size} employers; ${answered} of ${sources.length + 5} sources answered`);
+console.log(Object.entries(status).map(([a, b]) => `${a}: ${b}`).join("\n")); console.log(`jobs: ${list.length} from ${new Set(list.map((j) => j.o)).size} employers; ${answered} of ${sources.length + 4} sources answered`);
 writeFileSync(DIR + "/jobs-status.json", JSON.stringify(status, null, 1));
 if (!answered) { console.log("Nobody answered, so the last list stays."); process.exit(0); }
 // `f` is the day a job first appeared here, for "new today". On the very first run that is the day it was posted.
