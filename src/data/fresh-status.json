@@ -1,62 +1,62 @@
 {
  "1000-Word Philosophy": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Aeon": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 17
  },
  "Ahead of AI": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "Alpha Architect": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 5
  },
  "Association for Psychological Science": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "BAIR": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "BIS": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "CEPR": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 50
  },
  "Chalkdust": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Cloudflare": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "Colossal": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Compound Interest": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Cryptography Engineering": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Daily Nous": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 8
  },
  "EFF": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 50
  },
  "Epoch AI": {
@@ -82,41 +82,39 @@
   "n": 20
  },
  "FRED Blog": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 50
  },
  "Federal Reserve": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "Fermilab News": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "FlowingData": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Google Research": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 100
  },
  "Harvard Law Review": {
-  "ok": "2027-01-01",
-  "n": 10,
-  "bad": "2027-01-01",
-  "why": "HTTP 403"
+  "ok": "2027-01-02",
+  "n": 10
  },
  "History Today": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Hugging Face": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 100
  },
  "IACR ePrint": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 100
  },
  "Import AI": {
@@ -126,215 +124,215 @@
   "why": "HTTP 403"
  },
  "In the Pipeline": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 98
  },
  "Interconnects": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "JSTOR Daily": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "John D. Cook": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 27
  },
  "KDnuggets": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Knowable": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "Language Log": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 11
  },
  "Lean community": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Liberty Street Economics": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 100
  },
  "Lilian Weng": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 51
  },
  "Literary Hub": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Machine Learning Mastery": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "NASA Earth Observatory": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Open Culture": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 15
  },
  "Our World in Data": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Pew Research Center": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 90
  },
  "Philosophy Now": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 27
  },
  "Planetary Society": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 47
  },
  "Podcast: 99% Invisible": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 132
  },
  "Podcast: Astronomy Cast": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 249
  },
  "Podcast: Darknet Diaries": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 53
  },
  "Podcast: Data Skeptic": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 228
  },
  "Podcast: EconTalk": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 153
  },
  "Podcast: Fall of Civilizations": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 22
  },
  "Podcast: Freakonomics Radio": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 86
  },
  "Podcast: Hidden Brain": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 121
  },
  "Podcast: Houston We Have a Podcast": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 267
  },
  "Podcast: Machine Learning Street Talk": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 61
  },
  "Podcast: Mindscape": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 97
  },
  "Podcast: NASA's Curious Universe": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 98
  },
  "Podcast: Philosophy Bites": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 313
  },
  "Podcast: Physics World": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 100
  },
  "Podcast: Planet Money": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 77
  },
  "Podcast: Practical AI": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 61
  },
  "Podcast: Rational Reminder": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 42
  },
  "Podcast: Science Friday": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 84
  },
  "Podcast: Security Now": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "Podcast: Short Wave": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 129
  },
  "Podcast: Software Engineering Radio": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 157
  },
  "Podcast: Song Exploder": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 134
  },
  "Podcast: TWIML AI Podcast": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 135
  },
  "Podcast: Talk Python To Me": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 201
  },
  "Podcast: The Ancients": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 67
  },
  "Podcast: The Changelog": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 85
  },
  "Podcast: The History of English": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 205
  },
  "Podcast: The Indicator from Planet Money": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 103
  },
  "Podcast: The Numberphile Podcast": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 68
  },
  "Podcast: This Week in Virology": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Podcast: Throughline": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 152
  },
  "Podcast: Volts": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 6
  },
  "PsyPost": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "Psyche": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 18
  },
  "Quanta Magazine": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 5
  },
  "RBI": {
@@ -344,75 +342,75 @@
   "why": "Maximum nested tags exceeded"
  },
  "RealClimate": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "SCOTUSblog": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 25
  },
  "Schneier on Security": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Science News": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "ScienceDaily": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 60
  },
  "Simon Willison": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 28
  },
  "Sky & Telescope": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Smithsonian": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "Stanford Encyclopedia of Philosophy": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 12
  },
  "Statistical Modeling": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 48
  },
  "Terence Tao": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 9
  },
  "The Conversation": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 25
  },
  "The Gradient": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 15
  },
  "The Guardian": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 23
  },
  "The Paris Review": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 10
  },
  "The Public Domain Review": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 100
  },
  "The Scientist": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 91
  },
  "Universe Today": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "Verfassungsblog": {
@@ -422,15 +420,15 @@
   "why": "no dated items"
  },
  "WHO": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 83
  },
  "World History Encyclopedia": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 20
  },
  "Yale E360": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 100
  },
  "arXiv for ai": {
@@ -482,7 +480,7 @@
   "n": 12
  },
  "eLife digests": {
-  "ok": "2027-01-01",
+  "ok": "2027-01-02",
   "n": 99
  }
 }
