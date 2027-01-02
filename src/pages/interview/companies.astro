@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import Nav from "../../components/interview/Nav.astro";
+import { KINDS, REPORTS } from "../../data/interview-companies";
+---
+<BaseLayout title="What different employers ask in interviews" description="How service companies, product companies, analytics firms, bank technology centres and start-ups in India interview, with published reports from candidates and the companies themselves." image="/og/interview.png">
+  <Nav at="interview/rounds" />
+  <section class="aurora"><div class="wrap py-12"><p><a href="/interview/rounds" class="font-semibold underline underline-offset-4">Prepare by role</a></p><h1 class="mt-2 max-w-3xl font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">What different employers ask</h1><p class="mt-3 max-w-2xl text-lg">The same job title can mean two very different interviews. Find your kind of employer, then see what has been reported.</p></div></section>
+  <div class="wrap py-10">{KINDS.map((k) => <section class="border-t border-gray-200 py-8 first:border-0 first:pt-0 dark:border-white/10"><h2 class="flex items-center gap-3 font-serif text-2xl font-bold text-gray-900 dark:text-white"><Icon name={k.icon} size="1.6rem" class="flex-none text-brand-600 dark:text-brand-300" />{k.name}</h2><p class="mt-2 max-w-3xl">{k.who}</p>
+      <div class="mt-5 grid gap-x-12 gap-y-6 lg:grid-cols-2"><div><h3 class="font-semibold text-gray-900 dark:text-white">Usual rounds</h3><ol class="mt-2 list-decimal space-y-1.5 pl-6">{k.rounds.map((x) => <li>{x}</li>)}</ol></div><div><h3 class="font-semibold text-gray-900 dark:text-white">What counts most</h3><p class="mt-2">{k.weight}</p><p class="mt-3"><b class="text-gray-900 dark:text-white">A tip:</b> {k.tip}</p><p class="mt-3 flex flex-wrap gap-x-5 gap-y-2">{k.ready.map(([t, u]) => <a class="link" href={u}>{t}</a>)}</p></div></div></section>)}
+    <section class="border-t border-gray-200 pt-8 dark:border-white/10"><h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Published reports</h2><p class="mt-2 max-w-3xl">From companies' own pages, guides, and people who took the interview. We can't check candidates' reports, and processes change, so use them as examples and not as a forecast.</p>
+      <ul class="mt-6 grid gap-5 lg:grid-cols-2">{REPORTS.map((r) => <li class="card flex flex-col p-5"><h3 class="font-serif text-lg font-bold leading-snug text-gray-900 dark:text-white">{r.who}</h3><p class="font-semibold text-gray-700 dark:text-gray-200">{r.role}</p><p class="mt-2">{r.asked}</p><p class="mt-auto pt-3 text-sm text-gray-600 dark:text-gray-300">From {r.from}, {r.when}. <a class="link" href={r.u} target="_blank" rel="noopener nofollow">Read it on {r.on}</a></p></li>)}</ul>
+      <p class="mt-8 max-w-3xl text-gray-600 dark:text-gray-300">The rounds above are typical patterns that we put together from these reports and general practice. Your recruiter can tell you the exact ones.</p></section></div>
+</BaseLayout>

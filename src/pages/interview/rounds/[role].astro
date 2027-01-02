@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Icon from "../../../components/Icon.astro";
+import Nav from "../../../components/interview/Nav.astro";
+import { getRoundRoles, ROUND_ROLES, EVERYONE, LEVELS, ROUNDS } from "../../../lib/interview-rounds";
+import { PREP } from "../../../lib/job-prep";
+export const getStaticPaths = async () => (await getRoundRoles()).map((r) => ({ params: { role: r.slug }, props: { slug: r.slug } }));
+const all = await getRoundRoles(), r = all.find((x) => x.slug === Astro.props.slug)!, own = r.slug !== "everyone";
+const levels = LEVELS.map((l) => { const mine = r.levels.find((x) => x.id === l.id), shared = own ? EVERYONE.levels.find((x) => x.id === l.id)?.qa || [] : [], qa = [...(mine?.qa || []), ...shared]; return { ...l, about: mine?.about || "", stages: mine?.stages || [], learn: mine?.learn || [], rounds: ROUNDS.map((g) => ({ ...g, qa: qa.filter((q) => q.round === g.id) })).filter((g) => g.qa.length), n: qa.length }; }).filter((l) => l.n);
+const n = levels.reduce((a, l) => a + l.n, 0), others = ROUND_ROLES.filter((x) => x.slug !== r.slug), refs = [...(PREP.find((p) => p.slug === r.prep)?.refs.map((x) => [x.t, x.u]) || []), ["Polymath lessons: the HR round", "https://ankitgupta1729.github.io/interview/hr-round/"], ["Polymath lessons: managerial and lead rounds", "https://ankitgupta1729.github.io/interview/leading/"]], title = own ? `${r.name}: interview preparation` : r.name;
+const strip = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: levels.flatMap((l) => l.rounds.flatMap((g) => g.qa.slice(0, 1))).slice(0, 12).map((x) => ({ "@type": "Question", name: strip(x.qh), acceptedAnswer: { "@type": "Answer", text: strip(x.ah) } })) };
+---
+<BaseLayout title={title} description={`${r.line} ${n} interview questions with model answers for freshers, experienced people, seniors, leads and managers, sorted by round.`} image="/og/interview.png">
+  <script type="application/ld+json" set:html={JSON.stringify(faq).replace(/</g, "\\u003c")} />
+  <Nav at="interview/rounds" />
+  <section class="aurora"><div class="wrap py-11"><p><a href="/interview/rounds" class="font-semibold underline underline-offset-4">Prepare by role</a></p><h1 class="mt-2 max-w-3xl font-serif text-4xl font-bold sm:text-[2.9rem] sm:leading-[1.08]">{r.name}</h1><p class="mt-3 max-w-2xl text-lg">{r.line}</p>
+    <div class="on-lapis mt-6 flex flex-wrap gap-3"><a href={`/interview/mock?${own ? `role=${r.role}` : "round=hr"}`} class="btn btn-coral" data-mock>Start a mock interview</a>{own && <a href={`/interview/test?role=${r.role}`} class="btn btn-line">Take a test</a>}{r.prep && <a href={`/jobs/prepare/${r.prep}`} class="btn btn-line">Study path and jobs</a>}</div></div></section>
+  <div class="wrap py-8">
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Your level" id="lv">{levels.map((l) => <a href={`#${l.id}`} class="filter-chip" data-lv={l.id}>{l.name}</a>)}<a href="#all" class="filter-chip" data-lv="all">All levels</a></div>
+    <p id="ln" role="status" class="mt-3 text-gray-600 dark:text-gray-300">{n} questions with model answers, sorted by level and round.</p>
+    {levels.map((l) => <section id={l.id} class="level mt-10 scroll-mt-24" data-level={l.id} data-n={l.n} data-name={l.name} data-refs={JSON.stringify(refs)}>
+      <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">{l.name} <span class="ml-1 font-sans text-base font-medium text-gray-600 dark:text-gray-300">{l.years}</span></h2><p class="mt-2 max-w-3xl text-lg">{l.about}</p>
+      {l.stages.length > 0 && <div class="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"><div><h3 class="font-serif text-xl font-bold text-gray-900 dark:text-white">Rounds to expect</h3><ol class="mt-3">{l.stages.map((s, i) => <li class="flex gap-4 border-t border-gray-200 py-3 dark:border-white/10"><span class="w-5 flex-none font-serif text-lg font-bold text-brand-600 dark:text-brand-300">{i + 1}</span><span><a class="font-semibold text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-current dark:text-white dark:decoration-white/30" href={s.href}>{s.name}</a><span class="block text-gray-600 dark:text-gray-300">{s.what.charAt(0).toUpperCase() + s.what.slice(1)}</span></span></li>)}</ol></div>
+        <div><h3 class="font-serif text-xl font-bold text-gray-900 dark:text-white">Revise first</h3><ul class="mt-3">{l.learn.map((x) => <li data-lesson={x.id} class="flex items-center gap-3 border-t border-gray-200 py-3 dark:border-white/10"><span class="tick" aria-hidden="true"></span><a class="hover:underline" href={`/interview/${x.id}`}>{x.title}</a><span class="sr-only" data-said></span></li>)}</ul></div></div>}
+      {l.rounds.map((g) => <div class="mt-9" data-round={g.id}><h3 class="flex items-center gap-3 font-serif text-2xl font-bold text-gray-900 dark:text-white"><Icon name={g.icon} size="1.5rem" class="text-brand-600 dark:text-brand-300" />{g.name}</h3><div class="mt-3 max-w-4xl">{g.qa.map((x) => <details class="qa" id={x.id.replace(/^rounds\//, "").replace(/\//g, "-")}><summary><span set:html={x.qh} /></summary><div class="qa-a text-gray-700 dark:text-gray-200" set:html={x.ah} /></details>)}</div></div>)}
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2"><button type="button" class="link min-h-11" data-keep={l.rounds.flatMap((g) => g.qa.map((x) => x.id)).join(" ")}>Add these questions to revision</button><a class="link inline-flex min-h-11 items-center" href={`/interview/mock?${own ? `role=${r.role}&` : ""}level=${l.id}${own ? "" : "&round=hr"}`}>Mock interview for this level</a></p>
+    </section>)}
+    <section class="mt-14 border-t border-gray-200 pt-8 dark:border-white/10"><h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white">Other roles</h2><ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3">{others.map((x) => <li><a class="link" href={`/interview/rounds/${x.slug}`}>{x.name}</a></li>)}<li><a class="link" href="/interview/companies">What different employers ask</a></li></ul><p class="mt-6 max-w-3xl text-sm text-gray-600 dark:text-gray-300">The sample answers show a shape. The stories and numbers in them are examples, so use your own true ones. Rounds differ between employers: ask the recruiter which ones you'll have.</p></section>
+  </div>
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+      const secs = [...document.querySelectorAll(".level")], chips = [...document.querySelectorAll("[data-lv]")], ids = secs.map((s) => s.id), mock = document.querySelector("[data-mock]"), base = mock.getAttribute("href"), line = document.getElementById("ln");
+      function pick(v, save) { const on = ids.includes(v) ? v : "all"; secs.forEach((s) => (s.hidden = on !== "all" && s.id !== on)); chips.forEach((c) => { const a = c.dataset.lv === on; c.classList.toggle("active", a); if (a) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current"); }); const s = secs.find((x) => x.id === on), n = s ? +s.dataset.n : secs.reduce((a, x) => a + +x.dataset.n, 0); line.textContent = s ? `${n} questions for this level, sorted by round.` : `${n} questions for all levels.`; mock.setAttribute("href", base + (s ? "&level=" + on : "")); if (save) Poly.store.set("ivLevel", on); }
+      const go = (save) => { const h = decodeURIComponent(location.hash.slice(1)), d = h && document.getElementById(h); if (d && d.matches("details")) { pick(d.closest(".level").id); d.open = true; d.scrollIntoView({ block: "center" }); return true; } if (ids.includes(h) || h === "all") { pick(h, save); return true; } };
+      if (!go()) pick(Poly.store.get("ivLevel", ids[0]));
+      chips.forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#" + c.dataset.lv); pick(c.dataset.lv, true); })); addEventListener("hashchange", () => go(true));
+      document.querySelectorAll("[data-keep]").forEach((b) => b.addEventListener("click", () => { const n = IV.queue(b.dataset.keep.split(" ")); Poly.toast(n ? n + " cards added for tomorrow" : "Those cards are already in your queue"); }));
+    });
+  </script>
+  <script is:inline>
+    // The same three tabs as on the questions page: text, a narrated video and sources.
+    document.addEventListener("toggle", async (e) => {
+      const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.classList.contains("qa") || !d.open || d.dataset.built || !window.PolySolution) return; d.dataset.built = "1";
+      const box = d.querySelector(".qa-a"), html = await PolySolution.html({ question: d.querySelector("summary").textContent.trim(), answer: "", label: "A model answer", explain: box.innerText, textHtml: box.innerHTML, refs: JSON.parse(d.closest(".level").dataset.refs || "[]") });
+      box.innerHTML = html; PolySolution.mount(box);
+    }, true);
+  </script>
+</BaseLayout>

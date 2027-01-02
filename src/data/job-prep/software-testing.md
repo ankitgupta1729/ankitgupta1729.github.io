@@ -6,9 +6,9 @@ kinds: qa
 line: Find the faults before the customers do, by hand and with code.
 titles: QA engineer, quality engineer, quality assurance engineer, test engineer, automation engineer, software tester and SDET
 topics: technology/software-engineering
-tracks: python, sql, cs-fundamentals, interview-craft
+tracks: testing, test-automation, sql, python, cs-fundamentals, hr-round
 lessons: relational-algebra-and-sql, application-layer
-role:
+role: automation-engineer
 videos:
   - 72nT2AjlS6s | QA manual testing, beginner to advanced | JVN Testing Tutorials
   - 25U-KUpWd1c | Selenium WebDriver with Java | Software Testing Mentor | PLL34mf651faPB-LyEP0-a7Avp_RHO0Lsm

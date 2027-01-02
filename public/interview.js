@@ -17,7 +17,7 @@
     data: () => (IV._d = IV._d || fetch(Poly.url("interview/data.json")).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch((e) => { IV._d = null; throw e; })),
     md: (s) => Poly.markdown(s),
     async mdInline(s) { return (await Poly.markdown(s)).trim().replace(/^<p>([\s\S]*)<\/p>$/, "$1"); },
-    link: (id) => Poly.url("interview/" + id.split("/").slice(0, 2).join("/")),
+    link: (id) => Poly.url("interview/" + id.split("/").slice(0, 2).join("/")) + (id.startsWith("rounds/") ? "#" + id.slice(7).replace(/\//g, "-") : ""), // questions by role have their own pages
     paint() {
       const d = IV.done();
       document.querySelectorAll("[data-lesson]").forEach((e) => { const on = !!d[e.dataset.lesson]; e.classList.toggle("is-done", on); const t = e.querySelector("[data-said]"); if (t) t.textContent = on ? "Learned" : ""; });

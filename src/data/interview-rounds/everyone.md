@@ -1,7 +1,12 @@
-name: Everyone
-order: 0
+name: HR and managerial questions for any job
+icon: handshake
+role:
+prep:
+order: 99
+line: The questions that come up whatever the job is, from a first job to managing a team.
 
 === fresher
+> They know that you have no experience. They want effort, honesty and a good teammate.
 ## hr
 Q: Your college branch is different from this job. Why this field?
 A: Connect it, don't apologise. "I studied mechanical engineering, where I learned to reason with numbers and limits. In my third year I wrote a small program for a machine's readings and enjoyed that more than the machine. Since then I've finished a Python course and two projects, which you can see here." Proof of effort counts for more than the branch.
@@ -16,6 +21,7 @@ Q: What do you do when you're given a technology you've never seen?
 A: Name the steps and a real case. "I read the official introduction, build the smallest thing that works, then look at how the team uses it. I keep a list of questions and ask them once a day. For my internship I learned Git this way in three days." They're testing your calm, not your knowledge.
 
 === mid
+> They want to hear what you did yourself, and why you're moving.
 ## hr
 Q: Why are you leaving after only two years?
 A: Forward, true and short. "I've built the reporting system and it now runs itself. The next step there is support work. I'd like to keep building, and your team is starting something new." Pay may be one reason, and you can say it's one among several. Don't make it the only one.
@@ -28,6 +34,7 @@ Q: How do you handle feedback that you think is unfair?
 A: I thank them, ask for an example and sleep over it. Often there's a true part: "You're too quiet in meetings" turned out to mean that people didn't know what I was working on. I changed that with a short note each Friday. If, after that, I still disagree, I say so calmly with facts.
 
 === senior
+> They look for calm, judgement and people who'd work with you again.
 ## hr
 Q: You seem overqualified. Won't you be bored?
 A: Say what you get from the role. "I've led a team, and I miss building. Here I'd work on a hard problem with people I can learn from. I'm not waiting for a title." If you'd in fact be bored, this is the moment to notice it.
@@ -38,6 +45,7 @@ Q: How do you work with people who are more senior than you, and with those who 
 A: I learn what each cares about and what they're measured by. With seniors I come with a proposal and two options, and never with a bare problem. With other teams I give help before I ask for it, and write down what we agreed on. Trust built in quiet weeks is what I use in the loud ones.
 
 === lead
+> Expect questions on influence, and on what you want next.
 ## hr
 Q: Do you want to manage people, or stay technical?
 A: There's no right answer, only an honest one with a reason. "I like leading technical work and growing others through it, but I don't want to spend most of my week on reviews and budgets. I'd like to stay on the expert path." Then ask if that path exists here, with equal pay. If it doesn't, you've learned something important.
@@ -48,6 +56,7 @@ Q: How do you delegate something important?
 A: I say what result is needed, why, by when and what they may decide alone, and I leave the how to them. We agree on two points where we look together. I stay reachable, and I don't take it back when it gets bumpy. If it fails, I answer for it outside the team, and we talk about it inside.
 
 === manager
+> Most of the talk is about people: hiring, growing, correcting and keeping them.
 ## hr
 Q: Why do you want to leave your management job?
 A: Show that you leave something in order. "The team stands on its own now, and I've prepared my successor. I'd like to do this at a larger scale, and with a product I use myself." Speak with respect of your leadership. They imagine you speaking about them next.

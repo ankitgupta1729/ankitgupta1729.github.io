@@ -60,7 +60,7 @@ A: The truth is usually data or plumbing, and saying so sounds experienced. "The
 - Depth in machine learning | training, debugging, maths | /interview/deep-learning
 - Design of an ML system | data, training, serving, watching | /interview/system-design
 - Manager | ownership, priorities | /interview/leading
-~ deep-learning/normalisation, mlops/serving-optimisation, mlops/data-validation-features, llms/finetuning-lora, system-design/design-framework
+~ deep-learning/initialisation-normalisation, mlops/serving-optimisation, mlops/data-validation-features, llms/finetuning-lora, system-design/design-framework
 ## concepts
 Q: Maximum likelihood or maximum a posteriori: what is the difference in practice?
 A: Maximum likelihood picks the parameters that make the data most likely. MAP also multiplies by a prior belief, which after the logarithm is an added penalty: a normal prior gives weight decay. With plenty of data the two meet. With little data the prior keeps the answer sensible, like a coin that shows three heads in three tosses: maximum likelihood says it always shows heads.

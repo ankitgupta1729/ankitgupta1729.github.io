@@ -118,7 +118,7 @@ A: Use "I" for what you did and "we" for the rest. "We were four. I built the re
 - System design | many users, several teams, cost | /interview/system-design/design-llm-platform
 - Coding | a medium problem, or a service | /interview/dsa
 - Leadership | choices, mentoring, stakeholders | /interview/leading
-~ genai-apps/multi-agent, genai-apps/guardrails-security, system-design/design-llm-platform, llms/inference-serving, leading/tech-lead
+~ genai-apps/multi-agent, genai-apps/safety-guardrails, system-design/design-llm-platform, llms/inference-optimisation, leading/tech-lead
 ## concepts
 Q: A user writes: "Delete all orders older than a year." Your assistant has access to the database. What stops it?
 A: Several walls, none of them the prompt. The assistant's database user can only read. Changes go through narrow tools such as `cancel_order(id)`, which check the person's rights in code. Anything that changes data shows a summary and waits for a person's yes. Bulk actions don't exist as a tool. Everything is logged with who asked. Then I attack it in tests, including instructions hidden inside documents. Questions on [risky tool use were reported](https://survival8.blogspot.com/2026/03/interview-at-indian-it-services-mnc-for_18.html) for a lead AI role.
@@ -138,7 +138,7 @@ A: With a list and not a lecture. I take their five ideas and sort them by value
 === lead
 > Architect or lead. You shape the platform, the rules and the people who build on it.
 - Architecture | choices, limits, vendors | /interview/system-design/design-llm-platform
-- Deep dive | quality, security, cost in your system | /interview/genai-apps/guardrails-security
+- Deep dive | quality, security, cost in your system | /interview/genai-apps/safety-guardrails
 - Coding | often still one problem | /interview/dsa
 - Client or leadership | explain it simply | /interview/interview-craft/explaining-simply
 ~ system-design/design-llm-platform, genai-apps/frameworks-mcp, leading/tech-lead, leading/planning-delivery
@@ -156,7 +156,7 @@ A: I ask for ten examples and go through them with the client, sorting each: wro
 - People | growth in a fast field | /interview/leading/people-manager
 - Value and risk | what to build, what to refuse | /interview/leading/incidents-decisions
 - Technical judgement | spot the weak design | /interview/genai-apps
-~ leading/people-manager, leading/planning-delivery, genai-apps/guardrails-security, genai-apps/rag-evaluation
+~ leading/people-manager, leading/planning-delivery, genai-apps/safety-guardrails, genai-apps/rag-evaluation
 ## manager
 Q: How do you decide which AI projects to stop?
 A: Each starts with a number and a date: "By March, 30% of tickets solved without a person, with no fall in satisfaction." At the date we look. Below half the goal with no clear cause, we stop. Close to it, one more step. I stop projects with thanks and a short note on what we learned, so that nobody keeps a weak one alive out of fear.

@@ -12,7 +12,7 @@ export interface MCQ { id: string; q: string; options: string[]; answer: number;
 export interface Lesson { track: string; slug: string; url: string; title: string; level: 1 | 2 | 3; one: string; oneH: string; picture: string; body: string; html: string; heads: { text: string; slug: string }[]; traps: string[]; hook: string; hookH: string; qa: QA[]; mcq: MCQ[]; play: string[]; mins: number }
 export interface Track { slug: string; title: string; icon: string; color: string; blurb: string; why: string; group: string; lessons: Lesson[] }
 export const LEVELS = { 1: "Core", 2: "Often asked", 3: "Deeper" } as const;
-export const TRACK_GROUPS = ["Maths and statistics", "Machine learning", "Language models and agents", "Code and data", "Production and design", "The interview itself"];
+export const TRACK_GROUPS = ["Maths and statistics", "Machine learning", "Language models and agents", "Code and data", "Production and design", "Testing and quality", "The interview itself"];
 
 const files = import.meta.glob("../data/interview/*.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const hash = (s: string) => { let h = 7; for (const c of s) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return h; };

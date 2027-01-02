@@ -24,7 +24,7 @@ const tracks = rawTracks(), n = tracks.reduce((s, t) => s + t.lessons.reduce((a,
     document.addEventListener("DOMContentLoaded", async () => {
       const $ = (i) => document.getElementById(i), store = Poly.store; let D, T, Q = [], A = [], at = 0, exam = false, end = 0, tick = 0, t0 = 0;
       const mode = () => document.querySelector("[name=mode]:checked").value, ui = () => { $("fr").hidden = mode() !== "role"; $("ft").hidden = mode() !== "topics"; }; document.querySelectorAll("[name=mode]").forEach((r) => r.addEventListener("change", ui));
-      const p = new URLSearchParams(location.search).get("tracks"); if (p) { document.querySelector("[value=topics]").checked = true; p.split(",").forEach((v) => { const c = document.querySelector('[name=t][value="' + CSS.escape(v) + '"]'); if (c) c.checked = true; }); } const sr = store.get("ivRole", ""); if (roles[sr]) $("role").value = sr; ui(); hist();
+      const p = new URLSearchParams(location.search).get("tracks"); if (p) { document.querySelector("[value=topics]").checked = true; p.split(",").forEach((v) => { const c = document.querySelector('[name=t][value="' + CSS.escape(v) + '"]'); if (c) c.checked = true; }); } const pr = new URLSearchParams(location.search).get("role"), sr = roles[pr] ? pr : store.get("ivRole", ""); if (roles[sr]) $("role").value = sr; if (roles[pr]) document.querySelector("[name=mode][value=role]").checked = true; ui(); hist();
       try { D = await IV.data(); } catch (e) { $("msg").textContent = "The questions couldn't be loaded. Check your connection and reload."; return; } T = Object.fromEntries(D.tracks.map((t) => [t[0], t[1]])); $("start").disabled = false; $("start").textContent = "Start the test";
       const tr = (q) => q[0].split("/")[0];
       function build() {

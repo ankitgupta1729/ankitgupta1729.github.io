@@ -93,6 +93,9 @@ const OS = (t: string, slug: string) => [`OpenStax: ${t}`, `https://openstax.org
 const OCW = (t: string, slug: string) => [`MIT OpenCourseWare: ${t}`, `https://ocw.mit.edu/courses/${slug}/`] as [string, string];
 const NCERT: [string, string] = ["NCERT textbooks (free, official)", "https://ncert.nic.in/textbook.php"];
 const RULES: [RegExp, [string, string][]][] = [
+  [/software testing|test automation/i, [["ISTQB: Foundation Level syllabus (free)", "https://www.istqb.org/certifications/certified-tester-foundation-level/"], ["Selenium documentation", "https://www.selenium.dev/documentation/"], ["Playwright documentation", "https://playwright.dev/docs/intro"]]],
+  [/^The HR round/i, [W("Job_interview"), W("Situation,_task,_action,_result")]],
+  [/^Managerial and lead/i, [["DORA: research on how teams deliver software", "https://dora.dev/"], W("Situation,_task,_action,_result")]],
   [/recurrence|master theorem|complexity|sorting|algorithm|hashing|heap|data structure|graph/i, [OCW("6.006 Introduction to Algorithms", "6-006-introduction-to-algorithms-spring-2020"), W("Master_theorem_(analysis_of_algorithms)"), W("Analysis_of_algorithms")]],
   [/operating system|scheduling|deadlock|process/i, [["Operating Systems: Three Easy Pieces (free book)", "https://pages.cs.wisc.edu/~remzi/OSTEP/"], W("Scheduling_(computing)"), W("Deadlock_(computer_science)")]],
   [/dbms|normalis|normaliz|transaction|functional dependenc|key/i, [W("Database_normalization"), W("Functional_dependency"), W("ACID")]],

@@ -10,7 +10,7 @@ line: Statistics, SQL, models and business cases, from the first online test to 
 - Online test | aptitude, SQL, Python, probability | /interview/lab
 - Technical round | statistics, core machine learning, your project | /interview/ml-foundations
 - Managerial and HR round | learning, teamwork, where you can work | /interview/hr-round
-~ probability/conditional-bayes, sql/joins, ml-foundations/bias-variance, ml-foundations/classification-metrics, interview-craft/tell-your-project
+~ probability/bayes, sql/joins, ml-foundations/bias-variance, ml-foundations/classification-metrics, interview-craft/tell-your-project
 ## concepts
 Q: We failed to reject the null hypothesis. Does that prove the null is true?
 A: No. It means that the data didn't give enough evidence against it. Perhaps there is no effect, or the sample was too small to see it. A court says "not guilty", not "innocent". I'd look at the confidence interval: if it runs from −0.1% to +0.1%, any effect is tiny, which is useful. If it runs from −5% to +8%, we simply don't know yet.

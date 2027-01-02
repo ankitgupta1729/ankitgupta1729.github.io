@@ -1,3 +1,5 @@
+import { ROUND_ROLES } from "../lib/interview-rounds";
+import { REPORTS } from "../data/interview-companies";
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { categoryName, plain } from "../lib/utils";
@@ -51,6 +53,8 @@ export const GET: APIRoute = async () => {
     sections(l.slug, l.title, url, "Lesson", l.body.replace(/^::.*$/gm, "").replace(/```[\s\S]*?```/g, ""));
     for (const q of l.qa) rows.push([plain(q.q), "", url + "#questions", "Interview question", plain(q.a.replace(/```[\s\S]*?```/g, "")), t.title]);
   }
+  for (const r of ROUND_ROLES) { const url = `interview/rounds/${r.slug}/`; rows.push([r.slug === "everyone" ? r.name : `${r.name}: interview questions by level`, "", url, "Interview guide", r.line, "interview rounds fresher experienced senior lead manager hr managerial technical"]); for (const l of r.levels) for (const q of l.qa) rows.push([plain(q.q), "", `${url}#${q.id.slice(7).replace(/\//g, "-")}`, "Interview question", plain(q.a.replace(/```[\s\S]*?```/g, "")), `${r.name} ${l.id}`]); }
+  rows.push(["What different employers ask in interviews", "", "interview/companies/", "Interview guide", REPORTS.map((r) => `${r.who}, ${r.role}: ${r.asked}`).join(" "), "company companies service product startup bank tcs infosys amazon google microsoft flipkart"]);
   for (const g of GLOSSARY) rows.push([g.term, "", `glossary/#${g.id}`, "Glossary", g.def]);
   for (const f of FORMULAS) rows.push([f.name, f.topic, `formulas/#${f.id}`, "Formula", `${f.note} $${f.tex}$`]);
   for (const p of PROJECTS.filter((p) => !p.self)) rows.push([p.name, "", `projects/${p.slug}/`, "App", `${p.tagline}. ${p.description} ${p.highlights.join(". ")}. Built with ${p.tech.join(", ")}.`]);
