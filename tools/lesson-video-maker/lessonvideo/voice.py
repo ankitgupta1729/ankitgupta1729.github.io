@@ -279,11 +279,31 @@ def soft(x, n=240):
 
 
 def pause_after(s, i):
-    """A natural pause after a sentence: longer after a question and at the end of a thought, and never twice quite the same."""
+    """A natural pause after a sentence. People reading aloud stop for 0.2 to 1.4 seconds between sentences, longer after a long
+    sentence, and for 0.4 to 1.8 seconds between paragraphs (Respectus Philologicus, article 17055). Never twice quite the same."""
     w = s.words[-1]
-    p = 0.34 if w[-1] in ".!।" else 0.52 if w[-1] == "?" else 0.62 if w.endswith(("...", "…")) else 0.3
-    p += 0.34 if s.para_end else 0
-    return p * (1 + 0.16 * np.sin(i * 2.4 + len(s.text))) + s.pause
+    p = 0.36 + 0.017 * min(len(s.words), 22)
+    p += 0.22 if w[-1] == "?" else 0.28 if w.endswith(("...", "…")) else 0
+    p += 0.4 if s.para_end else 0
+    return p * (1 + 0.18 * np.sin(i * 2.4 + len(s.text))) + s.pause
+
+
+def breathe(x, tm, words):
+    """Gives the synthetic voice a little more time at commas and colons, which it tends to rush. Opens only real gaps in the sound."""
+    db = np.convolve(level(x), np.ones(3) / 3, "same")
+    cuts = []
+    for i, w in enumerate(words[:-1]):
+        if w[-1] in ",;:":
+            a, b = int(tm[i][0] * 100), int(tm[i + 1][0] * 100) + 12
+            k = a + int(np.argmin(db[a:b])) if b > a and b <= len(db) else None
+            if k is not None and db[k] < db.max() - 32:
+                cuts.append((i, k * 480, (0.2 if w[-1] != "," else 0.11) + 0.07 * np.sin(i * 1.9 + len(words))))
+    parts, pos, shift, out = [], 0, 0.0, list(tm)
+    for i, k, sec in cuts:
+        parts += [soft(x[pos:k], 96), np.zeros(int(sec * RATE), np.float32)]
+        pos, shift = k, shift + sec
+        out = out[:i + 1] + [(a + sec, b + sec) for a, b in out[i + 1:]]
+    return np.concatenate(parts + [soft(x[pos:], 96)]), out
 
 
 def speakable(text):
@@ -315,47 +335,51 @@ def synthetic(script, cache, say=print, progress=None):
     pronounce.write_list(mine, extra)
     tts = None
     total, done, out = sum(len(s.sentences) for s in script.scenes), 0, []
+
+    def say_it(text, ex, sp):
+        """One stretch of speech, from the cache or freshly made, with the silence at its ends cut off."""
+        nonlocal tts
+        key = hashlib.sha1(f"v5|{name}|{sp:.4f}|{text}|{sorted(ex.items())}".encode()).hexdigest()[:20]
+        f = os.path.join(cache, key + ".wav")
+        if not os.path.exists(f):
+            if tts is None:
+                tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
+                    kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
+                        model=P("model.onnx"), voices=P("voices.bin"), tokens=P("tokens.txt"), data_dir=P("espeak-ng-data"), dict_dir=P("dict"),
+                        lexicon=",".join([mine, lex, P("lexicon-zh.txt")])),
+                    num_threads=max(1, min(6, os.cpu_count() or 2)))))
+            a = tts.generate(text, sid=sid, speed=sp)
+            x = np.array(a.samples, np.float32)
+            if len(x) < 2400:
+                raise VoiceError(f"The synthetic voice could not read: {text[:80]}")
+            write_wav(f + ".tmp.wav", x, a.sample_rate)
+            write_wav(f + ".new", read_audio(f + ".tmp.wav"))
+            os.remove(f + ".tmp.wav")
+            os.replace(f + ".new", f)
+        x = read_audio(f)
+        db = level(x)
+        on = np.nonzero(db > max(db.max() - 42, -60))[0]
+        return x[max(0, on[0] * 480 - 1400):min(len(x), (on[-1] + 1) * 480 + 3000)]
+
     for sc in script.scenes:
         parts, times, at = [], [], 0.0
         for i, s in enumerate(sc.sentences):
-            text, ex = ready[id(s)]
-            sp = float(script.meta["speed"]) * (0.985 + 0.025 * np.sin(done * 1.7 + len(text))) * (0.97 if s.words[-1][-1] == "?" else 1)
-            key = hashlib.sha1(f"v4|{name}|{sp:.4f}|{text}|{sorted(ex.items())}".encode()).hexdigest()[:20]
-            f = os.path.join(cache, key + ".wav")
-            if not os.path.exists(f):
-                if tts is None:
-                    tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
-                        kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
-                            model=P("model.onnx"), voices=P("voices.bin"), tokens=P("tokens.txt"), data_dir=P("espeak-ng-data"), dict_dir=P("dict"),
-                            lexicon=",".join([mine, lex, P("lexicon-zh.txt")])),
-                        num_threads=max(1, min(6, os.cpu_count() or 2)))))
-                a = tts.generate(text, sid=sid, speed=sp)
-                x = np.array(a.samples, np.float32)
-                if len(x) < 2400:
-                    raise VoiceError(f"The synthetic voice could not read: {s.text[:80]}")
-                write_wav(f + ".tmp.wav", x, a.sample_rate)
-                write_wav(f + ".new", read_audio(f + ".tmp.wav"))
-                os.remove(f + ".tmp.wav")
-                os.replace(f + ".new", f)
-            x = read_audio(f)
-            db = level(x)
-            on = np.nonzero(db > max(db.max() - 42, -60))[0]
-            a, b = max(0, on[0] * 480 - 1400), min(len(x), (on[-1] + 1) * 480 + 3000)
-            x = soft(x[a:b])
+            sp = float(script.meta["speed"]) * (0.95 + 0.025 * np.sin(done * 1.7 + len(s.text))) * (0.97 if s.words[-1][-1] == "?" else 1)
+            x = soft(say_it(*ready[id(s)], sp))
             d = len(x) / RATE
             if use_ears:
-                pr = sayable(s)
-                hd = hear(x, say)
+                pr, hd = sayable(s), hear(x, say)
                 tm = word_times(s, pr, align([w for _, w in pr], [h[0] for h in hd]), hd, 0.03, d - 0.06)
+                x, tm = breathe(x, tm, s.words)
             else:
                 tm = spread(s.words, 0.03, d - 0.06, s.say)
             times.append([(a + at, b + at) for a, b in tm])
             parts.append(x)
-            at += d
-            if i < len(sc.sentences) - 1 or s.pause:
-                g = np.zeros(int((pause_after(s, i) if i < len(sc.sentences) - 1 else s.pause) * RATE), np.float32)
-                parts.append(g)
-                at += len(g) / RATE
+            at += len(x) / RATE
+            wait = pause_after(s, i) if i < len(sc.sentences) - 1 else s.pause
+            if wait:
+                parts.append(np.zeros(int(wait * RATE), np.float32))
+                at += len(parts[-1]) / RATE
             done += 1
             if progress:
                 progress(done / total)
@@ -399,8 +423,12 @@ def room(x, db):
     n = 50
     if len(db) < n + 2:
         return np.zeros(RATE // 2, np.float32)
+    if np.mean(db < -75) > 0.04:  # the recorder already silences the gaps, so the pauses are silent too
+        return np.zeros(RATE // 2, np.float32)
     m = np.convolve(db, np.ones(n) / n, "valid")
     i = int(np.argmin(np.where(m < -75, 0, m)))
+    if db[i:i + n].max() > quiet_line(db):  # nobody stopped for half a second, so there is no bare room to borrow
+        return np.zeros(RATE // 2, np.float32)
     return x[i * 480:(i + n) * 480]
 
 

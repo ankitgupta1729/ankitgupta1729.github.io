@@ -40,6 +40,7 @@ The first time you use your own voice it downloads a 107 MB listening model, and
 ## What makes people enjoy it
 
 - **Use your own voice.** It is the main reason a video feels made by a person. An ordinary phone headset in a quiet room is enough. Keep the microphone a hand's width away, and smile while you read.
+- **Record on your phone if you like.** Read the whole script in one go, send the file to your computer, and add it under **Use sound files instead**. Listen to the end first, because some recorders stop early.
 - **Rewrite the draft.** A draft from a lesson is written to be read. Say each sentence aloud and change whatever you would not say to a friend.
 - **Start with a puzzle**, not with a definition. Say what it means before you name it.
 - **One idea to a scene**, and 15 to 40 seconds for each.
@@ -136,7 +137,7 @@ YouTube has its own rule. When you upload, it asks whether you used AI. Its help
 ## What this program does not do
 
 - It does not train on other people's YouTube videos. Downloading them in bulk goes against YouTube's terms, and the work belongs to its makers.
-- It does not try to pass AI video off as filmed by a person, and it does not copy voices. Your real voice does that job better.
+- It does not try to pass AI video off as filmed by a person, and it does not copy voices or add fake mistakes to a synthetic one. Its synthetic voices pause the way readers were measured to pause, but they are still easy to tell from a person. Your real voice does that job better.
 - It does not train a video model. That takes racks of expensive graphics chips, not a home computer.
 
 ## If you have a good graphics card
